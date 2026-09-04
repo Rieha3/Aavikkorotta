@@ -26,17 +26,39 @@ public class PlayerController : MonoBehaviour
 
     [Header("Listening to Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+    [SerializeField] private FloatEventChannelSO onEdgeDetectedOnHangingEvent;
+
+
+    private bool blockMoveRight = false;
+    private bool blockMoveLeft = false;
 
 
     private void OnEnable()
     {
         onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
+        onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
     }
     private void OnDisable()
     {
         onPlayerStateChangedEvent.OnEventRaised -= UpdateControls;
+        onEdgeDetectedOnHangingEvent.OnEventRaised -= BlockHangingMoveDirection;
     }
-
+    private void BlockHangingMoveDirection(float direction)
+    {
+        if(direction < 0)
+        {
+            blockMoveLeft = true;
+        }
+        else if(direction > 0)
+        {
+            blockMoveRight = true;
+        }
+        else if( direction == 0)
+        {
+            blockMoveRight = false;
+            blockMoveLeft = false;
+        }
+    }
     private void UpdateControls(EPlayerState playerState)
     {
         Debug.Log("Player Controller: playerStateChangedEvent" + playerState);
@@ -47,6 +69,8 @@ public class PlayerController : MonoBehaviour
             jumpInput.Enable();
 
             stopGravity = false;
+            blockMoveRight = false;
+            blockMoveLeft = false;
         }
         else if(playerState == EPlayerState.Hanging)
         {
@@ -58,12 +82,12 @@ public class PlayerController : MonoBehaviour
         else
         {
             // FAILSAFE ENABLE ALL CONTROLS IF STATE NOT FOUND
-            moveInput.Enable();
-            runInput.Enable();
-            jumpInput.Enable();
+            //moveInput.Enable();
+            //runInput.Enable();
+            //jumpInput.Enable();
 
-            currentGravity = targetGravity;
-            stopGravity = false;
+            //currentGravity = targetGravity;
+            //stopGravity = false;
         }
 
     }
@@ -90,6 +114,12 @@ public class PlayerController : MonoBehaviour
         //if(stopGravity) { return; }
 
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
+
+        if (moveVector.x < 0 && blockMoveLeft)
+            return;
+        else if (moveVector.x > 0 && blockMoveRight)
+            return;
+
         currentMoveSpeed = runInput.IsPressed() ? runSpeed : walkSpeed;
         HandleMovement(moveVector);
     }

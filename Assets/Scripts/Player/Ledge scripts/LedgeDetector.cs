@@ -1,4 +1,6 @@
+using System.Threading;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class LedgeDetector : MonoBehaviour
 {
@@ -22,11 +24,61 @@ public class LedgeDetector : MonoBehaviour
 
     // Snapshot of the last scan - used only by the gizmos.
     private Ray wallRay, edgeRay;
+    private Ray edgeCheckRay;
     private bool wallRayHit, edgeRayHit;
+
+    private bool isHanging = false;
+
+    [Header("Listen Events")]
+    [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+
+    [Header("Broadcast Events")]
+    [SerializeField] private FloatEventChannelSO onEdgeDetectedOnHangingEvent;
+
+    private void OnEnable()
+    {
+        onPlayerStateChangedEvent.OnEventRaised += CheckEdges;
+    }
+    private void OnDisable()
+    {
+        onPlayerStateChangedEvent.OnEventRaised -= CheckEdges;
+    }
+
+    private void CheckEdges(EPlayerState playerState)
+    {
+        if (playerState == EPlayerState.Hanging)
+            isHanging = true;
+        else
+            isHanging = false;
+    }
 
     private void FixedUpdate()
     {
+        BlockMoveIfEdgeFound();
+
         LedgeDetected = Scan();
+    }
+
+    private void BlockMoveIfEdgeFound()
+    {
+        // REFACTOR ME!
+        if (isHanging)
+        {
+            InputAction moveInput = InputSystem.actions["move"];
+            Vector2 moveVector = moveInput.ReadValue<Vector2>();
+            Vector3 rayOrigin = transform.position + (moveVector.x * transform.right);
+            edgeCheckRay = new Ray(rayOrigin + Vector3.up * wallRayHeight, transform.forward);
+
+            if (Physics.Raycast(edgeCheckRay, out RaycastHit wall, wallRayLength, climbableMask, QueryTriggerInteraction.Ignore))
+            {
+                if(moveVector != Vector2.zero)
+                    onEdgeDetectedOnHangingEvent.RaiseEvent(0);
+            }
+            else
+            {
+                onEdgeDetectedOnHangingEvent.RaiseEvent(moveVector.x);
+            }
+        }
     }
 
     // Runs the two rays. Fills LedgePoint / WallNormal and returns true only if both hit.
@@ -62,6 +114,9 @@ public class LedgeDetector : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        Gizmos.color = Color.red;
+        Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction);
+
         Gizmos.color = wallRayHit ? Color.green : Color.yellow;
         Gizmos.DrawRay(wallRay.origin, wallRay.direction * wallRayLength);
 
