@@ -40,7 +40,7 @@ public class PlayerController : MonoBehaviour
         jumpInput.started -= Jumped;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
         currentMoveSpeed = runInput.IsPressed() ? runSpeed : walkSpeed;
