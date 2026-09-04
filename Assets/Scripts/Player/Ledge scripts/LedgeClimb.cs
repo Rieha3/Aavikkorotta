@@ -5,11 +5,11 @@ using UnityEngine.InputSystem;
 
 public class LedgeClimb : MonoBehaviour
 {
-    private enum State { Moving, Hanging, Climbing }
+    //private enum EPlayerState { Moving, Hanging, Climbing }
   
   
    [Header("Wiring")]
-   [SerializeField] private PlayerController playerController;
+   //[SerializeField] private PlayerController playerController;
     [SerializeField] private LedgeDetector ledgeDetector;
     [SerializeField] private PlayerLook playerLook;
 
@@ -34,13 +34,19 @@ public class LedgeClimb : MonoBehaviour
     private CharacterController cc;
     private InputAction jumpInput;
     private InputAction moveInput;
-    [SerializeField] private State state = State.Moving;
+    [SerializeField] private EPlayerState state = EPlayerState.Moving;
+
+    [Header("Broadcast Events")]
+    [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
+
+
     private float releaseAt = -99f;
     private float prevY;
 
 
     private void Start()
     {
+        state = EPlayerState.Moving;
         cc = GetComponent<CharacterController>();
         jumpInput = InputSystem.actions["Jump"];
         moveInput = InputSystem.actions["Move"];
@@ -52,9 +58,9 @@ public class LedgeClimb : MonoBehaviour
     {
         switch (state)
         {
-            case State.Moving: TryGrab(); break;
-            case State.Hanging: UpdateHang(); break;
-            case State.Climbing:  break;
+            case EPlayerState.Moving: TryGrab(); break;
+            case EPlayerState.Hanging: UpdateHang(); break;
+            case EPlayerState.Climbing:  break;
         }
         prevY = transform.position.y;
     }
@@ -71,7 +77,7 @@ public class LedgeClimb : MonoBehaviour
 
     private void StartHang()
     {
-        if (playerController!= null) playerController.enabled = false;
+        //if (playerController!= null) playerController.enabled = false;
         if (playerLook != null) playerLook.enabled = false;
 
         Vector3 hangPos = ledgeDetector.LedgePoint + ledgeDetector.WallNormal * hangBackOffset + Vector3.down * hangDownOffset;
@@ -79,7 +85,8 @@ public class LedgeClimb : MonoBehaviour
 
         transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
 
-        state = State.Hanging;
+        state = EPlayerState.Hanging;
+        changePlayerStateEvent?.RaiseEvent(EPlayerState.Hanging);
     }
 
     private void UpdateHang()
@@ -98,7 +105,8 @@ public class LedgeClimb : MonoBehaviour
 
     private IEnumerator ClimbRoutine()
     {
-        state = State.Climbing;
+        changePlayerStateEvent?.RaiseEvent(EPlayerState.Climbing);
+        state = EPlayerState.Climbing;
 
         Vector3 start = transform.position;
         Vector3 end = ledgeDetector.LedgePoint - ledgeDetector.WallNormal * climbForwardInset + Vector3.up * climbStandUp;
@@ -128,8 +136,9 @@ public class LedgeClimb : MonoBehaviour
     private void EndMove()
     {
         if (playerLook != null) playerLook.enabled = true;
-        if (playerController != null) playerController.enabled = true;
-        state = State.Moving;
+        //if (playerController != null) playerController.enabled = true;
+        changePlayerStateEvent?.RaiseEvent(EPlayerState.Moving);
+        state = EPlayerState.Moving;
     }
 
    /* private void Warp(Vector3 position)

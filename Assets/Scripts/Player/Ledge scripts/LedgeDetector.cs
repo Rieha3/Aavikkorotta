@@ -24,7 +24,7 @@ public class LedgeDetector : MonoBehaviour
     private Ray wallRay, edgeRay;
     private bool wallRayHit, edgeRayHit;
 
-    private void Update()
+    private void FixedUpdate()
     {
         LedgeDetected = Scan();
     }

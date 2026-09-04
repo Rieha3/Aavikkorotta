@@ -8,7 +8,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float runSpeed = 9.0f;
 
     [SerializeField] private float JumpForce = 8.0f;
-    [SerializeField] private float gravity = 20.0f;
+    [SerializeField] private float targetGravity = 20.0f;
+    [SerializeField] private float currentGravity = 20.0f;
     [SerializeField] private float groundedGravity = -2.0f;
 
     private CharacterController characterController;
@@ -18,12 +19,56 @@ public class PlayerController : MonoBehaviour
     private InputAction jumpInput;
 
     private bool jumped = false;
+    [SerializeField] private bool stopGravity = false;
 
     private float currentMoveSpeed = 0.0f;
     private Vector3 moveDirection = Vector3.zero;
 
+    [Header("Listening to Events")]
+    [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
 
-     void Start()
+
+    private void OnEnable()
+    {
+        onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
+    }
+    private void OnDisable()
+    {
+        onPlayerStateChangedEvent.OnEventRaised -= UpdateControls;
+    }
+
+    private void UpdateControls(EPlayerState playerState)
+    {
+        Debug.Log("Player Controller: playerStateChangedEvent" + playerState);
+        if(playerState == EPlayerState.Moving)
+        {
+            moveInput.Enable();
+            runInput.Enable();
+            jumpInput.Enable();
+
+            stopGravity = false;
+        }
+        else if(playerState == EPlayerState.Hanging)
+        {
+            //moveInput.Disable();
+            runInput.Disable();
+
+            stopGravity = true;
+        }
+        else
+        {
+            // FAILSAFE ENABLE ALL CONTROLS IF STATE NOT FOUND
+            moveInput.Enable();
+            runInput.Enable();
+            jumpInput.Enable();
+
+            currentGravity = targetGravity;
+            stopGravity = false;
+        }
+
+    }
+
+    void Start()
     {
         characterController = GetComponent<CharacterController>();
 
@@ -42,6 +87,8 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        //if(stopGravity) { return; }
+
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
         currentMoveSpeed = runInput.IsPressed() ? runSpeed : walkSpeed;
         HandleMovement(moveVector);
@@ -49,6 +96,9 @@ public class PlayerController : MonoBehaviour
 
     private void HandleMovement(Vector2 moveVector)
     {
+        if (!characterController.enabled)
+            return;
+
         Vector3 forward = transform.TransformDirection(Vector3.forward);
         Vector3 right = transform.TransformDirection(Vector3.right);
 
@@ -61,9 +111,13 @@ public class PlayerController : MonoBehaviour
             moveDirection.y = jumped ? JumpForce : groundedGravity;
             jumped = false;
         }
+        else if(stopGravity)
+        {
+            moveDirection.y = 0;
+        }
         else
         {
-            moveDirection.y = oldY - gravity * Time.deltaTime;
+            moveDirection.y = oldY - currentGravity * Time.deltaTime;
             jumped = false;
         }
         characterController.Move(moveDirection * Time.deltaTime);
@@ -71,6 +125,9 @@ public class PlayerController : MonoBehaviour
 
     private void Jumped(InputAction.CallbackContext context)
     {
+        if (!characterController.enabled)
+            return;
+
         if (characterController.isGrounded)
         {
             jumped = true;
