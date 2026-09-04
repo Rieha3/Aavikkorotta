@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundedGravity = -2.0f;
 
     private CharacterController characterController;
+    private Animator animator;
 
     private InputAction moveInput;
     private InputAction runInput;
@@ -95,6 +96,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         characterController = GetComponent<CharacterController>();
+        animator = GetComponentInChildren<Animator>();
 
         moveInput = InputSystem.actions["move"];
         runInput = InputSystem.actions["Sprint"];
@@ -121,6 +123,10 @@ public class PlayerController : MonoBehaviour
             return;
 
         currentMoveSpeed = runInput.IsPressed() ? runSpeed : walkSpeed;
+        if (moveVector == Vector2.zero)
+            currentMoveSpeed = 0;
+
+        animator.SetFloat("Speed", currentMoveSpeed);
         HandleMovement(moveVector);
     }
 
