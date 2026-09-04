@@ -561,7 +561,7 @@ MonoBehaviour:
   maxSpeed: 12
   climbForce: 3
   wanderTime: 8
-  wanderStrength: 2
+  wanderStrength: 6
   wanderFrequency: 1.5
   altitudeVariation: 2
   turnSpeed: 6
@@ -570,7 +570,7 @@ MonoBehaviour:
   landingRadius: 2
   returnSpeedMultiplier: 0.8
   disableIfGone: 1
-  showDebugLogs: 1
+  showDebugLogs: 0
 --- !u!135 &622137799
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1074,7 +1074,7 @@ MonoBehaviour:
   maxSpeed: 12
   climbForce: 3
   wanderTime: 8
-  wanderStrength: 2
+  wanderStrength: 6
   wanderFrequency: 1.5
   altitudeVariation: 2
   turnSpeed: 6
