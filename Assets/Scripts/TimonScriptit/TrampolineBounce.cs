@@ -12,33 +12,86 @@ public class TrampolineBounce : MonoBehaviour
 
     private Vector3 originalScale;
     private Coroutine bounceAnimation;
+    private bool bouncingPlayer = false;
 
     void Start()
     {
         originalScale = transform.localScale;
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        Rigidbody playerRb = collision.rigidbody;
+        CharacterController controller =
+            other.GetComponent<CharacterController>();
 
-        if (playerRb == null)
+        if (controller == null || bouncingPlayer)
             return;
 
-        Vector3 incomingVelocity = playerRb.linearVelocity;
+        Vector3 incomingVelocity = controller.velocity;
 
-        Vector3 trampolineNormal = transform.up;
+        // Trampoliinin pinnasta ulospäin
+        Vector3 normal = transform.up;
 
+        // Peilataan tulonopeus pinnan suhteen
         Vector3 outgoingVelocity =
-            Vector3.Reflect(incomingVelocity, trampolineNormal);
+            Vector3.Reflect(incomingVelocity, normal)
+            * bounceMultiplier;
 
-        playerRb.linearVelocity =
-            outgoingVelocity * bounceMultiplier;
+        PlayerController playerController =
+            other.GetComponent<PlayerController>();
+
+        StartCoroutine(
+            BouncePlayer(
+                controller,
+                playerController,
+                outgoingVelocity
+            )
+        );
 
         if (bounceAnimation != null)
             StopCoroutine(bounceAnimation);
 
         bounceAnimation = StartCoroutine(AnimateBounce());
+    }
+
+    IEnumerator BouncePlayer(
+        CharacterController controller,
+        PlayerController playerController,
+        Vector3 velocity)
+    {
+        bouncingPlayer = true;
+
+        // Estetään alkuperäistä PlayerControlleria
+        // kirjoittamasta liikettä päälle pompussa.
+        if (playerController != null)
+            playerController.enabled = false;
+
+        float elapsed = 0f;
+
+        while (elapsed < 2f)
+        {
+            controller.Move(velocity * Time.deltaTime);
+
+            velocity += Physics.gravity * Time.deltaTime;
+
+            elapsed += Time.deltaTime;
+
+            // Lopetetaan, kun pelaaja on jälleen maassa
+            // ensimmäisen lentovaiheen jälkeen.
+            if (elapsed > 0.2f &&
+                controller.isGrounded &&
+                velocity.y <= 0f)
+            {
+                break;
+            }
+
+            yield return null;
+        }
+
+        if (playerController != null)
+            playerController.enabled = true;
+
+        bouncingPlayer = false;
     }
 
     IEnumerator AnimateBounce()
