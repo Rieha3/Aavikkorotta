@@ -35,6 +35,12 @@ public class SettingsManager : MonoBehaviour
     public Slider musicVolumeSlider;
     public Slider soundVolumeSlider;
 
+    [Header("Panels")]
+    // The separate Controls settings panel.
+    // This panel is hidden by default and shown when the player
+    // presses the Controls button.
+    public GameObject controlsPanel;
+
 
 
     // ============ METODIT ============ //
@@ -64,6 +70,7 @@ public class SettingsManager : MonoBehaviour
     // 23 private void  LoadResolution()
     // 24 private void  SaveGraphicsQuality()
     // 25 private void  LoadGraphicsQuality()
+    // 26 public void    OpenControls()
     //
     // ============ METODIT ============ ///
 
@@ -878,5 +885,42 @@ public class SettingsManager : MonoBehaviour
         // Apply the loaded setting using the same method that is used
         // when the player changes the dropdown manually.
         SetGraphicsQuality(savedQualityIndex);
+    }
+
+    // 26 //
+    /// <summary>
+    /// Opens the Controls settings view.
+    ///
+    /// At this stage the method only confirms that the Controls button
+    /// is connected correctly. The actual controls/rebinding panel
+    /// will be added next.
+    /// </summary>
+    /// <summary>
+    /// Opens the Controls settings view.
+    ///
+    /// The main Settings panel is hidden and the separate Controls panel
+    /// is shown. This gives the Controls menu its own screen.
+    /// </summary>
+    public void OpenControls()
+    {
+        // Hide the main Settings menu.
+        gameObject.SetActive(false);
+
+        // Show the Controls settings menu.
+        controlsPanel.SetActive(true);
+    }
+
+    // 27 //
+    /// <summary>
+    /// Closes the Controls settings view and returns
+    /// to the main Settings menu.
+    /// </summary>
+    public void CloseControls()
+    {
+        // Hide the Controls settings panel.
+        controlsPanel.SetActive(false);
+
+        // Show the main Settings panel again.
+        gameObject.SetActive(true);
     }
 }
