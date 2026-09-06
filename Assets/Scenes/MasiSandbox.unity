@@ -175,20 +175,34 @@ PrefabInstance:
       propertyPath: gravity
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 5636977806246754218, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
+      propertyPath: onPlayerStateChangedEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+    - target: {fileID: 5636977806246754218, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
+      propertyPath: onEdgeDetectedOnHangingEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: e926b2cb8877fae47b7b03b1fe725108, type: 2}
+    - target: {fileID: 6859632634964105419, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
+      propertyPath: changePlayerStateEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
+    - target: {fileID: 6859632634964105419, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
+      propertyPath: onPlayerStateChangedEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
     - target: {fileID: 7151395295578847184, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
       propertyPath: mouseSensitivity
       value: 0.12
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2371502870224688486, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3762147676351788577, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1652224209}
-    - targetCorrespondingSourceObject: {fileID: 3762147676351788577, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1652224213}
   m_SourcePrefab: {fileID: 100100000, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
 --- !u!1 &548986925
 GameObject:
@@ -475,11 +489,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3762147676351788577, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
   m_PrefabInstance: {fileID: 78239565}
   m_PrefabAsset: {fileID: 0}
---- !u!136 &1652224207 stripped
-CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 6907862180700159657, guid: fa2e99efefd68c3478d1fe19a2f4de8e, type: 3}
-  m_PrefabInstance: {fileID: 78239565}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1652224209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -492,21 +501,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e79d83ce2476b304dac2adf38b67b489, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerState
-  playerState: 0
---- !u!114 &1652224213
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1652224203}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b29ececd67384c4dbc56b4ac157b155, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LedgeGrab
-  capsuleCollider: {fileID: 1652224207}
-  playerState: {fileID: 1652224209}
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
+  _playerState: 0
 --- !u!1001 &414522710135008284
 PrefabInstance:
   m_ObjectHideFlags: 0
