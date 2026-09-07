@@ -57,7 +57,7 @@ public class RotateBodyToMoveDir : MonoBehaviour
         {
             LerpRotation(lookPointRight);
         }
-        else if (moveInput == Vector2.zero)
+        else if (moveInput == Vector2.zero || moveInput.y != 0)
         {
             LerpRotation(lookPointForward);
         }
