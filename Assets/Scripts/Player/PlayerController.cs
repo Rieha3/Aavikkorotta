@@ -1,8 +1,9 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(CharacterController), typeof(PlayerState))]
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float startSpeed = 0.2f;
@@ -17,6 +18,8 @@ public class PlayerController : MonoBehaviour
 
     private CharacterController characterController;
     private Animator animator;
+    private PlayerState playerState;
+    private RotateBodyToMoveDir rotateBodyToMoveDir;
 
     private InputAction moveInput;
     private InputAction runInput;
@@ -46,6 +49,8 @@ public class PlayerController : MonoBehaviour
     {
         characterController = GetComponent<CharacterController>();
         animator = GetComponentInChildren<Animator>();
+        playerState = GetComponent<PlayerState>();
+        rotateBodyToMoveDir = GetComponent<RotateBodyToMoveDir>();
 
         moveInput = InputSystem.actions["move"];
         runInput = InputSystem.actions["Sprint"];
@@ -80,11 +85,11 @@ public class PlayerController : MonoBehaviour
 
         moveInput.started -= context =>
         {
-            Debug.Log("MOVE START");
+
         };
         moveInput.canceled -= context =>
         {
-            Debug.Log("MOVE STOP");
+
         };
 
         jumpInput.started -= Jumped;
@@ -127,6 +132,7 @@ public class PlayerController : MonoBehaviour
         }
         animator.SetFloat("Speed", currentMoveSpeed);
         HandleMovement(moveVector);
+        rotateBodyToMoveDir.RotateBody(moveVector);
     }
     private void BlockHangingMoveDirection(float direction)
     {
@@ -189,7 +195,20 @@ public class PlayerController : MonoBehaviour
 
         if (characterController.isGrounded)
         {
+            Debug.Log("GROUND");
             moveDirection.y = jumped ? JumpForce : groundedGravity;
+            
+            if(!jumped)
+            {
+                if(moveVector == Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Idle)
+                {
+                    playerState.CurrentPlayerState = EPlayerState.Idle;
+                }
+                else if(moveVector != Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Moving)
+                {
+                    playerState.CurrentPlayerState = EPlayerState.Moving;
+                }
+            }
             jumped = false;
         }
         else if(stopGravity)
@@ -212,6 +231,7 @@ public class PlayerController : MonoBehaviour
         if (characterController.isGrounded)
         {
             jumped = true;
+            playerState.CurrentPlayerState = EPlayerState.Jumping;
         }
     }
 }

@@ -1,0 +1,72 @@
+using UnityEngine;
+
+public class RotateBodyToMoveDir : MonoBehaviour
+{
+    [SerializeField] private Transform playerRig;
+
+    [SerializeField] private Transform lookPointLeft;
+    [SerializeField] private Transform lookPointLeftFrwd;
+    [SerializeField] private Transform lookPointRight;
+    [SerializeField] private Transform lookPointRightFrwd;
+    [SerializeField] private Transform lookPointForward;
+
+    private Quaternion startRot;
+    public float lerpSpeed = 2.5f;
+
+    private void Awake()
+    {
+        startRot = transform.rotation;
+    }
+
+    public void RotateBody(Vector2 moveInput)
+    {
+        //if (moveInput.x < 0 && moveInput.y > 0)
+        //{
+        //    playerRig.LookAt(lookPointLeftFrwd);
+        //}
+        //else if(moveInput.x < 0)
+        //{
+        //    playerRig.LookAt(lookPointLeft);
+        //}
+        //else if (moveInput.x > 0 && moveInput.y > 0)
+        //{
+        //    playerRig.LookAt(lookPointRightFrwd);
+        //}
+        //else if (moveInput.x > 0)
+        //{
+        //    playerRig.LookAt(lookPointRight);
+        //}
+        //else if (moveInput == Vector2.zero)
+        //{
+        //    playerRig.LookAt(lookPointForward);
+
+
+        if (moveInput.x < 0 && moveInput.y > 0)
+        {
+            LerpRotation(lookPointLeftFrwd);
+        }
+        else if (moveInput.x < 0)
+        {
+            LerpRotation(lookPointLeft);
+        }
+        else if (moveInput.x > 0 && moveInput.y > 0)
+        {
+            LerpRotation(lookPointRightFrwd);
+        }
+        else if (moveInput.x > 0)
+        {
+            LerpRotation(lookPointRight);
+        }
+        else if (moveInput == Vector2.zero)
+        {
+            LerpRotation(lookPointForward);
+        }
+
+    }
+
+    private void LerpRotation(Transform targetTransform)
+    {
+        Quaternion lookOnLook = Quaternion.LookRotation(targetTransform.position - playerRig.transform.position);
+        playerRig.transform.rotation = Quaternion.Slerp(playerRig.transform.rotation, lookOnLook, Time.deltaTime * lerpSpeed);
+    }
+}
