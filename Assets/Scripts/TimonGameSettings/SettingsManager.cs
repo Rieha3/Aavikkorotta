@@ -35,6 +35,12 @@ public class SettingsManager : MonoBehaviour
     public Slider musicVolumeSlider;
     public Slider soundVolumeSlider;
 
+    [Header("Panels")]
+    // The separate Controls settings panel.
+    // This panel is hidden by default and shown when the player
+    // presses the Controls button.
+    public GameObject controlsPanel;
+
 
 
     // ============ METODIT ============ //
@@ -55,6 +61,16 @@ public class SettingsManager : MonoBehaviour
     // 14 private void  SaveSoundVolume()
     // 15 private void  LoadSoundVolume()
     // 16 private void  SaveVSync()
+    // 17 private void  LoadVSync()
+    // 18 private void  SaveFPSCap()
+    // 19 private void  LoadFPSCap()
+    // 20 private void  SaveDisplayMode()
+    // 21 private void  LoadDisplayMode()
+    // 22 private void  SaveResolution()
+    // 23 private void  LoadResolution()
+    // 24 private void  SaveGraphicsQuality()
+    // 25 private void  LoadGraphicsQuality()
+    // 26 public void    OpenControls()
     //
     // ============ METODIT ============ ///
 
@@ -103,6 +119,10 @@ public class SettingsManager : MonoBehaviour
         " x " +
         selectedResolution.y
         );
+
+        // Persist the selected resolution so that it is restored
+        // the next time the game starts.
+        SaveResolution();
     }
 
     // 2 //
@@ -148,6 +168,11 @@ public class SettingsManager : MonoBehaviour
 
         // Log the selected Unity fullscreen mode to make testing easier.
         Debug.Log("Display mode changed to: " + Screen.fullScreenMode);
+
+        // Persist the selected display mode so that it is restored
+        // the next time the game starts.
+        SaveDisplayMode();
+
     }
 
     // 3 //
@@ -214,6 +239,10 @@ public class SettingsManager : MonoBehaviour
                 ? "Unlimited"
                 : Application.targetFrameRate + " FPS")
         );
+
+        // Persist the selected FPS cap so that the same option
+        // can be restored the next time the game starts.
+        SaveFPSCap();
     }
 
     // 4 //
@@ -303,6 +332,10 @@ public class SettingsManager : MonoBehaviour
             "Graphics quality changed to: "
             + QualitySettings.names[unityQualityIndex]
         );
+
+        // Persist the selected graphics quality so that it is restored
+        // the next time the game starts.
+        SaveGraphicsQuality();
     }
 
     // 6 //
@@ -453,8 +486,9 @@ public class SettingsManager : MonoBehaviour
         // value used when no saved setting exists yet.
         mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity", 1f);
 
-        // Update the UI slider so that it visually matches the loaded value.
-        mouseSensitivitySlider.value = mouseSensitivity;
+        // Update the slider without triggering its OnValueChanged event.
+        // Loading a saved value should not behave like a new user-made change.
+        mouseSensitivitySlider.SetValueWithoutNotify(mouseSensitivity);
 
         Debug.Log(
             "Mouse sensitivity loaded: "
@@ -475,6 +509,11 @@ public class SettingsManager : MonoBehaviour
         LoadMouseSensitivity();
         LoadMusicVolume();
         LoadSoundVolume();
+        LoadVSync();
+        LoadFPSCap();
+        LoadDisplayMode();
+        LoadResolution();
+        LoadGraphicsQuality();
     }
 
     // 12 //
@@ -572,5 +611,316 @@ public class SettingsManager : MonoBehaviour
         );
 
         PlayerPrefs.Save();
+    }
+
+    // 17 //
+    /// <summary>
+    /// Loads the previously saved VSync setting.
+    ///
+    /// PlayerPrefs stores the setting as an integer:
+    /// 0 = VSync disabled
+    /// 1 = VSync enabled
+    /// </summary>
+    private void LoadVSync()
+    {
+        // If no saved value exists yet, VSync is enabled by default.
+        bool savedVSync = PlayerPrefs.GetInt("VSync", 1) == 1;
+
+        // Update the toggle without triggering its OnValueChanged event.
+        vSyncToggle.SetIsOnWithoutNotify(savedVSync);
+
+        // Apply the loaded setting to Unity.
+        QualitySettings.vSyncCount = savedVSync ? 1 : 0;
+
+        Debug.Log(
+            "VSync loaded: "
+            + (savedVSync ? "On" : "Off")
+        );
+    }
+
+    // 18 //
+    /// <summary>
+    /// Saves the currently selected FPS cap option.
+    ///
+    /// We save the dropdown index rather than the actual FPS value,
+    /// because the index maps directly to the options shown in the UI.
+    /// </summary>
+    private void SaveFPSCap()
+    {
+        PlayerPrefs.SetInt("FPSCap", fpsCapDropdown.value);
+
+        PlayerPrefs.Save();
+    }
+
+    // 19 //
+    /// <summary>
+    /// Loads the previously saved FPS cap setting.
+    ///
+    /// The saved value is the index of the FPS Cap dropdown.
+    /// If no saved value exists yet, index 1 is used,
+    /// which corresponds to 60 FPS in the current dropdown.
+    /// </summary>
+    private void LoadFPSCap()
+    {
+        // Load the saved dropdown index.
+        // Default value 1 corresponds to 60 FPS.
+        int savedFPSCapIndex = PlayerPrefs.GetInt("FPSCap", 1);
+
+        // Update the dropdown without triggering its OnValueChanged event.
+        fpsCapDropdown.SetValueWithoutNotify(savedFPSCapIndex);
+
+        // Apply the corresponding frame-rate limit.
+        switch (savedFPSCapIndex)
+        {
+            case 0:
+                Application.targetFrameRate = 30;
+                break;
+            case 1:
+                Application.targetFrameRate = 60;
+                break;
+            case 2:
+                Application.targetFrameRate = 120;
+                break;
+            case 3:
+                Application.targetFrameRate = 144;
+                break;
+            case 4:
+                Application.targetFrameRate = 165;
+                break;
+            case 5:
+                Application.targetFrameRate = 240;
+                break;
+            case 6:
+                // -1 means that Unity does not impose an FPS limit.
+                Application.targetFrameRate = -1;
+                break;
+        }
+
+        Debug.Log(
+            "FPS cap loaded: "
+            + (Application.targetFrameRate == -1
+                ? "Unlimited"
+                : Application.targetFrameRate + " FPS")
+        );
+    }
+
+    // 20 //
+    /// <summary>
+    /// Saves the currently selected display mode.
+    ///
+    /// We save the dropdown index because it maps directly to:
+    /// 0 = Exclusive Fullscreen
+    /// 1 = Borderless Fullscreen
+    /// 2 = Windowed
+    /// </summary>
+    private void SaveDisplayMode()
+    {
+        PlayerPrefs.SetInt("DisplayMode", displayModeDropdown.value);
+
+        PlayerPrefs.Save();
+    }
+
+    // 21 //
+    /// <summary>
+    /// Loads the previously saved display mode.
+    ///
+    /// The saved value is the index of the Display Mode dropdown:
+    /// 0 = Exclusive Fullscreen
+    /// 1 = Borderless Fullscreen
+    /// 2 = Windowed
+    ///
+    /// If no saved value exists yet, Borderless Fullscreen is used.
+    /// </summary>
+    private void LoadDisplayMode()
+    {
+        // Load the saved dropdown index.
+        // Default value 1 corresponds to Borderless Fullscreen.
+        int savedDisplayModeIndex = PlayerPrefs.GetInt("DisplayMode", 1);
+
+        // Update the dropdown without triggering its OnValueChanged event.
+        displayModeDropdown.SetValueWithoutNotify(savedDisplayModeIndex);
+
+        // Apply the corresponding Unity fullscreen mode.
+        switch (savedDisplayModeIndex)
+        {
+            case 0:
+                Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
+                break;
+
+            case 1:
+                Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+                break;
+
+            case 2:
+                Screen.fullScreenMode = FullScreenMode.Windowed;
+                break;
+
+            default:
+                // Protect against an invalid value stored in PlayerPrefs.
+                Debug.LogWarning(
+                    "Invalid saved display mode index: "
+                    + savedDisplayModeIndex
+                );
+                return;
+        }
+
+        Debug.Log(
+            "Display mode loaded: "
+            + Screen.fullScreenMode
+        );
+    }
+
+    // 22 //
+    /// <summary>
+    /// Saves the currently selected screen resolution.
+    ///
+    /// We save the dropdown index because it maps directly to the
+    /// supportedResolutions array and the Resolution dropdown options.
+    /// </summary>
+    private void SaveResolution()
+    {
+        PlayerPrefs.SetInt("Resolution", resolutionDropdown.value);
+
+        PlayerPrefs.Save();
+    }
+
+    // 23 //
+    /// <summary>
+    /// Loads the previously saved screen resolution.
+    ///
+    /// The saved value is the index of the Resolution dropdown.
+    /// If no saved value exists yet, index 1 is used,
+    /// which corresponds to 1920 × 1080 in the current setup.
+    /// </summary>
+    private void LoadResolution()
+    {
+        // Load the saved dropdown index.
+        // Default value 1 corresponds to 1920 × 1080.
+        int savedResolutionIndex = PlayerPrefs.GetInt("Resolution", 1);
+
+        // Safety check in case the available resolution list is
+        // changed later but an old saved value still exists.
+        if (savedResolutionIndex < 0 ||
+            savedResolutionIndex >= supportedResolutions.Length)
+        {
+            Debug.LogWarning(
+                "Invalid saved resolution index: "
+                + savedResolutionIndex
+            );
+
+            savedResolutionIndex = 1;
+        }
+
+        // Update the dropdown without triggering OnValueChanged.
+        resolutionDropdown.SetValueWithoutNotify(savedResolutionIndex);
+
+        // Get the width and height belonging to the saved option.
+        Vector2Int savedResolution =
+            supportedResolutions[savedResolutionIndex];
+
+        // Apply the resolution while preserving the currently selected
+        // fullscreen/window mode.
+        Screen.SetResolution(
+            savedResolution.x,
+            savedResolution.y,
+            Screen.fullScreenMode
+        );
+
+        Debug.Log(
+            "Resolution loaded: "
+            + savedResolution.x
+            + " x "
+            + savedResolution.y
+        );
+    }
+
+    // 24 //
+    /// <summary>
+    /// Saves the currently selected graphics quality option.
+    ///
+    /// We store the dropdown index rather than Unity's internal quality index,
+    /// because the dropdown is the stable user-facing setting.
+    /// </summary>
+    private void SaveGraphicsQuality()
+    {
+        PlayerPrefs.SetInt(
+            "GraphicsQuality",
+            graphicsQualityDropdown.value
+        );
+
+        PlayerPrefs.Save();
+    }
+
+    // 25 //
+    /// <summary>
+    /// Loads the previously saved graphics quality setting.
+    ///
+    /// The saved value is the index of the Graphics Quality dropdown.
+    /// If no saved value exists yet, index 2 is used,
+    /// which corresponds to High in the current dropdown.
+    /// </summary>
+    private void LoadGraphicsQuality()
+    {
+        // Load the saved dropdown index.
+        // Default value 2 corresponds to High.
+        int savedQualityIndex =
+            PlayerPrefs.GetInt("GraphicsQuality", 2);
+
+        // Protect against an invalid value left in PlayerPrefs if the
+        // dropdown options are changed later.
+        if (savedQualityIndex < 0 ||
+            savedQualityIndex >= graphicsQualityDropdown.options.Count)
+        {
+            Debug.LogWarning(
+                "Invalid saved graphics quality index: "
+                + savedQualityIndex
+            );
+
+            savedQualityIndex = 2;
+        }
+
+        // Update the dropdown without triggering its OnValueChanged event.
+        graphicsQualityDropdown.SetValueWithoutNotify(savedQualityIndex);
+
+        // Apply the loaded setting using the same method that is used
+        // when the player changes the dropdown manually.
+        SetGraphicsQuality(savedQualityIndex);
+    }
+
+    // 26 //
+    /// <summary>
+    /// Opens the Controls settings view.
+    ///
+    /// At this stage the method only confirms that the Controls button
+    /// is connected correctly. The actual controls/rebinding panel
+    /// will be added next.
+    /// </summary>
+    /// <summary>
+    /// Opens the Controls settings view.
+    ///
+    /// The main Settings panel is hidden and the separate Controls panel
+    /// is shown. This gives the Controls menu its own screen.
+    /// </summary>
+    public void OpenControls()
+    {
+        // Hide the main Settings menu.
+        gameObject.SetActive(false);
+
+        // Show the Controls settings menu.
+        controlsPanel.SetActive(true);
+    }
+
+    // 27 //
+    /// <summary>
+    /// Closes the Controls settings view and returns
+    /// to the main Settings menu.
+    /// </summary>
+    public void CloseControls()
+    {
+        // Hide the Controls settings panel.
+        controlsPanel.SetActive(false);
+
+        // Show the main Settings panel again.
+        gameObject.SetActive(true);
     }
 }
