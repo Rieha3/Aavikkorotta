@@ -35,6 +35,7 @@ public class PlayerController : MonoBehaviour
     private void OnDisable()
     {
         onPlayerStateChangedEvent.OnEventRaised -= UpdateControls;
+        jumped = false;
     }
 
     private void UpdateControls(EPlayerState playerState)
