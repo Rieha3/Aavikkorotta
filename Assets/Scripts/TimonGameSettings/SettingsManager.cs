@@ -41,6 +41,8 @@ public class SettingsManager : MonoBehaviour
     // presses the Controls button.
     public GameObject controlsPanel;
 
+   
+
 
 
     // ============ METODIT ============ //
