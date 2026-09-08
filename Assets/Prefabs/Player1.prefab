@@ -338,10 +338,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   playerTransform: {fileID: 7491624674106753207}
   headTransform: {fileID: 918373597647556566}
-  origYpos: 0
+  origYpos: 1.849
   offsetYpos: 1.849
   offsetZpos: 0
-  crouchYpos: 0
+  crouchYpos: 0.75
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
 --- !u!1 &9037427745370821536
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,6 +362,7 @@ GameObject:
   - component: {fileID: 8324342804942295653}
   - component: {fileID: 2750900145384175144}
   - component: {fileID: 1958000753314103652}
+  - component: {fileID: 845532758971809143}
   m_Layer: 0
   m_Name: Player1
   m_TagString: Player
@@ -459,8 +461,10 @@ MonoBehaviour:
   currentGravity: 20
   groundedGravity: -2
   stopGravity: 0
+  currentMoveSpeed: 0
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   onEdgeDetectedOnHangingEvent: {fileID: 11400000, guid: e926b2cb8877fae47b7b03b1fe725108, type: 2}
+  onChangePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
 --- !u!114 &2879631433722662570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -600,6 +604,29 @@ MonoBehaviour:
   vaultDuration: 0.4
   standUp: 1
   cooldown: 0.3
+--- !u!114 &845532758971809143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9037427745370821536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2098b293587714147a3e7ffe34fce063, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Slide
+  colliderStandCenter: 1
+  colliderStandRadius: 0.5
+  colliderStandHeight: 2
+  colliderCrouchCenter: 0.5
+  colliderCrouchRadius: 0.5
+  colliderCrouchHeight: 1
+  maxSlideTime: 0.66
+  slideSpeedDegradeRate: 1.5
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
+  changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
 --- !u!1001 &8303227540736421666
 PrefabInstance:
   m_ObjectHideFlags: 0
