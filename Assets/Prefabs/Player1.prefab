@@ -360,6 +360,7 @@ GameObject:
   - component: {fileID: 4323811585534902317}
   - component: {fileID: 8324342804942295653}
   - component: {fileID: 2750900145384175144}
+  - component: {fileID: 1958000753314103652}
   m_Layer: 0
   m_Name: Player1
   m_TagString: Player
@@ -571,6 +572,34 @@ MonoBehaviour:
   lookPointRightFrwd: {fileID: 5819611974094224691}
   lookPointForward: {fileID: 1033603859022805670}
   lerpSpeed: 5
+--- !u!114 &1958000753314103652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9037427745370821536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a1cd68697e32900ea028f0b13ccbda9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vault
+  playerController: {fileID: 2720417288233657473}
+  changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  obstacleRayHeight: 0.6
+  reach: 0.9
+  landing: 0.6
+  topRayStartHeight: 0.83
+  topRayLength: 2
+  minFlatness: 0.7
+  maxVaultHeight: 1.3
+  vaultMask:
+    serializedVersion: 2
+    m_Bits: 128
+  vaultDuration: 0.4
+  standUp: 1
+  cooldown: 0.3
 --- !u!1001 &8303227540736421666
 PrefabInstance:
   m_ObjectHideFlags: 0

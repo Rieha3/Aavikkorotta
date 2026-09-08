@@ -93,6 +93,7 @@ public class PlayerController : MonoBehaviour
         };
 
         jumpInput.started -= Jumped;
+        jumped = false;
     }
 
     void FixedUpdate()
