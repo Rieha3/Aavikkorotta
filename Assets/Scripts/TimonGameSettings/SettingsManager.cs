@@ -43,6 +43,8 @@ public class SettingsManager : MonoBehaviour
 
 
 
+
+
     // ============ METODIT ============ //
     //
     // 1 public void    SetResolution(int resolutionIndex)
@@ -70,7 +72,9 @@ public class SettingsManager : MonoBehaviour
     // 23 private void  LoadResolution()
     // 24 private void  SaveGraphicsQuality()
     // 25 private void  LoadGraphicsQuality()
-    // 26 public void    OpenControls()
+    // 26 public void   OpenControls()
+    // 27 public void   CloseControls()
+    // 28 public void   CloseSettings()
     //
     // ============ METODIT ============ ///
 
@@ -922,5 +926,35 @@ public class SettingsManager : MonoBehaviour
 
         // Show the main Settings panel again.
         gameObject.SetActive(true);
+    }
+
+    // 28 //
+    /// <summary>
+    /// Closes the main Settings menu.
+    ///
+    /// This method hides the SettingsPanel itself.
+    /// Later, if the game has a separate pause menu or main menu,
+    /// this can also be extended to return the player there.
+    /// </summary>
+    public void CloseSettings()
+    {
+        // Hide the main Settings menu.
+        gameObject.SetActive(false);
+    }
+
+    // 29 //
+    /// <summary>
+    /// Applies and saves the current settings.
+    ///
+    /// Most settings are already applied immediately when their UI value changes.
+    /// This method forces PlayerPrefs to be written to disk when the player
+    /// presses the Apply button.
+    /// </summary>
+    public void ApplySettings()
+    {
+        // Force all currently stored PlayerPrefs values to be written to disk.
+        PlayerPrefs.Save();
+
+        Debug.Log("Settings applied and saved.");
     }
 }
