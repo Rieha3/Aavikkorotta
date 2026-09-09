@@ -76,6 +76,17 @@ public class BirdFleeNatural : MonoBehaviour
     [Tooltip("Hide bird if it leaves permanently.")]
     [SerializeField] private bool disableIfGone = true;
 
+    [Header("Animation")]
+
+    [Tooltip("Animator component on the child bird model. Leave empty if you don't have animations set up yet.")]
+    [SerializeField] private Animator animator;
+
+    [Tooltip("Name of the Animator trigger fired the moment the bird starts fleeing")]
+    [SerializeField] private string fleeTriggerName = "Flee";
+
+    [Tooltip("Name of the Animator trigger fired when the bird lands back on its perch")]
+    [SerializeField] private string landTriggerName = "Land";
+
     [Header("Debug")]
 
     [Tooltip("Print the chosen flee direction to the Console every time the bird flees.")]
@@ -148,6 +159,11 @@ public class BirdFleeNatural : MonoBehaviour
 
         Vector3 direction = CalculateFleeDirection(playerPosition);
 
+        if (animator != null)
+        {
+            animator.SetTrigger(fleeTriggerName);
+        }
+
         if (showDebugLogs)
         {
             Debug.Log($"[{gameObject.name}] Fleeing in direction {direction}");
@@ -173,6 +189,11 @@ public class BirdFleeNatural : MonoBehaviour
 
             transform.rotation =
                 perchRotation;
+
+            if (animator != null)
+            {
+                animator.SetTrigger(landTriggerName);
+            }
 
             busy = false;
         }
