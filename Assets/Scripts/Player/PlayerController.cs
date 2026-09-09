@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float startSpeed = 0.2f;
     [SerializeField] private float maxSpeed = 9.0f;
+    [SerializeField] private float crouchSpeed = 4.5f;
     [SerializeField] private float acceleration = 1f;
     [SerializeField] private float deceleration = 5f;
 
@@ -24,7 +25,6 @@ public class PlayerController : MonoBehaviour
     private InputAction moveInput;
     private InputAction runInput;
     private InputAction jumpInput;
-
     private InputActionAsset inputActions;
 
     private bool jumped = false;
@@ -56,7 +56,6 @@ public class PlayerController : MonoBehaviour
         moveInput = InputSystem.actions["move"];
         runInput = InputSystem.actions["Sprint"];
         jumpInput = InputSystem.actions["jump"];
-
         currentMoveSpeed = 0;
     }
     private void OnEnable()
@@ -65,6 +64,8 @@ public class PlayerController : MonoBehaviour
         onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised += ChangePlayerSpeed;
 
+
+        // REFACTOR THESE TO AT LEAST THEIR OWN METHODS
         moveInput.started += ctx =>
         {
             Debug.Log("MOVE START");
@@ -94,7 +95,6 @@ public class PlayerController : MonoBehaviour
         {
 
         };
-
         jumpInput.started -= Jumped;
         jumped = false;
     }
@@ -114,11 +114,22 @@ public class PlayerController : MonoBehaviour
         if (playerState.CurrentPlayerState == EPlayerState.Sliding)
         {
             currentLerpTime = (currentMoveSpeed / maxSpeed);
-            Debug.Log("Current Lerp: " + currentLerpTime);
-
             return;
         }
 
+        if(playerState.CurrentPlayerState == EPlayerState.Crouching)
+            SetMoveSpeed(crouchSpeed);
+        else
+            SetMoveSpeed(maxSpeed);
+
+        HandleMovement(moveVector);
+
+        // Experimental. Cameera problems
+        rotateBodyToMoveDir.RotateBody(moveVector);
+    }
+
+    private void SetMoveSpeed(float maxVelocity)
+    {
         if (isMoving)
         {
             //increment timer once per frame
@@ -130,9 +141,9 @@ public class PlayerController : MonoBehaviour
 
             //lerp!
             float perc = currentLerpTime / lerpTime;
-            currentMoveSpeed = startSpeed + perc * maxSpeed;
+            currentMoveSpeed = startSpeed + perc * maxVelocity;
         }
-        else if(!isMoving)
+        else if (!isMoving)
         {
             currentLerpTime -= Time.deltaTime * deceleration;
             if (currentLerpTime > lerpTime)
@@ -140,12 +151,12 @@ public class PlayerController : MonoBehaviour
                 currentLerpTime = lerpTime;
             }
             float perc = currentLerpTime / lerpTime;
-            currentMoveSpeed = perc * maxSpeed;
+            currentMoveSpeed = perc * maxVelocity;
         }
-        currentMoveSpeed = Mathf.Clamp(currentMoveSpeed, 0, maxSpeed);
-        HandleMovement(moveVector);
-        rotateBodyToMoveDir.RotateBody(moveVector);
+
+        currentMoveSpeed = Mathf.Clamp(currentMoveSpeed, 0, maxVelocity);
     }
+
     private void BlockHangingMoveDirection(float direction)
     {
         if (direction < 0)
@@ -168,7 +179,7 @@ public class PlayerController : MonoBehaviour
     }
     private void UpdateControls(EPlayerState playerState)
     {
-        Debug.Log("Player Controller: playerStateChangedEvent " + playerState);
+        Debug.Log("Player Controller: playerStateChangedEvent to: " + playerState);
         if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
         {
             moveInput.Enable();
@@ -190,6 +201,10 @@ public class PlayerController : MonoBehaviour
         {
             //moveInput.Disable();
             runInput.Disable();
+            jumpInput.Disable();
+        }
+        else if (playerState == EPlayerState.Crouching)
+        {
             jumpInput.Disable();
         }
         else
@@ -222,7 +237,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("GROUND");
             moveDirection.y = jumped ? JumpForce : groundedGravity;
             
-            if(!jumped && playerState.CurrentPlayerState != EPlayerState.Sliding)
+            if(!jumped && playerState.CurrentPlayerState != EPlayerState.Sliding && playerState.CurrentPlayerState != EPlayerState.Crouching)
             {
                 if(moveVector == Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Idle)
                 {

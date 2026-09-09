@@ -44,7 +44,7 @@ public class CameraSettings : MonoBehaviour
 
     private void OnChangePlayerState(EPlayerState state)
     {
-        if(state == EPlayerState.Sliding)
+        if(state == EPlayerState.Sliding || state == EPlayerState.Crouching)
         {
             offsetYpos = crouchYpos;
         }

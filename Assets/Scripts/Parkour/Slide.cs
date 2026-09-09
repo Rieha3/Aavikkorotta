@@ -8,6 +8,7 @@ public class Slide : MonoBehaviour
     private InputAction crouchInput;
     private Animator animator;
     private CharacterController characterController;
+    [SerializeField] private CapsuleCollider spaceCheckCollider;
 
     [SerializeField] private float colliderStandCenter;
     [SerializeField] private float colliderStandRadius;
@@ -32,6 +33,10 @@ public class Slide : MonoBehaviour
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
 
+    [SerializeField] private bool canStand = true;
+    [SerializeField] private LayerMask blockingLayers;
+    [SerializeField] private float ceilingCheckDistance = 2f;
+
 
     // Here be Repeating Code from player controller, Refactor me later
 
@@ -41,10 +46,34 @@ public class Slide : MonoBehaviour
 
         crouchInput.started += ctx =>
         {
+
+            float currentMoveSpeed = animator.GetFloat("Speed");
             // Magic number. Make walk & run state to check or smth
-            if (animator.GetFloat("Speed") > 5.5f && playerState == EPlayerState.Moving)
+            if (currentMoveSpeed > 5.5f && playerState == EPlayerState.Moving)
             {
                 StartSlide();
+                return;
+            }
+            
+            if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
+            {
+                changePlayerStateEvent.RaiseEvent(EPlayerState.Crouching);
+                Crouch();
+                return;
+            }
+
+            if (!canStand)
+                return;
+
+            else if (playerState == EPlayerState.Crouching && currentMoveSpeed > 0)
+            {
+                changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
+                UnCrouch();
+            }
+            else if (playerState == EPlayerState.Crouching && currentMoveSpeed == 0)
+            {
+                changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
+                UnCrouch();
             }
         };
         crouchInput.canceled += ctx =>
@@ -77,7 +106,6 @@ public class Slide : MonoBehaviour
     {
         if (playerState == EPlayerState.Sliding)
         {
-
             Vector3 finalSlide = moveDirection * Mathf.Clamp(currentSlideSpeed, 0, 999);
 
             characterController.Move(finalSlide * Time.deltaTime);
@@ -89,9 +117,33 @@ public class Slide : MonoBehaviour
             {
                 StopSlide();
             }
-
             changePlayerSpeedEvent.RaiseEvent(currentSlideSpeed);
         }
+
+        LayerMask layerMask = LayerMask.GetMask("Wall", "Vault");
+        canStand = !CheckCeilingSphere(blockingLayers, ceilingCheckDistance);
+    }
+    private bool CheckCeilingSphere(LayerMask layerMask, float distance)
+    {
+        RaycastHit hit;
+        Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.up) * distance, Color.mediumSpringGreen);
+        if (Physics.SphereCast(transform.position, colliderStandHeight / 4, transform.TransformDirection(Vector3.up), out hit, distance, layerMask))
+        {
+            return true;
+        }
+        return false;
+    }
+    private void Crouch()
+    {
+        characterController.height = colliderCrouchHeight;
+        characterController.center = new Vector3(0, colliderCrouchCenter, 0);
+        characterController.radius = colliderCrouchRadius;
+    }
+    private void UnCrouch()
+    {
+        characterController.height = colliderStandHeight;
+        characterController.center = new Vector3(0, colliderStandCenter, 0);
+        characterController.radius = colliderStandRadius;
     }
     private void StartSlide()
     {
@@ -113,10 +165,17 @@ public class Slide : MonoBehaviour
     }
     private void StopSlide()
     {
-        characterController.height = colliderStandHeight;
-        characterController.center = new Vector3(0,colliderStandCenter,0);
-        characterController.radius = colliderStandRadius;
-        changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
+        if(canStand)
+        {
+            characterController.height = colliderStandHeight;
+            characterController.center = new Vector3(0,colliderStandCenter,0);
+            characterController.radius = colliderStandRadius;
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
+        }
+        else
+        {
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Crouching);
+        }
     }
     private void OnChangePlayerState(EPlayerState state)
     {
