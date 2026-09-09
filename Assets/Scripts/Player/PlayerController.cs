@@ -1,11 +1,15 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(CharacterController), typeof(PlayerState))]
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private float walkSpeed = 5.5f;
-    [SerializeField] private float runSpeed = 9.0f;
+    [SerializeField] private float startSpeed = 0.2f;
+    [SerializeField] private float maxSpeed = 9.0f;
+    [SerializeField] private float acceleration = 1f;
+    [SerializeField] private float deceleration = 5f;
 
     [SerializeField] private float JumpForce = 8.0f;
     [SerializeField] private float targetGravity = 20.0f;
@@ -13,77 +17,86 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundedGravity = -2.0f;
 
     private CharacterController characterController;
+    private Animator animator;
+    private PlayerState playerState;
+    private RotateBodyToMoveDir rotateBodyToMoveDir;
 
     private InputAction moveInput;
     private InputAction runInput;
     private InputAction jumpInput;
 
+    private InputActionAsset inputActions;
+
     private bool jumped = false;
     [SerializeField] private bool stopGravity = false;
 
-    private float currentMoveSpeed = 0.0f;
+    [SerializeField] private float currentMoveSpeed = 0.0f;
     private Vector3 moveDirection = Vector3.zero;
 
     [Header("Listening to Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+    [SerializeField] private FloatEventChannelSO onEdgeDetectedOnHangingEvent;
+    [SerializeField] private FloatEventChannelSO onChangePlayerSpeedEvent;
 
 
-    private void OnEnable()
-    {
-        onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
-    }
-    private void OnDisable()
-    {
-        onPlayerStateChangedEvent.OnEventRaised -= UpdateControls;
-        jumped = false;
-    }
+    private bool blockMoveRight = false;
+    private bool blockMoveLeft = false;
+    private bool isMoving = false;
 
-    private void UpdateControls(EPlayerState playerState)
-    {
-        Debug.Log("Player Controller: playerStateChangedEvent" + playerState);
-        if(playerState == EPlayerState.Moving)
-        {
-            moveInput.Enable();
-            runInput.Enable();
-            jumpInput.Enable();
+    float lerpTime = 1f;
+    float currentLerpTime;
 
-            stopGravity = false;
-        }
-        else if(playerState == EPlayerState.Hanging)
-        {
-            //moveInput.Disable();
-            runInput.Disable();
-
-            stopGravity = true;
-        }
-        else
-        {
-            // FAILSAFE ENABLE ALL CONTROLS IF STATE NOT FOUND
-            moveInput.Enable();
-            runInput.Enable();
-            jumpInput.Enable();
-
-            currentGravity = targetGravity;
-            stopGravity = false;
-        }
-
-    }
-
-    void Start()
+    private void Awake()
     {
         characterController = GetComponent<CharacterController>();
+        animator = GetComponentInChildren<Animator>();
+        playerState = GetComponent<PlayerState>();
+        rotateBodyToMoveDir = GetComponent<RotateBodyToMoveDir>();
 
         moveInput = InputSystem.actions["move"];
         runInput = InputSystem.actions["Sprint"];
         jumpInput = InputSystem.actions["jump"];
-        jumpInput.started += Jumped;
 
-        currentMoveSpeed = walkSpeed;
+        currentMoveSpeed = 0;
     }
-
-    private void OnDestroy()
+    private void OnEnable()
     {
+        onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
+        onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
+        onChangePlayerSpeedEvent.OnEventRaised += ChangePlayerSpeed;
+
+        moveInput.started += ctx =>
+        {
+            Debug.Log("MOVE START");
+            isMoving = true;
+            currentLerpTime = 0f;
+        };
+        moveInput.canceled += ctx =>
+        {
+            Debug.Log("MOVE STOP");
+            isMoving = false;
+            currentLerpTime = 1f;
+        };
+
+        jumpInput.started += Jumped;
+    }
+    private void OnDisable()
+    {
+        onPlayerStateChangedEvent.OnEventRaised -= UpdateControls;
+        onEdgeDetectedOnHangingEvent.OnEventRaised -= BlockHangingMoveDirection;
+        onChangePlayerSpeedEvent.OnEventRaised -= ChangePlayerSpeed;
+
+        moveInput.started -= context =>
+        {
+
+        };
+        moveInput.canceled -= context =>
+        {
+
+        };
+
         jumpInput.started -= Jumped;
+        jumped = false;
     }
 
     void FixedUpdate()
@@ -91,14 +104,111 @@ public class PlayerController : MonoBehaviour
         //if(stopGravity) { return; }
 
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
-        currentMoveSpeed = runInput.IsPressed() ? runSpeed : walkSpeed;
-        HandleMovement(moveVector);
-    }
 
+        if (moveVector.x < 0 && blockMoveLeft)
+            return;
+        else if (moveVector.x > 0 && blockMoveRight)
+            return;
+
+        // Slide Script will take movement over for a while
+        if (playerState.CurrentPlayerState == EPlayerState.Sliding)
+        {
+            currentLerpTime = (currentMoveSpeed / maxSpeed);
+            Debug.Log("Current Lerp: " + currentLerpTime);
+
+            return;
+        }
+
+        if (isMoving)
+        {
+            //increment timer once per frame
+            currentLerpTime += Time.deltaTime * acceleration;
+            if (currentLerpTime > lerpTime)
+            {
+                currentLerpTime = lerpTime;
+            }
+
+            //lerp!
+            float perc = currentLerpTime / lerpTime;
+            currentMoveSpeed = startSpeed + perc * maxSpeed;
+        }
+        else if(!isMoving)
+        {
+            currentLerpTime -= Time.deltaTime * deceleration;
+            if (currentLerpTime > lerpTime)
+            {
+                currentLerpTime = lerpTime;
+            }
+            float perc = currentLerpTime / lerpTime;
+            currentMoveSpeed = perc * maxSpeed;
+        }
+        currentMoveSpeed = Mathf.Clamp(currentMoveSpeed, 0, maxSpeed);
+        HandleMovement(moveVector);
+        rotateBodyToMoveDir.RotateBody(moveVector);
+    }
+    private void BlockHangingMoveDirection(float direction)
+    {
+        if (direction < 0)
+        {
+            blockMoveLeft = true;
+        }
+        else if (direction > 0)
+        {
+            blockMoveRight = true;
+        }
+        else if (direction == 0)
+        {
+            blockMoveRight = false;
+            blockMoveLeft = false;
+        }
+    }
+    private void ChangePlayerSpeed(float speed)
+    {
+        currentMoveSpeed = speed;
+    }
+    private void UpdateControls(EPlayerState playerState)
+    {
+        Debug.Log("Player Controller: playerStateChangedEvent " + playerState);
+        if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
+        {
+            moveInput.Enable();
+            runInput.Enable();
+            jumpInput.Enable();
+
+            stopGravity = false;
+            blockMoveRight = false;
+            blockMoveLeft = false;
+        }
+        else if (playerState == EPlayerState.Hanging)
+        {
+            //moveInput.Disable();
+            runInput.Disable();
+
+            stopGravity = true;
+        }
+        else if (playerState == EPlayerState.Sliding)
+        {
+            //moveInput.Disable();
+            runInput.Disable();
+            jumpInput.Disable();
+        }
+        else
+        {
+            // FAILSAFE ENABLE ALL CONTROLS IF STATE NOT FOUND
+            //moveInput.Enable();
+            //runInput.Enable();
+            //jumpInput.Enable();
+
+            //currentGravity = targetGravity;
+            //stopGravity = false;
+        }
+    }
     private void HandleMovement(Vector2 moveVector)
     {
         if (!characterController.enabled)
             return;
+
+        animator.SetFloat("Speed", currentMoveSpeed);
 
         Vector3 forward = transform.TransformDirection(Vector3.forward);
         Vector3 right = transform.TransformDirection(Vector3.right);
@@ -109,7 +219,20 @@ public class PlayerController : MonoBehaviour
 
         if (characterController.isGrounded)
         {
+            Debug.Log("GROUND");
             moveDirection.y = jumped ? JumpForce : groundedGravity;
+            
+            if(!jumped && playerState.CurrentPlayerState != EPlayerState.Sliding)
+            {
+                if(moveVector == Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Idle)
+                {
+                    playerState.CurrentPlayerState = EPlayerState.Idle;
+                }
+                else if(moveVector != Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Moving)
+                {
+                    playerState.CurrentPlayerState = EPlayerState.Moving;
+                }
+            }
             jumped = false;
         }
         else if(stopGravity)
@@ -132,6 +255,7 @@ public class PlayerController : MonoBehaviour
         if (characterController.isGrounded)
         {
             jumped = true;
+            playerState.CurrentPlayerState = EPlayerState.Jumping;
         }
     }
 }

@@ -69,8 +69,11 @@ public class Vault : MonoBehaviour
         if (!cc.isGrounded) return;                    // grounded only - LedgeClimb owns the airborne case
         if (!jumpInput.WasPressedThisFrame()) return;
 
+
+        Debug.Log("TryFindLanding");
+
         if (TryFindLanding(out Vector3 landingPos))
-            StartCoroutine(VaultRoutine(landingPos));
+           StartCoroutine(VaultRoutine(landingPos));
     }
 
     // Block-list: shared states owned by another parkour move. None / Idle /
@@ -100,14 +103,19 @@ public class Vault : MonoBehaviour
         // Ray 1 - low obstacle straight in front of the body (pitch-independent).
         frontRay = new Ray(transform.position + Vector3.up * obstacleRayHeight, flatForward);
         frontRayHit = Physics.Raycast(frontRay, out RaycastHit front, reach, vaultMask, QueryTriggerInteraction.Ignore);
-        if (!frontRayHit) return false;
-
         // Ray 2 - from past the obstacle face and up a bit, look straight down for the top.
         Vector3 downRayOrigin = front.point + flatForward * landing + Vector3.up * topRayStartHeight;
         downRay = new Ray(downRayOrigin, Vector3.down);
         downRayHit = Physics.Raycast(downRay, out RaycastHit top, topRayLength, vaultMask, QueryTriggerInteraction.Ignore);
-        if (!downRayHit) return false;
 
+        RaycastHit raycastHit = top;
+
+        if(raycastHit.collider != null)
+        {
+            Debug.Log("RAY: " + raycastHit.collider.name);
+        }
+
+       
         if (Vector3.Dot(top.normal, Vector3.up) < minFlatness) return false;      // sloped or underside
         if (top.point.y - transform.position.y > maxVaultHeight) return false;    // too tall for a vault
 
@@ -147,7 +155,7 @@ public class Vault : MonoBehaviour
         state = EPlayerState.Moving;
     }
 
-    private void OnDrawGizmosSelected()
+    private void OnDrawGizmos()
     {
         Gizmos.color = frontRayHit ? Color.green : Color.yellow;
         Gizmos.DrawRay(frontRay.origin, frontRay.direction * reach);
