@@ -16,16 +16,18 @@ public class CameraSettings : MonoBehaviour
 
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+    [SerializeField] private FloatEventChannelSO onTiltCameraEvent;
 
     private void OnEnable()
     {
-
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
+        onTiltCameraEvent.OnEventRaised += TiltCamera;
     }
     private void OnDisable()
     {
 
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;
+        onTiltCameraEvent.OnEventRaised -= TiltCamera;
     }
 
     private void Awake()
@@ -52,5 +54,10 @@ public class CameraSettings : MonoBehaviour
         {
             offsetYpos = origYpos;
         }
+    }
+
+    private void TiltCamera(float angle)
+    {
+        _camera.transform.Rotate(Vector3.right, 45);
     }
 }

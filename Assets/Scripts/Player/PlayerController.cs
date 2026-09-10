@@ -116,6 +116,10 @@ public class PlayerController : MonoBehaviour
             currentLerpTime = (currentMoveSpeed / maxSpeed);
             return;
         }
+        if(playerState.CurrentPlayerState == EPlayerState.WallRunning)
+        {
+            return;
+        }
 
         if(playerState.CurrentPlayerState == EPlayerState.Crouching)
             SetMoveSpeed(crouchSpeed);
@@ -124,7 +128,7 @@ public class PlayerController : MonoBehaviour
 
         HandleMovement(moveVector);
 
-        // Experimental. Cameera problems
+        // Experimental. Camera problems
         rotateBodyToMoveDir.RotateBody(moveVector);
     }
 
@@ -206,6 +210,10 @@ public class PlayerController : MonoBehaviour
         else if (playerState == EPlayerState.Crouching)
         {
             jumpInput.Disable();
+        }
+        else if (playerState == EPlayerState.WallRunning)
+        {
+            //stopGravity = true;
         }
         else
         {
