@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController), typeof(PlayerState))]
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] private float startBoost = 1f;
     [SerializeField] private float startSpeed = 0.2f;
     [SerializeField] private float maxSpeed = 9.0f;
     [SerializeField] private float crouchSpeed = 4.5f;
@@ -70,13 +71,19 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("MOVE START");
             isMoving = true;
+            startSpeed = currentMoveSpeed;
+            if(currentMoveSpeed <= startBoost)
+            {
+                startSpeed = startBoost;
+            }
+
             currentLerpTime = 0f;
         };
         moveInput.canceled += ctx =>
         {
             Debug.Log("MOVE STOP");
             isMoving = false;
-            currentLerpTime = 1f;
+            currentLerpTime = 0f;
         };
 
         jumpInput.started += Jumped;
@@ -145,20 +152,21 @@ public class PlayerController : MonoBehaviour
 
             //lerp!
             float perc = currentLerpTime / lerpTime;
-            currentMoveSpeed = startSpeed + perc * maxVelocity;
+            perc = perc * perc * (3f - 2f * perc);
+
+            currentMoveSpeed = Mathf.Clamp(startSpeed + Mathf.Lerp(0, maxVelocity, perc), 0, maxSpeed);
         }
         else if (!isMoving)
         {
-            currentLerpTime -= Time.deltaTime * deceleration;
+            currentLerpTime += Time.deltaTime * deceleration;
             if (currentLerpTime > lerpTime)
             {
                 currentLerpTime = lerpTime;
             }
             float perc = currentLerpTime / lerpTime;
-            currentMoveSpeed = perc * maxVelocity;
-        }
 
-        currentMoveSpeed = Mathf.Clamp(currentMoveSpeed, 0, maxVelocity);
+            currentMoveSpeed = Mathf.Lerp(currentMoveSpeed, 0, perc);
+        }
     }
 
     private void BlockHangingMoveDirection(float direction)

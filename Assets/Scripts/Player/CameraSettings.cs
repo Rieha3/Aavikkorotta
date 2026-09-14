@@ -1,17 +1,30 @@
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Playables;
 
 public class CameraSettings : MonoBehaviour
 {
-    private Camera _camera;
+    private CinemachineCamera _camera;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Transform headTransform;
     [SerializeField] private float origYpos;
     [SerializeField] private float offsetYpos;
     [SerializeField] private float offsetZpos;
-
     [SerializeField] private float crouchYpos;
+    [SerializeField] private float crouchCameraSpeed;
+
+    [SerializeField] private float wallRunDutchSpeed;
+
+    [SerializeField] private float wallRunTargetDutch;
+    [SerializeField] private float wallRunCurrentDutch;
+
+
+    float lerpTime = 1f;
+    float currentLerpTime;
+
+    float crouchLerpTime = 1f;
+    float currentCrouchLerpTime;
 
 
     [Header("Listen Events")]
@@ -32,32 +45,82 @@ public class CameraSettings : MonoBehaviour
 
     private void Awake()
     {
-        _camera = Camera.main;
+        _camera = GetComponent<CinemachineCamera>();
         offsetYpos = origYpos;
     }
 
     private void FixedUpdate()
     {
+        CrouchCameraPositioning();
+        WallrunCameraDutch();
+    }
+
+    private void CrouchCameraPositioning()
+    {
         if (_camera != null && headTransform != null)
         {
-            _camera.gameObject.transform.position = new Vector3(headTransform.position.x, playerTransform.position.y + offsetYpos, headTransform.position.z);
+            if (offsetYpos == crouchYpos)
+            {
+                crouchLerpTime += Time.deltaTime * crouchCameraSpeed;
+                if (crouchLerpTime > lerpTime)
+                {
+                    crouchLerpTime = lerpTime;
+                    //Return?
+                }
+
+                float perc = crouchLerpTime / lerpTime;
+                _camera.gameObject.transform.position = Vector3.Lerp(_camera.gameObject.transform.position, new Vector3(headTransform.position.x, playerTransform.position.y + offsetYpos, headTransform.position.z), perc);
+            }
+            else if (offsetYpos == origYpos)
+            {
+                crouchLerpTime += Time.deltaTime * crouchCameraSpeed;
+                if (crouchLerpTime > lerpTime)
+                {
+                    crouchLerpTime = lerpTime;
+                    //Return?
+                }
+
+                float perc = crouchLerpTime / lerpTime;
+                _camera.gameObject.transform.position = Vector3.Lerp(_camera.gameObject.transform.position, new Vector3(headTransform.position.x, playerTransform.position.y + offsetYpos, headTransform.position.z), perc);
+            }
         }
+    }
+
+    private void WallrunCameraDutch()
+    {
+        currentLerpTime += Time.deltaTime * wallRunDutchSpeed;
+        if (currentLerpTime > lerpTime)
+        {
+            currentLerpTime = lerpTime;
+            //Return?
+        }
+
+        float perc = currentLerpTime / lerpTime;
+        //_camera.Lens.Dutch = perc * wallRunTargetDutch;
+        _camera.Lens.Dutch = Mathf.Lerp(_camera.Lens.Dutch, wallRunCurrentDutch, perc);
+
+
     }
 
     private void OnChangePlayerState(EPlayerState state)
     {
         if(state == EPlayerState.Sliding || state == EPlayerState.Crouching)
         {
+            crouchLerpTime = 0;
             offsetYpos = crouchYpos;
         }
         else
         {
+            crouchLerpTime = 0;
             offsetYpos = origYpos;
         }
     }
 
+
+
     private void TiltCamera(float angle)
     {
-        _camera.transform.Rotate(Vector3.right, 45);
+        currentLerpTime = 0;
+        wallRunCurrentDutch = wallRunTargetDutch * angle;
     }
 }

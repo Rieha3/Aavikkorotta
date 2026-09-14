@@ -29,7 +29,6 @@ public class WallRun : MonoBehaviour
     [SerializeField] private float wallRunTimer;
     [SerializeField] private float wallRunMaxTime;
 
-
     [SerializeField] private bool wallRunRight = false;
     [SerializeField] private bool wallRunLeft = false;
 
@@ -105,9 +104,9 @@ public class WallRun : MonoBehaviour
 
         // MAGIC NUMBERS!!
         if(wallRunLeft)
-            tiltCameraEvent.RaiseEvent(-45);
+            tiltCameraEvent.RaiseEvent(-1);
         else if (wallRunRight)
-            tiltCameraEvent.RaiseEvent(45);
+            tiltCameraEvent.RaiseEvent(1);
     }
     private void StopWallRun()
     {

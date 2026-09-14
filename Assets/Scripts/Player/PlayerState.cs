@@ -22,7 +22,6 @@ public class PlayerState : MonoBehaviour
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
 
-
     [SerializeField] private EPlayerState _playerState = EPlayerState.None;
 
     public EPlayerState CurrentPlayerState
@@ -33,8 +32,11 @@ public class PlayerState : MonoBehaviour
         }
         set
         {
-            _playerState = value;
-            onPlayerStateChangedEvent?.RaiseEvent(_playerState);
+            if( _playerState != value )
+            {
+                _playerState = value;
+                onPlayerStateChangedEvent?.RaiseEvent(_playerState);
+            }
         }
     }
     private void OnEnable()

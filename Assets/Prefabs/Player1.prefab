@@ -10,13 +10,14 @@ GameObject:
   m_Component:
   - component: {fileID: 7599189513213079870}
   - component: {fileID: 9106283233916457669}
+  - component: {fileID: 5643934185779916223}
   m_Layer: 8
   m_Name: CinemachineCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7599189513213079870
 Transform:
   m_ObjectHideFlags: 0
@@ -26,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1129659175903329758}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.02, y: 1.855, z: -0.052}
+  m_LocalPosition: {x: -0.02, y: 1.855, z: 0.117}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -58,7 +59,7 @@ MonoBehaviour:
   Lens:
     FieldOfView: 63.34946
     OrthographicSize: 5
-    NearClipPlane: 0.19
+    NearClipPlane: 0.14
     FarClipPlane: 1000
     Dutch: 0
     ModeOverride: 0
@@ -75,6 +76,30 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!114 &5643934185779916223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129659175903329758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f18ac7748178f1b469a27a296fb17b31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  playerTransform: {fileID: 7491624674106753207}
+  headTransform: {fileID: 918373597647556566}
+  origYpos: 1.849
+  offsetYpos: 1.849
+  offsetZpos: 0
+  crouchYpos: 0.75
+  crouchCameraSpeed: 3.5
+  wallRunDutchSpeed: 10
+  wallRunTargetDutch: 18
+  wallRunCurrentDutch: 0
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  onTiltCameraEvent: {fileID: 11400000, guid: 2beac36a0b95d744fa6f35749f65b703, type: 2}
 --- !u!1 &1414750416332466960
 GameObject:
   m_ObjectHideFlags: 0
@@ -273,7 +298,6 @@ GameObject:
   - component: {fileID: 175360254988259269}
   - component: {fileID: 7680289345040572119}
   - component: {fileID: 6719623311444732806}
-  - component: {fileID: 4100511380556984394}
   - component: {fileID: 2956908875155654060}
   m_Layer: 8
   m_Name: Main Camera
@@ -290,8 +314,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8965879127605740948}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.00007855285, w: 1}
-  m_LocalPosition: {x: -0.020000458, y: 1.8550005, z: -0.052000046}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.020000458, y: 1.8550005, z: 0.1170001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -328,7 +352,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.19
+  near clip plane: 0.14
   far clip plane: 1000
   field of view: 63.34946
   orthographic: 0
@@ -400,26 +424,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &4100511380556984394
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8965879127605740948}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f18ac7748178f1b469a27a296fb17b31, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  playerTransform: {fileID: 7491624674106753207}
-  headTransform: {fileID: 918373597647556566}
-  origYpos: 1.849
-  offsetYpos: 1.849
-  offsetZpos: 0
-  crouchYpos: 0.75
-  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
-  onTiltCameraEvent: {fileID: 11400000, guid: 2beac36a0b95d744fa6f35749f65b703, type: 2}
 --- !u!114 &2956908875155654060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -558,6 +562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90025da277f926597ad5f5641f3f0dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  startBoost: 1.65
   startSpeed: 1.65
   maxSpeed: 8
   crouchSpeed: 4.5
@@ -588,10 +593,7 @@ MonoBehaviour:
   mouseSensitivity: 0.12
   gamepadSensitivity: 180
   pitchLimit: 65
-  cameraTilt: 0
   lockCursor: 1
-  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
-  onTiltCameraEvent: {fileID: 11400000, guid: 2beac36a0b95d744fa6f35749f65b703, type: 2}
 --- !u!114 &1161257906541357255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -760,10 +762,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   wallRunSpeed: 8
-  wallRunHeightBoostRate: 4
+  wallRunHeightBoostRate: 2
   wallRunHeightDegradeRate: 4
   wallRunTimer: 0
-  wallRunMaxTime: 0.75
+  wallRunMaxTime: 0.9
   wallRunRight: 0
   wallRunLeft: 0
   playerState: 0
