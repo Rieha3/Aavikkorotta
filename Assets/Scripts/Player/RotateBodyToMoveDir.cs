@@ -42,23 +42,27 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //    playerRig.LookAt(lookPointForward);
 
 
-        if (moveInput.x < 0 && moveInput.y > 0)
+        if (moveInput.x < 0 && moveInput.y > 0 && lookPointLeftFrwd != null)
         {
             LerpRotation(lookPointLeftFrwd);
         }
-        else if (moveInput.x < 0)
+        else if (moveInput.x < 0 && lookPointLeft != null)
         {
             LerpRotation(lookPointLeft);
         }
-        else if (moveInput.x > 0 && moveInput.y > 0)
+        else if (moveInput.x > 0 && moveInput.y > 0 && lookPointRightFrwd != null)
         {
             LerpRotation(lookPointRightFrwd);
         }
-        else if (moveInput.x > 0)
+        else if (moveInput.x > 0 && lookPointRight != null)
         {
             LerpRotation(lookPointRight);
         }
         else if (moveInput == Vector2.zero || moveInput.y != 0)
+        {
+            LerpRotation(lookPointForward);
+        }
+        else
         {
             LerpRotation(lookPointForward);
         }
@@ -67,6 +71,9 @@ public class RotateBodyToMoveDir : MonoBehaviour
 
     private void LerpRotation(Transform targetTransform)
     {
+        if (targetTransform == null)
+            return;
+
         Quaternion lookOnLook = Quaternion.LookRotation(targetTransform.position - playerRig.transform.position);
         //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
 

@@ -98,8 +98,6 @@ public class CameraSettings : MonoBehaviour
         float perc = currentLerpTime / lerpTime;
         //_camera.Lens.Dutch = perc * wallRunTargetDutch;
         _camera.Lens.Dutch = Mathf.Lerp(_camera.Lens.Dutch, wallRunCurrentDutch, perc);
-
-
     }
 
     private void OnChangePlayerState(EPlayerState state)
