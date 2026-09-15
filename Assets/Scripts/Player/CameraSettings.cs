@@ -51,7 +51,7 @@ public class CameraSettings : MonoBehaviour
 
     private void FixedUpdate()
     {
-        CrouchCameraPositioning();
+        //CrouchCameraPositioning();
         WallrunCameraDutch();
     }
 

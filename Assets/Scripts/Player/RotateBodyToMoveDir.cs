@@ -3,6 +3,7 @@ using UnityEngine;
 public class RotateBodyToMoveDir : MonoBehaviour
 {
     [SerializeField] private Transform playerRig;
+    //[SerializeField] private Transform playerHeadRotationPoint;
 
     [SerializeField] private Transform lookPointLeft;
     [SerializeField] private Transform lookPointLeftFrwd;
@@ -67,6 +68,9 @@ public class RotateBodyToMoveDir : MonoBehaviour
     private void LerpRotation(Transform targetTransform)
     {
         Quaternion lookOnLook = Quaternion.LookRotation(targetTransform.position - playerRig.transform.position);
+        //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
+
         playerRig.transform.rotation = Quaternion.Slerp(playerRig.transform.rotation, lookOnLook, Time.deltaTime * lerpSpeed);
+        //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
     }
 }
