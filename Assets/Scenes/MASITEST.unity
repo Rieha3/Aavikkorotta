@@ -1254,7 +1254,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 0.1, z: 0.2}
+  FollowOffset: {x: 0, y: 0.12, z: 0.2}
 --- !u!4 &432919409 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4091222681136356368, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
@@ -3764,6 +3764,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4806656657273900064, guid: 7a8f445d7d621b34586e8b6eae0c2ffa, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5041421776003701837, guid: 7a8f445d7d621b34586e8b6eae0c2ffa, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -4470,7 +4474,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 175360254988259269, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: near clip plane
-      value: 0.17
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 2750900145384175144, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: playerRig
@@ -4574,7 +4578,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7599189513213079870, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8813
+      value: 1.9012995
       objectReference: {fileID: 0}
     - target: {fileID: 7599189513213079870, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4586,7 +4590,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7778131150056931819, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8813
+      value: 1.9012995
       objectReference: {fileID: 0}
     - target: {fileID: 7778131150056931819, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4634,7 +4638,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8324342804942295653, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8324342804942295653, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: neckRotatePoint
@@ -4650,7 +4654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9106283233916457669, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: Lens.NearClipPlane
-      value: 0.17
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 9106283233916457669, guid: 62841f41de8c0ea4b93ed874a01453a6, type: 3}
       propertyPath: Target.TrackingTarget

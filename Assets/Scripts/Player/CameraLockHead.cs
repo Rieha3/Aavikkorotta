@@ -15,9 +15,9 @@ public class CameraLockHead : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        //if(_camera != null)
-        //{
-        //    neckRotatePoint.transform.LookAt(neckLookPoint);
-        //}
+        if (_camera != null)
+        {
+            neckRotatePoint.transform.LookAt(neckLookPoint);
+        }
     }
 }
