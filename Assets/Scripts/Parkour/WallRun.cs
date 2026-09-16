@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -18,7 +19,7 @@ public class WallRun : MonoBehaviour
     private InputAction moveInput;
     private InputAction jumpInput;
 
-    private Vector2 moveVector;
+    private Vector3 wallBounceVector;
 
     [SerializeField] private float wallCheckRayLength = 1f;
     [SerializeField] private LayerMask wallRunLayerMask;
@@ -26,11 +27,15 @@ public class WallRun : MonoBehaviour
 
     [Header("Wallrunning")]
     [SerializeField] private float wallRunSpeed;
-    [SerializeField] private float wallRunBounceJumpForce;
+    [SerializeField] private float wallRunJumpForceHorizontal;
+    [SerializeField] private float wallRunJumpForceVertical;
     [SerializeField] private float wallRunHeightBoostRate;
     [SerializeField] private float wallRunHeightDegradeRate;
     [SerializeField] private float wallRunTimer;
     [SerializeField] private float wallRunMaxTime;
+    [SerializeField] private int wallRunComboCurrent = 1;
+    [SerializeField] private int wallRunComboMax = 2;
+    [SerializeField] private bool canWallRun = true;
 
     [SerializeField] private bool wallRunRight = false;
     [SerializeField] private bool wallRunLeft = false;
@@ -39,9 +44,8 @@ public class WallRun : MonoBehaviour
     private RaycastHit leftHit;
 
     private bool isBouncingFromWall = false;
-    public float wallBounceLerpTime = 0;
+    private float wallBounceLerpTime = 0;
     private float wallBounceLerpMaxTime =  1f;
-
 
     [SerializeField] private EPlayerState playerState;
 
@@ -50,6 +54,8 @@ public class WallRun : MonoBehaviour
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private FloatEventChannelSO tiltCameraEvent;
+    [SerializeField] private Vector3EventChannelSO wallBounceEvent;
+
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
 
@@ -86,7 +92,6 @@ public class WallRun : MonoBehaviour
             }
             Wallrunning();
         }
-
         if(isBouncingFromWall)
         {
             wallBounceLerpTime += Time.deltaTime;
@@ -94,9 +99,11 @@ public class WallRun : MonoBehaviour
             {
                 wallBounceLerpTime = wallBounceLerpMaxTime;
                 isBouncingFromWall = false;
+                wallBounceEvent.RaiseEvent(Vector3.zero);
             }
-            Vector3 move = moveVector * wallRunBounceJumpForce;
-            characterController.Move(move * Time.deltaTime);
+
+            //if(playerState == EPlayerState.Jumping)
+            //    characterController.Move(wallBounceVector * Time.deltaTime);
         }
     }
 
@@ -107,7 +114,6 @@ public class WallRun : MonoBehaviour
 
         if (wallRunLeft && playerState != EPlayerState.WallRunning || wallRunRight && playerState != EPlayerState.WallRunning)
         {
-            Debug.Log("Wallrun");
             StartWallRun();
         }
         else if(playerState == EPlayerState.WallRunning)
@@ -115,29 +121,37 @@ public class WallRun : MonoBehaviour
             Vector3 wallNormal = wallRunRight ? rightHit.normal : leftHit.normal;
             if (wallRunLeft)
             {
-                moveVector = Vector3.Cross(wallNormal, transform.TransformDirection(Vector3.right));
+                wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical;
             }
             else if(wallRunRight)
             {
-                moveVector = Vector3.Cross(wallNormal, transform.TransformDirection(Vector3.left));
+                wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical;
             }
             else
             {
-                moveVector = Vector3.zero;
+                wallBounceVector = Vector3.zero;
             }
             wallBounceLerpTime = 0;
+
+            wallBounceEvent.RaiseEvent(wallBounceVector);
             isBouncingFromWall = true;
+
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
             StopWallRun();
         }
     }
     private void StartWallRun()
     {
+        if (!canWallRun)
+            return;
+
         wallRunTimer = 0;
         changePlayerStateEvent.RaiseEvent(EPlayerState.WallRunning);
 
         Vector3 wallNormal = wallRunRight ? rightHit.normal : leftHit.normal;
-        Vector3 wallForward = Vector3.Cross(wallNormal, transform.TransformDirection(Vector3.up));
+        Vector3 wallForward = Vector3.Cross(wallNormal, Vector3.up);
 
+        // FIX REFERENCE!
         PlayerLook playerLook = FindAnyObjectByType<PlayerLook>();
         if (playerLook != null)
         {
@@ -147,15 +161,25 @@ public class WallRun : MonoBehaviour
                 playerLook.SetLookDirection(-wallForward);
         }
 
-        // MAGIC NUMBERS!! -1 means left, 1 means right
+        // MAGIC NUMBERS!! -1 means left, 1 means right, 0 means reset to normal
         if (wallRunLeft)
             tiltCameraEvent.RaiseEvent(-1);
         else if (wallRunRight)
             tiltCameraEvent.RaiseEvent(1);
+
+        if (wallRunComboCurrent >= wallRunComboMax)
+            canWallRun = false;
+        else
+            wallRunComboCurrent++;
     }
     private void StopWallRun()
     {
-        changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
+
+        Debug.Log("StopWallRun State: " + playerState + "Raised");
+
+        if(playerState != EPlayerState.Jumping)
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
+
         wallRunLeft = false;
         wallRunRight = false;
         wallRunTimer = 0;
@@ -187,9 +211,6 @@ public class WallRun : MonoBehaviour
             characterController.Move((finalMove + yMove) * Time.deltaTime);
         else if(wallRunRight)
             characterController.Move((-finalMove + yMove) * Time.deltaTime);
-
-        Debug.Log("Wallrunning");
-
     }
     private bool CheckWallRun(RayDirection rayDirection)
     {
@@ -229,5 +250,10 @@ public class WallRun : MonoBehaviour
     private void OnChangePlayerState(EPlayerState state)
     {
         playerState = state;
+        if(playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
+        {
+            wallRunComboCurrent = 1;
+            canWallRun = true;
+        }
     }
 }

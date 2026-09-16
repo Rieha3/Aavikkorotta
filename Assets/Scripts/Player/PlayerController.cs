@@ -33,11 +33,17 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float currentMoveSpeed = 0.0f;
     private Vector3 moveDirection = Vector3.zero;
+    [SerializeField] private Vector3 wallBounce = Vector3.zero;
+
+
+    [field: SerializeField] public static Vector3 FinalMove { get; set; } = Vector3.zero;
+
 
     [Header("Listening to Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
     [SerializeField] private FloatEventChannelSO onEdgeDetectedOnHangingEvent;
     [SerializeField] private FloatEventChannelSO onChangePlayerSpeedEvent;
+    [SerializeField] private Vector3EventChannelSO onWallBounceEvent;
 
 
     private bool blockMoveRight = false;
@@ -64,6 +70,7 @@ public class PlayerController : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
         onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised += ChangePlayerSpeed;
+        onWallBounceEvent.OnEventRaised += ctx => wallBounce = ctx;
 
 
         // REFACTOR THESE TO AT LEAST THEIR OWN METHODS
@@ -93,6 +100,7 @@ public class PlayerController : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised -= UpdateControls;
         onEdgeDetectedOnHangingEvent.OnEventRaised -= BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised -= ChangePlayerSpeed;
+        onWallBounceEvent.OnEventRaised -= ctx => wallBounce = ctx;
 
         moveInput.started -= context =>
         {
@@ -117,13 +125,15 @@ public class PlayerController : MonoBehaviour
         else if (moveVector.x > 0 && blockMoveRight)
             return;
 
-        // Slide Script will take movement over for a while
+        // YOU CAN'T HAVE TWO CharacterController.Move() METHODS RUNNING AT THE SAME TIME!
+
+        // Slide Script will take CharacterController.Move() over for a while
         if (playerState.CurrentPlayerState == EPlayerState.Sliding)
         {
-            currentLerpTime = (currentMoveSpeed / maxSpeed);
             return;
         }
-        if(playerState.CurrentPlayerState == EPlayerState.WallRunning)
+        // Slide Script will take CharacterController.Move() over for a while
+        if (playerState.CurrentPlayerState == EPlayerState.WallRunning)
         {
             return;
         }
@@ -275,7 +285,9 @@ public class PlayerController : MonoBehaviour
             moveDirection.y = oldY - currentGravity * Time.deltaTime;
             jumped = false;
         }
-        characterController.Move(moveDirection * Time.deltaTime);
+
+        Vector3 finalMove = moveDirection + wallBounce;
+        characterController.Move(finalMove * Time.deltaTime);
     }
 
     private void Jumped(InputAction.CallbackContext context)
