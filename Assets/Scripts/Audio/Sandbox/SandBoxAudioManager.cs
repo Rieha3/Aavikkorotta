@@ -133,12 +133,13 @@ public class SandBoxAudioManager : MonoBehaviour
 
     // ======== METODIT ======== //
     //
-    // 1. PlayMusic(string audioName)
-    // 1.1 StopMusic()
-    // 1.2 PlayAmbient(string audioName)
-    // 1.3 StopAmbient()
-    // 2. PlaySFX(string audioName)
-    // 3. Update() - TEMPORARY TEST
+    // 1 PlayMusic(string audioName)
+    // 2 StopMusic()
+    // 3 PlayAmbient(string audioName)
+    // 4 StopAmbient()
+    // 5 PlaySFX(string audioName)
+    // 6 PlaySFXDelayed(AudioClip clip, float volume, float delay)
+    // 7 Update() - TEMPORARY TEST
     // ========================= //
 
 
@@ -194,7 +195,7 @@ public class SandBoxAudioManager : MonoBehaviour
         musicSource.PlayDelayed(entry.delay);
     }
 
-    // 1.1 //
+    // 2 //
     /// <summary>
     /// Stops the currently playing music.
     ///
@@ -206,7 +207,7 @@ public class SandBoxAudioManager : MonoBehaviour
         musicSource.Stop();
     }
 
-    // 1.2 //
+    // 3 //
     /// <summary>
     /// Plays an ambient sound by its Audio Name.
     ///
@@ -261,7 +262,7 @@ public class SandBoxAudioManager : MonoBehaviour
         ambientSource.PlayDelayed(entry.delay);
     }
 
-    // 1.3 //
+    // 4 //
     /// <summary>
     /// Stops the currently playing ambient sound.
     ///
@@ -272,7 +273,7 @@ public class SandBoxAudioManager : MonoBehaviour
         ambientSource.Stop();
     }
 
-    // 2 //
+    // 5 //
     /// <summary>
     /// Soittaa ääniefektin sen AudioEntry-nimen perusteella.
     ///
@@ -353,6 +354,7 @@ public class SandBoxAudioManager : MonoBehaviour
         }
     }
 
+    // 6 //
     /// <summary>
     /// Waits for the requested delay and then plays the SFX.
     ///
@@ -369,7 +371,7 @@ public class SandBoxAudioManager : MonoBehaviour
         sfxSource.PlayOneShot(clip, volume);
     }
 
-    // 3 //
+    // 7 //
     /// <summary>
     /// Väliaikainen kehitystesti AudioManagerille.
     ///
