@@ -69,7 +69,9 @@ public class PlayerController : MonoBehaviour
         onChangePlayerSpeedEvent.OnEventRaised += ChangePlayerSpeed;
         onWallBounceEvent.OnEventRaised += ctx =>
         {
-            moveDirection.y = 0;
+            if(ctx != Vector3.zero)
+                moveDirection.y = 0;
+
             wallBounce = ctx; 
         };
 
