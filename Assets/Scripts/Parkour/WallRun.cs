@@ -103,13 +103,12 @@ public class WallRun : MonoBehaviour
         if(isBouncingFromWall)
         {
             wallBounceLerpTime += Time.deltaTime * wallRunJumpTime;
-            if(wallBounceLerpTime > wallBounceLerpMaxTime)
+            if(wallBounceLerpTime > wallBounceLerpMaxTime || characterController.isGrounded)
             {
                 wallBounceLerpTime = wallBounceLerpMaxTime;
                 isBouncingFromWall = false;
                 wallBounceEvent.RaiseEvent(Vector3.zero);
             }
-
             //if(playerState == EPlayerState.Jumping)
             //    characterController.Move(wallBounceVector * Time.deltaTime);
         }
