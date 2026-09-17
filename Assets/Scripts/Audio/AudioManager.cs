@@ -1,182 +1,465 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Pelin keskitetty audiojärjestelmä.
+/// Keskitetty audiojärjestelmä.
 ///
-/// AudioManager vastaa myöhemmin musiikin, ääniefektien ja
-/// ympäristöäänien hallinnasta sekä niiden käynnistämisestä.
+/// Hallitsee:
+/// - Music
+/// - UI
+/// - SFX
+/// - Ambient
 ///
-/// Varsinaiset yksittäisten äänien asetukset tallennetaan
-/// AudioEntry-olioihin.
+/// Kaikki äänten asetukset määritellään AudioEntryissä.
+/// Pelin muu koodi käyttää vain AudioManageria.
 /// </summary>
 public class AudioManager : MonoBehaviour
 {
     // ---------------------------------------------------------
-    // AUDIO SOURCES
+    // SINGLETON
     // ---------------------------------------------------------
 
-    /// <summary>
-    /// AudioSource, jota käytetään musiikin toistamiseen.
-    /// </summary>
-    [Header("AUDIO SOURCES")]
-    [Tooltip("AudioSource, jota käytetään musiikin toistamiseen.")]
-    public AudioSource musicSource;
+    public static AudioManager Instance;
 
-    /// <summary>
-    /// AudioSource, jota käytetään tavallisten ääniefektien toistamiseen.
-    /// </summary>
-    [Tooltip("AudioSource, jota käytetään ääniefektien toistamiseen.")]
-    public AudioSource sfxSource;
-
-    /// <summary>
-    /// AudioSource, jota käytetään jatkuvien ympäristöäänien toistamiseen.
-    /// </summary>
-    [Tooltip("AudioSource, jota käytetään ympäristöäänien toistamiseen.")]
-    public AudioSource ambientSource;
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
 
     // ---------------------------------------------------------
     // MUSIC
     // ---------------------------------------------------------
 
-    /// <summary>
-    /// Pelissä käytettävät musiikit.
-    ///
-    /// Jokaisella listan AudioEntryllä voi olla oma nimi,
-    /// äänenvoimakkuus, pitch, delay, loop-asetus jne.
-    /// </summary>
+    [Header("MUSIC SOURCE")]
+    public AudioSource musicSource;
+
     [Header("MUSIC")]
-    [Tooltip("Kaikki AudioManagerin hallitsemat musiikit.")]
     public AudioEntry[] music;
 
+    // ---------------------------------------------------------
+    // UI
+    // ---------------------------------------------------------
+
+    [Header("UI SOURCE")]
+    public AudioSource uiSource;
+
+    [Header("UI SOUNDS")]
+    public AudioEntry[] uiSoundEffects;
 
     // ---------------------------------------------------------
-    // SOUND EFFECTS
+    // SFX
     // ---------------------------------------------------------
 
-    /// <summary>
-    /// Pelissä käytettävät tavalliset ääniefektit.
-    ///
-    /// Esimerkiksi:
-    /// - BirdFlock
-    /// - Footstep
-    /// - Explosion
-    /// - Door
-    ///
-    /// Yksi AudioEntry voi sisältää useita vaihtoehtoisia clippejä.
-    /// </summary>
     [Header("SOUND EFFECTS")]
-    [Tooltip("Kaikki AudioManagerin hallitsemat ääniefektit.")]
     public AudioEntry[] soundEffects;
 
+    [Tooltip("Kuinka monta AudioSourcea luodaan alussa.")]
+    public int initialSfxPoolSize = 8;
+
+    private readonly List<AudioSource> sfxPool =
+        new List<AudioSource>();
 
     // ---------------------------------------------------------
     // AMBIENT
     // ---------------------------------------------------------
 
-    /// <summary>
-    /// Pelin ympäristöäänet.
-    ///
-    /// Näitä voivat olla esimerkiksi tuuli, metsä, sade,
-    /// kaupungin taustahäly tai jatkuva lintujen ääntely.
-    /// </summary>
     [Header("AMBIENT")]
-    [Tooltip("Kaikki AudioManagerin hallitsemat ympäristöäänet.")]
     public AudioEntry[] ambient;
 
+    [Tooltip("Kuinka monta Ambient-sourcea luodaan alussa.")]
+    public int initialAmbientPoolSize = 4;
+
+    private readonly List<AudioSource> ambientPool =
+        new List<AudioSource>();
+
     /// <summary>
-    /// Soittaa ääniefektin sen AudioEntry-nimen perusteella.
-    ///
-    /// Jos AudioEntry sisältää useita AudioClippejä,
-    /// niistä valitaan satunnaisesti yksi.
-    ///
-    /// Tämä mahdollistaa esimerkiksi BirdFlock-efektin,
-    /// jossa sama tapahtuma voi käyttää useita erilaisia
-    /// lintuparven pyrähdysääniä.
+    /// Pitää kirjaa aktiivisista ambienceista.
+    /// Sama ambient ei voi käynnistyä kahdesti.
+    /// Eri ambientit voivat soida samaan aikaan.
     /// </summary>
-    /// <param name="audioName">
-    /// Soitettavan ääniefektin nimi/ID.
-    /// </param>
+    private readonly Dictionary<string, AudioSource>
+        activeAmbientSources =
+            new Dictionary<string, AudioSource>();
+
+    // ---------------------------------------------------------
+    // INITIALIZATION
+    // ---------------------------------------------------------
+
+    private void Start()
+    {
+        if (musicSource == null)
+        {
+            Debug.LogError("AudioManager: Music Source puuttuu.");
+        }
+
+        if (uiSource == null)
+        {
+            Debug.LogError("AudioManager: UI Source puuttuu.");
+        }
+
+        for (int i = 0; i < initialSfxPoolSize; i++)
+        {
+            CreatePooledSource(
+                sfxPool,
+                $"SFX_Pooled_{i}");
+        }
+
+        for (int i = 0; i < initialAmbientPoolSize; i++)
+        {
+            CreatePooledSource(
+                ambientPool,
+                $"Ambient_Pooled_{i}");
+        }
+    }
+
+    // ---------------------------------------------------------
+    // POOL
+    // ---------------------------------------------------------
+
+    private AudioSource CreatePooledSource(
+        List<AudioSource> pool,
+        string sourceName)
+    {
+        GameObject obj =
+            new GameObject(sourceName);
+
+        obj.transform.SetParent(transform);
+
+        AudioSource source =
+            obj.AddComponent<AudioSource>();
+
+        source.playOnAwake = false;
+
+        pool.Add(source);
+
+        return source;
+    }
+
+    private AudioSource GetAvailableSource(
+        List<AudioSource> pool,
+        string poolName)
+    {
+        foreach (AudioSource source in pool)
+        {
+            if (!source.isPlaying)
+            {
+                return source;
+            }
+        }
+
+        Debug.Log(
+            $"AudioManager: {poolName} pool täynnä. Luodaan uusi AudioSource.");
+
+        return CreatePooledSource(
+            pool,
+            $"{poolName}_Extra_{pool.Count}");
+    }
+
+    // ---------------------------------------------------------
+    // MUSIC
+    // ---------------------------------------------------------
+
+    public void PlayMusic(string audioName)
+    {
+        AudioEntry entry =
+            FindEntry(music, audioName);
+
+        if (entry == null ||
+            !HasClips(entry, audioName))
+        {
+            return;
+        }
+
+        AudioClip clip =
+            entry.clips[
+                Random.Range(0, entry.clips.Length)];
+
+        musicSource.clip = clip;
+        musicSource.volume = entry.volume;
+
+        musicSource.pitch =
+            entry.useRandomPitch
+                ? Random.Range(
+                    entry.minPitch,
+                    entry.maxPitch)
+                : entry.pitch;
+
+        musicSource.loop = entry.loop;
+        musicSource.outputAudioMixerGroup =
+            entry.mixerGroup;
+
+        if (entry.delay > 0f)
+        {
+            musicSource.PlayDelayed(entry.delay);
+        }
+        else
+        {
+            musicSource.Play();
+        }
+    }
+
+    public void StopMusic()
+    {
+        musicSource.Stop();
+    }
+
+    // ---------------------------------------------------------
+    // UI
+    // ---------------------------------------------------------
+
+    public void PlayUI(string audioName)
+    {
+        AudioEntry entry =
+            FindEntry(uiSoundEffects, audioName);
+
+        if (entry == null ||
+            !HasClips(entry, audioName))
+        {
+            return;
+        }
+
+        AudioClip clip =
+            entry.clips[
+                Random.Range(0, entry.clips.Length)];
+
+        uiSource.pitch =
+            entry.useRandomPitch
+                ? Random.Range(
+                    entry.minPitch,
+                    entry.maxPitch)
+                : entry.pitch;
+
+        uiSource.PlayOneShot(
+            clip,
+            entry.volume);
+    }
+
+    // ---------------------------------------------------------
+    // SFX
+    // ---------------------------------------------------------
+
     public void PlaySFX(string audioName)
     {
-        // Etsitään soundEffects-listasta oikealla nimellä oleva ääni.
-        AudioEntry entry = System.Array.Find(
-            soundEffects,
-            sound => sound.audioName == audioName
-        );
+        PlaySFXInternal(
+            audioName,
+            null);
+    }
 
-        // Jos nimeä ei löydy, ilmoitetaan asiasta Consolessa
-        // eikä yritetä jatkaa äänen soittamista.
+    public void PlaySFXAtPosition(
+        string audioName,
+        Vector3 position)
+    {
+        PlaySFXInternal(
+            audioName,
+            position);
+    }
+
+    private void PlaySFXInternal(
+        string audioName,
+        Vector3? worldPosition)
+    {
+        Debug.Log("PlaySFXInternal: " + audioName);
+        AudioEntry entry =
+            FindEntry(soundEffects, audioName);
+
+        if (entry == null ||
+            !HasClips(entry, audioName))
+        {
+            return;
+        }
+
+        AudioClip clip =
+            entry.clips[
+                Random.Range(0, entry.clips.Length)];
+
+        AudioSource source =
+            GetAvailableSource(
+                sfxPool,
+                "SFX");
+
+        source.transform.position =
+            worldPosition ?? transform.position;
+
+        source.clip = clip;
+        source.volume = entry.volume;
+
+        source.pitch =
+            entry.useRandomPitch
+                ? Random.Range(
+                    entry.minPitch,
+                    entry.maxPitch)
+                : entry.pitch;
+
+        source.loop = entry.loop;
+
+        source.spatialBlend =
+            entry.spatialBlend;
+
+        source.minDistance =
+            entry.minDistance;
+
+        source.maxDistance =
+            entry.maxDistance;
+
+        source.outputAudioMixerGroup =
+            entry.mixerGroup;
+        
+        if (entry.delay > 0f)
+        {
+            source.PlayDelayed(entry.delay);
+        }
+        else
+        {
+            source.Play();
+        }
+    }
+
+    // ---------------------------------------------------------
+    // AMBIENT
+    // ---------------------------------------------------------
+
+    public void PlayAmbient(string audioName)
+    {
+        if (activeAmbientSources.TryGetValue(
+            audioName,
+            out AudioSource existingSource))
+        {
+            if (existingSource != null &&
+                existingSource.isPlaying)
+            {
+                return;
+            }
+
+            activeAmbientSources.Remove(audioName);
+        }
+
+        AudioEntry entry =
+            FindEntry(ambient, audioName);
+
+        if (entry == null ||
+            !HasClips(entry, audioName))
+        {
+            return;
+        }
+
+        AudioClip clip =
+            entry.clips[
+                Random.Range(0, entry.clips.Length)];
+
+        AudioSource source =
+            GetAvailableSource(
+                ambientPool,
+                "Ambient");
+
+        source.clip = clip;
+        source.volume = entry.volume;
+
+        source.pitch =
+            entry.useRandomPitch
+                ? Random.Range(
+                    entry.minPitch,
+                    entry.maxPitch)
+                : entry.pitch;
+
+        source.loop = entry.loop;
+
+        source.spatialBlend =
+            entry.spatialBlend;
+
+        source.minDistance =
+            entry.minDistance;
+
+        source.maxDistance =
+            entry.maxDistance;
+
+        source.outputAudioMixerGroup =
+            entry.mixerGroup;
+
+        if (entry.delay > 0f)
+        {
+            source.PlayDelayed(entry.delay);
+        }
+        else
+        {
+            source.Play();
+        }
+
+        activeAmbientSources[audioName] =
+            source;
+    }
+
+    public void StopAmbient(string audioName)
+    {
+        if (activeAmbientSources.TryGetValue(
+            audioName,
+            out AudioSource source))
+        {
+            if (source != null)
+            {
+                source.Stop();
+            }
+
+            activeAmbientSources.Remove(audioName);
+        }
+    }
+
+    // ---------------------------------------------------------
+    // HELPERS
+    // ---------------------------------------------------------
+
+    private AudioEntry FindEntry(
+        AudioEntry[] entries,
+        string audioName)
+    {
+        AudioEntry entry =
+            System.Array.Find(
+                entries,
+                e => e.audioName == audioName);
+
         if (entry == null)
         {
             Debug.LogWarning(
-                $"AudioManager: SFX-ääntä '{audioName}' ei löytynyt."
-            );
-
-            return;
+                $"AudioManager: Ääntä '{audioName}' ei löytynyt.");
         }
 
-        // Tarkistetaan, että AudioEntryssä on vähintään yksi AudioClip.
-        if (entry.clips == null || entry.clips.Length == 0)
-        {
-            Debug.LogWarning(
-                $"AudioManager: Äänellä '{audioName}' ei ole AudioClippejä."
-            );
-
-            return;
-        }
-
-        // Valitaan yksi AudioClip satunnaisesti.
-        AudioClip selectedClip =
-            entry.clips[Random.Range(0, entry.clips.Length)];
-
-        // Aloitetaan normaalista pitch-arvosta.
-        float selectedPitch = entry.pitch;
-
-        // Jos Random Pitch on käytössä, arvotaan pitch
-        // määritellyltä minPitch-maxPitch-väliltä.
-        if (entry.useRandomPitch)
-        {
-            selectedPitch = Random.Range(entry.minPitch, entry.maxPitch);
-        }
-
-        // Asetetaan AudioSourcen ominaisuudet tämän äänen
-        // AudioEntry-asetusten perusteella.
-        sfxSource.pitch = selectedPitch;
-        sfxSource.spatialBlend = entry.spatialBlend;
-        sfxSource.minDistance = entry.minDistance;
-        sfxSource.maxDistance = entry.maxDistance;
-
-        // PlayOneShot mahdollistaa useiden efektien soimisen
-        // samanaikaisesti saman AudioSourcen kautta.
-        //
-        // Volume annetaan PlayOneShotille erikseen, jolloin
-        // AudioEntryn suhteellinen voimakkuus huomioidaan.
-        sfxSource.PlayOneShot(selectedClip, entry.volume);
+        return entry;
     }
 
-    /// <summary>
-    /// Väliaikainen kehitystesti AudioManagerille.
-    ///
-    /// B-näppäimen painaminen yrittää soittaa BirdFlock-efektin.
-    /// Tämä poistetaan myöhemmin, kun varsinainen event-järjestelmä
-    /// alkaa käynnistää ääniä.
-    /// </summary>
-    /// <summary>
-    /// Väliaikainen kehitystesti AudioManagerille.
-    ///
-    /// B-näppäimen painaminen yrittää soittaa BirdFlock-efektin.
-    /// Käyttää projektin New Input System -järjestelmää.
-    /// Tämä testikoodi poistetaan myöhemmin, kun varsinaiset
-    /// pelin eventit käynnistävät äänet.
-    /// </summary>
+    private bool HasClips(
+        AudioEntry entry,
+        string audioName)
+    {
+        if (entry.clips == null ||
+            entry.clips.Length == 0)
+        {
+            Debug.LogWarning(
+                $"AudioManager: Äänellä '{audioName}' ei ole AudioClippejä.");
+
+            return false;
+        }
+
+        return true;
+    }
+
+    // ---------------------------------------------------------
+    // DEVELOPMENT TEST
+    // ---------------------------------------------------------
+
     private void Update()
     {
         if (Keyboard.current != null &&
             Keyboard.current.bKey.wasPressedThisFrame)
         {
-            
-
             PlaySFX("BirdFlock");
         }
     }
