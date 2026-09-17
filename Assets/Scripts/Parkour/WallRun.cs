@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.LowLevel;
 using UnityEngine.ProBuilder.MeshOperations;
+using UnityEngine.Rendering;
 
 public enum RayDirection
 {
@@ -29,23 +30,33 @@ public class WallRun : MonoBehaviour
     [SerializeField] private float wallRunSpeed;
     [SerializeField] private float wallRunJumpForceHorizontal;
     [SerializeField] private float wallRunJumpForceVertical;
+    [SerializeField] private float wallRunJumpTime = 1f;
+
     [SerializeField] private float wallRunHeightBoostRate;
     [SerializeField] private float wallRunHeightDegradeRate;
     [SerializeField] private float wallRunTimer;
     [SerializeField] private float wallRunMaxTime;
     [SerializeField] private int wallRunComboCurrent = 1;
     [SerializeField] private int wallRunComboMax = 2;
-    [SerializeField] private bool canWallRun = true;
 
-    [SerializeField] private bool wallRunRight = false;
-    [SerializeField] private bool wallRunLeft = false;
+    [SerializeField] private bool canWallRun = true;
+    [SerializeField] private bool canWallRunLeft = true;
+    [SerializeField] private bool canWallRunRight = true;
+
+    [SerializeField] private bool wallRunRight = true;
+    [SerializeField] private bool wallRunLeft = true;
 
     private RaycastHit rightHit;
     private RaycastHit leftHit;
 
     private bool isBouncingFromWall = false;
+
     private float wallBounceLerpTime = 0;
     private float wallBounceLerpMaxTime =  1f;
+
+    float lerpTime = 1f;
+    float currentLerpTime;
+    float perc = 0.5f;
 
     [SerializeField] private EPlayerState playerState;
 
@@ -64,15 +75,12 @@ public class WallRun : MonoBehaviour
         moveInput = InputSystem.actions["move"];
         jumpInput = InputSystem.actions["jump"];
 
-
         jumpInput.performed += Jumped;
-
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
     }
     private void OnDisable()
     {
         jumpInput.performed -= Jumped;
-
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;
     }
     private void Start()
@@ -94,7 +102,7 @@ public class WallRun : MonoBehaviour
         }
         if(isBouncingFromWall)
         {
-            wallBounceLerpTime += Time.deltaTime;
+            wallBounceLerpTime += Time.deltaTime * wallRunJumpTime;
             if(wallBounceLerpTime > wallBounceLerpMaxTime)
             {
                 wallBounceLerpTime = wallBounceLerpMaxTime;
@@ -145,20 +153,27 @@ public class WallRun : MonoBehaviour
         if (!canWallRun)
             return;
 
+        if (wallRunLeft && !canWallRunLeft)
+            return;
+        if (wallRunRight && !canWallRunRight)
+            return;
+
+        perc = 0;
+        currentLerpTime = 0f;
         wallRunTimer = 0;
         changePlayerStateEvent.RaiseEvent(EPlayerState.WallRunning);
 
         Vector3 wallNormal = wallRunRight ? rightHit.normal : leftHit.normal;
         Vector3 wallForward = Vector3.Cross(wallNormal, Vector3.up);
 
-        // FIX REFERENCE!
+        // FIX REFERENCE! DEPENDENCY INJECTION?
         PlayerLook playerLook = FindAnyObjectByType<PlayerLook>();
         if (playerLook != null)
         {
             if(wallRunLeft)
-                playerLook.SetLookDirection(wallForward);
+                playerLook.SetLookDirection(wallForward, leftHit.transform);
             else if(wallRunRight)
-                playerLook.SetLookDirection(-wallForward);
+                playerLook.SetLookDirection(-wallForward, rightHit.transform);
         }
 
         // MAGIC NUMBERS!! -1 means left, 1 means right, 0 means reset to normal
@@ -174,16 +189,37 @@ public class WallRun : MonoBehaviour
     }
     private void StopWallRun()
     {
-
         Debug.Log("StopWallRun State: " + playerState + "Raised");
 
         if(playerState != EPlayerState.Jumping)
             changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
 
+        if(wallRunRight)
+        {
+            canWallRunRight = false;
+            canWallRunLeft = true;
+        }
+        else if(wallRunLeft)
+        {
+            canWallRunLeft = false;
+            canWallRunRight = true;
+        }
         wallRunLeft = false;
         wallRunRight = false;
         wallRunTimer = 0;
+
+        // FIX REFERENCE! DEPENDENCY INJECTION?
+        PlayerLook playerLook = FindAnyObjectByType<PlayerLook>();
+        playerLook.ResetLookDirection();
+
         tiltCameraEvent.RaiseEvent(0);
+    }
+    public float SmoothProgress(float progress)
+    {
+        progress = Mathf.Lerp(-Mathf.PI / 2, Mathf.PI / 2, progress);
+        progress = Mathf.Sin(progress);
+        progress = (progress / 2f) + .5f;
+        return progress;
     }
     private void Wallrunning()
     {
@@ -193,14 +229,12 @@ public class WallRun : MonoBehaviour
         if (wallRunTimer > wallRunMaxTime)
             StopWallRun();
 
-        if(wallRunTimer < wallRunMaxTime / 2)
-        {
-            heightBoost = wallRunHeightBoostRate - wallRunTimer;
-        }
-        else if (wallRunTimer > wallRunMaxTime / 2)
-        {
-            heightBoost = -wallRunHeightDegradeRate - wallRunTimer;
-        }
+        currentLerpTime += Time.deltaTime / wallRunMaxTime;
+
+        perc = currentLerpTime / wallRunMaxTime;
+        perc = SmoothProgress(perc);
+
+        heightBoost = Mathf.Lerp(wallRunHeightBoostRate, -wallRunHeightDegradeRate, perc);
 
         Vector3 yMove = new Vector3(0, heightBoost, 0);
         Vector3 wallNormal = wallRunRight ? rightHit.normal : leftHit.normal;
@@ -252,8 +286,11 @@ public class WallRun : MonoBehaviour
         playerState = state;
         if(playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
         {
+            StopWallRun();
             wallRunComboCurrent = 1;
             canWallRun = true;
+            canWallRunLeft = true;
+            canWallRunRight = true;
         }
     }
 }

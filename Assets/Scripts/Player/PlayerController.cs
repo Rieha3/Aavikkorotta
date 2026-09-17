@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController), typeof(PlayerState))]
@@ -30,21 +31,17 @@ public class PlayerController : MonoBehaviour
 
     private bool jumped = false;
     [SerializeField] private bool stopGravity = false;
-
     [SerializeField] private float currentMoveSpeed = 0.0f;
-    private Vector3 moveDirection = Vector3.zero;
+    [SerializeField] private Vector3 moveDirection = Vector3.zero;
     [SerializeField] private Vector3 wallBounce = Vector3.zero;
 
-
     [field: SerializeField] public static Vector3 FinalMove { get; set; } = Vector3.zero;
-
 
     [Header("Listening to Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
     [SerializeField] private FloatEventChannelSO onEdgeDetectedOnHangingEvent;
     [SerializeField] private FloatEventChannelSO onChangePlayerSpeedEvent;
     [SerializeField] private Vector3EventChannelSO onWallBounceEvent;
-
 
     private bool blockMoveRight = false;
     private bool blockMoveLeft = false;
@@ -70,7 +67,11 @@ public class PlayerController : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
         onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised += ChangePlayerSpeed;
-        onWallBounceEvent.OnEventRaised += ctx => wallBounce = ctx;
+        onWallBounceEvent.OnEventRaised += ctx =>
+        {
+            moveDirection.y = 0;
+            wallBounce = ctx; 
+        };
 
 
         // REFACTOR THESE TO AT LEAST THEIR OWN METHODS
@@ -100,7 +101,7 @@ public class PlayerController : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised -= UpdateControls;
         onEdgeDetectedOnHangingEvent.OnEventRaised -= BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised -= ChangePlayerSpeed;
-        onWallBounceEvent.OnEventRaised -= ctx => wallBounce = ctx;
+        onWallBounceEvent.OnEventRaised += ctx => wallBounce = ctx;
 
         moveInput.started -= context =>
         {
@@ -128,6 +129,7 @@ public class PlayerController : MonoBehaviour
         // YOU CAN'T HAVE TWO CharacterController.Move() METHODS RUNNING AT THE SAME TIME!
 
         // Slide Script will take CharacterController.Move() over for a while
+
         if (playerState.CurrentPlayerState == EPlayerState.Sliding)
         {
             return;
@@ -135,6 +137,7 @@ public class PlayerController : MonoBehaviour
         // Slide Script will take CharacterController.Move() over for a while
         if (playerState.CurrentPlayerState == EPlayerState.WallRunning)
         {
+            rotateBodyToMoveDir.RotateBody(moveVector);
             return;
         }
 
@@ -146,7 +149,8 @@ public class PlayerController : MonoBehaviour
         HandleMovement(moveVector);
 
         // Experimental. Camera problems
-        rotateBodyToMoveDir.RotateBody(moveVector);
+        if (rotateBodyToMoveDir != null)
+            rotateBodyToMoveDir.RotateBody(moveVector);
     }
 
     private void SetMoveSpeed(float maxVelocity)
@@ -297,6 +301,7 @@ public class PlayerController : MonoBehaviour
 
         if (characterController.isGrounded)
         {
+            Debug.Log("JUMPED FROM GROUND");
             jumped = true;
             playerState.CurrentPlayerState = EPlayerState.Jumping;
         }

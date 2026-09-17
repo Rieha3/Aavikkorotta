@@ -11,11 +11,16 @@ public class RotateBodyToMoveDir : MonoBehaviour
     [SerializeField] private Transform lookPointRightFrwd;
     [SerializeField] private Transform lookPointForward;
 
+
+    // FIX REFERENCE!
+    PlayerState playerState;
+
     private Quaternion startRot;
     public float lerpSpeed = 2.5f;
 
     private void Awake()
     {
+        playerState = GetComponent<PlayerState>();
         startRot = transform.rotation;
     }
 
@@ -42,7 +47,11 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //    playerRig.LookAt(lookPointForward);
 
 
-        if (moveInput.x < 0 && moveInput.y > 0 && lookPointLeftFrwd != null)
+        if(playerState.CurrentPlayerState == EPlayerState.WallRunning)
+        {
+            LerpRotation(lookPointForward);
+        }
+        else if (moveInput.x < 0 && moveInput.y > 0 && lookPointLeftFrwd != null)
         {
             LerpRotation(lookPointLeftFrwd);
         }

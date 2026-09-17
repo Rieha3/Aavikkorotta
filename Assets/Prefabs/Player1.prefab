@@ -115,9 +115,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
     BindingMode: 2
-    PositionDamping: {x: 0.01, y: 0.01, z: 0.01}
+    PositionDamping: {x: 0, y: 0, z: 0}
     AngularDampingMode: 0
-    RotationDamping: {x: 1, y: 1, z: 1}
+    RotationDamping: {x: 0, y: 0, z: 0}
     QuaternionDamping: 1
   FollowOffset: {x: 0, y: 0.12, z: 0.2}
 --- !u!1 &1414750416332466960
@@ -593,9 +593,12 @@ MonoBehaviour:
   groundedGravity: -2
   stopGravity: 0
   currentMoveSpeed: 0
+  moveDirection: {x: 0, y: 0, z: 0}
+  wallBounce: {x: 0, y: 0, z: 0}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   onEdgeDetectedOnHangingEvent: {fileID: 11400000, guid: e926b2cb8877fae47b7b03b1fe725108, type: 2}
   onChangePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
+  onWallBounceEvent: {fileID: 11400000, guid: 036e78bdf19bdd0428dee5204f1ff92b, type: 2}
 --- !u!114 &2879631433722662570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -608,11 +611,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d33726e6aebb08c6a87e2982b68162e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
+  playerModel: {fileID: 8408295313108420809}
   playerCamera: {fileID: 0}
   mouseSensitivity: 0.12
   gamepadSensitivity: 180
-  pitchLimit: 65
+  pitchLimit: 70
   lockCursor: 0
+  lookAtTarget: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &1161257906541357255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -767,15 +772,24 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   wallRunSpeed: 8
-  wallRunHeightBoostRate: 2
+  wallRunJumpForceHorizontal: 8
+  wallRunJumpForceVertical: 6
+  wallRunJumpTime: 1
+  wallRunHeightBoostRate: 4
   wallRunHeightDegradeRate: 4
   wallRunTimer: 0
   wallRunMaxTime: 1.2
+  wallRunComboCurrent: 1
+  wallRunComboMax: 222
+  canWallRun: 1
+  canWallRunLeft: 1
+  canWallRunRight: 1
   wallRunRight: 0
   wallRunLeft: 0
   playerState: 0
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   tiltCameraEvent: {fileID: 11400000, guid: 2beac36a0b95d744fa6f35749f65b703, type: 2}
+  wallBounceEvent: {fileID: 11400000, guid: 036e78bdf19bdd0428dee5204f1ff92b, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
 --- !u!1001 &8303227540736421666
 PrefabInstance:
