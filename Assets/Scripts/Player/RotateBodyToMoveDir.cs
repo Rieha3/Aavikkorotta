@@ -47,7 +47,7 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //    playerRig.LookAt(lookPointForward);
 
 
-        if(playerState.CurrentPlayerState == EPlayerState.WallRunning)
+        if(playerState.CurrentPlayerState != EPlayerState.Idle || playerState.CurrentPlayerState != EPlayerState.Moving || playerState.CurrentPlayerState != EPlayerState.Jumping)
         {
             LerpRotation(lookPointForward);
         }

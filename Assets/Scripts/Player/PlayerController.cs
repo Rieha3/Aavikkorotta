@@ -139,9 +139,13 @@ public class PlayerController : MonoBehaviour
         // Slide Script will take CharacterController.Move() over for a while
         if (playerState.CurrentPlayerState == EPlayerState.WallRunning)
         {
-            rotateBodyToMoveDir.RotateBody(moveVector);
             return;
         }
+        if(playerState.CurrentPlayerState == EPlayerState.Climbing)
+        {
+            return;
+        }
+
 
         if(playerState.CurrentPlayerState == EPlayerState.Crouching)
             SetMoveSpeed(crouchSpeed);

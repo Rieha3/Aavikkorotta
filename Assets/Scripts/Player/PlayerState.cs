@@ -2,6 +2,7 @@ using UnityEngine;
 
 public enum EPlayerState
 {
+
     None = 0,
     Idle = 1,
     Moving = 2,
@@ -12,6 +13,7 @@ public enum EPlayerState
     Crouching = 7,
     Climbing = 8,
     Jumping = 9,
+    // Falling State??
 
 }
 public class PlayerState : MonoBehaviour
