@@ -9,11 +9,9 @@ public class Mover : MonoBehaviour
     private PlayerState playerState;
     private Animator animator;
 
-
     [SerializeField] private float targetGravity = 20.0f;
     [SerializeField] private float currentGravity = 20.0f;
     [SerializeField] private float groundedGravity = -2.0f;
-
 
     [Header("Listening to Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
@@ -22,10 +20,7 @@ public class Mover : MonoBehaviour
 
     [SerializeField] private Vector3 moveVector = Vector3.zero;
 
-
     private List<Vector3> moveVectorList = new List<Vector3>();
-
-
 
     private void OnEnable()
     {
