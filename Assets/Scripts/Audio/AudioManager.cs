@@ -22,24 +22,17 @@ public class AudioManager : MonoBehaviour
     // SINGLETON
     // ---------------------------------------------------------
 
-    // Staattinen viittaus ainoaan AudioManager-instanssiin.
-    // Muu koodi käyttää tätä: AudioManager.Instance.PlaySFX(...)
     public static AudioManager Instance;
 
     private void Awake()
     {
-        // Jos instanssia ei vielä ole, tästä tulee se virallinen.
         if (Instance == null)
         {
             Instance = this;
-
-            // Säilyy hengissä myös kun scene vaihtuu.
             DontDestroyOnLoad(gameObject);
         }
         else
         {
-            // Jos instanssi on jo olemassa, tämä on ylimääräinen
-            // kopio (esim. vahinko tai toisesta scenestä) - tuhotaan se.
             Destroy(gameObject);
             return;
         }
@@ -51,12 +44,9 @@ public class AudioManager : MonoBehaviour
     // ---------------------------------------------------------
 
     [Header("MUSIC SOURCE")]
-    // AudioSource jota käytetään musiikin toistamiseen.
-    // Aseta Output-kenttä Inspectorissa Music-Mixer Groupiin.
     public AudioSource musicSource;
 
     [Header("MUSIC")]
-    // Kaikki pelin musiikkikappaleet AudioEntry-muodossa.
     public AudioEntry[] music;
 
     [Header("FADE SETTINGS")]
@@ -64,14 +54,17 @@ public class AudioManager : MonoBehaviour
     [SerializeField]
     private float defaultMusicFadeDuration = 2f;
 
+    // Pitää kirjaa käynnissä olevasta fade-coroutinesta, jotta
+    // kaksi fadea (esim. FadeIn ja FadeOut) ei voi pyöriä yhtä aikaa
+    // ja aiheuttaa volumen "tärinää".
+    private Coroutine activeMusicFadeCoroutine;
+
 
     // ---------------------------------------------------------
     // UI
     // ---------------------------------------------------------
 
     [Header("UI SOURCE")]
-    // AudioSource jota käytetään UI-äänille (esim. nappien klikkaus).
-    // Aseta Output-kenttä Inspectorissa UI-Mixer Groupiin.
     public AudioSource uiSource;
 
     [Header("UI SOUNDS")]
@@ -88,8 +81,6 @@ public class AudioManager : MonoBehaviour
     [Tooltip("Kuinka monta AudioSourcea luodaan valmiiksi SFX-poolliin.")]
     public int initialSfxPoolSize = 12;
 
-    // Lista kaikista SFX-äänille varatuista AudioSourceista.
-    // Poolin ansiosta useampi SFX voi soida täysin samanaikaisesti.
     private readonly List<AudioSource> sfxPool = new List<AudioSource>();
 
 
@@ -105,9 +96,6 @@ public class AudioManager : MonoBehaviour
 
     private readonly List<AudioSource> ambientPool = new List<AudioSource>();
 
-    // Pitää kirjaa siitä, mikä AudioSource soittaa mitäkin ambient-ääntä
-    // nimen perusteella. Sama ambient ei voi käynnistyä kahdesti päällekkäin,
-    // mutta eri ambientit (esim. tuuli ja torin hälinä) voivat soida yhtä aikaa.
     private readonly Dictionary<string, AudioSource> activeAmbientSources =
         new Dictionary<string, AudioSource>();
 
@@ -118,7 +106,6 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        // Varmistetaan, että tärkeimmät kentät on täytetty Inspectorista.
         if (musicSource == null)
         {
             Debug.LogError("AudioManager: Music Source puuttuu.");
@@ -129,7 +116,6 @@ public class AudioManager : MonoBehaviour
             Debug.LogError("AudioManager: UI Source puuttuu.");
         }
 
-        // Luodaan valmiiksi haluttu määrä AudioSourceja molempiin pooleihin.
         for (int i = 0; i < initialSfxPoolSize; i++)
         {
             CreatePooledSource(sfxPool, $"SFX_Pooled_{i}");
@@ -143,11 +129,9 @@ public class AudioManager : MonoBehaviour
 
 
     // ---------------------------------------------------------
-    // POOL - apumetodit AudioSourcejen luontiin ja hakuun
+    // POOL
     // ---------------------------------------------------------
 
-    // Luo uuden lapsi-GameObjectin jossa on AudioSource, ja lisää sen
-    // annettuun pooliin (joko sfxPool tai ambientPool).
     private AudioSource CreatePooledSource(List<AudioSource> pool, string sourceName)
     {
         GameObject obj = new GameObject(sourceName);
@@ -161,8 +145,6 @@ public class AudioManager : MonoBehaviour
         return source;
     }
 
-    // Etsii poolista AudioSourcen joka ei soita mitään juuri nyt.
-    // Jos kaikki ovat varattuja, luodaan uusi ettei ääni jää soimatta.
     private AudioSource GetAvailableSource(List<AudioSource> pool, string poolName)
     {
         foreach (AudioSource source in pool)
@@ -214,26 +196,36 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    // Pysäyttää musiikin välittömästi. Palauttaa volumen täyteen
+    // varmuuden vuoksi, jos musiikki oli esim. kesken fade outin.
     public void StopMusic()
     {
         musicSource.Stop();
+        musicSource.volume = 1f;
     }
 
 
     // ---------------------------------------------------------
-    // MUSIC - fade in (pehmeä voimistuminen)
+    // MUSIC - fade in / fade out
     // ---------------------------------------------------------
 
-    // Käynnistää musiikin käyttäen Inspectorin oletusfaden pituutta.
     public void FadeInMusic(string audioName)
     {
         FadeInMusic(audioName, defaultMusicFadeDuration);
     }
 
-    // Käynnistää musiikin käyttäen annettua fade-aikaa sekunteina.
+    // Käynnistää musiikin pehmeästi voimistuen. Jos toinen fade
+    // (in tai out) on jo käynnissä, se keskeytetään ensin, jotta
+    // vain yksi fade vaikuttaa volumeen kerrallaan.
     public void FadeInMusic(string audioName, float duration)
     {
-        StartCoroutine(FadeInMusicRoutine(audioName, duration));
+        if (activeMusicFadeCoroutine != null)
+        {
+            StopCoroutine(activeMusicFadeCoroutine);
+        }
+
+        activeMusicFadeCoroutine =
+            StartCoroutine(FadeInMusicRoutine(audioName, duration));
     }
 
     private IEnumerator FadeInMusicRoutine(string audioName, float duration)
@@ -242,6 +234,7 @@ public class AudioManager : MonoBehaviour
 
         if (entry == null || !HasClips(entry, audioName))
         {
+            activeMusicFadeCoroutine = null;
             yield break;
         }
 
@@ -258,7 +251,6 @@ public class AudioManager : MonoBehaviour
 
         float targetVolume = entry.volume;
 
-        // Aloitetaan äänettömästä, jotta voidaan liu'uttaa ylöspäin.
         musicSource.volume = 0f;
         musicSource.Play();
 
@@ -267,54 +259,49 @@ public class AudioManager : MonoBehaviour
         while (timer < duration)
         {
             timer += Time.deltaTime;
-
             musicSource.volume = Mathf.Lerp(0f, targetVolume, timer / duration);
-
-            // Odottaa yhden ruudunpäivityksen ja jatkaa sitten tästä kohdasta.
             yield return null;
         }
 
-        // Varmistetaan että volume on tasan oikea lopuksi
-        // (Lerp voi jäädä hieman vajaaksi pyöristysvirheiden takia).
         musicSource.volume = targetVolume;
+
+        // Fade on valmis, ei enää käynnissä olevaa coroutinea.
+        activeMusicFadeCoroutine = null;
     }
 
-
-    // ---------------------------------------------------------
-    // MUSIC - fade out (pehmeä hiljentyminen ja pysäytys)
-    // ---------------------------------------------------------
-
-    // Hiljentää musiikin käyttäen Inspectorin oletusfaden pituutta.
     public void FadeOutMusic()
     {
         FadeOutMusic(defaultMusicFadeDuration);
     }
 
-    // Hiljentää musiikin annetussa ajassa ja pysäyttää sen lopuksi.
+    // Hiljentää musiikin pehmeästi ja pysäyttää sen lopuksi.
+    // Sama suojaus kuin FadeInissä: keskeyttää edellisen fadein/outin.
     public void FadeOutMusic(float duration)
     {
-        StartCoroutine(FadeOutMusicRoutine(duration));
+        if (activeMusicFadeCoroutine != null)
+        {
+            StopCoroutine(activeMusicFadeCoroutine);
+        }
+
+        activeMusicFadeCoroutine = StartCoroutine(FadeOutMusicRoutine(duration));
     }
 
     private IEnumerator FadeOutMusicRoutine(float duration)
     {
-        // Tallennetaan volume mistä lähdetään pienentämään
-        // (esim. jos musiikki soi tällä hetkellä 0.8 voimakkuudella).
         float startVolume = musicSource.volume;
         float timer = 0f;
 
         while (timer < duration)
         {
             timer += Time.deltaTime;
-
             musicSource.volume = Mathf.Lerp(startVolume, 0f, timer / duration);
-
             yield return null;
         }
 
-        // Varmistetaan että volume on tasan nolla, ja pysäytetään soitto.
         musicSource.volume = 0f;
         musicSource.Stop();
+
+        activeMusicFadeCoroutine = null;
     }
 
 
@@ -345,15 +332,11 @@ public class AudioManager : MonoBehaviour
     // SFX
     // ---------------------------------------------------------
 
-    // Soittaa ääniefektin AudioManagerin omasta sijainnista.
     public void PlaySFX(string audioName)
     {
         PlaySFXInternal(audioName, null);
     }
 
-    // Soittaa ääniefektin annetusta sijainnista pelimaailmassa
-    // (esim. linnun tai vihollisen sijainnista), jotta 3D-ääni
-    // kuulostaa tulevan oikeasta suunnasta.
     public void PlaySFXAtPosition(string audioName, Vector3 position)
     {
         PlaySFXInternal(audioName, position);
@@ -397,6 +380,19 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    // Pysäyttää kaikki tällä hetkellä soivat SFX-äänet kerralla.
+    // Hyödyllinen esim. pause-tilanteessa.
+    public void StopAllSFX()
+    {
+        foreach (AudioSource source in sfxPool)
+        {
+            if (source != null)
+            {
+                source.Stop();
+            }
+        }
+    }
+
 
     // ---------------------------------------------------------
     // AMBIENT
@@ -404,7 +400,6 @@ public class AudioManager : MonoBehaviour
 
     public void PlayAmbient(string audioName)
     {
-        // Jos tämä ambient-ääni soi jo, ei käynnistetä sitä uudelleen.
         if (activeAmbientSources.TryGetValue(audioName, out AudioSource existingSource))
         {
             if (existingSource != null && existingSource.isPlaying)
@@ -451,7 +446,6 @@ public class AudioManager : MonoBehaviour
         activeAmbientSources[audioName] = source;
     }
 
-    // Pysäyttää nimetyn ambient-äänen, esim. kun pelaaja poistuu alueelta.
     public void StopAmbient(string audioName)
     {
         if (activeAmbientSources.TryGetValue(audioName, out AudioSource source))
@@ -465,10 +459,24 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    // Pysäyttää kaikki Ambient-äänet kerralla, esim. scenen
+    // vaihtuessa tai pause-tilanteessa.
+    public void StopAllAmbient()
+    {
+        foreach (AudioSource source in ambientPool)
+        {
+            if (source != null)
+            {
+                source.Stop();
+            }
+        }
+
+        activeAmbientSources.Clear();
+    }
+
 
     // ---------------------------------------------------------
-    // HELPERS - yhteiset apumetodit joita SFX, Music, Ambient ja UI
-    // kaikki käyttävät äänen etsimiseen ja tarkistamiseen
+    // HELPERS
     // ---------------------------------------------------------
 
     private AudioEntry FindEntry(AudioEntry[] entries, string audioName)
@@ -496,8 +504,7 @@ public class AudioManager : MonoBehaviour
 
 
     // ---------------------------------------------------------
-    // DEVELOPMENT TEST (poistetaan myöhemmin kun oikeat eventit
-    // alkavat käynnistää ääniä)
+    // DEVELOPMENT TEST (poistetaan myöhemmin)
     // ---------------------------------------------------------
 
     private void Update()
