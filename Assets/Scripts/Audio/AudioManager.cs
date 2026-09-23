@@ -511,6 +511,9 @@ public class AudioManager : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current.bKey.wasPressedThisFrame)
         {
+            Debug.Log("AudioListener.pause = " + AudioListener.pause);
+            Debug.Log("AudioListener.volume = " + AudioListener.volume);
+            Debug.Log("Time.timeScale = " + Time.timeScale);
             PlaySFX("BirdFlock");
         }
     }
