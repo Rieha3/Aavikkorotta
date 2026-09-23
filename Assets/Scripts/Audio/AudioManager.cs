@@ -89,6 +89,11 @@ public class AudioManager : MonoBehaviour
     public int initialAmbientPoolSize = 6;
 
     private readonly List<AudioSource> ambientPool = new List<AudioSource>();
+    // Keeps track of Ambient AudioSources that are reserved but may not yet
+    // be playing, for example while waiting for PlayDelayed().
+    private readonly HashSet<AudioSource> reservedAmbientSources =
+        new HashSet<AudioSource>();
+
 
     private readonly Dictionary<string, AudioSource> activeAmbientSources =
         new Dictionary<string, AudioSource>();
@@ -101,25 +106,36 @@ public class AudioManager : MonoBehaviour
     // 2.   private void    Start()
     // 3.   private         AudioSource CreatePooledSource(List<AudioSource> pool, string sourceName)
     // 3.1  private AudioSource GetAvailableSource(List<AudioSource> pool, string poolName)
-    // 4.   public void     PlayMusic(string audioName)  
+    // 4.   public void     PlayMusic(string audioName)
+    // 
+
     // 4.1  public void     StopMusic()
     // 5.   public void     FadeInMusic(string audioName)
     // 6.   public void     FadeInMusic(string audioName, float duration)
     // 7.   private IEnumerator FadeInMusicRoutine(string audioName, float duration)
     // 8.   public void     FadeOutMusic()
+
+
     // 8.1  public void     FadeOutMusic(float duration)
     // 9.   private IEnumerator FadeOutMusicRoutine(float duration)
     // 10.  public void     PlayUI(string audioName)
     // 11.  public void     PlaySFX(string audioName)
     // 11.1 public void     PlaySFXAtPosition(string audioName, Vector3 position)
+
+
     // 11.2 private void    PlaySFXInternal(string audioName, Vector3? worldPosition)
     // 12.  private IEnumerator ReleaseSfxSourceWhenFinished(AudioSource source)
     // 13.  public void     StopAllSFX()
     // 14.  public void     PlayAmbient(string audioName)
+    // 14.1 private IEnumerator ReleaseAmbientSourceWhenFinished(AudioSource source,float delay)
     // 15.  public void     StopAmbient(string audioName)
+
+
     // 16.  public void     StopAllAmbient()
     // 17.  private AudioEntry FindEntry(AudioEntry[] entries, string audioName)
     // 18.  private bool    HasClips(AudioEntry entry, string audioName)
+    // 18.1 private void    OnValidate()
+    // 18.2 private void    ValidateEntries(AudioEntry[] entries)
     //
     //
     // ======== METHODS ======== //
@@ -194,7 +210,8 @@ public class AudioManager : MonoBehaviour
         foreach (AudioSource source in pool)
         {
             if (!source.isPlaying &&
-            !reservedSfxSources.Contains(source))
+             !reservedSfxSources.Contains(source) &&
+             !reservedAmbientSources.Contains(source))
             {
                 return source;
             }
@@ -304,9 +321,41 @@ public class AudioManager : MonoBehaviour
         musicSource.outputAudioMixerGroup = entry.mixerGroup;
 
         float targetVolume = entry.volume;
+        // If the fade duration is zero or negative,
+        // use the target volume immediately instead of calculating a fade.
+        if (duration <= 0f)
+        {
+            musicSource.volume = targetVolume;
 
+            if (entry.delay > 0f)
+            {
+                musicSource.PlayDelayed(entry.delay);
+            }
+            else
+            {
+                musicSource.Play();
+            }
+
+            activeMusicFadeCoroutine = null;
+            yield break;
+        }
         musicSource.volume = 0f;
-        musicSource.Play();
+
+        if (entry.delay > 0f)
+        {
+            musicSource.PlayDelayed(entry.delay);
+        }
+        else
+        {
+            musicSource.Play();
+        }
+
+        // Wait for the delayed start before beginning the fade.
+        // This ensures that the fade starts when the music actually starts.
+        if (entry.delay > 0f)
+        {
+            yield return new WaitForSeconds(entry.delay);
+        }
 
         float timer = 0f;
 
@@ -345,6 +394,17 @@ public class AudioManager : MonoBehaviour
     // 9 //
     private IEnumerator FadeOutMusicRoutine(float duration)
     {
+        // If the fade duration is zero or negative,
+        // stop the music immediately instead of calculating a fade.
+        if (duration <= 0f)
+        {
+            musicSource.volume = 0f;
+            musicSource.Stop();
+
+            activeMusicFadeCoroutine = null;
+            yield break;
+        }
+
         float startVolume = musicSource.volume;
         float timer = 0f;
 
@@ -493,6 +553,10 @@ public class AudioManager : MonoBehaviour
                 source.Stop();
             }
         }
+
+        // All SFX sounds have been stopped,
+        // so none of their AudioSources need to remain reserved.
+        reservedSfxSources.Clear();
     }
 
 
@@ -504,7 +568,9 @@ public class AudioManager : MonoBehaviour
     {
         if (activeAmbientSources.TryGetValue(audioName, out AudioSource existingSource))
         {
-            if (existingSource != null && existingSource.isPlaying)
+            if (existingSource != null &&
+        (existingSource.isPlaying ||
+        reservedAmbientSources.Contains(existingSource)))
             {
                 return;
             }
@@ -522,6 +588,11 @@ public class AudioManager : MonoBehaviour
         AudioClip clip = entry.clips[Random.Range(0, entry.clips.Length)];
 
         AudioSource source = GetAvailableSource(ambientPool, "Ambient");
+        
+        // Reserve this AudioSource immediately.
+        // This prevents another Ambient sound from reusing it
+        // while it is waiting for a delayed start.
+        reservedAmbientSources.Add(source);
 
         source.clip = clip;
         source.volume = entry.volume;
@@ -545,9 +616,52 @@ public class AudioManager : MonoBehaviour
             source.Play();
         }
 
+        // Keep this AudioSource reserved until both the possible delay
+        // and the actual playback have finished.
+        StartCoroutine(
+        ReleaseAmbientSourceWhenFinished(audioName, source, entry.delay)
+        );
+
         activeAmbientSources[audioName] = source;
     }
 
+    // 14.1 //
+    /// <summary>
+    /// Releases an Ambient AudioSource back to the pool
+    /// after its possible delay and playback have finished.
+    /// Looping Ambient sounds remain reserved until they are stopped.
+    /// </summary>
+    private IEnumerator ReleaseAmbientSourceWhenFinished(
+    string audioName,
+    AudioSource source,
+    float delay)
+    {
+        // Keep the source reserved during the delayed start.
+        if (delay > 0f)
+        {
+            yield return new WaitForSeconds(delay);
+        }
+
+        // A looping Ambient sound must remain reserved
+        // for as long as it is playing.
+        yield return new WaitWhile(
+            () => source != null && source.isPlaying
+        );
+
+        // Playback has finished, so the source can be reused.
+        if (source != null)
+        {
+            reservedAmbientSources.Remove(source);
+        }
+
+        // Remove this Ambient from the active dictionary,
+        // but only if the dictionary still points to this same AudioSource.
+        if (activeAmbientSources.TryGetValue(audioName, out AudioSource activeSource) &&
+            activeSource == source)
+        {
+            activeAmbientSources.Remove(audioName);
+        }
+    }
     // 15 //
     public void StopAmbient(string audioName)
     {
@@ -556,6 +670,10 @@ public class AudioManager : MonoBehaviour
             if (source != null)
             {
                 source.Stop();
+
+                // The Ambient sound was stopped manually,
+                // so its AudioSource no longer needs to stay reserved.
+                reservedAmbientSources.Remove(source);
             }
 
             activeAmbientSources.Remove(audioName);
@@ -574,6 +692,10 @@ public class AudioManager : MonoBehaviour
                 source.Stop();
             }
         }
+
+        // All Ambient sounds have been stopped,
+        // so none of their AudioSources need to remain reserved.
+        reservedAmbientSources.Clear();
 
         activeAmbientSources.Clear();
     }
@@ -607,11 +729,55 @@ public class AudioManager : MonoBehaviour
         return true;
     }
 
+    // 18.1 //
+    /// <summary>
+    /// Unity calls this automatically in the Editor when values
+    /// are changed in the Inspector.
+    /// </summary>
+    private void OnValidate()
+    {
+        ValidateEntries(music);
+        ValidateEntries(soundEffects);
+        ValidateEntries(ambient);
+        ValidateEntries(uiSoundEffects);
+    }
 
+    // 18.2 //
+    /// <summary>
+    /// Validates the settings of every AudioEntry in the given array.
+    /// </summary>
+    private void ValidateEntries(AudioEntry[] entries)
+    {
+        if (entries == null)
+        {
+            return;
+        }
+
+        foreach (AudioEntry entry in entries)
+        {
+            if (entry == null)
+            {
+                continue;
+            }
+
+            // Minimum pitch cannot be greater than maximum pitch.
+            if (entry.minPitch > entry.maxPitch)
+            {
+                entry.maxPitch = entry.minPitch;
+            }
+
+            // Maximum 3D distance cannot be smaller than minimum distance.
+            if (entry.maxDistance < entry.minDistance)
+            {
+                entry.maxDistance = entry.minDistance;
+            }
+        }
+    }
     // ---------------------------------------------------------
     // DEVELOPMENT TEST (poistetaan myöhemmin)
     // ---------------------------------------------------------
 
+    // 19 //
     private void Update()
     {
         if (Keyboard.current != null && Keyboard.current.bKey.wasPressedThisFrame)
@@ -619,5 +785,26 @@ public class AudioManager : MonoBehaviour
             
             PlaySFX("BirdFlock");
         }
+   
+        if (Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
+        {
+            PlayAmbient("Camel");
+        }
+
+        if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)
+        {
+            FadeInMusic("ArabMusic");
+        }
+
+        if (Keyboard.current != null && Keyboard.current.xKey.wasPressedThisFrame)
+        {
+            StopAmbient("Camel");
+        }
+
+        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+        {
+            FadeOutMusic();
+        }
     }
+
 }

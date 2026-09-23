@@ -1943,8 +1943,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSource: {fileID: 1871778505}
-  music: []
-  defaultMusicFadeDuration: 2
+  music:
+  - audioName: ArabMusic
+    mixerGroup: {fileID: -6534711492072576860, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 0e3db2c526d3dcb49a4009ef72fae8fc, type: 3}
+    volume: 1
+    pitch: 1.06
+    useRandomPitch: 0
+    minPitch: 0
+    maxPitch: 0
+    delay: 0.04
+    loop: 0
+    spatialBlend: 0
+    minDistance: 0
+    maxDistance: 0
+  defaultMusicFadeDuration: 4
   uiSource: {fileID: 1871778507}
   uiSoundEffects: []
   soundEffects:
@@ -1955,15 +1969,29 @@ MonoBehaviour:
     volume: 1
     pitch: 1
     useRandomPitch: 0
-    minPitch: 0.95
+    minPitch: 2
+    maxPitch: 2
+    delay: 3.13
+    loop: 0
+    spatialBlend: 0
+    minDistance: 20
+    maxDistance: 20
+  initialSfxPoolSize: 12
+  ambient:
+  - audioName: Camel
+    mixerGroup: {fileID: 2726171930987107192, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 0a95516654550344498813be796341dc, type: 3}
+    volume: 1
+    pitch: 1.01
+    useRandomPitch: 0
+    minPitch: 0.96
     maxPitch: 1.05
     delay: 0
     loop: 0
     spatialBlend: 0
     minDistance: 0
     maxDistance: 0
-  initialSfxPoolSize: 12
-  ambient: []
   initialAmbientPoolSize: 6
 --- !u!82 &1871778507
 AudioSource:
