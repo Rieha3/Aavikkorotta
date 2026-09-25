@@ -963,6 +963,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1184425187
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1184425188}
+  - component: {fileID: 1184425189}
+  m_Layer: 0
+  m_Name: BirdFlockLentoTestPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1184425188
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184425187}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10, y: -0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1184425189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184425187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7a2e9f7890b5d640b8b717e19dfe58d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioTestMover
+  moveSpeed: 3
+  destroyAfterSeconds: 0
 --- !u!1 &1194850159
 GameObject:
   m_ObjectHideFlags: 0
@@ -1942,6 +1988,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e616174cdc17e64b94c9f5e7ed890b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  mainAudioMixer: {fileID: 24100000, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
   musicSource: {fileID: 1871778505}
   music:
   - audioName: ArabMusic
@@ -1960,7 +2007,34 @@ MonoBehaviour:
     maxDistance: 0
   defaultMusicFadeDuration: 4
   uiSource: {fileID: 1871778507}
-  uiSoundEffects: []
+  uiSoundEffects:
+  - audioName: TestUI
+    mixerGroup: {fileID: -987793069179454227, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 78d391b8104176942be2076d898b1dc4, type: 3}
+    volume: 1
+    pitch: 1.17
+    useRandomPitch: 0
+    minPitch: 0
+    maxPitch: 0
+    delay: 0
+    loop: 0
+    spatialBlend: 0
+    minDistance: 0
+    maxDistance: 0
+  - audioName: 
+    mixerGroup: {fileID: 0}
+    clips: []
+    volume: 0
+    pitch: 0
+    useRandomPitch: 0
+    minPitch: 0
+    maxPitch: 0
+    delay: 0
+    loop: 0
+    spatialBlend: 0
+    minDistance: 0
+    maxDistance: 0
   soundEffects:
   - audioName: BirdFlock
     mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
@@ -1971,12 +2045,27 @@ MonoBehaviour:
     useRandomPitch: 0
     minPitch: 2
     maxPitch: 2
-    delay: 3.13
+    delay: 0
     loop: 0
     spatialBlend: 0
     minDistance: 20
     maxDistance: 20
+  - audioName: BirdFlockLento
+    mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: ed43fc8d7b63e764ab62875938b83f5a, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 0
+    minPitch: 2
+    maxPitch: 2
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 20
+    maxDistance: 20
   initialSfxPoolSize: 12
+  sfxTestPoint: {fileID: 1184425188}
   ambient:
   - audioName: Camel
     mixerGroup: {fileID: 2726171930987107192, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
@@ -1984,9 +2073,9 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 0a95516654550344498813be796341dc, type: 3}
     volume: 1
     pitch: 1.01
-    useRandomPitch: 0
+    useRandomPitch: 1
     minPitch: 0.96
-    maxPitch: 1.05
+    maxPitch: 1.45
     delay: 0
     loop: 0
     spatialBlend: 0
@@ -2682,3 +2771,4 @@ SceneRoots:
   - {fileID: 2834020703622947760}
   - {fileID: 1124368282}
   - {fileID: 1871778504}
+  - {fileID: 1184425188}
