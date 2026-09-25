@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Audio;
 
 
@@ -78,11 +77,6 @@ public class AudioManager : MonoBehaviour
     [Min(0)]  //estää käyttäjävirheen negatiivinen arvo
     public int initialSfxPoolSize = 12;
 
-    // Optional world-space point used for testing 3D SFX.
-    // For example, a moving BirdFlock object can be assigned here.
-    public Transform sfxTestPoint;
-
-
     private readonly List<AudioSource> sfxPool = new List<AudioSource>();
     // Keeps track of SFX AudioSources that are reserved but may not yet
     // be playing, for example while waiting for PlayDelayed().
@@ -122,6 +116,7 @@ public class AudioManager : MonoBehaviour
     // 
 
     // 4.1  public void     StopMusic()
+    // 4.2  Public void     SetMusicVolume(float volume)
     // 5.   public void     FadeInMusic(string audioName)
     // 6.   public void     FadeInMusic(string audioName, float duration)
     // 7.   private IEnumerator FadeInMusicRoutine(string audioName, float duration)
@@ -290,6 +285,59 @@ public class AudioManager : MonoBehaviour
         musicSource.volume = 1f;
     }
 
+    // 4.2 //
+    /// <summary>
+    /// Sets the Music mixer volume.
+    ///
+    /// The slider value is expected to be between 0 and 1.
+    /// AudioMixer volume uses decibels, so the linear slider value
+    /// is converted to a logarithmic decibel value.
+    /// </summary>
+    public void SetMusicVolume(float volume)
+    {
+        float decibels = Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
+
+        mainAudioMixer.SetFloat("musicVolume", decibels);
+    }
+
+    /// <summary>
+    /// Sets the Ambient mixer volume.
+    ///
+    /// The slider value is expected to be between 0 and 1.
+    /// The value is converted to decibels for the AudioMixer.
+    /// </summary>
+    public void SetAmbientVolume(float volume)
+    {
+        float decibels = Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
+
+        mainAudioMixer.SetFloat("ambientVolume", decibels);
+    }
+
+    /// <summary>
+    /// Sets the SFX mixer volume.
+    ///
+    /// The slider value is expected to be between 0 and 1.
+    /// The value is converted to decibels for the AudioMixer.
+    /// </summary>
+    public void SetSFXVolume(float volume)
+    {
+        float decibels = Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
+
+        mainAudioMixer.SetFloat("sfxVolume", decibels);
+    }
+
+    /// <summary>
+    /// Sets the UI mixer volume.
+    ///
+    /// The slider value is expected to be between 0 and 1.
+    /// The value is converted to decibels for the AudioMixer.
+    /// </summary>
+    public void SetUIVolume(float volume)
+    {
+        float decibels = Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
+
+        mainAudioMixer.SetFloat("uiVolume", decibels);
+    }
 
     // ---------------------------------------------------------
     // MUSIC - fade in / fade out
@@ -975,57 +1023,5 @@ public class AudioManager : MonoBehaviour
             }
         }
     }
-    // ---------------------------------------------------------
-    // DEVELOPMENT TEST (poistetaan myöhemmin)
-    // ---------------------------------------------------------
-
-    // 19 //
-    private void Update()
-    {
-        if (Keyboard.current != null && Keyboard.current.bKey.wasPressedThisFrame)
-        {
-            PlaySFXAtPosition("BirdFlock", sfxTestPoint.position);
-        }
-
-        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
-        {
-            PlaySFXAttached("BirdFlockLento", sfxTestPoint);
-        }
-
-        if (Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
-        {
-            PlayAmbient("Camel");
-        }
-
-        if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)
-        {
-            FadeInMusic("ArabMusic");
-        }
-
-        if (Keyboard.current != null && Keyboard.current.xKey.wasPressedThisFrame)
-        {
-            StopAmbient("Camel");
-        }
-
-        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
-        {
-            FadeOutMusic();
-        }
-
-        if (Keyboard.current != null && Keyboard.current.sKey.wasPressedThisFrame)
-        {
-            StopAllSFX();
-        }
-
-        if (Keyboard.current != null && Keyboard.current.vKey.wasPressedThisFrame)
-        {
-            StopAllAmbient();
-        }
-
-        if (Keyboard.current != null && Keyboard.current.uKey.wasPressedThisFrame)
-        {
-            PlayUI("TestUI");
-        }
-    }
-
+    
 }
