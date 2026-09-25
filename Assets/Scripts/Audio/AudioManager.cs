@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.Audio;
+
 
 
 
@@ -27,6 +28,9 @@ public class AudioManager : MonoBehaviour
     // ---------------------------------------------------------
 
     public static AudioManager Instance { get; private set; }
+    // Main AudioMixer used to control the volume of
+    // Music, Ambient, SFX and UI audio groups.
+    public AudioMixer mainAudioMixer;
 
 
 
@@ -70,6 +74,7 @@ public class AudioManager : MonoBehaviour
     public AudioEntry[] soundEffects;
 
     [Tooltip("Kuinka monta AudioSourcea luodaan valmiiksi SFX-poolliin.")]
+    [Min(0)]  //estää käyttäjävirheen negatiivinen arvo
     public int initialSfxPoolSize = 12;
 
     private readonly List<AudioSource> sfxPool = new List<AudioSource>();
@@ -86,6 +91,7 @@ public class AudioManager : MonoBehaviour
     public AudioEntry[] ambient;
 
     [Tooltip("Kuinka monta AudioSourcea luodaan valmiiksi Ambient-poolliin.")]
+    [Min(0)]  //estää käyttäjävirheen negatiivinen arvo
     public int initialAmbientPoolSize = 6;
 
     private readonly List<AudioSource> ambientPool = new List<AudioSource>();
@@ -110,6 +116,7 @@ public class AudioManager : MonoBehaviour
     // 
 
     // 4.1  public void     StopMusic()
+    // 4.2  Public void     SetMusicVolume(float volume)
     // 5.   public void     FadeInMusic(string audioName)
     // 6.   public void     FadeInMusic(string audioName, float duration)
     // 7.   private IEnumerator FadeInMusicRoutine(string audioName, float duration)
@@ -121,9 +128,11 @@ public class AudioManager : MonoBehaviour
     // 10.  public void     PlayUI(string audioName)
     // 11.  public void     PlaySFX(string audioName)
     // 11.1 public void     PlaySFXAtPosition(string audioName, Vector3 position)
-
+    // 11.1.1 public void   PlaySFXAttached(string audioName, Transform target)
 
     // 11.2 private void    PlaySFXInternal(string audioName, Vector3? worldPosition)
+    // 11.2.1 private void  PlaySFXAttachedInternal(string audioName, Transform target)
+    // 11.2.2 private IEnumerator FollowSfxTarget( AudioSource source,Transform target,float delay)
     // 12.  private IEnumerator ReleaseSfxSourceWhenFinished(AudioSource source)
     // 13.  public void     StopAllSFX()
     // 14.  public void     PlayAmbient(string audioName)
@@ -195,6 +204,10 @@ public class AudioManager : MonoBehaviour
     {
         GameObject obj = new GameObject(sourceName);
         obj.transform.SetParent(transform);
+
+        // Start the pooled AudioSource at the AudioManager's position.
+        // Individual 3D sounds can move it to their required world position later.
+        obj.transform.localPosition = Vector3.zero;
 
         AudioSource source = obj.AddComponent<AudioSource>();
         source.playOnAwake = false;
@@ -272,6 +285,59 @@ public class AudioManager : MonoBehaviour
         musicSource.volume = 1f;
     }
 
+    // 4.2 //
+    /// <summary>
+    /// Sets the Music mixer volume.
+    ///
+    /// The slider value is expected to be between 0 and 1.
+    /// AudioMixer volume uses decibels, so the linear slider value
+    /// is converted to a logarithmic decibel value.
+    /// </summary>
+    public void SetMusicVolume(float volume)
+    {
+        float decibels = Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
+
+        mainAudioMixer.SetFloat("musicVolume", decibels);
+    }
+
+    /// <summary>
+    /// Sets the Ambient mixer volume.
+    ///
+    /// The slider value is expected to be between 0 and 1.
+    /// The value is converted to decibels for the AudioMixer.
+    /// </summary>
+    public void SetAmbientVolume(float volume)
+    {
+        float decibels = Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
+
+        mainAudioMixer.SetFloat("ambientVolume", decibels);
+    }
+
+    /// <summary>
+    /// Sets the SFX mixer volume.
+    ///
+    /// The slider value is expected to be between 0 and 1.
+    /// The value is converted to decibels for the AudioMixer.
+    /// </summary>
+    public void SetSFXVolume(float volume)
+    {
+        float decibels = Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
+
+        mainAudioMixer.SetFloat("sfxVolume", decibels);
+    }
+
+    /// <summary>
+    /// Sets the UI mixer volume.
+    ///
+    /// The slider value is expected to be between 0 and 1.
+    /// The value is converted to decibels for the AudioMixer.
+    /// </summary>
+    public void SetUIVolume(float volume)
+    {
+        float decibels = Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
+
+        mainAudioMixer.SetFloat("uiVolume", decibels);
+    }
 
     // ---------------------------------------------------------
     // MUSIC - fade in / fade out
@@ -442,7 +508,15 @@ public class AudioManager : MonoBehaviour
             ? Random.Range(entry.minPitch, entry.maxPitch)
             : entry.pitch;
 
-        uiSource.PlayOneShot(clip, entry.volume);
+        // Route this UI sound through the AudioMixerGroup
+        // assigned to its AudioEntry.
+        uiSource.outputAudioMixerGroup = entry.mixerGroup;
+
+        // UI sounds do not need to overlap.
+        // A new UI sound replaces any UI sound currently playing.
+        uiSource.clip = clip;
+        uiSource.volume = entry.volume;
+        uiSource.Play();
     }
 
 
@@ -460,6 +534,16 @@ public class AudioManager : MonoBehaviour
     public void PlaySFXAtPosition(string audioName, Vector3 position)
     {
         PlaySFXInternal(audioName, position);
+    }
+
+    // 11.1.1 // 
+    /// <summary>
+    /// Plays an SFX that follows a Transform while the sound is active.
+    /// Useful for moving sound sources such as vehicles, animals or projectiles.
+    /// </summary>
+    public void PlaySFXAttached(string audioName, Transform target)
+    {
+        PlaySFXAttachedInternal(audioName, target);
     }
 
     // 11.2 //
@@ -509,6 +593,132 @@ public class AudioManager : MonoBehaviour
         );
     }
 
+    // 11.2.1 //
+    /// <summary>
+    /// Prepares an SFX for playback from a moving Transform.
+    /// The AudioSource will later be kept at the target's position
+    /// for as long as the sound is active.
+    /// </summary>
+    private void PlaySFXAttachedInternal(string audioName, Transform target)
+    {
+        if (target == null)
+        {
+            Debug.LogWarning(
+                $"AudioManager: Cannot play '{audioName}' because the target Transform is null."
+            );
+
+            return;
+        }
+
+        AudioEntry entry = FindEntry(soundEffects, audioName);
+
+        if (entry == null || !HasClips(entry, audioName))
+        {
+            return;
+        }
+
+        AudioClip clip = entry.clips[Random.Range(0, entry.clips.Length)];
+
+        AudioSource source = GetAvailableSource(sfxPool, "SFX");
+
+        // Reserve this AudioSource immediately so that another SFX
+        // cannot use it while this attached sound is active.
+        reservedSfxSources.Add(source);
+
+        // Start the AudioSource at the target's current world position.
+        source.transform.position = target.position;
+
+        source.clip = clip;
+        source.volume = entry.volume;
+
+        source.pitch = entry.useRandomPitch
+            ? Random.Range(entry.minPitch, entry.maxPitch)
+            : entry.pitch;
+
+        source.loop = entry.loop;
+        source.spatialBlend = entry.spatialBlend;
+        source.minDistance = entry.minDistance;
+        source.maxDistance = entry.maxDistance;
+        source.outputAudioMixerGroup = entry.mixerGroup;
+
+        // Start playback immediately or after the configured delay.
+        if (entry.delay > 0f)
+        {
+            source.PlayDelayed(entry.delay);
+        }
+        else
+        {
+            source.Play();
+        }
+
+        // Keep the AudioSource at the moving target's position
+        // while the sound is active.
+        StartCoroutine(
+            FollowSfxTarget(source, target, entry.delay)
+        );
+
+
+    }
+
+    // 11.2.2 //
+    /// <summary>
+    /// Keeps a pooled SFX AudioSource at the position of a moving target
+    /// while waiting for a possible delay and while the sound is playing.
+    ///
+    /// When playback has finished, the AudioSource is released back
+    /// to the SFX pool.
+    /// </summary>
+    private IEnumerator FollowSfxTarget(
+        AudioSource source,
+        Transform target,
+        float delay)
+    {
+        // Follow the target during a possible playback delay.
+        float delayTimer = 0f;
+
+        while (delayTimer < delay)
+        {
+            if (source == null)
+            {
+                yield break;
+            }
+
+            // If StopAllSFX() has cancelled this sound,
+            // stop following the target and end this coroutine.
+            if (!reservedSfxSources.Contains(source))
+            {
+                yield break;
+            }
+
+            if (target != null)
+            {
+                source.transform.position = target.position;
+            }
+
+            delayTimer += Time.deltaTime;
+            yield return null;
+        }
+
+        // Continue following the target while the sound is playing.
+        while(source != null &&
+           source.isPlaying &&
+           reservedSfxSources.Contains(source))
+        {
+            if (target != null)
+            {
+                source.transform.position = target.position;
+            }
+
+            yield return null;
+        }
+
+        // Playback has finished, so this AudioSource can be reused.
+        if (source != null)
+        {
+            reservedSfxSources.Remove(source);
+        }
+    }
+
     // 12 //
     /// <summary>
     /// Keeps an SFX AudioSource reserved while it is waiting for a delayed
@@ -521,11 +731,27 @@ public class AudioManager : MonoBehaviour
         AudioSource source,
         float delay)
     {
-        // If the sound has a delay, keep the source reserved
-        // throughout the entire waiting period.
-        if (delay > 0f)
+        // During the delay, check every frame whether this AudioSource
+        // is still reserved. This allows StopAllSFX() to interrupt
+        // delayed sounds without waiting for the full delay.
+        float delayTimer = 0f;
+
+        while (delayTimer < delay)
         {
-            yield return new WaitForSeconds(delay);
+            if (source == null)
+            {
+                yield break;
+            }
+
+            // If StopAllSFX() has stopped this delayed sound,
+            // release the source immediately.
+            if (!reservedSfxSources.Contains(source))
+            {
+                yield break;
+            }
+
+            delayTimer += Time.deltaTime;
+            yield return null;
         }
 
         // After the delay, wait until the actual sound has finished.
@@ -554,8 +780,9 @@ public class AudioManager : MonoBehaviour
             }
         }
 
-        // All SFX sounds have been stopped,
-        // so none of their AudioSources need to remain reserved.
+        // All SFX AudioSources have now been stopped.
+        // Removing the reservations also tells delayed SFX coroutines
+        // that their playback has been cancelled.
         reservedSfxSources.Clear();
     }
 
@@ -637,15 +864,37 @@ public class AudioManager : MonoBehaviour
     float delay)
     {
         // Keep the source reserved during the delayed start.
-        if (delay > 0f)
+        // During the delay, keep checking whether this Ambient
+        // is still reserved. This allows StopAmbient() or
+        // StopAllAmbient() to cancel delayed playback immediately.
+        float delayTimer = 0f;
+
+        while (delayTimer < delay)
         {
-            yield return new WaitForSeconds(delay);
+            if (source == null)
+            {
+                yield break;
+            }
+
+            // If the reservation has been removed,
+            // this Ambient has been cancelled.
+            if (!reservedAmbientSources.Contains(source))
+            {
+                yield break;
+            }
+
+            delayTimer += Time.deltaTime;
+            yield return null;
         }
 
         // A looping Ambient sound must remain reserved
         // for as long as it is playing.
+        // Keep the source reserved while the Ambient sound is playing.
+        // If its reservation is removed manually, stop waiting immediately.
         yield return new WaitWhile(
-            () => source != null && source.isPlaying
+            () => source != null &&
+                  source.isPlaying &&
+                  reservedAmbientSources.Contains(source)
         );
 
         // Playback has finished, so the source can be reused.
@@ -662,6 +911,7 @@ public class AudioManager : MonoBehaviour
             activeAmbientSources.Remove(audioName);
         }
     }
+
     // 15 //
     public void StopAmbient(string audioName)
     {
@@ -773,38 +1023,5 @@ public class AudioManager : MonoBehaviour
             }
         }
     }
-    // ---------------------------------------------------------
-    // DEVELOPMENT TEST (poistetaan myöhemmin)
-    // ---------------------------------------------------------
-
-    // 19 //
-    private void Update()
-    {
-        if (Keyboard.current != null && Keyboard.current.bKey.wasPressedThisFrame)
-        {
-            
-            PlaySFX("BirdFlock");
-        }
-   
-        if (Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
-        {
-            PlayAmbient("Camel");
-        }
-
-        if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)
-        {
-            FadeInMusic("ArabMusic");
-        }
-
-        if (Keyboard.current != null && Keyboard.current.xKey.wasPressedThisFrame)
-        {
-            StopAmbient("Camel");
-        }
-
-        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
-        {
-            FadeOutMusic();
-        }
-    }
-
+    
 }
