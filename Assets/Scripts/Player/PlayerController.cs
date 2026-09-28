@@ -208,6 +208,7 @@ public class PlayerController : MonoBehaviour
     private void ChangePlayerSpeed(float speed)
     {
         currentMoveSpeed = speed;
+        animator.SetFloat("Speed", currentMoveSpeed);
     }
     private void UpdateControls(EPlayerState playerState)
     {

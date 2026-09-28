@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class RotateBodyToMoveDir : MonoBehaviour
@@ -12,16 +13,49 @@ public class RotateBodyToMoveDir : MonoBehaviour
     [SerializeField] private Transform lookPointForward;
 
 
+    [Header("Listening to Events")]
+    [SerializeField] private TransformEventChannelSO onLockPlayerModelRotationEvent;
+
+
     // FIX REFERENCE!
     PlayerState playerState;
+   
 
     private Quaternion startRot;
     public float lerpSpeed = 2.5f;
+
+    [SerializeField] private bool rotationLocked = false;
+    [SerializeField] private Transform lockTargetTransform = null;
+
+
+private void OnEnable()
+    {
+        onLockPlayerModelRotationEvent.OnEventRaised += LockPlayerRotationToTarget;
+    }
+    private void OnDisable()
+    {
+        onLockPlayerModelRotationEvent.OnEventRaised -= LockPlayerRotationToTarget;
+    }
 
     private void Awake()
     {
         playerState = GetComponent<PlayerState>();
         startRot = transform.rotation;
+    }
+    private void LockPlayerRotationToTarget(Transform targetTransform)
+    {
+        rotationLocked = true;
+        lockTargetTransform = transform;
+
+
+        Quaternion lookOnLook = Quaternion.LookRotation(lockTargetTransform.position - playerRig.transform.position);
+        // PLAYER MODEL IS ROTATED FUNNILLY IN x Axis (-90)!!
+        //lookOnLook.x = playerRig.transform.rotation.x;
+
+
+
+        playerRig.transform.rotation = targetTransform.rotation;
+
     }
 
     public void RotateBody(Vector2 moveInput)
@@ -46,8 +80,12 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //{
         //    playerRig.LookAt(lookPointForward);
 
+        if (playerState.CurrentPlayerState == EPlayerState.Climbing && lockTargetTransform != null)
+        {
+            return;
+        }
 
-        if(playerState.CurrentPlayerState != EPlayerState.Idle || playerState.CurrentPlayerState != EPlayerState.Moving || playerState.CurrentPlayerState != EPlayerState.Jumping)
+        else if(playerState.CurrentPlayerState != EPlayerState.Idle || playerState.CurrentPlayerState != EPlayerState.Moving || playerState.CurrentPlayerState != EPlayerState.Jumping)
         {
             LerpRotation(lookPointForward);
         }
@@ -89,4 +127,19 @@ public class RotateBodyToMoveDir : MonoBehaviour
         playerRig.transform.rotation = Quaternion.Slerp(playerRig.transform.rotation, lookOnLook, Time.deltaTime * lerpSpeed);
         //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
     }
+    private void LerpRotation(Transform targetTransform, bool lockY)
+    {
+        if (targetTransform == null)
+            return;
+
+
+        Quaternion lookOnLook = Quaternion.LookRotation(targetTransform.position - playerRig.transform.position);
+        lookOnLook.y = playerRig.transform.rotation.y;
+        //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
+
+        playerRig.transform.rotation = Quaternion.Slerp(playerRig.transform.rotation, lookOnLook, Time.deltaTime * lerpSpeed);
+        //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
+    }
+
+
 }

@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerLook : MonoBehaviour
 {
-    [SerializeField] private Transform playerModel;
+    [SerializeField] private Transform playerRig;
     [SerializeField] private CinemachineCamera playerCamera;
     [SerializeField] private float mouseSensitivity = 1.0f;
     [SerializeField] private float gamepadSensitivity = 180.0f;
@@ -12,12 +12,25 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] private bool lockCursor = true;
 
     private bool lookAt = false;
+    [SerializeField] private bool freeLook  = false;
     [SerializeField] private Quaternion lookAtTarget;
     private float lerpTime = 1f;
     private float currentLerpTime;
 
     private InputAction lookInput;
     private float pitch = 0.0f;
+
+    [Header("Listening to Events")]
+    [SerializeField] private TransformEventChannelSO onLockPlayerModelRotationEvent;
+
+    private void OnEnable()
+    {
+        
+    }
+    private void OnDisable()
+    {
+        
+    }
 
     private void Start()
     {
@@ -70,12 +83,26 @@ public class PlayerLook : MonoBehaviour
             //playerModel.transform.localRotation = lookAtTarget;
 
             transform.rotation = Quaternion.Lerp(transform.rotation, lookAtTarget, perc);
+
             return;
         }
-        transform.Rotate(Vector3.up * look.x);
+        if(freeLook)
+        {
+            transform.Rotate(Vector3.up * look.x);
+        }
+        else
+        {
+            transform.Rotate(Vector3.up * look.x);
+            playerRig.Rotate(Vector3.up * look.x);
+        }
+
+    }
+    private void FreeLook(Transform transform)
+    {
+        freeLook = true;
     }
 
-    public void SetLookDirection(Vector3 wallForward, Transform wallTransform)
+    public void SetLookDirection(Vector3 wallForward)
     {
         Quaternion currentRot = Quaternion.LookRotation(transform.forward);
         Quaternion wallRot = Quaternion.LookRotation(wallForward);

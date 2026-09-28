@@ -170,9 +170,9 @@ public class WallRun : MonoBehaviour
         if (playerLook != null)
         {
             if(wallRunLeft)
-                playerLook.SetLookDirection(wallForward, leftHit.transform);
+                playerLook.SetLookDirection(wallForward);
             else if(wallRunRight)
-                playerLook.SetLookDirection(-wallForward, rightHit.transform);
+                playerLook.SetLookDirection(-wallForward);
         }
 
         // MAGIC NUMBERS!! -1 means left, 1 means right, 0 means reset to normal
