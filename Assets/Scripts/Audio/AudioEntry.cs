@@ -87,20 +87,5 @@ public class AudioEntry
     [Min(0.01f)]
     public float maxDistance = 50f;
 
-    // ---------------------------------------------------------
-    // VALIDATION
-    // ---------------------------------------------------------
 
-    private void OnValidate()
-    {
-        if (minPitch > maxPitch)
-        {
-            maxPitch = minPitch;
-        }
-
-        if (maxDistance < minDistance)
-        {
-            maxDistance = minDistance;
-        }
-    }
 }
