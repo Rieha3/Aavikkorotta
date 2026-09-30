@@ -47,7 +47,7 @@ public class LedgeClimb : MonoBehaviour
     private void Start()
     {
         state = EPlayerState.Moving;
-        cc = GetComponent<CharacterController>();
+        cc = transform.root.GetComponent<CharacterController>();
         jumpInput = InputSystem.actions["Jump"];
         moveInput = InputSystem.actions["Move"];
         prevY = transform.position.y;

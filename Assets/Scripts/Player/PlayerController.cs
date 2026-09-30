@@ -22,7 +22,7 @@ public class PlayerController : MonoBehaviour
     private CharacterController characterController;
     private Animator animator;
     private PlayerState playerState;
-    private RotateBodyToMoveDir rotateBodyToMoveDir;
+    [SerializeField] private RotateBodyToMoveDir rotateBodyToMoveDir;
 
     private InputAction moveInput;
     private InputAction runInput;
@@ -55,7 +55,7 @@ public class PlayerController : MonoBehaviour
         characterController = GetComponent<CharacterController>();
         animator = GetComponentInChildren<Animator>();
         playerState = GetComponent<PlayerState>();
-        rotateBodyToMoveDir = GetComponent<RotateBodyToMoveDir>();
+        rotateBodyToMoveDir = GetComponentInChildren<RotateBodyToMoveDir>();
 
         moveInput = InputSystem.actions["move"];
         runInput = InputSystem.actions["Sprint"];
@@ -155,8 +155,8 @@ public class PlayerController : MonoBehaviour
         HandleMovement(moveVector);
 
         // Experimental. Camera problems
-        if (rotateBodyToMoveDir != null)
-            rotateBodyToMoveDir.RotateBody(moveVector);
+        //if (rotateBodyToMoveDir != null)
+        //    rotateBodyToMoveDir.RotateBody(moveVector);
     }
 
     private void SetMoveSpeed(float maxVelocity)

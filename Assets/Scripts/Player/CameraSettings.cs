@@ -8,6 +8,7 @@ public class CameraSettings : MonoBehaviour
     private CinemachineCamera _camera;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Transform headTransform;
+    [SerializeField] private Transform freeLookRotatePointTransform;
     [SerializeField] private float origYpos;
     [SerializeField] private float offsetYpos;
     [SerializeField] private float offsetZpos;
@@ -31,15 +32,19 @@ public class CameraSettings : MonoBehaviour
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
     [SerializeField] private FloatEventChannelSO onTiltCameraEvent;
 
+
+
     private void OnEnable()
     {
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
+        onPlayerStateChangedEvent.OnEventRaised += CheckFreeLook;
         onTiltCameraEvent.OnEventRaised += TiltCamera;
     }
     private void OnDisable()
     {
 
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;
+        onPlayerStateChangedEvent.OnEventRaised -= CheckFreeLook;
         onTiltCameraEvent.OnEventRaised -= TiltCamera;
     }
 
@@ -47,6 +52,8 @@ public class CameraSettings : MonoBehaviour
     {
         _camera = GetComponent<CinemachineCamera>();
         offsetYpos = origYpos;
+
+        freeLookRotatePointTransform.position = headTransform.position;
     }
 
     private void FixedUpdate()
@@ -113,9 +120,17 @@ public class CameraSettings : MonoBehaviour
             offsetYpos = origYpos;
         }
     }
-
-
-
+    private void CheckFreeLook(EPlayerState playerState)
+    {
+        if(playerState == EPlayerState.Climbing)
+        {
+            _camera.Follow = freeLookRotatePointTransform;
+        }
+        else
+        {
+            _camera.Follow = headTransform;
+        }
+    }
     private void TiltCamera(float angle)
     {
         currentLerpTime = 0;
