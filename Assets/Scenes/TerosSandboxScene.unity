@@ -242,7 +242,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &341422963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -607,7 +607,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &767372088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -755,7 +755,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &835200797
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -901,7 +901,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 855062931}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
   m_audioClip: {fileID: 0}
@@ -918,7 +918,7 @@ AudioSource:
   MinDistance: 1
   MaxDistance: 35
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 2
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1089,7 +1089,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1194850160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1237,7 +1237,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1290403965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1385,7 +1385,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1439249007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2178,7 +2178,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2122836694
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2554,11 +2554,11 @@ PrefabInstance:
       objectReference: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: soundEffects.Array.data[2].maxDistance
-      value: 20
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: soundEffects.Array.data[2].minDistance
-      value: 5.1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: soundEffects.Array.data[2].spatialBlend

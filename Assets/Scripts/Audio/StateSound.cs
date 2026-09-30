@@ -25,6 +25,14 @@ public class StateSound : StateMachineBehaviour
     [Range(0f, 1f)] public float loopSpatialBlend = 1f;
     public float loopMinDistance = 1f;
     public float loopMaxDistance = 50f;
+    [Header("3D Sound Settings")]
+    public AudioRolloffMode rolloffMode = AudioRolloffMode.Logarithmic;
+
+    public float dopplerLevel = 1f;
+    public float spread = 0f;
+
+    public AnimationCurve customRolloffCurve =
+        AnimationCurve.Linear(0f, 1f, 1f, 0f);
 
     // Muistaa jokaisen Animatorin oman loop-AudioSourcen,
     // jotta esim. monta lintua ei sekoitu keskenään.
@@ -69,9 +77,22 @@ public class StateSound : StateMachineBehaviour
         source.volume = loopVolume;
         source.pitch = loopPitch;
         source.loop = true;
+
         source.spatialBlend = loopSpatialBlend;
         source.minDistance = loopMinDistance;
         source.maxDistance = loopMaxDistance;
+
+        source.rolloffMode = rolloffMode;
+        source.dopplerLevel = dopplerLevel;
+        source.spread = spread;
+
+        if (rolloffMode == AudioRolloffMode.Custom)
+        {
+            source.SetCustomCurve(
+                AudioSourceCurveType.CustomRolloff,
+                customRolloffCurve);
+        }
+
         source.outputAudioMixerGroup = loopMixerGroup;
         source.Play();
 
