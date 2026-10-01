@@ -161,7 +161,6 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //playerRig.transform.rotation = Quaternion.LookRotation(-hitNormal, transform.up);
         //playerRig.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitNormal);
 
-        playerRig.transform.rotation = Quaternion.LookRotation(Vector3.forward, hitNormal)
-                    * Quaternion.AngleAxis(90f, Vector3.right);
+        //playerRig.transform.rotation = Quaternion.LookRotation(Vector3.up, -hitNormal);
     }
 }

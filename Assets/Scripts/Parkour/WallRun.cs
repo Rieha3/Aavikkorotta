@@ -107,8 +107,9 @@ public class WallRun : MonoBehaviour
             {
                 wallBounceLerpTime = wallBounceLerpMaxTime;
                 isBouncingFromWall = false;
-                wallBounceEvent.RaiseEvent(Vector3.zero);
+                //wallBounceEvent.RaiseEvent(Vector3.zero);
             }
+            characterController.Move(wallBounceVector * Time.deltaTime);
             //if(playerState == EPlayerState.Jumping)
             //    characterController.Move(wallBounceVector * Time.deltaTime);
         }
@@ -244,6 +245,8 @@ public class WallRun : MonoBehaviour
             characterController.Move((finalMove + yMove) * Time.deltaTime);
         else if(wallRunRight)
             characterController.Move((-finalMove + yMove) * Time.deltaTime);
+
+
     }
     private bool CheckWallRun(RayDirection rayDirection)
     {
@@ -285,7 +288,6 @@ public class WallRun : MonoBehaviour
         playerState = state;
         if(playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
         {
-            StopWallRun();
             wallRunComboCurrent = 1;
             canWallRun = true;
             canWallRunLeft = true;

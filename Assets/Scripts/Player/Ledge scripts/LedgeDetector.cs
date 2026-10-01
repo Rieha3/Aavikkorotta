@@ -84,12 +84,48 @@ public class LedgeDetector : MonoBehaviour
     // Runs the two rays. Fills LedgePoint / WallNormal and returns true only if both hit.
     private bool Scan()
     {
+        ParkourObject parkourObject = null;
         wallRayHit = edgeRayHit = false;
 
         // Ray 1 - is there a wall in front of the chest?
         wallRay = new Ray(transform.position + Vector3.up * wallRayHeight, transform.forward);
-        if (!Physics.Raycast(wallRay, out RaycastHit wall, wallRayLength, climbableMask, QueryTriggerInteraction.Ignore))
-            return false;
+        if (Physics.Raycast(wallRay, out RaycastHit wall, wallRayLength))
+        {
+            if(wall.transform.TryGetComponent<ParkourObject>(out var obj))
+            {
+                Debug.Log("BLAAH BLAAH BLAAH!1");
+                if (Tools.IsInLayerMask(LayerMask.NameToLayer("LedgeClimb"), obj.parkourMask))
+                {
+                    Debug.Log("BLAAH BLAAH BLAAH!2");
+
+                    Vector3 normal1 = Vector3.ProjectOnPlane(wall.normal, Vector3.up);
+                    if (normal1.sqrMagnitude < 0.001f)
+                        return false;   // hit a floor or ceiling, not a wall
+                    normal1.Normalize();
+
+                    Debug.Log("BLAAH BLAAH BLAAH!3");
+
+                    Vector3 edgeStart1 = wall.point + Vector3.up * edgeRayStartHeight - normal1 * EdgeRayInset;
+                    edgeRay = new Ray(edgeStart1, Vector3.down);
+                    if (Physics.Raycast(edgeRay, out RaycastHit edge1, edgeRayLength))
+                    {
+                        edgeRayHit = true;
+                    }
+                    else
+                        return false;
+
+                    Debug.Log("BLAAH BLAAH BLAAH!4");
+
+                    LedgePoint = new Vector3(wall.point.x, edge1.point.y, wall.point.z);
+                    WallNormal = normal1;
+                    Debug.Log("BLAAH BLAAH BLAAH!5");
+                    return true;
+
+                }
+            }
+
+        }
+
         wallRayHit = true;
 
         // Keep only the horizontal part of the wall's normal, so "face the wall" is a plain turn.

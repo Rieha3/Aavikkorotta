@@ -122,7 +122,7 @@ public class CameraSettings : MonoBehaviour
     }
     private void CheckFreeLook(EPlayerState playerState)
     {
-        if(playerState == EPlayerState.Climbing)
+        if(playerState == EPlayerState.Climbing || playerState == EPlayerState.Hanging)
         {
             _camera.Follow = freeLookRotatePointTransform;
         }

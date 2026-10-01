@@ -115,7 +115,7 @@ public class PlayerLook : MonoBehaviour
 
     public void CheckfreeLook(EPlayerState playerState)
     {
-        if(playerState == EPlayerState.Climbing)
+        if(playerState == EPlayerState.Climbing || playerState == EPlayerState.Hanging)
         {
             freeLook = true;
         }

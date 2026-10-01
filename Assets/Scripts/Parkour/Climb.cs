@@ -31,10 +31,6 @@ public class Climb : MonoBehaviour
     [SerializeField] private Transform currentClimbTransform = null;
     private RaycastHit wallHit;
 
-
-    float lerpTime = 1f;
-    float currentLerpTime;
-
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
@@ -68,6 +64,7 @@ public class Climb : MonoBehaviour
     {
         characterController = GetComponent<CharacterController>();
     }
+
     private void FixedUpdate()
     {
         if (characterController == null)
@@ -103,6 +100,15 @@ public class Climb : MonoBehaviour
         {
             directionVector = Vector3.zero;
             currentClimbTransform = targetClimbTransform;
+
+            if(currentClimbTransform.TryGetComponent<ParkourObject>(out var parkourObject))
+            {
+                if(Tools.IsInLayerMask(LayerMask.NameToLayer("LedgeClimb"), parkourObject.parkourMask))
+                {
+                    changePlayerStateEvent.RaiseEvent(EPlayerState.Hanging);
+                }
+            }
+
             targetClimbTransform = null;
             isTransitioning = false;
         }
@@ -226,10 +232,20 @@ public class Climb : MonoBehaviour
         float longestClimbDistance = 0;
         // DrawRay shows only the direction, not the radius of the spherecast
         Debug.DrawRay(climbPointTransform.position, direction * scanDistanceInClimb, Color.darkRed);
+
+
         RaycastHit[] climbPoints = Physics.SphereCastAll(climbPointTransform.position, scanRadius, direction, scanDistanceInClimb, climbLayers);
+
+
 
         for (int i = 0; i < climbPoints.Length; i++)
         {
+            if (climbPoints[i].transform.TryGetComponent<ParkourObject>(out var obj))
+            {
+                if (!Tools.IsInLayerMask(LayerMask.NameToLayer("Climbing"), obj.parkourMask))
+                    continue;
+            }
+
             if (climbPoints[i].transform == currentClimbTransform && currentClimbTransform != null)
                 continue;
 

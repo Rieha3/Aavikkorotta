@@ -11,7 +11,7 @@ public class LedgeClimb : MonoBehaviour
    [Header("Wiring")]
    //[SerializeField] private PlayerController playerController;
     [SerializeField] private LedgeDetector ledgeDetector;
-    [SerializeField] private PlayerLook playerLook;
+    [SerializeField] private Transform playerRig;
 
 
     [Header("Hang")]
@@ -39,9 +39,21 @@ public class LedgeClimb : MonoBehaviour
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
 
+    [Header("Listen Events")]
+    [SerializeField] private PlayerStateEventChannelSO onChangePlayerStateEvent;
+
 
     private float releaseAt = -99f;
     private float prevY;
+
+    private void OnEnable()
+    {
+        onChangePlayerStateEvent.OnEventRaised += ChangePlayerState;
+    }
+    private void OnDisable()
+    {
+        onChangePlayerStateEvent.OnEventRaised -= ChangePlayerState;
+    }
 
 
     private void Start()
@@ -78,12 +90,11 @@ public class LedgeClimb : MonoBehaviour
     private void StartHang()
     {
         //if (playerController!= null) playerController.enabled = false;
-        if (playerLook != null) playerLook.enabled = false;
 
         Vector3 hangPos = ledgeDetector.LedgePoint + ledgeDetector.WallNormal * hangBackOffset + Vector3.down * hangDownOffset;
         //Warp(hangPos);
 
-        transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
+        playerRig.transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
 
         state = EPlayerState.Hanging;
         changePlayerStateEvent?.RaiseEvent(EPlayerState.Hanging);
@@ -102,7 +113,6 @@ public class LedgeClimb : MonoBehaviour
             Release();
         }
     }
-
     private IEnumerator ClimbRoutine()
     {
         changePlayerStateEvent?.RaiseEvent(EPlayerState.Climbing);
@@ -135,10 +145,14 @@ public class LedgeClimb : MonoBehaviour
 
     private void EndMove()
     {
-        if (playerLook != null) playerLook.enabled = true;
         //if (playerController != null) playerController.enabled = true;
         changePlayerStateEvent?.RaiseEvent(EPlayerState.Moving);
         state = EPlayerState.Moving;
+    }
+
+    private void ChangePlayerState(EPlayerState state)
+    {
+        this.state = state;
     }
 
    /* private void Warp(Vector3 position)

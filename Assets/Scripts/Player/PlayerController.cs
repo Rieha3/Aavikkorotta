@@ -37,6 +37,10 @@ public class PlayerController : MonoBehaviour
 
     [field: SerializeField] public static Vector3 FinalMove { get; set; } = Vector3.zero;
 
+    [Header("Broadcast Events")]
+    [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
+
+
     [Header("Listening to Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
     [SerializeField] private FloatEventChannelSO onEdgeDetectedOnHangingEvent;
@@ -67,6 +71,9 @@ public class PlayerController : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
         onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised += ChangePlayerSpeed;
+
+
+
         onWallBounceEvent.OnEventRaised += ctx =>
         {
             if(ctx != Vector3.zero)
@@ -145,8 +152,6 @@ public class PlayerController : MonoBehaviour
         {
             return;
         }
-
-
         if(playerState.CurrentPlayerState == EPlayerState.Crouching)
             SetMoveSpeed(crouchSpeed);
         else
@@ -188,7 +193,6 @@ public class PlayerController : MonoBehaviour
             currentMoveSpeed = Mathf.Lerp(currentMoveSpeed, 0, perc);
         }
     }
-
     private void BlockHangingMoveDirection(float direction)
     {
         if (direction < 0)
@@ -278,11 +282,13 @@ public class PlayerController : MonoBehaviour
             {
                 if(moveVector == Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Idle)
                 {
-                    playerState.CurrentPlayerState = EPlayerState.Idle;
+                    changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
+                    Debug.Log("IDLE STATE");
                 }
                 else if(moveVector != Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Moving)
                 {
-                    playerState.CurrentPlayerState = EPlayerState.Moving;
+                    changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
+                    Debug.Log("MOVING STATE");
                 }
             }
             jumped = false;
@@ -310,7 +316,9 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("JUMPED FROM GROUND");
             jumped = true;
-            playerState.CurrentPlayerState = EPlayerState.Jumping;
+
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
         }
     }
 }
+
