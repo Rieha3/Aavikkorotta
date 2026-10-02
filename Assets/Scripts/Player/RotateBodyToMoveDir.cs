@@ -96,7 +96,7 @@ public class RotateBodyToMoveDir : MonoBehaviour
             return;
         }
 
-        else if(playerState.CurrentPlayerState != EPlayerState.Idle && playerState.CurrentPlayerState != EPlayerState.Moving && playerState.CurrentPlayerState != EPlayerState.Jumping)
+        else if(playerState.CurrentPlayerState != EPlayerState.Idle && playerState.CurrentPlayerState != EPlayerState.Moving && playerState.CurrentPlayerState != EPlayerState.Jumping && playerState.CurrentPlayerState != EPlayerState.Crouching)
         {
             LerpRotation(lookPointForward);
         }

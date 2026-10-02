@@ -145,6 +145,18 @@ public class AnimationConroller : MonoBehaviour
             }
         }
     }
+    [SerializeField] private bool _isKicking = false;
+    public bool IsKicking
+    {
+        get
+        {
+            return _isKicking;
+        }
+        set
+        {
+            animator.SetTrigger("isKicking");
+        }
+    }
 
     private void OnEnable()
     {
@@ -193,6 +205,7 @@ public class AnimationConroller : MonoBehaviour
             case EPlayerState.Sliding:
                 IsSliding = true;
                 IsCrouching = false;
+                IsWallrunning = false;
                 break;
             case EPlayerState.Hanging:
                 IsHanging = true;
@@ -213,7 +226,11 @@ public class AnimationConroller : MonoBehaviour
             case EPlayerState.Vaulting:
                 IsVaulting = true;
                 break;
-                
+            case EPlayerState.Kicking:
+                animator.SetTrigger("isKicking");
+                IsMoving = false;
+                break;
+
         }
     }
 }

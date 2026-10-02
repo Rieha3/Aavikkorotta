@@ -28,6 +28,7 @@ public class PlayerController : MonoBehaviour
     private InputAction moveInput;
     private InputAction runInput;
     private InputAction jumpInput;
+    private InputAction kickInput;
     private InputActionAsset inputActions;
 
     private bool jumped = false;
@@ -68,6 +69,7 @@ public class PlayerController : MonoBehaviour
         moveInput = InputSystem.actions["move"];
         runInput = InputSystem.actions["Sprint"];
         jumpInput = InputSystem.actions["jump"];
+        kickInput = InputSystem.actions["kick"];
         currentMoveSpeed = 0;
     }
     private void OnEnable()
@@ -108,6 +110,11 @@ public class PlayerController : MonoBehaviour
             currentLerpTime = 0f;
         };
 
+        kickInput.performed += ctx =>
+        {
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Kicking);
+        };
+
         jumpInput.started += Jumped;
     }
     private void OnDisable()
@@ -126,6 +133,12 @@ public class PlayerController : MonoBehaviour
         {
 
         };
+
+        kickInput.performed -= ctx =>
+        {
+            
+        };
+
         jumpInput.started -= Jumped;
         jumped = false;
     }
@@ -172,12 +185,6 @@ public class PlayerController : MonoBehaviour
         }
 
         HandleMovement(moveVector);
-
-
-
-
-
-
 
 
         // Experimental. Camera problems
