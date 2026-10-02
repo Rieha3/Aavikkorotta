@@ -86,10 +86,12 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //{
         //    playerRig.LookAt(lookPointForward);
 
+        if (playerState.CurrentPlayerState == EPlayerState.Hanging)
+            return;
 
         if (playerState.CurrentPlayerState == EPlayerState.Climbing && rotationLocked && hitNormal != null)
         {
-            LerpRotation();
+            LerpRotationTowards(hitNormal);
             Debug.Log("Rotate body to wall");
             return;
         }
@@ -156,11 +158,17 @@ public class RotateBodyToMoveDir : MonoBehaviour
 
         //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
     }
-    private void LerpRotation()
+    private void LerpRotationTowards(Vector3 normal)
     {
         //playerRig.transform.rotation = Quaternion.LookRotation(-hitNormal, transform.up);
         //playerRig.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitNormal);
 
         //playerRig.transform.rotation = Quaternion.LookRotation(Vector3.up, -hitNormal);
+
+        //transform.root.transform.rotation = Quaternion.LookRotation(-normal, Vector3.up);
+        //playerRig.transform.rotation = Quaternion.LookRotation(-normal, Vector3.up);
+
+
+
     }
 }

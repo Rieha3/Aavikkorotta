@@ -70,9 +70,12 @@ public class LedgeClimb : MonoBehaviour
     {
         switch (state)
         {
-            case EPlayerState.Moving: TryGrab(); break;
+            //case EPlayerState.Moving: TryGrab(); break;
+            case EPlayerState.Jumping: TryGrab(); break;
+            case EPlayerState.Falling: TryGrab(); break;
             case EPlayerState.Hanging: UpdateHang(); break;
             case EPlayerState.Climbing:  break;
+            case EPlayerState.Vaulting: break;
         }
         prevY = transform.position.y;
     }
@@ -84,6 +87,7 @@ public class LedgeClimb : MonoBehaviour
         if (!ledgeDetector.LedgeDetected) return;
         if (requireFalling && transform.position.y >= prevY - 0.0001f)  { Debug.Log("[Ledge] blocked: not falling", this);   return; }
 
+        Debug.Log("Start Hang");
         StartHang();
     }
 
@@ -94,6 +98,7 @@ public class LedgeClimb : MonoBehaviour
         Vector3 hangPos = ledgeDetector.LedgePoint + ledgeDetector.WallNormal * hangBackOffset + Vector3.down * hangDownOffset;
         //Warp(hangPos);
 
+        transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
         playerRig.transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
 
         state = EPlayerState.Hanging;
@@ -115,8 +120,8 @@ public class LedgeClimb : MonoBehaviour
     }
     private IEnumerator ClimbRoutine()
     {
-        changePlayerStateEvent?.RaiseEvent(EPlayerState.Climbing);
-        state = EPlayerState.Climbing;
+        changePlayerStateEvent?.RaiseEvent(EPlayerState.Vaulting);
+        state = EPlayerState.Vaulting;
 
         Vector3 start = transform.position;
         Vector3 end = ledgeDetector.LedgePoint - ledgeDetector.WallNormal * climbForwardInset + Vector3.up * climbStandUp;

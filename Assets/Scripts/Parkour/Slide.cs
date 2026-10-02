@@ -18,6 +18,7 @@ public class Slide : MonoBehaviour
     [SerializeField] private float colliderCrouchRadius;
     [SerializeField] private float colliderCrouchHeight;
 
+    [SerializeField] private float minSpeedForSlide = 4f;
     [SerializeField] private float maxSlideTime = 1.5f;
     [SerializeField] private float slideSpeedDegradeRate = 1.5f;
     private float currentSlideSpeed;
@@ -49,7 +50,7 @@ public class Slide : MonoBehaviour
 
             float currentMoveSpeed = animator.GetFloat("Speed");
             // Magic number. Make walk & run state to check or smth
-            if (currentMoveSpeed > 5.5f && playerState == EPlayerState.Moving)
+            if (currentMoveSpeed >= minSpeedForSlide && playerState == EPlayerState.Moving)
             {
                 StartSlide();
                 return;

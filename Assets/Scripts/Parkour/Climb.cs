@@ -78,8 +78,8 @@ public class Climb : MonoBehaviour
         if(playerState == EPlayerState.Jumping && Physics.SphereCast(climbPointTransform.position, scanRadius, Vector3.forward, out RaycastHit hit, scanDistanceInJump, climbLayers))
         {
             wallHit = hit;
-            targetClimbTransform = hit.transform;
             changePlayerStateEvent.RaiseEvent(EPlayerState.Climbing);
+            targetClimbTransform = hit.transform;
             lockPlayerModelRotationEvent.RaiseEvent(wallHit.normal);
             changePlayerSpeedEvent.RaiseEvent(0);
             directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
@@ -117,17 +117,7 @@ public class Climb : MonoBehaviour
         {
             climbDirection = moveInput.ReadValue<Vector2>();
             FindNextClimbPoint(climbDirection);
-
-            if (targetClimbTransform != null)
-            {
-                Debug.Log("Continue Climb");
-                directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
-                isTransitioning = true;
-
-
-                lockPlayerModelRotationEvent.RaiseEvent(wallHit.normal);
-                changePlayerSpeedEvent.RaiseEvent(0);
-            }
+            UpdateClimb();
         }
     }
 
@@ -138,21 +128,14 @@ public class Climb : MonoBehaviour
             // ???
             climbDirection = moveInput.ReadValue<Vector2>();
             FindNextClimbPoint(climbDirection);
-
-            if (targetClimbTransform != null)
-            {
-                Debug.Log("Continue Climb");
-                directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
-                isTransitioning = true;
-
-
-                lockPlayerModelRotationEvent.RaiseEvent(wallHit.normal);
-                changePlayerSpeedEvent.RaiseEvent(0);
-            }
+            UpdateClimb();
         }
     }
     private void Jumped(InputAction.CallbackContext ctx)
     {
+
+        // ADD MORE JUMP MECHANICS DURING CLIMB HERE
+
         if(characterController.isGrounded)
         {
             FindNextClimbPoint(new Vector2(0, 1));
@@ -163,8 +146,12 @@ public class Climb : MonoBehaviour
                 directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
                 changePlayerStateEvent.RaiseEvent(EPlayerState.Climbing);
 
-                Vector3 wallNormal = wallHit.normal;
-                Vector3 wallTowards = Vector3.Cross(wallNormal, Vector3.up);
+                // THIS
+                Vector3 normal = Vector3.ProjectOnPlane(wallHit.normal, Vector3.up);
+                normal.Normalize();
+
+                //???
+                Vector3 wallTowards = Vector3.Cross(normal, Vector3.up);
 
                 // FIX REFERENCE! DEPENDENCY INJECTION?
 
@@ -177,9 +164,7 @@ public class Climb : MonoBehaviour
 
                 isTransitioning = true;
 
-                lockPlayerModelRotationEvent.RaiseEvent(wallHit.normal);
-
-
+                lockPlayerModelRotationEvent.RaiseEvent(normal);
                 changePlayerSpeedEvent.RaiseEvent(0);
             }
         }
@@ -232,12 +217,7 @@ public class Climb : MonoBehaviour
         float longestClimbDistance = 0;
         // DrawRay shows only the direction, not the radius of the spherecast
         Debug.DrawRay(climbPointTransform.position, direction * scanDistanceInClimb, Color.darkRed);
-
-
         RaycastHit[] climbPoints = Physics.SphereCastAll(climbPointTransform.position, scanRadius, direction, scanDistanceInClimb, climbLayers);
-
-
-
         for (int i = 0; i < climbPoints.Length; i++)
         {
             if (climbPoints[i].transform.TryGetComponent<ParkourObject>(out var obj))
@@ -263,8 +243,35 @@ public class Climb : MonoBehaviour
         if(targetClimbTransform != currentClimbTransform)
             targetClimbTransform = farthestClimbTransform;
     }
+    private void UpdateClimb()
+    {
+        if (targetClimbTransform != null)
+        {
+            Debug.Log("Continue Climb");
+            directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
+
+            Vector3 normal = Vector3.ProjectOnPlane(wallHit.normal, Vector3.up);
+            normal.Normalize();
+
+            lockPlayerModelRotationEvent.RaiseEvent(normal);
+            changePlayerSpeedEvent.RaiseEvent(0);
+
+            isTransitioning = true;
+        }
+    }
+    private void StopClimb()
+    {
+        isTransitioning = false;
+        currentClimbTransform = null;
+        targetClimbTransform = null;
+    }
     private void OnChangePlayerState(EPlayerState state)
     {
         playerState = state;
+
+        if(playerState != EPlayerState.Climbing || playerState != EPlayerState.Hanging)
+        {
+            StopClimb();
+        }
     }
 }

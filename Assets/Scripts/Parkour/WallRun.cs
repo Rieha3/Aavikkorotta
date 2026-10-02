@@ -1,10 +1,7 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.LowLevel;
-using UnityEngine.ProBuilder.MeshOperations;
-using UnityEngine.Rendering;
+
 
 public enum RayDirection
 {
@@ -30,6 +27,7 @@ public class WallRun : MonoBehaviour
     [SerializeField] private float wallRunSpeed;
     [SerializeField] private float wallRunJumpForceHorizontal;
     [SerializeField] private float wallRunJumpForceVertical;
+    [SerializeField] private float wallRunJumpForceForward;
     [SerializeField] private float wallRunJumpTime = 1f;
 
     [SerializeField] private float wallRunHeightBoostRate;
@@ -107,9 +105,9 @@ public class WallRun : MonoBehaviour
             {
                 wallBounceLerpTime = wallBounceLerpMaxTime;
                 isBouncingFromWall = false;
-                //wallBounceEvent.RaiseEvent(Vector3.zero);
+                wallBounceEvent.RaiseEvent(Vector3.zero);
             }
-            characterController.Move(wallBounceVector * Time.deltaTime);
+            //characterController.Move(wallBounceVector * Time.deltaTime);
             //if(playerState == EPlayerState.Jumping)
             //    characterController.Move(wallBounceVector * Time.deltaTime);
         }
@@ -129,11 +127,14 @@ public class WallRun : MonoBehaviour
             Vector3 wallNormal = wallRunRight ? rightHit.normal : leftHit.normal;
             if (wallRunLeft)
             {
-                wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical;
+                wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical; // + Vector3.forward * wallRunJumpForceForward;
+                wallBounceVector += transform.forward * wallRunJumpForceForward;
+
             }
             else if(wallRunRight)
             {
                 wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical;
+                wallBounceVector += transform.forward * wallRunJumpForceForward;
             }
             else
             {
@@ -292,6 +293,7 @@ public class WallRun : MonoBehaviour
             canWallRun = true;
             canWallRunLeft = true;
             canWallRunRight = true;
+
         }
     }
 }

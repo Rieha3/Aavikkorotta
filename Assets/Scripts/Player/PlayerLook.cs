@@ -83,7 +83,7 @@ public class PlayerLook : MonoBehaviour
             //playerCamera.transform.localRotation = Quaternion.Lerp(playerCamera.transform.localRotation, lookAtTarget, perc);
             //playerModel.transform.localRotation = lookAtTarget;
 
-            transform.rotation = Quaternion.Lerp(transform.rotation, lookAtTarget, perc);
+            transform.root.rotation = Quaternion.Lerp(transform.rotation, lookAtTarget, perc);
 
             return;
         }
