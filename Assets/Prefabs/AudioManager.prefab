@@ -49,20 +49,39 @@ MonoBehaviour:
   mainAudioMixer: {fileID: 24100000, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
   musicSource: {fileID: 3743646682731755521}
   music:
+  - audioName: MainMenuTheme
+    mixerGroup: {fileID: -6534711492072576860, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 9176d643a6a17f54698a1df07dd60b8d, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 0
+    minPitch: 0
+    maxPitch: 0
+    delay: 0
+    loop: 1
+    spatialBlend: 0
+    minDistance: 0
+    maxDistance: 0
   - audioName: ArabMusic
     mixerGroup: {fileID: -6534711492072576860, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: 0e3db2c526d3dcb49a4009ef72fae8fc, type: 3}
     volume: 1
-    pitch: 1.06
+    pitch: 1
     useRandomPitch: 0
     minPitch: 0
     maxPitch: 0
-    delay: 0.04
-    loop: 0
+    delay: 0
+    loop: 1
     spatialBlend: 0
     minDistance: 0
     maxDistance: 0
+  sceneMusic:
+  - sceneName: MainMenuScene
+    musicName: MainMenuTheme
+  - sceneName: TerosSandboxScene
+    musicName: ArabMusic
   defaultMusicFadeDuration: 4
   uiSource: {fileID: 315630092427241081}
   uiSoundEffects:
