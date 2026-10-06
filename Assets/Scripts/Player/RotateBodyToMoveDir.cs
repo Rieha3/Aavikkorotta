@@ -1,9 +1,12 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.ProBuilder;
 
 public class RotateBodyToMoveDir : MonoBehaviour
 {
     [SerializeField] private Transform playerRig;
+
     //[SerializeField] private Transform playerHeadRotationPoint;
 
     [SerializeField] private Transform lookPointLeft;
@@ -14,48 +17,51 @@ public class RotateBodyToMoveDir : MonoBehaviour
 
 
     [Header("Listening to Events")]
-    [SerializeField] private TransformEventChannelSO onLockPlayerModelRotationEvent;
+    [SerializeField] private Vector3EventChannelSO onLockPlayerModelRotationEvent;
 
 
     // FIX REFERENCE!
     PlayerState playerState;
+    InputAction moveInput;
    
-
     private Quaternion startRot;
     public float lerpSpeed = 2.5f;
 
     [SerializeField] private bool rotationLocked = false;
     [SerializeField] private Transform lockTargetTransform = null;
+    private Vector3 hitNormal;
 
 
-private void OnEnable()
+    private void OnEnable()
     {
-        onLockPlayerModelRotationEvent.OnEventRaised += LockPlayerRotationToTarget;
+        onLockPlayerModelRotationEvent.OnEventRaised += LockPlayerBodyRotationToTarget;
     }
     private void OnDisable()
     {
-        onLockPlayerModelRotationEvent.OnEventRaised -= LockPlayerRotationToTarget;
+        onLockPlayerModelRotationEvent.OnEventRaised -= LockPlayerBodyRotationToTarget;
     }
 
     private void Awake()
     {
-        playerState = GetComponent<PlayerState>();
+        playerState = transform.root.GetComponent<PlayerState>();
         startRot = transform.rotation;
+        moveInput = InputSystem.actions["move"];
     }
-    private void LockPlayerRotationToTarget(Transform targetTransform)
+    private void LockPlayerBodyRotationToTarget(Vector3 normal)
     {
+        //lockTargetTransform = targetTransform;
+        hitNormal = normal;
         rotationLocked = true;
-        lockTargetTransform = transform;
-
-
-        Quaternion lookOnLook = Quaternion.LookRotation(lockTargetTransform.position - playerRig.transform.position);
+        //Quaternion lookOnLook = Quaternion.LookRotation(lockTargetTransform.position - playerRig.transform.position);
         // PLAYER MODEL IS ROTATED FUNNILLY IN x Axis (-90)!!
         //lookOnLook.x = playerRig.transform.rotation.x;
+        //playerRig.transform.rotation = targetTransform.rotation;
+    }
 
-
-
-        playerRig.transform.rotation = targetTransform.rotation;
-
+    private void Update()
+    {
+        Vector2 moveVector = moveInput.ReadValue<Vector2>();
+        RotateBody(moveVector);
     }
 
     public void RotateBody(Vector2 moveInput)
@@ -80,12 +86,17 @@ private void OnEnable()
         //{
         //    playerRig.LookAt(lookPointForward);
 
-        if (playerState.CurrentPlayerState == EPlayerState.Climbing && lockTargetTransform != null)
+        if (playerState.CurrentPlayerState == EPlayerState.Hanging)
+            return;
+
+        if (playerState.CurrentPlayerState == EPlayerState.Climbing && rotationLocked && hitNormal != null)
         {
+            LerpRotationTowards(hitNormal);
+            Debug.Log("Rotate body to wall");
             return;
         }
 
-        else if(playerState.CurrentPlayerState != EPlayerState.Idle || playerState.CurrentPlayerState != EPlayerState.Moving || playerState.CurrentPlayerState != EPlayerState.Jumping)
+        else if(playerState.CurrentPlayerState != EPlayerState.Idle && playerState.CurrentPlayerState != EPlayerState.Moving && playerState.CurrentPlayerState != EPlayerState.Jumping && playerState.CurrentPlayerState != EPlayerState.Crouching)
         {
             LerpRotation(lookPointForward);
         }
@@ -113,7 +124,6 @@ private void OnEnable()
         {
             LerpRotation(lookPointForward);
         }
-
     }
 
     private void LerpRotation(Transform targetTransform)
@@ -121,7 +131,8 @@ private void OnEnable()
         if (targetTransform == null)
             return;
 
-        Quaternion lookOnLook = Quaternion.LookRotation(targetTransform.position - playerRig.transform.position);
+        Vector3 lookPoint = targetTransform.position;
+        Quaternion lookOnLook = Quaternion.LookRotation(lookPoint - playerRig.transform.position, Vector3.up);
         //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
 
         playerRig.transform.rotation = Quaternion.Slerp(playerRig.transform.rotation, lookOnLook, Time.deltaTime * lerpSpeed);
@@ -132,14 +143,32 @@ private void OnEnable()
         if (targetTransform == null)
             return;
 
-
-        Quaternion lookOnLook = Quaternion.LookRotation(targetTransform.position - playerRig.transform.position);
-        lookOnLook.y = playerRig.transform.rotation.y;
+        Vector3 lookPoint = targetTransform.position;
+        //Quaternion lookOnLook = Quaternion.LookRotation(lookPoint - playerRig.transform.position, Vector3.forward);
         //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
 
-        playerRig.transform.rotation = Quaternion.Slerp(playerRig.transform.rotation, lookOnLook, Time.deltaTime * lerpSpeed);
+        //playerRig.transform.Rotate(0, Mathf.Lerp(playerRig.transform.rotation.y, targetTransform.rotation.y, Time.deltaTime * lerpSpeed), 0);
+
+        //playerRig.transform.rotation = Quaternion.Slerp(playerRig.transform.rotation, targetTransform.rotation, Time.deltaTime * lerpSpeed);
+
+        // CHANGE X TO 0 WHEN MODEL UPDATES. Not
+        //playerRig.transform.rotation = Quaternion.LookRotation(-hit.normal, transform.up);
+
+        //playerRig.transform.LookAt(new Vector3(-90, targetTransform.position.y, targetTransform.position.z));
+
         //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
     }
+    private void LerpRotationTowards(Vector3 normal)
+    {
+        //playerRig.transform.rotation = Quaternion.LookRotation(-hitNormal, transform.up);
+        //playerRig.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitNormal);
+
+        //playerRig.transform.rotation = Quaternion.LookRotation(Vector3.up, -hitNormal);
+
+        //transform.root.transform.rotation = Quaternion.LookRotation(-normal, Vector3.up);
+        //playerRig.transform.rotation = Quaternion.LookRotation(-normal, Vector3.up);
 
 
+
+    }
 }

@@ -164,6 +164,7 @@ public class BirdFleeNatural : MonoBehaviour
             animator.SetTrigger(fleeTriggerName);
         }
 
+
         if (showDebugLogs)
         {
             Debug.Log($"[{gameObject.name}] Fleeing in direction {direction}");

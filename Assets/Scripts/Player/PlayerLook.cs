@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerLook : MonoBehaviour
 {
     [SerializeField] private Transform playerRig;
+    [SerializeField] private Transform freeLookRotatepoint;
     [SerializeField] private CinemachineCamera playerCamera;
     [SerializeField] private float mouseSensitivity = 1.0f;
     [SerializeField] private float gamepadSensitivity = 180.0f;
@@ -22,14 +23,16 @@ public class PlayerLook : MonoBehaviour
 
     [Header("Listening to Events")]
     [SerializeField] private TransformEventChannelSO onLockPlayerModelRotationEvent;
+    [Header("Listen Events")]
+    [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
 
     private void OnEnable()
     {
-        
+        onPlayerStateChangedEvent.OnEventRaised += CheckfreeLook;
     }
     private void OnDisable()
     {
-        
+        onPlayerStateChangedEvent.OnEventRaised -= CheckfreeLook;
     }
 
     private void Start()
@@ -50,7 +53,6 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
-
         Vector2 look = lookInput.ReadValue<Vector2>();
 
         bool isGamepad = lookInput.activeControl != null && lookInput.activeControl.device is Gamepad;
@@ -78,30 +80,25 @@ public class PlayerLook : MonoBehaviour
             }
             float perc = currentLerpTime / lerpTime;
 
-
             //playerCamera.transform.localRotation = Quaternion.Lerp(playerCamera.transform.localRotation, lookAtTarget, perc);
             //playerModel.transform.localRotation = lookAtTarget;
 
-            transform.rotation = Quaternion.Lerp(transform.rotation, lookAtTarget, perc);
+            transform.root.rotation = Quaternion.Lerp(transform.rotation, lookAtTarget, perc);
 
             return;
         }
         if(freeLook)
         {
             transform.Rotate(Vector3.up * look.x);
+            freeLookRotatepoint.Rotate(Vector3.up * look.x);
         }
         else
         {
-            transform.Rotate(Vector3.up * look.x);
-            playerRig.Rotate(Vector3.up * look.x);
+            transform.root.Rotate(Vector3.up * look.x);
+            //playerRig.Rotate(Vector3.up * look.x);
         }
 
     }
-    private void FreeLook(Transform transform)
-    {
-        freeLook = true;
-    }
-
     public void SetLookDirection(Vector3 wallForward)
     {
         Quaternion currentRot = Quaternion.LookRotation(transform.forward);
@@ -114,5 +111,22 @@ public class PlayerLook : MonoBehaviour
     public void ResetLookDirection()
     {
         lookAt = false;
+    }
+
+    public void CheckfreeLook(EPlayerState playerState)
+    {
+        if(playerState == EPlayerState.Climbing || playerState == EPlayerState.Hanging)
+        {
+            freeLook = true;
+        }
+        else
+        {
+            freeLook = false;
+            ResetCameraRotation();
+        }
+    }
+    private void ResetCameraRotation()
+    {
+        transform.localRotation = Quaternion.identity;
     }
 }
