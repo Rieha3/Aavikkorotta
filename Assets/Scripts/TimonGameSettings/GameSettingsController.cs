@@ -96,6 +96,8 @@ public class GameSettingsController : MonoBehaviour
     /// scaled game time, such as physics simulation and movement that
     /// uses Time.deltaTime.
     /// </summary>
+    
+    
     private void PauseGame()
     {
         if (pauseGameWhileSettingsOpen)
