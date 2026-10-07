@@ -15,6 +15,7 @@ public class Climb : MonoBehaviour
     [SerializeField] private float scanRadius;
     [SerializeField] private LayerMask climbLayers;
     [SerializeField] private float climbSpeed = 2f;
+    [SerializeField] private float climbLerpSpeed = 2f;
 
     [SerializeField] private EPlayerState playerState;
 
@@ -31,10 +32,13 @@ public class Climb : MonoBehaviour
     [SerializeField] private Transform currentClimbTransform = null;
     private RaycastHit wallHit;
 
+    private Lerp lerp = new();
+
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
     [SerializeField] private Vector3EventChannelSO lockPlayerModelRotationEvent;
+    [SerializeField] private TransformEventChannelSO onClimbPointUpdatedEvent;
 
 
     [Header("Listen Events")]
@@ -75,12 +79,13 @@ public class Climb : MonoBehaviour
         climbDirection = moveInput.ReadValue<Vector2>();
 
 
-        if(playerState == EPlayerState.Jumping && Physics.SphereCast(climbPointTransform.position, scanRadius, Vector3.forward, out RaycastHit hit, scanDistanceInJump, climbLayers))
+        if(playerState == EPlayerState.Jumping && Physics.SphereCast(climbPointTransform.position, scanRadius, Vector3.up, out RaycastHit hit, scanDistanceInJump, climbLayers))
         {
             wallHit = hit;
             changePlayerStateEvent.RaiseEvent(EPlayerState.Climbing);
             targetClimbTransform = hit.transform;
             lockPlayerModelRotationEvent.RaiseEvent(wallHit.normal);
+            onClimbPointUpdatedEvent.RaiseEvent(wallHit.transform);
             changePlayerSpeedEvent.RaiseEvent(0);
             directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
             isTransitioning = true;
@@ -88,11 +93,14 @@ public class Climb : MonoBehaviour
 
         if (playerState != EPlayerState.Climbing || targetClimbTransform == null || !isTransitioning)
         {
+            lerp.ResetLerp();
             return;
         }
         if (directionVector != Vector3.zero)
         {
-            characterController.Move(directionVector * climbSpeed * Time.deltaTime);
+            float speed = lerp.LerpFloatSmooth(0, climbSpeed, climbLerpSpeed);
+
+            characterController.Move(directionVector * speed * Time.deltaTime);
             directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
             Debug.Log("Climbing to: " + targetClimbTransform.name + "Distance: " + Vector3.Distance(targetClimbTransform.position, climbPointTransform.position));
         }
@@ -111,6 +119,7 @@ public class Climb : MonoBehaviour
 
             targetClimbTransform = null;
             isTransitioning = false;
+            lerp.ResetLerp();
         }
 
         if(climbDirection != Vector2.zero && !isTransitioning)
@@ -165,6 +174,7 @@ public class Climb : MonoBehaviour
                 isTransitioning = true;
 
                 lockPlayerModelRotationEvent.RaiseEvent(normal);
+                onClimbPointUpdatedEvent.RaiseEvent(wallHit.transform);
                 changePlayerSpeedEvent.RaiseEvent(0);
             }
         }
@@ -254,6 +264,7 @@ public class Climb : MonoBehaviour
             normal.Normalize();
 
             lockPlayerModelRotationEvent.RaiseEvent(normal);
+            onClimbPointUpdatedEvent.RaiseEvent(wallHit.transform);
             changePlayerSpeedEvent.RaiseEvent(0);
 
             isTransitioning = true;

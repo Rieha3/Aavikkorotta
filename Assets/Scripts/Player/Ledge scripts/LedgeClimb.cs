@@ -38,6 +38,7 @@ public class LedgeClimb : MonoBehaviour
 
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
+    [SerializeField] private TransformEventChannelSO onClimbPointUpdatedEvent;
 
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onChangePlayerStateEvent;
@@ -98,11 +99,13 @@ public class LedgeClimb : MonoBehaviour
         Vector3 hangPos = ledgeDetector.LedgePoint + ledgeDetector.WallNormal * hangBackOffset + Vector3.down * hangDownOffset;
         //Warp(hangPos);
 
-        transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
-        playerRig.transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
+
+        //transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
+        //playerRig.transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
 
         state = EPlayerState.Hanging;
         changePlayerStateEvent?.RaiseEvent(EPlayerState.Hanging);
+        onClimbPointUpdatedEvent.RaiseEvent(ledgeDetector.LedgeTransform);
     }
 
     private void UpdateHang()

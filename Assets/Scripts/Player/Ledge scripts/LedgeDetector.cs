@@ -24,6 +24,7 @@ public class LedgeDetector : MonoBehaviour
     public bool LedgeDetected { get; private set; }
     public bool EdgeDetected { get; private set; }
 
+    public Transform LedgeTransform { get; private set; }   // where the hands grab: on the wall face, at edge height
     public Vector3 LedgePoint { get; private set; }   // where the hands grab: on the wall face, at edge height
     public Vector3 WallNormal { get; private set; }   // horizontal, points away from the wall
 
@@ -70,7 +71,7 @@ public class LedgeDetector : MonoBehaviour
         {
             InputAction moveInput = InputSystem.actions["move"];
             Vector2 moveVector = moveInput.ReadValue<Vector2>();
-            Vector3 rayOrigin = transform.position + (moveVector.x * transform.right);
+            Vector3 rayOrigin = transform.position + (moveVector.x * transform.right * 0.5f);
             // Debug Height Vector Magic Number!
             edgeCheckRay = new Ray(rayOrigin + Vector3.up * (wallRayHeight + edgeCheckRayHeightOffset), transform.forward);
 
@@ -103,7 +104,10 @@ public class LedgeDetector : MonoBehaviour
         // Ray 1 - is there a wall in front of the chest?
         wallRay = new Ray(transform.position + Vector3.up * wallRayHeight, transform.forward);
         if (!Physics.Raycast(wallRay, out RaycastHit wall, wallRayLength, climbableMask, QueryTriggerInteraction.Ignore))
+        {
+            LedgeTransform = null;
             return false;
+        }
         wallRayHit = true;
 
         // Keep only the horizontal part of the wall's normal, so "face the wall" is a plain turn.
@@ -122,6 +126,7 @@ public class LedgeDetector : MonoBehaviour
 
         // Grab point: horizontally at the wall face, vertically at the top edge.
         LedgePoint = new Vector3(wall.point.x, edge.point.y, wall.point.z);
+        LedgeTransform = wall.transform;
         WallNormal = normal;
 
         Debug.Log("Ledge Found");

@@ -10,6 +10,8 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] private float mouseSensitivity = 1.0f;
     [SerializeField] private float gamepadSensitivity = 180.0f;
     [SerializeField] private float pitchLimit = 85.0f;
+    [SerializeField] private float yawLimit = 135f;
+
     [SerializeField] private bool lockCursor = true;
 
     private bool lookAt = false;
@@ -20,6 +22,7 @@ public class PlayerLook : MonoBehaviour
 
     private InputAction lookInput;
     private float pitch = 0.0f;
+    private float yaw = 0.0f;
 
     [Header("Listening to Events")]
     [SerializeField] private TransformEventChannelSO onLockPlayerModelRotationEvent;
@@ -89,8 +92,17 @@ public class PlayerLook : MonoBehaviour
         }
         if(freeLook)
         {
-            transform.Rotate(Vector3.up * look.x);
-            freeLookRotatepoint.Rotate(Vector3.up * look.x);
+            // PLAYER CAN MOVING QUICKLY BREAK THE LIMITS!
+            if(transform.rotation.eulerAngles.y <= yawLimit && look.x > 0 || transform.rotation.eulerAngles.y >= 180 && look.x > 0)
+            {
+                transform.Rotate(Vector3.up * look.x);
+                freeLookRotatepoint.Rotate(Vector3.up * look.x);
+            }
+            else if(transform.rotation.eulerAngles.y >= 360 - yawLimit && look.x < 0 || transform.rotation.eulerAngles.y <= 180 && look.x < 0)
+            {
+                transform.Rotate(Vector3.up * look.x);
+                freeLookRotatepoint.Rotate(Vector3.up * look.x);
+            }
         }
         else
         {
@@ -118,6 +130,7 @@ public class PlayerLook : MonoBehaviour
         if(playerState == EPlayerState.Climbing || playerState == EPlayerState.Hanging)
         {
             freeLook = true;
+            ResetCameraRotation();
         }
         else
         {
@@ -128,5 +141,6 @@ public class PlayerLook : MonoBehaviour
     private void ResetCameraRotation()
     {
         transform.localRotation = Quaternion.identity;
+        freeLookRotatepoint.localRotation = Quaternion.identity;
     }
 }
