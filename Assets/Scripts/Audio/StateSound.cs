@@ -43,6 +43,11 @@ public class StateSound : StateMachineBehaviour
     {
         if (mode == StateSoundMode.OneShot)
         {
+            if (AudioManager.Instance == null || string.IsNullOrEmpty(audioName))
+            {
+                return;
+            }
+
             AudioManager.Instance.PlaySFXAttached(audioName, animator.transform);
         }
         else
@@ -61,7 +66,7 @@ public class StateSound : StateMachineBehaviour
 
     private void StartLoop(Animator animator)
     {
-        EntityId id = animator.GetEntityId(); 
+        EntityId id = animator.GetEntityId();
         if (activeLoops.ContainsKey(id)) return; // jo soimassa, ei aloiteta uudestaan
 
         if (loopClips == null || loopClips.Length == 0) return;
@@ -95,14 +100,6 @@ public class StateSound : StateMachineBehaviour
 
         source.outputAudioMixerGroup = loopMixerGroup;
         source.Play();
-
-        Debug.Log(
-    $"Bird Audio Settings | " +
-    $"Volume={source.volume} | " +
-    $"Spatial={source.spatialBlend} | " +
-    $"Min={source.minDistance} | " +
-    $"Max={source.maxDistance}"
-);
 
         activeLoops[id] = source;
     }
