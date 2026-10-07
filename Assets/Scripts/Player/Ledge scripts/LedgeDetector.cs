@@ -1,12 +1,15 @@
 using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Playables;
 
 public class LedgeDetector : MonoBehaviour
 {
     [Header("Ray 1 - wall in front")]
     [SerializeField] private float wallRayHeight = 1.4f;   // starts this far up from the player's feet
     [SerializeField] private float wallRayLength = 0.6f;   // how close you must be to grab
+    [SerializeField] private float edgeCheckRayLength = 1f;   // check if ledge stops on horizontal
+    [SerializeField] private float edgeCheckRayHeightOffset = 0.1f; 
 
     [Header("Ray 2 - top edge")]
     [SerializeField] private float edgeRayStartHeight = 0.5f; // starts this far above the wall hit
@@ -19,6 +22,9 @@ public class LedgeDetector : MonoBehaviour
 
     // --- Result, refreshed every frame ---
     public bool LedgeDetected { get; private set; }
+    public bool EdgeDetected { get; private set; }
+
+    public Transform LedgeTransform { get; private set; }   // where the hands grab: on the wall face, at edge height
     public Vector3 LedgePoint { get; private set; }   // where the hands grab: on the wall face, at edge height
     public Vector3 WallNormal { get; private set; }   // horizontal, points away from the wall
 
@@ -54,42 +60,54 @@ public class LedgeDetector : MonoBehaviour
 
     private void FixedUpdate()
     {
-        BlockMoveIfEdgeFound();
-
         LedgeDetected = Scan();
+        EdgeDetected = BlockMoveIfEdgeFound();
     }
 
-    private void BlockMoveIfEdgeFound()
+    private bool BlockMoveIfEdgeFound()
     {
         // REFACTOR ME!
         if (isHanging)
         {
             InputAction moveInput = InputSystem.actions["move"];
             Vector2 moveVector = moveInput.ReadValue<Vector2>();
-            Vector3 rayOrigin = transform.position + (moveVector.x * transform.right);
-            edgeCheckRay = new Ray(rayOrigin + Vector3.up * wallRayHeight, transform.forward);
+            Vector3 rayOrigin = transform.position + (moveVector.x * transform.right * 0.5f);
+            // Debug Height Vector Magic Number!
+            edgeCheckRay = new Ray(rayOrigin + Vector3.up * (wallRayHeight + edgeCheckRayHeightOffset), transform.forward);
 
             if (Physics.Raycast(edgeCheckRay, out RaycastHit wall, wallRayLength, climbableMask, QueryTriggerInteraction.Ignore))
             {
-                if(moveVector != Vector2.zero)
+                Debug.Log("EDGE NOT FOUND YET");
+                if (moveVector != Vector2.zero)
+                {
                     onEdgeDetectedOnHangingEvent.RaiseEvent(0);
+                    return false;
+                }
             }
             else
             {
+                Debug.Log("EDGE FOUND!");
                 onEdgeDetectedOnHangingEvent.RaiseEvent(moveVector.x);
+                return true;
             }
         }
+        return false;
     }
 
     // Runs the two rays. Fills LedgePoint / WallNormal and returns true only if both hit.
     private bool Scan()
     {
+        Debug.Log("Ledge Finding...");
+
         wallRayHit = edgeRayHit = false;
 
         // Ray 1 - is there a wall in front of the chest?
         wallRay = new Ray(transform.position + Vector3.up * wallRayHeight, transform.forward);
         if (!Physics.Raycast(wallRay, out RaycastHit wall, wallRayLength, climbableMask, QueryTriggerInteraction.Ignore))
+        {
+            LedgeTransform = null;
             return false;
+        }
         wallRayHit = true;
 
         // Keep only the horizontal part of the wall's normal, so "face the wall" is a plain turn.
@@ -108,14 +126,17 @@ public class LedgeDetector : MonoBehaviour
 
         // Grab point: horizontally at the wall face, vertically at the top edge.
         LedgePoint = new Vector3(wall.point.x, edge.point.y, wall.point.z);
+        LedgeTransform = wall.transform;
         WallNormal = normal;
+
+        Debug.Log("Ledge Found");
         return true;
     }
 
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction);
+        Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction * wallRayLength);
 
         Gizmos.color = wallRayHit ? Color.green : Color.yellow;
         Gizmos.DrawRay(wallRay.origin, wallRay.direction * wallRayLength);
@@ -128,6 +149,11 @@ public class LedgeDetector : MonoBehaviour
             Gizmos.color = Color.cyan;
             Gizmos.DrawSphere(LedgePoint, 0.06f);
             Gizmos.DrawRay(LedgePoint, WallNormal * 0.4f);
+        }
+        if(EdgeDetected)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction * wallRayLength);
         }
     }
 }
