@@ -701,13 +701,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2830734680478924903}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b9b17f5c594604e4e934d7b6981cf411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioTrigger
   soundType: 2
-  soundName: 
+  soundName: Click_Sound
   playWhen: 0
   onlyForTag: 
   playOnlyOnce: 0
@@ -1117,13 +1117,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5245156627621420028}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93289c20abcd97e4b83158b5f4ddd1dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonSounds
-  selectSoundName: 
-  clickSoundName: 
+  selectSoundName: Select_Sound
+  clickSoundName: Click_Sound
   ignoreSelectionAfterEnable: 0.15
 --- !u!1 &6477504356166404401
 GameObject:
