@@ -1,59 +1,330 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem; // Uusi Input System - tätä tarvitaan Keyboard.current -kutsua varten
+using UnityEngine.Audio;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
-// Tämä skripti liitetään "PauseManager"-nimiseen GameObjectiin.
-// Se hoitaa pelin pysäyttämisen ja jatkamisen sekä pause-paneelin näyttämisen.
+// Liitetään "PauseManager"-GameObjectiin. PauseManagerin pitää olla koko ajan aktiivinen,
+// vain PausePanel on aluksi pois päältä.
 public class PauseMenu : MonoBehaviour
 {
-    [Header("Raahaa tähän PausePanel-objekti Inspectorista")]
-    public GameObject pauseMenuUI;
+    // Muut scriptit (esim. pelaajan input) voivat tarkistaa: if (PauseMenu.IsPaused) return;
+    public static bool IsPaused { get; private set; }
 
-    // Kertoo onko peli tällä hetkellä pausella
-    private bool isPaused = false;
+    [Header("UI")]
+    [Tooltip("PausePanel-objekti (Canvasin alla)")]
+    [SerializeField] private GameObject pauseMenuUI;
+    [Tooltip("Nappi joka valitaan kun valikko aukeaa (Continue)")]
+    [SerializeField] private GameObject firstSelected;
+
+    [Header("Input")]
+    [SerializeField] private bool useEscapeKey = true;
+    [Tooltip("Väliaikainen testinäppäin, voi ottaa pois myöhemmin")]
+    [SerializeField] private bool useTestPKey = true;
+
+    [Header("Scene")]
+    [Tooltip("Main menu -scenen nimi (pitää olla Build Settingsissä)")]
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
+
+    [Header("Musiikki ja ambient")]
+    [Tooltip("Päällä: musiikki ja ambient pysähtyvät pausen ajaksi muiden äänien mukana. " +
+             "Pois: ne jatkavat soimista vaimennettuna. UI-äänet soivat aina.")]
+    [SerializeField] private bool pauseMusic = false;
+    [Tooltip("AudioManagerin ambient-poolin AudioSource-objektien nimen alku (AudioManager nimeää ne Ambient_...).")]
+    [SerializeField] private string ambientSourcePrefix = "Ambient_";
+
+    [Header("Vaimennus (AudioManagerin mainAudioMixer)")]
+    [Tooltip("Mixerin exposed-parametrit, jotka ohjaavat Lowpass Simple -efektin Cutoff freq -arvoa. " +
+             "Käytä eri nimiä kuin volume-parametreissa (musicVolume, ambientVolume jne.).")]
+    [SerializeField] private string[] lowpassParameters = { "musicPauseCutoff", "ambientPauseCutoff" };
+    [Tooltip("Cutoff normaalitilassa (Hz). 22000 = ei vaikutusta.")]
+    [SerializeField] private float normalCutoff = 22000f;
+    [Tooltip("Cutoff pausen aikana (Hz). Pienempi = tukkoisempi ääni.")]
+    [SerializeField] private float pausedCutoff = 700f;
+    [Tooltip("Siirtymän kesto sekunteina")]
+    [SerializeField] private float transitionTime = 0.4f;
+
+    [Header("Tallennus")]
+    [Tooltip("Kytke tähän myöhemmin oikea tallennusfunktio")]
+    public UnityEvent onSaveGame;
+
+    [Header("Pelaajan input pausen aikana")]
+    [Tooltip("Komponentit jotka kytketään pois pausen ajaksi (esim. kameran kääntö). " +
+             "Raahaa scenestä. Vain ne jotka olivat päällä, kytketään takaisin päälle.")]
+    [SerializeField] private Behaviour[] disableWhilePaused;
+
+    // Sisäinen tila
+    private bool[] wasEnabled;
+    private CursorLockMode previousCursorLock;
+    private bool previousCursorVisible;
+
+    private readonly List<AudioSource> keptSources = new List<AudioSource>();
+    private readonly List<bool> keptPreviousIgnore = new List<bool>();
+
+    private float mixerBlend;   // 0 = normaali, 1 = täysin vaimennettu
+    private float mixerTarget;
+
+    // AudioManager on DontDestroyOnLoad-singleton, ja sillä on oma mixer
+    private AudioMixer Mixer =>
+        AudioManager.Instance != null ? AudioManager.Instance.mainAudioMixer : null;
+
+    void Awake()
+    {
+        IsPaused = false;
+        pauseMenuUI.SetActive(false);
+    }
+
+    void Start()
+    {
+        // Varmistetaan puhdas lähtötila (mixerin arvot voivat jäädä edelliseltä kerralta).
+        // Tehdään Startissa, jotta AudioManagerin Instance on varmasti jo asetettu.
+        mixerBlend = 0f;
+        mixerTarget = 0f;
+        ApplyMixerBlend(0f);
+    }
+
+    void OnDestroy()
+    {
+        // Varmistus: ei jätetä peliä jäätyneeksi tai musiikkia tukkoiseksi scene-vaihdossa
+        if (IsPaused) ResetPauseState();
+        else ApplyMixerBlend(0f);
+    }
 
     void Update()
     {
-        // P-näppäin toimii pikanäppäimenä pausen avaamiseen/sulkemiseen.
-        // (Vaihdetaan tämä myöhemmin Esc:iin - silloin riittää vaihtaa
-        // .pKey tilalle .escapeKey)
-        if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
+        HandlePauseInput();
+        UpdateMixerFade();
+    }
+
+    // ---------- INPUT ----------
+
+    private void HandlePauseInput()
+    {
+        bool togglePressed = false;
+
+        var kb = Keyboard.current;
+        if (kb != null)
         {
-            if (isPaused)
-            {
-                Resume();
-            }
-            else
-            {
-                Pause();
-            }
+            if (useEscapeKey && kb.escapeKey.wasPressedThisFrame) togglePressed = true;
+            if (useTestPKey && kb.pKey.wasPressedThisFrame) togglePressed = true;
+        }
+
+        var pad = Gamepad.current;
+        if (pad != null)
+        {
+            if (pad.startButton.wasPressedThisFrame) togglePressed = true;
+
+            // B-nappi (PS: ympyrä) sulkee valikon
+            if (IsPaused && pad.buttonEast.wasPressedThisFrame) togglePressed = true;
+        }
+
+        if (togglePressed)
+        {
+            if (IsPaused) Resume();
+            else Pause();
         }
     }
 
-    // Kutsutaan kun peli pysäytetään
+    // ---------- PAUSE / RESUME ----------
+
     public void Pause()
     {
-        pauseMenuUI.SetActive(true);   // Näytä pause-paneeli
-        Time.timeScale = 0f;            // Pysäyttää kaiken ajasta riippuvan liikkeen ja fysiikan
-        AudioListener.pause = true;     // Mykistää/pysäyttää pelin äänet (valinnainen mutta suositeltu)
-        isPaused = true;
+        if (IsPaused) return;
+        IsPaused = true;
+
+        pauseMenuUI.SetActive(true);
+        Time.timeScale = 0f;
+        AudioListener.pause = true;
+
+        // Hiiri näkyviin (jos peli lukitsee kursorin)
+        previousCursorLock = Cursor.lockState;
+        previousCursorVisible = Cursor.visible;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        // Pelaajan input / kameran kääntö pois päältä
+        DisablePlayerComponents();
+
+        // UI-äänet (ja tarvittaessa musiikki + ambient) jatkavat AudioListener.pausen yli
+        KeepSourcesPlaying();
+
+        // Musiikki ja ambient vaimennetaan mixerin lowpass-suodattimella
+        mixerTarget = pauseMusic ? 0f : 1f;
+
+        // Valitaan ensimmäinen nappi. Valinnan säilymisestä huolehtii MenuSelectionKeeper PausePanelissa.
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(firstSelected);
+        }
     }
 
-    // Kutsutaan kun peliä jatketaan - liitä tämä Resume-napin OnClick()-tapahtumaan
+    // Liitä Continue-napin OnClick()-tapahtumaan
     public void Resume()
     {
-        pauseMenuUI.SetActive(false);   // Piilota pause-paneeli
-        Time.timeScale = 1f;             // Palauttaa normaalin ajan kulun
-        AudioListener.pause = false;     // Palauttaa äänet
-        isPaused = false;
+        if (!IsPaused) return;
+
+        pauseMenuUI.SetActive(false);
+
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
+
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        IsPaused = false;
+
+        Cursor.lockState = previousCursorLock;
+        Cursor.visible = previousCursorVisible;
+
+        RestorePlayerComponents();
+        RestoreSources();
+
+        mixerTarget = 0f; // vaimennus häviää pehmeästi
     }
 
-    // Liitä tämä Quit-napin OnClick()-tapahtumaan
-    public void QuitGame()
-    {
-        Debug.Log("Peli suljetaan...");
-        Application.Quit();
+    // ---------- NAPIT ----------
 
-        // HUOM: Application.Quit() ei toimi Unity Editorissa (Play Mode),
-        // vain valmiissa buildissa. Tämä on normaalia ja odotettua.
+    // Liitä Save game -napin OnClick()-tapahtumaan
+    public void SaveGame()
+    {
+        Debug.Log("Save game: tallennusjärjestelmää ei ole vielä kytketty.");
+        onSaveGame?.Invoke();
+    }
+
+    // Liitä Quit game -napin OnClick()-tapahtumaan
+    public void QuitToMainMenu()
+    {
+        // Tärkeää: timeScale takaisin ykköseen ennen scenen vaihtoa,
+        // muuten main menu jäisi jäätyneeksi.
+        ResetPauseState();
+        SceneManager.LoadScene(mainMenuSceneName);
+    }
+
+    private void ResetPauseState()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        IsPaused = false;
+
+        Cursor.lockState = previousCursorLock;
+        Cursor.visible = previousCursorVisible;
+
+        RestorePlayerComponents();
+        RestoreSources();
+
+        // Mixerin arvot säilyvät scenejen yli, joten palautetaan heti normaaliksi
+        mixerBlend = 0f;
+        mixerTarget = 0f;
+        ApplyMixerBlend(0f);
+    }
+
+    // ---------- PELAAJAN INPUT ----------
+
+    private void DisablePlayerComponents()
+    {
+        if (disableWhilePaused == null) return;
+
+        wasEnabled = new bool[disableWhilePaused.Length];
+        for (int i = 0; i < disableWhilePaused.Length; i++)
+        {
+            Behaviour b = disableWhilePaused[i];
+            if (b == null) continue;
+
+            wasEnabled[i] = b.enabled; // muistetaan oliko päällä
+            b.enabled = false;
+        }
+    }
+
+    private void RestorePlayerComponents()
+    {
+        if (disableWhilePaused == null || wasEnabled == null) return;
+
+        for (int i = 0; i < disableWhilePaused.Length && i < wasEnabled.Length; i++)
+        {
+            Behaviour b = disableWhilePaused[i];
+            if (b != null && wasEnabled[i]) b.enabled = true;
+        }
+
+        wasEnabled = null;
+    }
+
+    // ---------- ÄÄNILÄHTEET ----------
+
+    // AudioListener.pause pysäyttää kaikki äänet, paitsi lähteet joilla ignoreListenerPause on päällä.
+    // Lähteet haetaan suoraan AudioManagerilta, joten niitä ei tarvitse raahata käsin.
+    private void KeepSourcesPlaying()
+    {
+        AudioManager am = AudioManager.Instance;
+        if (am == null) return;
+
+        // UI-äänet soivat aina (esim. pause menun nappiäänet)
+        Keep(am.uiSource);
+
+        if (pauseMusic) return;
+
+        // Musiikki
+        Keep(am.musicSource);
+
+        // Ambient-poolin lähteet ovat AudioManagerin lapsiobjekteja (Ambient_Pooled_0 jne.)
+        foreach (AudioSource s in am.GetComponentsInChildren<AudioSource>(true))
+        {
+            if (s != null && s.gameObject.name.StartsWith(ambientSourcePrefix))
+                Keep(s);
+        }
+    }
+
+    private void Keep(AudioSource s)
+    {
+        if (s == null || keptSources.Contains(s)) return;
+
+        keptSources.Add(s);
+        keptPreviousIgnore.Add(s.ignoreListenerPause);
+        s.ignoreListenerPause = true;
+    }
+
+    private void RestoreSources()
+    {
+        for (int i = 0; i < keptSources.Count; i++)
+        {
+            if (keptSources[i] != null)
+                keptSources[i].ignoreListenerPause = keptPreviousIgnore[i];
+        }
+
+        keptSources.Clear();
+        keptPreviousIgnore.Clear();
+    }
+
+    // ---------- VAIMENNUS (AUDIO MIXER) ----------
+
+    // unscaledDeltaTime, koska Time.timeScale on 0 pausen aikana
+    private void UpdateMixerFade()
+    {
+        if (Mathf.Approximately(mixerBlend, mixerTarget)) return;
+
+        mixerBlend = Mathf.MoveTowards(
+            mixerBlend,
+            mixerTarget,
+            Time.unscaledDeltaTime / Mathf.Max(0.01f, transitionTime));
+
+        ApplyMixerBlend(mixerBlend);
+    }
+
+    // Interpoloidaan cutoff logaritmisesti, jolloin siirtymä kuulostaa tasaiselta
+    private void ApplyMixerBlend(float blend)
+    {
+        AudioMixer m = Mixer;
+        if (m == null || lowpassParameters == null) return;
+
+        float from = Mathf.Max(10f, normalCutoff);
+        float to = Mathf.Max(10f, pausedCutoff);
+        float cutoff = Mathf.Exp(Mathf.Lerp(Mathf.Log(from), Mathf.Log(to), blend));
+
+        foreach (string parameter in lowpassParameters)
+        {
+            if (!string.IsNullOrEmpty(parameter))
+                m.SetFloat(parameter, cutoff);
+        }
     }
 }

@@ -82,31 +82,33 @@ MonoBehaviour:
     musicName: MainMenuTheme
   - sceneName: TerosSandboxScene
     musicName: ArabMusic
+  sceneAmbient: []
   defaultMusicFadeDuration: 4
   uiSource: {fileID: 315630092427241081}
   uiSoundEffects:
-  - audioName: TestUI
+  - audioName: Select_Sound
     mixerGroup: {fileID: -987793069179454227, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
-    - {fileID: 8300000, guid: 78d391b8104176942be2076d898b1dc4, type: 3}
+    - {fileID: 8300000, guid: 0996e7efa4aeec74095ae6b31ba79b85, type: 3}
     volume: 1
-    pitch: 1.17
+    pitch: 1
     useRandomPitch: 0
-    minPitch: 0
-    maxPitch: 0
+    minPitch: 1
+    maxPitch: 1
     delay: 0
     loop: 0
     spatialBlend: 0
     minDistance: 0
     maxDistance: 0
-  - audioName: 
-    mixerGroup: {fileID: 0}
-    clips: []
-    volume: 0
-    pitch: 0
+  - audioName: Click_Sound
+    mixerGroup: {fileID: -987793069179454227, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: bc3920dbc8fdd9744ac43a6c21c2a5d4, type: 3}
+    volume: 1
+    pitch: 1
     useRandomPitch: 0
-    minPitch: 0
-    maxPitch: 0
+    minPitch: 1
+    maxPitch: 1
     delay: 0
     loop: 0
     spatialBlend: 0
