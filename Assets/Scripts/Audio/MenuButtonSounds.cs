@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -12,16 +13,42 @@ using UnityEngine.UI;
 /// - Click-ääni: kun nappia painetaan
 ///
 /// Toimii sekä main menussa että pause menussa. Tyhjä ääninimi = ei ääntä.
-/// Äänen pitää olla AudioManagerin UI Sounds -listassa (Audio Name).
+/// Äänen pitää olla AudioManagerin UI Sounds -listassa (Audio Name, isot/pienet kirjaimet merkitsevät).
+///
+/// Yksittäiselle napille voi antaa oman äänen "Overrides"-listassa.
+/// Tyhjä kenttä overridessa = käytetään paneelin yhteistä ääntä.
 /// </summary>
 public class MenuButtonSounds : MonoBehaviour
 {
-    [Header("Äänten nimet (AudioManagerin UI Sounds -lista)")]
+    [System.Serializable]
+    public class SoundOverride
+    {
+        [Tooltip("Nappi (tai muu valittava elementti, esim. Slider) jolle ääni määritellään.")]
+        public Selectable target;
+
+        [Tooltip("Oma Select-ääni tälle napille. Tyhjä = paneelin yhteinen ääni.")]
+        public string selectSoundName = "";
+
+        [Tooltip("Oma Click-ääni tälle napille. Tyhjä = paneelin yhteinen ääni.")]
+        public string clickSoundName = "";
+
+        [Tooltip("Päällä: tälle napille ei soi Select-ääntä lainkaan.")]
+        public bool muteSelect = false;
+
+        [Tooltip("Päällä: tälle napille ei soi Click-ääntä lainkaan.")]
+        public bool muteClick = false;
+    }
+
+    [Header("Yhteiset äänet (AudioManagerin UI Sounds -lista)")]
     [Tooltip("Soi kun valinta siirtyy napille. Tyhjä = ei ääntä.")]
     [SerializeField] private string selectSoundName = "";
 
     [Tooltip("Soi kun nappia painetaan. Tyhjä = ei ääntä.")]
     [SerializeField] private string clickSoundName = "";
+
+    [Header("Napkohtaiset äänet (valinnainen)")]
+    [Tooltip("Lisää tähän vain napit, joille haluat poiketa yhteisistä äänistä.")]
+    [SerializeField] private List<SoundOverride> overrides = new List<SoundOverride>();
 
     [Header("Asetukset")]
     [Tooltip("Valikon avautuessa ensimmäinen automaattinen valinta ei soita ääntä " +
@@ -29,19 +56,34 @@ public class MenuButtonSounds : MonoBehaviour
     [SerializeField] private float ignoreSelectionAfterEnable = 0.15f;
 
     private readonly List<Button> buttons = new List<Button>();
+    private readonly Dictionary<Button, UnityAction> clickHandlers = new Dictionary<Button, UnityAction>();
+    private readonly Dictionary<GameObject, SoundOverride> overrideLookup = new Dictionary<GameObject, SoundOverride>();
+
     private GameObject lastSelected;
     private float ignoreUntil;
 
     private void OnEnable()
     {
+        // Napkohtaiset äänet nopeaan hakuun
+        overrideLookup.Clear();
+        foreach (SoundOverride o in overrides)
+        {
+            if (o != null && o.target != null)
+                overrideLookup[o.target.gameObject] = o;
+        }
+
         // Rekisteröidään klikkaus kaikille paneelin napeille (myös piilotetuille).
         // Jos nappeja lisätään ajon aikana, paneeli pitää kytkeä pois ja takaisin päälle.
         buttons.Clear();
+        clickHandlers.Clear();
         GetComponentsInChildren<Button>(true, buttons);
 
         foreach (Button b in buttons)
         {
-            b.onClick.AddListener(PlayClick);
+            Button captured = b;
+            UnityAction handler = () => PlayClick(captured);
+            b.onClick.AddListener(handler);
+            clickHandlers[b] = handler;
         }
 
         // Valikon avautuessa tehtävä automaattinen valinta ei saa soida
@@ -54,12 +96,14 @@ public class MenuButtonSounds : MonoBehaviour
 
     private void OnDisable()
     {
-        foreach (Button b in buttons)
+        foreach (KeyValuePair<Button, UnityAction> pair in clickHandlers)
         {
-            if (b != null) b.onClick.RemoveListener(PlayClick);
+            if (pair.Key != null) pair.Key.onClick.RemoveListener(pair.Value);
         }
 
+        clickHandlers.Clear();
         buttons.Clear();
+        overrideLookup.Clear();
     }
 
     private void Update()
@@ -80,12 +124,35 @@ public class MenuButtonSounds : MonoBehaviour
         // Soitetaan ääni vain tämän paneelin omille elementeille
         if (!current.transform.IsChildOf(transform)) return;
 
-        Play(selectSoundName);
+        Play(SelectNameFor(current));
     }
 
-    private void PlayClick()
+    private void PlayClick(Button button)
     {
-        Play(clickSoundName);
+        if (button == null) return;
+        Play(ClickNameFor(button.gameObject));
+    }
+
+    private string SelectNameFor(GameObject target)
+    {
+        if (overrideLookup.TryGetValue(target, out SoundOverride o))
+        {
+            if (o.muteSelect) return "";
+            if (!string.IsNullOrEmpty(o.selectSoundName)) return o.selectSoundName;
+        }
+
+        return selectSoundName;
+    }
+
+    private string ClickNameFor(GameObject target)
+    {
+        if (overrideLookup.TryGetValue(target, out SoundOverride o))
+        {
+            if (o.muteClick) return "";
+            if (!string.IsNullOrEmpty(o.clickSoundName)) return o.clickSoundName;
+        }
+
+        return clickSoundName;
     }
 
     private void Play(string soundName)

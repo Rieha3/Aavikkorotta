@@ -528,7 +528,6 @@ GameObject:
   - component: {fileID: 1143760553638335318}
   - component: {fileID: 5582723861802286800}
   - component: {fileID: 517032208501490737}
-  - component: {fileID: 5431570330346522496}
   m_Layer: 5
   m_Name: ContinueButton
   m_TagString: Untagged
@@ -638,7 +637,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5431570330346522496}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: AudioTrigger, Assembly-CSharp
         m_MethodName: Play
         m_Mode: 1
@@ -694,23 +693,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
---- !u!114 &5431570330346522496
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2830734680478924903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9b17f5c594604e4e934d7b6981cf411, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioTrigger
-  soundType: 2
-  soundName: Click_Sound
-  playWhen: 0
-  onlyForTag: 
-  playOnlyOnce: 0
 --- !u!1 &2956243291556040073
 GameObject:
   m_ObjectHideFlags: 0
@@ -1124,6 +1106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonSounds
   selectSoundName: Select_Sound
   clickSoundName: Click_Sound
+  overrides: []
   ignoreSelectionAfterEnable: 0.15
 --- !u!1 &6477504356166404401
 GameObject:
