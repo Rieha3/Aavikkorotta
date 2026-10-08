@@ -6,13 +6,20 @@ public class PlayerLook : MonoBehaviour
 {
     [SerializeField] private Transform playerRig;
     [SerializeField] private Transform freeLookRotatepoint;
-    [SerializeField] private CinemachineCamera playerCamera;
+    [SerializeField] private CinemachineCamera activeCamera;
+    [SerializeField] private CinemachineCamera normalCamera;
+    [SerializeField] private CinemachineCamera rollCamera;
+
+
+
     [SerializeField] private float mouseSensitivity = 1.0f;
     [SerializeField] private float gamepadSensitivity = 180.0f;
     [SerializeField] private float pitchLimit = 85.0f;
     [SerializeField] private float yawLimit = 135f;
 
     [SerializeField] private bool lockCursor = true;
+
+    [SerializeField] private bool lockCamera = false;
 
     private bool lookAt = false;
     [SerializeField] private bool freeLook  = false;
@@ -23,26 +30,30 @@ public class PlayerLook : MonoBehaviour
     private InputAction lookInput;
     private float pitch = 0.0f;
     private float yaw = 0.0f;
+    [SerializeField] private float cameraLocalYaw = 0.0f;
 
-    [Header("Listening to Events")]
-    [SerializeField] private TransformEventChannelSO onLockPlayerModelRotationEvent;
+    [Header("Broadcasting Events")]
+    [SerializeField] private FloatEventChannelSO freeLookCameraAngleChangedEvent;
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+    [SerializeField] private BoolEventChannelSO lockCameraEvent;
 
     private void OnEnable()
     {
         onPlayerStateChangedEvent.OnEventRaised += CheckfreeLook;
+        lockCameraEvent.OnEventRaised += LockCamera;
     }
     private void OnDisable()
     {
         onPlayerStateChangedEvent.OnEventRaised -= CheckfreeLook;
+        lockCameraEvent.OnEventRaised -= LockCamera;
     }
 
     private void Start()
     {
-        if(playerCamera == null)
+        if(activeCamera == null)
         {
-            playerCamera = GetComponentInChildren<CinemachineCamera>();
+            activeCamera = normalCamera;
         }
             
         lookInput = InputSystem.actions["look"];
@@ -56,6 +67,7 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
+        cameraLocalYaw = transform.localRotation.eulerAngles.y;
         Vector2 look = lookInput.ReadValue<Vector2>();
 
         bool isGamepad = lookInput.activeControl != null && lookInput.activeControl.device is Gamepad;
@@ -70,8 +82,13 @@ public class PlayerLook : MonoBehaviour
         }
         //Yaw on the body , pitch on the camera
 
+        if (lockCamera)
+            return;
+
+
         pitch = Mathf.Clamp(pitch - look.y, -pitchLimit, pitchLimit);
-        playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0.0f, 0.0f);
+        activeCamera.transform.localRotation = Quaternion.Euler(pitch, 0.0f, 0.0f);
+
 
         if (lookAt)
         {
@@ -92,6 +109,7 @@ public class PlayerLook : MonoBehaviour
         }
         if(freeLook)
         {
+
             // PLAYER CAN MOVING QUICKLY BREAK THE LIMITS!
             if(transform.rotation.eulerAngles.y <= yawLimit && look.x > 0 || transform.rotation.eulerAngles.y >= 180 && look.x > 0)
             {
@@ -103,7 +121,26 @@ public class PlayerLook : MonoBehaviour
                 transform.Rotate(Vector3.up * look.x);
                 freeLookRotatepoint.Rotate(Vector3.up * look.x);
             }
+            freeLookCameraAngleChangedEvent.RaiseEvent(freeLookRotatepoint.rotation.eulerAngles.y);
         }
+        //if (freeLook)
+        //{
+        //    float eulerAngle = transform.rotation.eulerAngles.y + transform.root.localRotation.eulerAngles.y;
+        //    float angleLimit = yawLimit + transform.root.localRotation.eulerAngles.y;
+
+        //    // PLAYER CAN MOVING QUICKLY BREAK THE LIMITS!
+        //    if (transform.rotation.eulerAngles.y <= angleLimit && look.x > 0 || angleLimit >= 180 && look.x > 0)
+        //    {
+        //        transform.Rotate(Vector3.up * look.x);
+        //        freeLookRotatepoint.Rotate(Vector3.up * look.x);
+        //    }
+        //    else if (transform.rotation.eulerAngles.y >= 360 - angleLimit && look.x < 0 || angleLimit <= 180 && look.x < 0)
+        //    {
+        //        transform.Rotate(Vector3.up * look.x);
+        //        freeLookRotatepoint.Rotate(Vector3.up * look.x);
+        //    }
+        //    freeLookCameraAngleChangedEvent.RaiseEvent(freeLookRotatepoint.rotation.eulerAngles.y);
+        //}
         else
         {
             transform.root.Rotate(Vector3.up * look.x);
@@ -142,5 +179,24 @@ public class PlayerLook : MonoBehaviour
     {
         transform.localRotation = Quaternion.identity;
         freeLookRotatepoint.localRotation = Quaternion.identity;
+    }
+    private void LockCamera(bool locked)
+    {
+        if(locked)
+        {
+            lockCamera = true;
+            activeCamera = rollCamera;
+            rollCamera.Priority = 10;
+            normalCamera.Priority = -10;
+            ResetCameraRotation();
+
+        }
+        else
+        {
+            lockCamera = false;
+            activeCamera = normalCamera;
+            rollCamera.Priority = -10;
+            normalCamera.Priority = 10;
+        }
     }
 }

@@ -59,6 +59,10 @@ public class CameraSettings : MonoBehaviour
     private void FixedUpdate()
     {
         //CrouchCameraPositioning();
+
+
+        freeLookRotatePointTransform.position = new Vector3(freeLookRotatePointTransform.position.x, headTransform.position.y, freeLookRotatePointTransform.position.z);
+
         WallrunCameraDutch();
     }
 

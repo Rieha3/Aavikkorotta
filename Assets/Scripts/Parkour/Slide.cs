@@ -21,8 +21,18 @@ public class Slide : MonoBehaviour
     [SerializeField] private float minSpeedForSlide = 4f;
     [SerializeField] private float maxSlideTime = 1.5f;
     [SerializeField] private float slideSpeedDegradeRate = 1.5f;
+
+    [SerializeField] private float forwardRollSpeed = 5.5f;
+
     private float currentSlideSpeed;
     private float currentSlideTime;
+
+
+    [SerializeField] private float maxRollTime = 1.5f;
+    private float currentRollSpeed;
+    private float currentRollTime;
+
+    [SerializeField] private bool landingRollEnabled = false;
 
     private Vector2 moveInput = Vector2.zero;
     private Vector3 moveDirection = Vector2.zero;
@@ -33,11 +43,11 @@ public class Slide : MonoBehaviour
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
+    [SerializeField] private BoolEventChannelSO lockCameraEvent;
 
     [SerializeField] private bool canStand = true;
     [SerializeField] private LayerMask blockingLayers;
     [SerializeField] private float ceilingCheckDistance = 2f;
-
 
     // Here be Repeating Code from player controller, Refactor me later
 
@@ -50,6 +60,12 @@ public class Slide : MonoBehaviour
 
             float currentMoveSpeed = animator.GetFloat("Speed");
             // Magic number. Make walk & run state to check or smth
+
+            if(playerState == EPlayerState.Jumping || playerState == EPlayerState.Falling)
+            {
+                landingRollEnabled = true;
+            }
+
             if (currentMoveSpeed >= minSpeedForSlide && playerState == EPlayerState.Moving)
             {
                 StartSlide();
@@ -79,6 +95,7 @@ public class Slide : MonoBehaviour
         };
         crouchInput.canceled += ctx =>
         {
+            landingRollEnabled = false;
             // Player Interrupt slide?
             //StopSlide();
         };
@@ -105,18 +122,47 @@ public class Slide : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if (playerState == EPlayerState.Sliding)
+        if(characterController.isGrounded && landingRollEnabled && playerState != EPlayerState.Rolling)
         {
-            Vector3 finalSlide = moveDirection * Mathf.Clamp(currentSlideSpeed, 0, 999);
+            // ROLL CoLLIDER SIZWE CHANGE
+            currentRollTime = 0;
+            lockCameraEvent.RaiseEvent(true);
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Rolling);
+        }
+
+        if(playerState == EPlayerState.Rolling) // Same as slide for now. Combine?? 
+        {
+            // ANIMATION SHOULD CONTROL DURATION????
+
+            Vector3 finalSlide = transform.forward * Mathf.Clamp(forwardRollSpeed, 0, 999);
 
             characterController.Move(finalSlide * Time.deltaTime);
-            animator.SetFloat("Speed", currentSlideSpeed);
+            animator.SetFloat("Speed", currentRollSpeed);
 
+            //currentSlideSpeed -= Time.deltaTime * slideSpeedDegradeRate;
+            currentRollTime += Time.deltaTime;
+            if (currentRollTime > maxRollTime)
+            {
+                StopSlide();
+                lockCameraEvent.RaiseEvent(false);
+            }
+            changePlayerSpeedEvent.RaiseEvent(currentRollSpeed);
+        }
+
+        else if (playerState == EPlayerState.Sliding)
+        {
+            Vector3 finalSlide = new Vector3(0, -2, 0) + moveDirection * Mathf.Clamp(currentSlideSpeed, 0, 999);
+
+            characterController.Move(finalSlide * Time.deltaTime);
+            animator.SetFloat("Speed", currentRollSpeed);
+
+            
             currentSlideSpeed -= Time.deltaTime * slideSpeedDegradeRate;
             currentSlideTime += Time.deltaTime;
             if(currentSlideTime > maxSlideTime)
             {
                 StopSlide();
+                lockCameraEvent.RaiseEvent(false);
             }
             changePlayerSpeedEvent.RaiseEvent(currentSlideSpeed);
         }

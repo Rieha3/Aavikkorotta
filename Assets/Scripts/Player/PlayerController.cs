@@ -20,6 +20,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float currentGravity = 20.0f;
     [SerializeField] private float groundedGravity = -2.0f;
 
+
+    [SerializeField] private bool canJumpFromClimb = false;
+
     private CharacterController characterController;
     private Animator animator;
     private PlayerState playerState;
@@ -49,6 +52,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private FloatEventChannelSO onEdgeDetectedOnHangingEvent;
     [SerializeField] private FloatEventChannelSO onChangePlayerSpeedEvent;
     [SerializeField] private Vector3EventChannelSO onWallBounceEvent;
+    [SerializeField] private BoolEventChannelSO canClimbJumpEvent;
     //[SerializeField] private BoolEventChannelSO onEdgeDetectedEvent;
 
     private bool blockMoveRight = false;
@@ -77,6 +81,7 @@ public class PlayerController : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
         onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised += ChangePlayerSpeed;
+        canClimbJumpEvent.OnEventRaised += ctx => canJumpFromClimb = ctx;
         //onEdgeDetectedEvent.OnEventRaised += BlockMove;
 
 
@@ -123,7 +128,8 @@ public class PlayerController : MonoBehaviour
         onEdgeDetectedOnHangingEvent.OnEventRaised -= BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised -= ChangePlayerSpeed;
         //onEdgeDetectedEvent.OnEventRaised -= BlockMove;
-        onWallBounceEvent.OnEventRaised += ctx => wallBounce = ctx;
+        onWallBounceEvent.OnEventRaised -= ctx => wallBounce = ctx;
+        canClimbJumpEvent.OnEventRaised -= ctx => canJumpFromClimb = ctx;
 
         moveInput.started -= context =>
         {
@@ -147,10 +153,14 @@ public class PlayerController : MonoBehaviour
     {
         //if(stopGravity) { return; }
         playerVelocityChangeEvent.RaiseEvent(characterController.velocity);
+
+
         if(playerState.CurrentPlayerState == EPlayerState.Crouching)
-            SetMoveSpeed(crouchSpeed);
+            SetMoveSpeed(crouchSpeed, false);
         else
-            SetMoveSpeed(maxSpeed);
+            SetMoveSpeed(maxSpeed, false);
+
+
 
         animator.SetFloat("Speed", currentMoveSpeed);
 
@@ -183,6 +193,11 @@ public class PlayerController : MonoBehaviour
         {
             return;
         }
+        if(playerState.CurrentPlayerState == EPlayerState.Rolling)
+        {
+            isMoving = true;
+            return;
+        }
 
         HandleMovement(moveVector);
 
@@ -192,7 +207,7 @@ public class PlayerController : MonoBehaviour
         //    rotateBodyToMoveDir.RotateBody(moveVector);
     }
 
-    private void SetMoveSpeed(float maxVelocity)
+    private void SetMoveSpeed(float maxVelocity, bool fromRoll)
     {
         if (isMoving)
         {
@@ -207,7 +222,10 @@ public class PlayerController : MonoBehaviour
             float perc = currentLerpTime / lerpTime;
             perc = perc * perc * (3f - 2f * perc);
 
-            currentMoveSpeed = Mathf.Clamp(startSpeed + Mathf.Lerp(0, maxVelocity, perc), 0, maxSpeed);
+            if(playerState.CurrentPlayerState == EPlayerState.Crouching)
+                currentMoveSpeed = Mathf.Clamp(startSpeed + Mathf.Lerp(0, maxVelocity, perc), 0, crouchSpeed);
+            else
+                currentMoveSpeed = Mathf.Clamp(startSpeed + Mathf.Lerp(0, maxVelocity, perc), 0, maxSpeed);
         }
         else if (!isMoving)
         {
@@ -281,6 +299,11 @@ public class PlayerController : MonoBehaviour
         {
             jumpInput.Disable();
         }
+        else if (playerState == EPlayerState.Rolling)
+        {
+            moveInput.Disable();
+            jumpInput.Disable();
+        }
         else if (playerState == EPlayerState.WallRunning)
         {
             //stopGravity = true;
@@ -313,11 +336,11 @@ public class PlayerController : MonoBehaviour
             
             if(!jumped && playerState.CurrentPlayerState != EPlayerState.Sliding && playerState.CurrentPlayerState != EPlayerState.Crouching)
             {
-                if(moveVector == Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Idle)
+                if(moveVector == Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Idle && playerState.CurrentPlayerState != EPlayerState.Rolling)
                 {
                     changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
                 }
-                else if(moveVector != Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Moving)
+                else if(moveVector != Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Moving && playerState.CurrentPlayerState != EPlayerState.Rolling)
                 {
                     changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
                 }
@@ -336,7 +359,7 @@ public class PlayerController : MonoBehaviour
         Vector3 finalMove = moveDirection + wallBounce;
 
 
-        if(!characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Falling && finalMove.y < 0)
+        if(!characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Falling && playerState.CurrentPlayerState != EPlayerState.Rolling && finalMove.y < 0)
         {
             changePlayerStateEvent.RaiseEvent(EPlayerState.Falling);
         }
@@ -349,9 +372,16 @@ public class PlayerController : MonoBehaviour
         if (!characterController.enabled)
             return;
 
-        if (characterController.isGrounded)
+        if (characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Climbing)
         {
             Debug.Log("JUMPED FROM GROUND");
+            jumped = true;
+
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
+        }
+        else if(playerState.CurrentPlayerState == EPlayerState.Climbing && canJumpFromClimb)
+        {
+            Debug.Log("JUMPED FROM CLIMB");
             jumped = true;
 
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
