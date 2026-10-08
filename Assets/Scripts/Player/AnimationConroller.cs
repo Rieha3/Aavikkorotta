@@ -206,9 +206,7 @@ public class AnimationConroller : MonoBehaviour
             animator.SetBool("isFalling", value);
         }
     }
-
     private InputAction moveInput;
-
     private void OnEnable()
     {
         onPlayerStateChangedEvent.OnEventRaised += ChangeAnimationState;
@@ -231,6 +229,7 @@ public class AnimationConroller : MonoBehaviour
         Vector2 moveDir = moveInput.ReadValue<Vector2>();
         animator.SetFloat("xDir", moveDir.x);
         animator.SetFloat("yDir", moveDir.y);
+        
 
     }
     private void ChangeAnimationState(EPlayerState playerState)
