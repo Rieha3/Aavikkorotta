@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -26,16 +28,23 @@ public class PauseMenu : MonoBehaviour
     [Tooltip("Main menu -scenen nimi (pitää olla Build Settingsissä)")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
 
-    [Header("Musiikki")]
-    [Tooltip("Musiikin AudioSource. Jos tyhjä, musiikkiin ei kosketa.")]
-    [SerializeField] private AudioSource musicSource;
-    [Tooltip("Päällä: musiikki pysähtyy pausen ajaksi. Pois: musiikki jatkuu vaimennettuna.")]
+    [Header("Musiikki ja ambient")]
+    [Tooltip("Päällä: musiikki ja ambient pysähtyvät pausen ajaksi muiden äänien mukana. " +
+             "Pois: ne jatkavat soimista vaimennettuna. UI-äänet soivat aina.")]
     [SerializeField] private bool pauseMusic = false;
-    [Tooltip("Vaimennetun musiikin voimakkuus suhteessa normaaliin (0.2 = 20 %)")]
-    [Range(0f, 1f)]
-    [SerializeField] private float mutedVolumeMultiplier = 0.2f;
-    [Tooltip("Kuinka nopeasti vaimennus tapahtuu")]
-    [SerializeField] private float musicFadeSpeed = 2f;
+    [Tooltip("AudioManagerin ambient-poolin AudioSource-objektien nimen alku (AudioManager nimeää ne Ambient_...).")]
+    [SerializeField] private string ambientSourcePrefix = "Ambient_";
+
+    [Header("Vaimennus (AudioManagerin mainAudioMixer)")]
+    [Tooltip("Mixerin exposed-parametrit, jotka ohjaavat Lowpass Simple -efektin Cutoff freq -arvoa. " +
+             "Käytä eri nimiä kuin volume-parametreissa (musicVolume, ambientVolume jne.).")]
+    [SerializeField] private string[] lowpassParameters = { "musicPauseCutoff", "ambientPauseCutoff" };
+    [Tooltip("Cutoff normaalitilassa (Hz). 22000 = ei vaikutusta.")]
+    [SerializeField] private float normalCutoff = 22000f;
+    [Tooltip("Cutoff pausen aikana (Hz). Pienempi = tukkoisempi ääni.")]
+    [SerializeField] private float pausedCutoff = 700f;
+    [Tooltip("Siirtymän kesto sekunteina")]
+    [SerializeField] private float transitionTime = 0.4f;
 
     [Header("Tallennus")]
     [Tooltip("Kytke tähän myöhemmin oikea tallennusfunktio")]
@@ -51,10 +60,15 @@ public class PauseMenu : MonoBehaviour
     private CursorLockMode previousCursorLock;
     private bool previousCursorVisible;
 
-    private float baseMusicVolume;
-    private float targetMusicVolume;
-    private bool musicFading;
-    private bool previousIgnoreListenerPause;
+    private readonly List<AudioSource> keptSources = new List<AudioSource>();
+    private readonly List<bool> keptPreviousIgnore = new List<bool>();
+
+    private float mixerBlend;   // 0 = normaali, 1 = täysin vaimennettu
+    private float mixerTarget;
+
+    // AudioManager on DontDestroyOnLoad-singleton, ja sillä on oma mixer
+    private AudioMixer Mixer =>
+        AudioManager.Instance != null ? AudioManager.Instance.mainAudioMixer : null;
 
     void Awake()
     {
@@ -62,17 +76,26 @@ public class PauseMenu : MonoBehaviour
         pauseMenuUI.SetActive(false);
     }
 
+    void Start()
+    {
+        // Varmistetaan puhdas lähtötila (mixerin arvot voivat jäädä edelliseltä kerralta).
+        // Tehdään Startissa, jotta AudioManagerin Instance on varmasti jo asetettu.
+        mixerBlend = 0f;
+        mixerTarget = 0f;
+        ApplyMixerBlend(0f);
+    }
+
     void OnDestroy()
     {
-        // Varmistus: ei jätetä peliä jäätyneeksi jos scene vaihtuu pausen aikana
+        // Varmistus: ei jätetä peliä jäätyneeksi tai musiikkia tukkoiseksi scene-vaihdossa
         if (IsPaused) ResetPauseState();
+        else ApplyMixerBlend(0f);
     }
 
     void Update()
     {
         HandlePauseInput();
-
-        UpdateMusicFade();
+        UpdateMixerFade();
     }
 
     // ---------- INPUT ----------
@@ -124,17 +147,11 @@ public class PauseMenu : MonoBehaviour
         // Pelaajan input / kameran kääntö pois päältä
         DisablePlayerComponents();
 
-        // Musiikki
-        if (musicSource != null && !pauseMusic)
-        {
-            // Musiikki ohittaa AudioListener.pause:n ja jatkaa vaimennettuna
-            previousIgnoreListenerPause = musicSource.ignoreListenerPause;
-            musicSource.ignoreListenerPause = true;
+        // UI-äänet (ja tarvittaessa musiikki + ambient) jatkavat AudioListener.pausen yli
+        KeepSourcesPlaying();
 
-            baseMusicVolume = musicSource.volume;
-            targetMusicVolume = baseMusicVolume * mutedVolumeMultiplier;
-            musicFading = true;
-        }
+        // Musiikki ja ambient vaimennetaan mixerin lowpass-suodattimella
+        mixerTarget = pauseMusic ? 0f : 1f;
 
         // Valitaan ensimmäinen nappi. Valinnan säilymisestä huolehtii MenuSelectionKeeper PausePanelissa.
         if (EventSystem.current != null)
@@ -162,13 +179,9 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = previousCursorVisible;
 
         RestorePlayerComponents();
+        RestoreSources();
 
-        if (musicSource != null && !pauseMusic)
-        {
-            musicSource.ignoreListenerPause = previousIgnoreListenerPause;
-            targetMusicVolume = baseMusicVolume;
-            musicFading = true; // musiikki nousee takaisin normaaliin
-        }
+        mixerTarget = 0f; // vaimennus häviää pehmeästi
     }
 
     // ---------- NAPIT ----------
@@ -199,6 +212,12 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = previousCursorVisible;
 
         RestorePlayerComponents();
+        RestoreSources();
+
+        // Mixerin arvot säilyvät scenejen yli, joten palautetaan heti normaaliksi
+        mixerBlend = 0f;
+        mixerTarget = 0f;
+        ApplyMixerBlend(0f);
     }
 
     // ---------- PELAAJAN INPUT ----------
@@ -231,19 +250,81 @@ public class PauseMenu : MonoBehaviour
         wasEnabled = null;
     }
 
-    // ---------- MUSIIKKI ----------
+    // ---------- ÄÄNILÄHTEET ----------
 
-    private void UpdateMusicFade()
+    // AudioListener.pause pysäyttää kaikki äänet, paitsi lähteet joilla ignoreListenerPause on päällä.
+    // Lähteet haetaan suoraan AudioManagerilta, joten niitä ei tarvitse raahata käsin.
+    private void KeepSourcesPlaying()
     {
-        if (!musicFading || musicSource == null) return;
+        AudioManager am = AudioManager.Instance;
+        if (am == null) return;
 
-        // unscaledDeltaTime, koska Time.timeScale on 0 pausen aikana
-        musicSource.volume = Mathf.MoveTowards(
-            musicSource.volume,
-            targetMusicVolume,
-            musicFadeSpeed * Time.unscaledDeltaTime);
+        // UI-äänet soivat aina (esim. pause menun nappiäänet)
+        Keep(am.uiSource);
 
-        if (Mathf.Approximately(musicSource.volume, targetMusicVolume))
-            musicFading = false;
+        if (pauseMusic) return;
+
+        // Musiikki
+        Keep(am.musicSource);
+
+        // Ambient-poolin lähteet ovat AudioManagerin lapsiobjekteja (Ambient_Pooled_0 jne.)
+        foreach (AudioSource s in am.GetComponentsInChildren<AudioSource>(true))
+        {
+            if (s != null && s.gameObject.name.StartsWith(ambientSourcePrefix))
+                Keep(s);
+        }
+    }
+
+    private void Keep(AudioSource s)
+    {
+        if (s == null || keptSources.Contains(s)) return;
+
+        keptSources.Add(s);
+        keptPreviousIgnore.Add(s.ignoreListenerPause);
+        s.ignoreListenerPause = true;
+    }
+
+    private void RestoreSources()
+    {
+        for (int i = 0; i < keptSources.Count; i++)
+        {
+            if (keptSources[i] != null)
+                keptSources[i].ignoreListenerPause = keptPreviousIgnore[i];
+        }
+
+        keptSources.Clear();
+        keptPreviousIgnore.Clear();
+    }
+
+    // ---------- VAIMENNUS (AUDIO MIXER) ----------
+
+    // unscaledDeltaTime, koska Time.timeScale on 0 pausen aikana
+    private void UpdateMixerFade()
+    {
+        if (Mathf.Approximately(mixerBlend, mixerTarget)) return;
+
+        mixerBlend = Mathf.MoveTowards(
+            mixerBlend,
+            mixerTarget,
+            Time.unscaledDeltaTime / Mathf.Max(0.01f, transitionTime));
+
+        ApplyMixerBlend(mixerBlend);
+    }
+
+    // Interpoloidaan cutoff logaritmisesti, jolloin siirtymä kuulostaa tasaiselta
+    private void ApplyMixerBlend(float blend)
+    {
+        AudioMixer m = Mixer;
+        if (m == null || lowpassParameters == null) return;
+
+        float from = Mathf.Max(10f, normalCutoff);
+        float to = Mathf.Max(10f, pausedCutoff);
+        float cutoff = Mathf.Exp(Mathf.Lerp(Mathf.Log(from), Mathf.Log(to), blend));
+
+        foreach (string parameter in lowpassParameters)
+        {
+            if (!string.IsNullOrEmpty(parameter))
+                m.SetFloat(parameter, cutoff);
+        }
     }
 }
