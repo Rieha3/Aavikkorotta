@@ -2,6 +2,7 @@ using UnityEngine;
 
 public enum EPlayerState
 {
+
     None = 0,
     Idle = 1,
     Moving = 2,
@@ -12,6 +13,7 @@ public enum EPlayerState
     Crouching = 7,
     Climbing = 8,
     Jumping = 9,
+    // Falling State??
 
 }
 public class PlayerState : MonoBehaviour
@@ -21,7 +23,6 @@ public class PlayerState : MonoBehaviour
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
-
 
     [SerializeField] private EPlayerState _playerState = EPlayerState.None;
 
@@ -33,8 +34,11 @@ public class PlayerState : MonoBehaviour
         }
         set
         {
-            _playerState = value;
-            onPlayerStateChangedEvent?.RaiseEvent(_playerState);
+            if( _playerState != value )
+            {
+                _playerState = value;
+                onPlayerStateChangedEvent?.RaiseEvent(_playerState);
+            }
         }
     }
     private void OnEnable()

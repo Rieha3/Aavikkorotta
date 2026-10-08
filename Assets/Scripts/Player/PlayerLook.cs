@@ -1,25 +1,44 @@
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerLook : MonoBehaviour
 {
-    [SerializeField] private Transform playerCamera;
+    [SerializeField] private Transform playerRig;
+    [SerializeField] private CinemachineCamera playerCamera;
     [SerializeField] private float mouseSensitivity = 1.0f;
     [SerializeField] private float gamepadSensitivity = 180.0f;
     [SerializeField] private float pitchLimit = 85.0f;
     [SerializeField] private bool lockCursor = true;
 
+    private bool lookAt = false;
+    [SerializeField] private bool freeLook  = false;
+    [SerializeField] private Quaternion lookAtTarget;
+    private float lerpTime = 1f;
+    private float currentLerpTime;
+
     private InputAction lookInput;
     private float pitch = 0.0f;
+
+    [Header("Listening to Events")]
+    [SerializeField] private TransformEventChannelSO onLockPlayerModelRotationEvent;
+
+    private void OnEnable()
+    {
+        
+    }
+    private void OnDisable()
+    {
+        
+    }
 
     private void Start()
     {
         if(playerCamera == null)
         {
-            playerCamera = GetComponentInChildren<Camera>().transform;
+            playerCamera = GetComponentInChildren<CinemachineCamera>();
         }
             
-
         lookInput = InputSystem.actions["look"];
 
         if (lockCursor)
@@ -31,6 +50,7 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
+
         Vector2 look = lookInput.ReadValue<Vector2>();
 
         bool isGamepad = lookInput.activeControl != null && lookInput.activeControl.device is Gamepad;
@@ -44,9 +64,55 @@ public class PlayerLook : MonoBehaviour
             look *= mouseSensitivity;              // mouse = delta
         }
         //Yaw on the body , pitch on the camera
-        transform.Rotate(Vector3.up * look.x);
 
         pitch = Mathf.Clamp(pitch - look.y, -pitchLimit, pitchLimit);
-        playerCamera.localRotation = Quaternion.Euler(pitch, 0.0f, 0.0f);
+        playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0.0f, 0.0f);
+
+        if (lookAt)
+        {
+            currentLerpTime += Time.deltaTime;
+            if (currentLerpTime > lerpTime)
+            {
+                currentLerpTime = lerpTime;
+                lookAt = false;
+            }
+            float perc = currentLerpTime / lerpTime;
+
+
+            //playerCamera.transform.localRotation = Quaternion.Lerp(playerCamera.transform.localRotation, lookAtTarget, perc);
+            //playerModel.transform.localRotation = lookAtTarget;
+
+            transform.rotation = Quaternion.Lerp(transform.rotation, lookAtTarget, perc);
+
+            return;
+        }
+        if(freeLook)
+        {
+            transform.Rotate(Vector3.up * look.x);
+        }
+        else
+        {
+            transform.Rotate(Vector3.up * look.x);
+            playerRig.Rotate(Vector3.up * look.x);
+        }
+
+    }
+    private void FreeLook(Transform transform)
+    {
+        freeLook = true;
+    }
+
+    public void SetLookDirection(Vector3 wallForward)
+    {
+        Quaternion currentRot = Quaternion.LookRotation(transform.forward);
+        Quaternion wallRot = Quaternion.LookRotation(wallForward);
+        lookAtTarget = Quaternion.RotateTowards(currentRot, wallRot, 360);
+
+        currentLerpTime = 0;
+        lookAt = true;
+    }
+    public void ResetLookDirection()
+    {
+        lookAt = false;
     }
 }
