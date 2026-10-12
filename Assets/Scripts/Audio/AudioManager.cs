@@ -158,8 +158,6 @@ public class AudioManager : MonoBehaviour
     //
     // ======== METHODS ======== //
 
-
-
     // 1 //
     private void Awake()
     {
@@ -178,7 +176,6 @@ public class AudioManager : MonoBehaviour
             return;
         }
     }
-
     // Kutsutaan automaattisesti aina, kun uusi scene on latautunut.
     // Hoitaa scenekohtaisen musiikin ja ympäristöäänet.
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)

@@ -70,6 +70,10 @@ public class PauseMenu : MonoBehaviour
     private AudioMixer Mixer =>
         AudioManager.Instance != null ? AudioManager.Instance.mainAudioMixer : null;
 
+    [Header("Broadcasting Events")]
+    [SerializeField] private BoolEventChannelSO gamePausedEvent;
+
+
     void Awake()
     {
         IsPaused = false;
@@ -159,6 +163,8 @@ public class PauseMenu : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(null);
             EventSystem.current.SetSelectedGameObject(firstSelected);
         }
+
+        gamePausedEvent.RaiseEvent(true);
     }
 
     // Liitä Continue-napin OnClick()-tapahtumaan
@@ -182,6 +188,8 @@ public class PauseMenu : MonoBehaviour
         RestoreSources();
 
         mixerTarget = 0f; // vaimennus häviää pehmeästi
+
+        gamePausedEvent.RaiseEvent(false);
     }
 
     // ---------- NAPIT ----------

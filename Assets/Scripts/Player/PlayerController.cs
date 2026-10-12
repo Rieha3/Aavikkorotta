@@ -32,6 +32,7 @@ public class PlayerController : MonoBehaviour
     private InputAction runInput;
     private InputAction jumpInput;
     private InputAction kickInput;
+    private InputAction lookInput;
     private InputActionAsset inputActions;
 
     private bool jumped = false;
@@ -53,6 +54,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private FloatEventChannelSO onChangePlayerSpeedEvent;
     [SerializeField] private Vector3EventChannelSO onWallBounceEvent;
     [SerializeField] private BoolEventChannelSO canClimbJumpEvent;
+    [SerializeField] private BoolEventChannelSO gamePausedEvent;
     //[SerializeField] private BoolEventChannelSO onEdgeDetectedEvent;
 
     private bool blockMoveRight = false;
@@ -71,6 +73,7 @@ public class PlayerController : MonoBehaviour
         rotateBodyToMoveDir = GetComponentInChildren<RotateBodyToMoveDir>();
 
         moveInput = InputSystem.actions["move"];
+        lookInput = InputSystem.actions["look"];
         runInput = InputSystem.actions["Sprint"];
         jumpInput = InputSystem.actions["jump"];
         kickInput = InputSystem.actions["kick"];
@@ -81,6 +84,7 @@ public class PlayerController : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
         onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised += ChangePlayerSpeed;
+        gamePausedEvent.OnEventRaised += ToggleInputs;
         canClimbJumpEvent.OnEventRaised += ctx => canJumpFromClimb = ctx;
         //onEdgeDetectedEvent.OnEventRaised += BlockMove;
 
@@ -88,10 +92,10 @@ public class PlayerController : MonoBehaviour
 
         onWallBounceEvent.OnEventRaised += ctx =>
         {
-            if(ctx != Vector3.zero)
+            if (ctx != Vector3.zero)
                 moveDirection.y = 0;
 
-            wallBounce = ctx; 
+            wallBounce = ctx;
         };
 
 
@@ -101,7 +105,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("MOVE START");
             isMoving = true;
             startSpeed = currentMoveSpeed;
-            if(currentMoveSpeed <= startBoost)
+            if (currentMoveSpeed <= startBoost)
             {
                 startSpeed = startBoost;
             }
@@ -127,6 +131,7 @@ public class PlayerController : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised -= UpdateControls;
         onEdgeDetectedOnHangingEvent.OnEventRaised -= BlockHangingMoveDirection;
         onChangePlayerSpeedEvent.OnEventRaised -= ChangePlayerSpeed;
+        gamePausedEvent.OnEventRaised -= ToggleInputs;
         //onEdgeDetectedEvent.OnEventRaised -= BlockMove;
         onWallBounceEvent.OnEventRaised -= ctx => wallBounce = ctx;
         canClimbJumpEvent.OnEventRaised -= ctx => canJumpFromClimb = ctx;
@@ -142,7 +147,7 @@ public class PlayerController : MonoBehaviour
 
         kickInput.performed -= ctx =>
         {
-            
+
         };
 
         jumpInput.started -= Jumped;
@@ -155,7 +160,7 @@ public class PlayerController : MonoBehaviour
         playerVelocityChangeEvent.RaiseEvent(characterController.velocity);
 
 
-        if(playerState.CurrentPlayerState == EPlayerState.Crouching)
+        if (playerState.CurrentPlayerState == EPlayerState.Crouching)
             SetMoveSpeed(crouchSpeed, false);
         else
             SetMoveSpeed(maxSpeed, false);
@@ -185,15 +190,15 @@ public class PlayerController : MonoBehaviour
         {
             return;
         }
-        if(playerState.CurrentPlayerState == EPlayerState.Climbing)
+        if (playerState.CurrentPlayerState == EPlayerState.Climbing)
         {
             return;
         }
-        if(playerState.CurrentPlayerState == EPlayerState.Vaulting)
+        if (playerState.CurrentPlayerState == EPlayerState.Vaulting)
         {
             return;
         }
-        if(playerState.CurrentPlayerState == EPlayerState.Rolling)
+        if (playerState.CurrentPlayerState == EPlayerState.Rolling)
         {
             isMoving = true;
             return;
@@ -222,7 +227,7 @@ public class PlayerController : MonoBehaviour
             float perc = currentLerpTime / lerpTime;
             perc = perc * perc * (3f - 2f * perc);
 
-            if(playerState.CurrentPlayerState == EPlayerState.Crouching)
+            if (playerState.CurrentPlayerState == EPlayerState.Crouching)
                 currentMoveSpeed = Mathf.Clamp(startSpeed + Mathf.Lerp(0, maxVelocity, perc), 0, crouchSpeed);
             else
                 currentMoveSpeed = Mathf.Clamp(startSpeed + Mathf.Lerp(0, maxVelocity, perc), 0, maxSpeed);
@@ -333,21 +338,21 @@ public class PlayerController : MonoBehaviour
         if (characterController.isGrounded)
         {
             moveDirection.y = jumped ? JumpForce : groundedGravity;
-            
-            if(!jumped && playerState.CurrentPlayerState != EPlayerState.Sliding && playerState.CurrentPlayerState != EPlayerState.Crouching)
+
+            if (!jumped && playerState.CurrentPlayerState != EPlayerState.Sliding && playerState.CurrentPlayerState != EPlayerState.Crouching)
             {
-                if(moveVector == Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Idle && playerState.CurrentPlayerState != EPlayerState.Rolling)
+                if (moveVector == Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Idle && playerState.CurrentPlayerState != EPlayerState.Rolling)
                 {
                     changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
                 }
-                else if(moveVector != Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Moving && playerState.CurrentPlayerState != EPlayerState.Rolling)
+                else if (moveVector != Vector2.zero && playerState.CurrentPlayerState != EPlayerState.Moving && playerState.CurrentPlayerState != EPlayerState.Rolling)
                 {
                     changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
                 }
             }
             jumped = false;
         }
-        else if(stopGravity)
+        else if (stopGravity)
         {
             moveDirection.y = 0;
         }
@@ -359,7 +364,7 @@ public class PlayerController : MonoBehaviour
         Vector3 finalMove = moveDirection + wallBounce;
 
 
-        if(!characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Falling && playerState.CurrentPlayerState != EPlayerState.Rolling && finalMove.y < 0)
+        if (!characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Falling && playerState.CurrentPlayerState != EPlayerState.Rolling && finalMove.y < 0)
         {
             changePlayerStateEvent.RaiseEvent(EPlayerState.Falling);
         }
@@ -379,12 +384,28 @@ public class PlayerController : MonoBehaviour
 
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
         }
-        else if(playerState.CurrentPlayerState == EPlayerState.Climbing && canJumpFromClimb)
+        else if (playerState.CurrentPlayerState == EPlayerState.Climbing && canJumpFromClimb)
         {
             Debug.Log("JUMPED FROM CLIMB");
             jumped = true;
 
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
+        }
+    }
+    private void ToggleInputs(bool isPaused)
+    {
+        if(isPaused)
+        {
+            moveInput.Disable();
+            lookInput.Disable();
+            jumpInput.Disable();
+            
+        }
+        else if(!isPaused)
+        {
+            moveInput.Enable();
+            lookInput.Enable();
+            jumpInput.Enable();
         }
     }
 }
