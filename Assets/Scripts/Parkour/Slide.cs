@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class Slide : MonoBehaviour
 {
     private InputAction crouchInput;
-    private Animator animator;
+    [SerializeField] private Animator animator;
     private CharacterController characterController;
     [SerializeField] private CapsuleCollider spaceCheckCollider;
 
@@ -51,48 +51,21 @@ public class Slide : MonoBehaviour
 
     // Here be Repeating Code from player controller, Refactor me later
 
-    private void OnEnable()
+    private void Awake()
     {
         crouchInput = InputSystem.actions["crouch"];
+        crouchInput.Enable();
+        animator = GetComponentInChildren<Animator>();
+    }
+    private void OnDestroy()
+    {
 
-        crouchInput.started += ctx =>
-        {
-
-            float currentMoveSpeed = animator.GetFloat("Speed");
-            // Magic number. Make walk & run state to check or smth
-
-            if(playerState == EPlayerState.Jumping || playerState == EPlayerState.Falling)
-            {
-                landingRollEnabled = true;
-            }
-
-            if (currentMoveSpeed >= minSpeedForSlide && playerState == EPlayerState.Moving)
-            {
-                StartSlide();
-                return;
-            }
-            
-            if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
-            {
-                changePlayerStateEvent.RaiseEvent(EPlayerState.Crouching);
-                Crouch();
-                return;
-            }
-
-            if (!canStand)
-                return;
-
-            else if (playerState == EPlayerState.Crouching && currentMoveSpeed > 0)
-            {
-                changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
-                UnCrouch();
-            }
-            else if (playerState == EPlayerState.Crouching && currentMoveSpeed == 0)
-            {
-                changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
-                UnCrouch();
-            }
-        };
+    }
+    private void OnEnable()
+    {
+        // FIX LIKE THIS EVERYWHERE IN PARKOUR / PLAYER CONTROLLER SCRIPTS
+        crouchInput.started += HandleCrouchInput;
+        // -----> !!!!!!!!!
         crouchInput.canceled += ctx =>
         {
             landingRollEnabled = false;
@@ -102,15 +75,52 @@ public class Slide : MonoBehaviour
 
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
     }
-    private void OnDisable()
+
+    private void HandleCrouchInput(InputAction.CallbackContext ctx)
     {
-        crouchInput.started -= ctx =>
+        float currentMoveSpeed = animator.GetFloat("Speed");
+        // Magic number. Make walk & run state to check or smth
+
+        if (playerState == EPlayerState.Jumping || playerState == EPlayerState.Falling)
+        {
+            landingRollEnabled = true;
+        }
+
+        if (currentMoveSpeed >= minSpeedForSlide && playerState == EPlayerState.Moving)
         {
             StartSlide();
-        };
+            return;
+        }
+
+        if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
+        {
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Crouching);
+            Crouch();
+            return;
+        }
+
+        if (!canStand)
+            return;
+
+        else if (playerState == EPlayerState.Crouching && currentMoveSpeed > 0)
+        {
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
+            UnCrouch();
+        }
+        else if (playerState == EPlayerState.Crouching && currentMoveSpeed == 0)
+        {
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
+            UnCrouch();
+        }
+        return;
+    }
+
+    private void OnDisable()
+    {
+        crouchInput.started -= HandleCrouchInput;
         crouchInput.canceled -= ctx =>
         {
-            //StopSlide();
+            StopSlide();
         };
 
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;

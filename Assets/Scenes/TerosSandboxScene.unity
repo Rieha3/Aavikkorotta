@@ -2321,97 +2321,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1143760553638335318, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2019426489041018874, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2022639198795285674, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2022639198795285674, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2894416232133402803, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: useEscapeKey
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2894416232133402803, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: gamePausedEvent
-      value: 
-      objectReference: {fileID: 11400000, guid: daba6f8abd2665e468134b82aae7dd47, type: 2}
     - target: {fileID: 2956243291556040073, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
       propertyPath: m_Name
       value: PauseManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 2956243291556040073, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3792971786295295696, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4587727411164827992, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4587727411164827992, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4587727411164827992, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 400
-      objectReference: {fileID: 0}
-    - target: {fileID: 4587727411164827992, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 4587727411164827992, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 200
-      objectReference: {fileID: 0}
-    - target: {fileID: 4587727411164827992, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -215
-      objectReference: {fileID: 0}
-    - target: {fileID: 5122230026253240718, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5122230026253240718, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5122230026253240718, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5122230026253240718, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5122230026253240718, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5122230026253240718, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 250
-      objectReference: {fileID: 0}
-    - target: {fileID: 5122230026253240718, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -200
-      objectReference: {fileID: 0}
-    - target: {fileID: 5122230026253240718, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6535376672618527600, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2453,54 +2365,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6729046199365620087, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6729046199365620087, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6729046199365620087, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 400
-      objectReference: {fileID: 0}
-    - target: {fileID: 6729046199365620087, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 6729046199365620087, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 200
-      objectReference: {fileID: 0}
-    - target: {fileID: 6729046199365620087, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -125
-      objectReference: {fileID: 0}
-    - target: {fileID: 7734418673968491941, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7734418673968491941, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7734418673968491941, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 400
-      objectReference: {fileID: 0}
-    - target: {fileID: 7734418673968491941, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 7734418673968491941, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 200
-      objectReference: {fileID: 0}
-    - target: {fileID: 7734418673968491941, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -35
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2514,14 +2378,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3743646682731755521, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: MaxDistance
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3743646682731755521, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: MinDistance
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 6902111314849452117, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2562,54 +2418,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].pitch
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].volume
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].maxPitch
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].minPitch
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].audioName
-      value: BirdWhistle
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].mixerGroup
-      value: 
-      objectReference: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].maxDistance
-      value: 35
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].minDistance
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].spatialBlend
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: soundEffects.Array.data[2].clips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
-      propertyPath: 'soundEffects.Array.data[2].clips.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 5a5c2db9fe1d3f9499e876022819c1e4, type: 3}
     - target: {fileID: 7732815122578432051, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: m_Name
       value: AudioManager

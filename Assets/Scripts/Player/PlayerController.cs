@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController), typeof(PlayerState))]
 public class PlayerController : MonoBehaviour
@@ -77,6 +78,10 @@ public class PlayerController : MonoBehaviour
         runInput = InputSystem.actions["Sprint"];
         jumpInput = InputSystem.actions["jump"];
         kickInput = InputSystem.actions["kick"];
+
+
+        //Pausing game and quittung leaves inputs disabled!!!
+        lookInput.Enable();
         currentMoveSpeed = 0;
     }
     private void OnEnable()
@@ -156,6 +161,9 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if(Keyboard.current.altKey.wasPressedThisFrame)
+            SceneManager.LoadScene("MainMenuScene");
+
         //if(stopGravity) { return; }
         playerVelocityChangeEvent.RaiseEvent(characterController.velocity);
 

@@ -48,7 +48,6 @@ public class PlayerLook : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised -= CheckfreeLook;
         lockCameraEvent.OnEventRaised -= LockCamera;
     }
-
     private void Start()
     {
         if(activeCamera == null)
@@ -63,6 +62,8 @@ public class PlayerLook : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
+
+        lookInput.Enable();
     }
 
     private void Update()

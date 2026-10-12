@@ -215,10 +215,12 @@ public class AnimationConroller : MonoBehaviour
     {
         onPlayerStateChangedEvent.OnEventRaised -= ChangeAnimationState;
     }
-
+    private void Awake()
+    {
+        animator = GetComponentInChildren<Animator>();        
+    }
     private void Start()
     {
-        animator = GetComponentInChildren<Animator>();
         characterController = GetComponent<CharacterController>();
 
         moveInput = InputSystem.actions["move"];

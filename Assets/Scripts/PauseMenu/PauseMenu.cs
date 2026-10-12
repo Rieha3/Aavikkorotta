@@ -11,7 +11,8 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     // Muut scriptit (esim. pelaajan input) voivat tarkistaa: if (PauseMenu.IsPaused) return;
-    public static bool IsPaused { get; private set; }
+    [field: SerializeField] public static bool IsPaused { get; private set; }
+    [field: SerializeField]public bool isPaused => IsPaused;
 
     [Header("UI")]
     [Tooltip("PausePanel-objekti (Canvasin alla)")]

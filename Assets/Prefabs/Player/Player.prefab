@@ -29946,6 +29946,7 @@ MonoBehaviour:
   onChangePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   onWallBounceEvent: {fileID: 11400000, guid: 036e78bdf19bdd0428dee5204f1ff92b, type: 2}
   canClimbJumpEvent: {fileID: 11400000, guid: 71aeedcdc7d6a004a8f332739e49c561, type: 2}
+  gamePausedEvent: {fileID: 11400000, guid: daba6f8abd2665e468134b82aae7dd47, type: 2}
 --- !u!114 &7592606781059886211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29958,6 +29959,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2098b293587714147a3e7ffe34fce063, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slide
+  animator: {fileID: 0}
   spaceCheckCollider: {fileID: 0}
   colliderStandCenter: 1
   colliderStandRadius: 0.5
