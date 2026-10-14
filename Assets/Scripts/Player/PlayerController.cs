@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.LowLevel;
 using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController), typeof(PlayerState))]
@@ -25,19 +26,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private bool canJumpFromClimb = false;
 
     private CharacterController characterController;
-    private Animator animator;
     private PlayerState playerState;
     [SerializeField] private RotateBodyToMoveDir rotateBodyToMoveDir;
 
     private InputAction moveInput;
-    private InputAction runInput;
-    private InputAction jumpInput;
-    private InputAction kickInput;
-    private InputAction lookInput;
-    private InputActionAsset inputActions;
 
     private bool jumped = false;
-    [SerializeField] private bool stopGravity = false;
+    [SerializeField] public bool stopGravity = false;
     [SerializeField] private float currentMoveSpeed = 0.0f;
     [SerializeField] private Vector3 moveDirection = Vector3.zero;
     [SerializeField] private Vector3 wallBounce = Vector3.zero;
@@ -47,6 +42,7 @@ public class PlayerController : MonoBehaviour
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private Vector3EventChannelSO playerVelocityChangeEvent;
+    [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
 
 
     [Header("Listening to Events")]
@@ -58,9 +54,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private BoolEventChannelSO gamePausedEvent;
     //[SerializeField] private BoolEventChannelSO onEdgeDetectedEvent;
 
-    private bool blockMoveRight = false;
-    private bool blockMoveLeft = false;
-    private bool blockHorizontalMovement = false;
+    public bool blockMoveRight = false;
+    public bool blockMoveLeft = false;
     private bool isMoving = false;
 
     float lerpTime = 1f;
@@ -69,114 +64,37 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
-        animator = GetComponentInChildren<Animator>();
         playerState = GetComponent<PlayerState>();
         rotateBodyToMoveDir = GetComponentInChildren<RotateBodyToMoveDir>();
-
-        moveInput = InputSystem.actions["move"];
-        lookInput = InputSystem.actions["look"];
-        runInput = InputSystem.actions["Sprint"];
-        jumpInput = InputSystem.actions["jump"];
-        kickInput = InputSystem.actions["kick"];
-
-
-        //Pausing game and quittung leaves inputs disabled!!!
-        lookInput.Enable();
         currentMoveSpeed = 0;
     }
     private void OnEnable()
     {
-        onPlayerStateChangedEvent.OnEventRaised += UpdateControls;
+        
         onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
-        onChangePlayerSpeedEvent.OnEventRaised += ChangePlayerSpeed;
-        gamePausedEvent.OnEventRaised += ToggleInputs;
-        canClimbJumpEvent.OnEventRaised += ctx => canJumpFromClimb = ctx;
-        //onEdgeDetectedEvent.OnEventRaised += BlockMove;
-
-
-
-        onWallBounceEvent.OnEventRaised += ctx =>
-        {
-            if (ctx != Vector3.zero)
-                moveDirection.y = 0;
-
-            wallBounce = ctx;
-        };
-
-
-        // REFACTOR THESE TO AT LEAST THEIR OWN METHODS
-        moveInput.started += ctx =>
-        {
-            Debug.Log("MOVE START");
-            isMoving = true;
-            startSpeed = currentMoveSpeed;
-            if (currentMoveSpeed <= startBoost)
-            {
-                startSpeed = startBoost;
-            }
-
-            currentLerpTime = 0f;
-        };
-        moveInput.canceled += ctx =>
-        {
-            Debug.Log("MOVE STOP");
-            isMoving = false;
-            currentLerpTime = 0f;
-        };
-
-        kickInput.performed += ctx =>
-        {
-            changePlayerStateEvent.RaiseEvent(EPlayerState.Kicking);
-        };
-
-        jumpInput.started += Jumped;
+        canClimbJumpEvent.OnEventRaised += SetCanJumpFromClimb;
+        onWallBounceEvent.OnEventRaised += SetWallJumpBounce;
     }
     private void OnDisable()
     {
-        onPlayerStateChangedEvent.OnEventRaised -= UpdateControls;
         onEdgeDetectedOnHangingEvent.OnEventRaised -= BlockHangingMoveDirection;
-        onChangePlayerSpeedEvent.OnEventRaised -= ChangePlayerSpeed;
-        gamePausedEvent.OnEventRaised -= ToggleInputs;
-        //onEdgeDetectedEvent.OnEventRaised -= BlockMove;
-        onWallBounceEvent.OnEventRaised -= ctx => wallBounce = ctx;
-        canClimbJumpEvent.OnEventRaised -= ctx => canJumpFromClimb = ctx;
+        canClimbJumpEvent.OnEventRaised -= SetCanJumpFromClimb;
+        onWallBounceEvent.OnEventRaised -= SetWallJumpBounce;
 
-        moveInput.started -= context =>
-        {
-
-        };
-        moveInput.canceled -= context =>
-        {
-
-        };
-
-        kickInput.performed -= ctx =>
-        {
-
-        };
-
-        jumpInput.started -= Jumped;
         jumped = false;
     }
 
     void FixedUpdate()
     {
-        if(Keyboard.current.altKey.wasPressedThisFrame)
-            SceneManager.LoadScene("MainMenuScene");
+        if (moveInput == null)
+            return;
 
-        //if(stopGravity) { return; }
         playerVelocityChangeEvent.RaiseEvent(characterController.velocity);
-
 
         if (playerState.CurrentPlayerState == EPlayerState.Crouching)
             SetMoveSpeed(crouchSpeed, false);
         else
             SetMoveSpeed(maxSpeed, false);
-
-
-
-        animator.SetFloat("Speed", currentMoveSpeed);
-
 
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
 
@@ -211,13 +129,29 @@ public class PlayerController : MonoBehaviour
             isMoving = true;
             return;
         }
-
         HandleMovement(moveVector);
+    }
+    public void Init(InputAction moveInput)
+    {
+        this.moveInput = moveInput;
+    }
+    public void StopMove()
+    {
+        Debug.Log("MOVE STOP");
+        isMoving = false;
+        currentLerpTime = 0f;
+    }
 
-
-        // Experimental. Camera problems
-        //if (rotateBodyToMoveDir != null)
-        //    rotateBodyToMoveDir.RotateBody(moveVector);
+    public void StartMove()
+    {
+        Debug.Log("MOVE START");
+        isMoving = true;
+        startSpeed = currentMoveSpeed;
+        if (currentMoveSpeed <= startBoost)
+        {
+            startSpeed = startBoost;
+        }
+        currentLerpTime = 0f;
     }
 
     private void SetMoveSpeed(float maxVelocity, bool fromRoll)
@@ -268,70 +202,6 @@ public class PlayerController : MonoBehaviour
             blockMoveLeft = false;
         }
     }
-    private void BlockMove(bool isBlocked)
-    {
-        if (isBlocked)
-        {
-            blockHorizontalMovement = true;
-        }
-        else
-            blockHorizontalMovement = false;
-    }
-    private void ChangePlayerSpeed(float speed)
-    {
-        currentMoveSpeed = speed;
-        animator.SetFloat("Speed", currentMoveSpeed);
-    }
-    private void UpdateControls(EPlayerState playerState)
-    {
-        Debug.Log("Player Controller: playerStateChangedEvent to: " + playerState);
-        if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
-        {
-            moveInput.Enable();
-            runInput.Enable();
-            jumpInput.Enable();
-
-            stopGravity = false;
-            blockMoveRight = false;
-            blockMoveLeft = false;
-        }
-        else if (playerState == EPlayerState.Hanging)
-        {
-            //moveInput.Disable();
-            runInput.Disable();
-
-            stopGravity = true;
-        }
-        else if (playerState == EPlayerState.Sliding)
-        {
-            //moveInput.Disable();
-            runInput.Disable();
-            jumpInput.Disable();
-        }
-        else if (playerState == EPlayerState.Crouching)
-        {
-            jumpInput.Disable();
-        }
-        else if (playerState == EPlayerState.Rolling)
-        {
-            moveInput.Disable();
-            jumpInput.Disable();
-        }
-        else if (playerState == EPlayerState.WallRunning)
-        {
-            //stopGravity = true;
-        }
-        else
-        {
-            // FAILSAFE ENABLE ALL CONTROLS IF STATE NOT FOUND
-            //moveInput.Enable();
-            //runInput.Enable();
-            //jumpInput.Enable();
-
-            //currentGravity = targetGravity;
-            //stopGravity = false;
-        }
-    }
     private void HandleMovement(Vector2 moveVector)
     {
         if (!characterController.enabled)
@@ -378,9 +248,21 @@ public class PlayerController : MonoBehaviour
         }
 
         characterController.Move(finalMove * Time.deltaTime);
-    }
 
-    private void Jumped(InputAction.CallbackContext context)
+        changePlayerSpeedEvent.RaiseEvent(currentMoveSpeed);
+    }
+    private void SetCanJumpFromClimb(bool canJump)
+    {
+        canJumpFromClimb = canJump;
+    }
+    private void SetWallJumpBounce(Vector3 moveForce)
+    {
+        if (moveForce != Vector3.zero)
+            moveDirection.y = 0;
+
+        wallBounce = moveForce;
+    }
+    public void OnJump(InputAction.CallbackContext context)
     {
         if (!characterController.enabled)
             return;
@@ -399,22 +281,6 @@ public class PlayerController : MonoBehaviour
 
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
         }
-    }
-    private void ToggleInputs(bool isPaused)
-    {
-        if(isPaused)
-        {
-            moveInput.Disable();
-            lookInput.Disable();
-            jumpInput.Disable();
-            
-        }
-        else if(!isPaused)
-        {
-            moveInput.Enable();
-            lookInput.Enable();
-            jumpInput.Enable();
-        }
+        return;
     }
 }
-

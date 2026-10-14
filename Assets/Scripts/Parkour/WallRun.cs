@@ -9,14 +9,10 @@ public enum RayDirection
     Left = -1,
     Right = 1
 }
-
+[RequireComponent(typeof(CharacterController))]
 public class WallRun : MonoBehaviour
 {
     private CharacterController characterController;
-
-    private InputAction moveInput;
-    private InputAction jumpInput;
-
     private Vector3 wallBounceVector;
 
     [SerializeField] private float wallCheckRayLength = 1f;
@@ -70,15 +66,10 @@ public class WallRun : MonoBehaviour
 
     private void OnEnable()
     {
-        moveInput = InputSystem.actions["move"];
-        jumpInput = InputSystem.actions["jump"];
-
-        jumpInput.performed += Jumped;
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
     }
     private void OnDisable()
     {
-        jumpInput.performed -= Jumped;
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;
     }
     private void Start()
@@ -113,7 +104,7 @@ public class WallRun : MonoBehaviour
         }
     }
 
-    private void Jumped(InputAction.CallbackContext ctx)
+    public void OnJump(InputAction.CallbackContext ctx)
     {
         CheckWallRun(RayDirection.Right);
         CheckWallRun(RayDirection.Left);
