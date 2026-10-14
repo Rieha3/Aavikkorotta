@@ -129,6 +129,10 @@ public class PlayerController : MonoBehaviour
             isMoving = true;
             return;
         }
+        if(playerState.CurrentPlayerState == EPlayerState.Hanging)
+        {
+
+        }
         HandleMovement(moveVector);
     }
     public void Init(InputAction moveInput)

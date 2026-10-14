@@ -59,13 +59,12 @@ public class PlayerLook : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
+        CheckControlScheme();
     }
 
     private void Update()
     {
-        cameraLocalYaw = transform.localRotation.eulerAngles.y;
         Vector2 look = lookInput.ReadValue<Vector2>();
-
 
 
         if (isGamepad)
@@ -82,8 +81,9 @@ public class PlayerLook : MonoBehaviour
             return;
 
 
+        cameraLocalYaw = transform.localRotation.eulerAngles.y;
         pitch = Mathf.Clamp(pitch - look.y, -pitchLimit, pitchLimit);
-        activeCamera.transform.localRotation = Quaternion.Euler(pitch, 0.0f, 0.0f);
+        normalCamera.transform.localRotation = Quaternion.Euler(pitch, 0.0f, 0.0f);
 
 
         if (lookAt)
@@ -105,17 +105,18 @@ public class PlayerLook : MonoBehaviour
         }
         if(freeLook)
         {
+            float angleDiffrence = Quaternion.Angle(transform.rotation, transform.root.rotation);
+            Debug.Log("Freelook Angle: " + angleDiffrence);
 
             // PLAYER CAN MOVING QUICKLY BREAK THE LIMITS!
-            if(transform.rotation.eulerAngles.y <= yawLimit && look.x > 0 || transform.rotation.eulerAngles.y >= 180 && look.x > 0)
+            if(angleDiffrence < yawLimit && look.x != 0)
             {
                 transform.Rotate(Vector3.up * look.x);
                 freeLookRotatepoint.Rotate(Vector3.up * look.x);
             }
-            else if(transform.rotation.eulerAngles.y >= 360 - yawLimit && look.x < 0 || transform.rotation.eulerAngles.y <= 180 && look.x < 0)
+            else if(angleDiffrence > yawLimit)
             {
-                transform.Rotate(Vector3.up * look.x);
-                freeLookRotatepoint.Rotate(Vector3.up * look.x);
+
             }
             freeLookCameraAngleChangedEvent.RaiseEvent(freeLookRotatepoint.rotation.eulerAngles.y);
         }
@@ -182,8 +183,8 @@ public class PlayerLook : MonoBehaviour
     }
     private void ResetCameraRotation()
     {
-        transform.localRotation = Quaternion.identity;
-        freeLookRotatepoint.localRotation = Quaternion.identity;
+        //transform.localRotation = Quaternion.identity;
+        //freeLookRotatepoint.localRotation = Quaternion.identity;
     }
     private void LockCamera(bool locked)
     {
@@ -191,8 +192,8 @@ public class PlayerLook : MonoBehaviour
         {
             lockCamera = true;
             activeCamera = rollCamera;
-            rollCamera.Priority = 10;
             normalCamera.Priority = -10;
+            rollCamera.Priority = 10;
             ResetCameraRotation();
 
         }
@@ -200,23 +201,28 @@ public class PlayerLook : MonoBehaviour
         {
             lockCamera = false;
             activeCamera = normalCamera;
-            rollCamera.Priority = -10;
             normalCamera.Priority = 10;
+            rollCamera.Priority = -10;
         }
     }
     public void OnControlsChanged(PlayerInput input)
     {
+        CheckControlScheme();
+    }
+
+    private void CheckControlScheme()
+    {
         if (lookInput == null)
             return;
 
-        if(lookInput.activeControl.device is Gamepad)
-        {
-            isGamepad = true;
-        }
-        else
-        {
-            isGamepad = false;
-        }
-        Debug.Log("Active control scheme: " + lookInput.activeControl.name);
+        //if (lookInput.activeControl != null && lookInput.activeControl.device is Gamepad)
+        //{
+        //    isGamepad = true;
+        //}
+        //else
+        //{
+        //    isGamepad = false;
+        //}
+        //Debug.Log("Active control scheme: " + lookInput.activeControl.name);
     }
 }
