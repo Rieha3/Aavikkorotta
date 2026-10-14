@@ -4,14 +4,15 @@ using UnityEngine.InputSystem;
 
 public class PlayerLook : MonoBehaviour
 {
+    private InputAction lookInput;
+
     [SerializeField] private Transform playerRig;
     [SerializeField] private Transform freeLookRotatepoint;
     [SerializeField] private CinemachineCamera activeCamera;
     [SerializeField] private CinemachineCamera normalCamera;
     [SerializeField] private CinemachineCamera rollCamera;
 
-
-
+    [SerializeField] private bool isGamepad = false;
     [SerializeField] private float mouseSensitivity = 1.0f;
     [SerializeField] private float gamepadSensitivity = 180.0f;
     [SerializeField] private float pitchLimit = 85.0f;
@@ -20,17 +21,16 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] private bool lockCursor = true;
 
     [SerializeField] private bool lockCamera = false;
-
     private bool lookAt = false;
     [SerializeField] private bool freeLook  = false;
     [SerializeField] private Quaternion lookAtTarget;
     private float lerpTime = 1f;
     private float currentLerpTime;
 
-    private InputAction lookInput;
     private float pitch = 0.0f;
     private float yaw = 0.0f;
     [SerializeField] private float cameraLocalYaw = 0.0f;
+    private Vector2 lookDir = Vector2.zero;
 
     [Header("Broadcasting Events")]
     [SerializeField] private FloatEventChannelSO freeLookCameraAngleChangedEvent;
@@ -48,16 +48,12 @@ public class PlayerLook : MonoBehaviour
         onPlayerStateChangedEvent.OnEventRaised -= CheckfreeLook;
         lockCameraEvent.OnEventRaised -= LockCamera;
     }
-
     private void Start()
     {
         if(activeCamera == null)
         {
             activeCamera = normalCamera;
         }
-            
-        lookInput = InputSystem.actions["look"];
-
         if (lockCursor)
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -70,7 +66,7 @@ public class PlayerLook : MonoBehaviour
         cameraLocalYaw = transform.localRotation.eulerAngles.y;
         Vector2 look = lookInput.ReadValue<Vector2>();
 
-        bool isGamepad = lookInput.activeControl != null && lookInput.activeControl.device is Gamepad;
+
 
         if (isGamepad)
         {
@@ -148,6 +144,15 @@ public class PlayerLook : MonoBehaviour
         }
 
     }
+    public void Init(InputAction lookInput)
+    {
+        this.lookInput = lookInput;
+
+    }
+    public void SetLookDirection(Vector2 lookDir)
+    {
+        this.lookDir = lookDir;
+    }
     public void SetLookDirection(Vector3 wallForward)
     {
         Quaternion currentRot = Quaternion.LookRotation(transform.forward);
@@ -198,5 +203,20 @@ public class PlayerLook : MonoBehaviour
             rollCamera.Priority = -10;
             normalCamera.Priority = 10;
         }
+    }
+    public void OnControlsChanged(PlayerInput input)
+    {
+        if (lookInput == null)
+            return;
+
+        if(lookInput.activeControl.device is Gamepad)
+        {
+            isGamepad = true;
+        }
+        else
+        {
+            isGamepad = false;
+        }
+        Debug.Log("Active control scheme: " + lookInput.activeControl.name);
     }
 }

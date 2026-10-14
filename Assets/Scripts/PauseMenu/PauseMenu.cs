@@ -11,7 +11,8 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     // Muut scriptit (esim. pelaajan input) voivat tarkistaa: if (PauseMenu.IsPaused) return;
-    public static bool IsPaused { get; private set; }
+    [field: SerializeField] public static bool IsPaused { get; private set; }
+    [field: SerializeField]public bool isPaused => IsPaused;
 
     [Header("UI")]
     [Tooltip("PausePanel-objekti (Canvasin alla)")]
@@ -69,6 +70,10 @@ public class PauseMenu : MonoBehaviour
     // AudioManager on DontDestroyOnLoad-singleton, ja sillä on oma mixer
     private AudioMixer Mixer =>
         AudioManager.Instance != null ? AudioManager.Instance.mainAudioMixer : null;
+
+    [Header("Broadcasting Events")]
+    [SerializeField] private BoolEventChannelSO gamePausedEvent;
+
 
     void Awake()
     {
@@ -159,6 +164,8 @@ public class PauseMenu : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(null);
             EventSystem.current.SetSelectedGameObject(firstSelected);
         }
+
+        gamePausedEvent.RaiseEvent(true);
     }
 
     // Liitä Continue-napin OnClick()-tapahtumaan
@@ -182,6 +189,8 @@ public class PauseMenu : MonoBehaviour
         RestoreSources();
 
         mixerTarget = 0f; // vaimennus häviää pehmeästi
+
+        gamePausedEvent.RaiseEvent(false);
     }
 
     // ---------- NAPIT ----------

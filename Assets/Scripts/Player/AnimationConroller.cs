@@ -4,18 +4,15 @@ using UnityEngine.InputSystem;
 
 public class AnimationConroller : MonoBehaviour
 {
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+
     private Animator animator;
-    private CharacterController characterController;
-
-
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
-
-
+    [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
 
 
     [Header("Animator Parameters")]
-
 
     [SerializeField] private bool _isWallrunning = false;
     public bool IsWallrunning
@@ -210,17 +207,19 @@ public class AnimationConroller : MonoBehaviour
     private void OnEnable()
     {
         onPlayerStateChangedEvent.OnEventRaised += ChangeAnimationState;
+        changePlayerSpeedEvent.OnEventRaised += SetAnimatorSpeed;
     }
     private void OnDisable()
     {
         onPlayerStateChangedEvent.OnEventRaised -= ChangeAnimationState;
+        changePlayerSpeedEvent.OnEventRaised -= SetAnimatorSpeed;
     }
-
+    private void Awake()
+    {
+        animator = GetComponentInChildren<Animator>();        
+    }
     private void Start()
     {
-        animator = GetComponentInChildren<Animator>();
-        characterController = GetComponent<CharacterController>();
-
         moveInput = InputSystem.actions["move"];
     }
 
@@ -305,5 +304,9 @@ public class AnimationConroller : MonoBehaviour
         IsHanging = false;
         IsVaulting = false;
         IsWallrunning = false;
+    }
+    private void SetAnimatorSpeed(float speed)
+    {
+        animator.SetFloat(SpeedHash, speed);
     }
 }

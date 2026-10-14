@@ -1,14 +1,11 @@
-using System;
-using System.Collections;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Animations;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.ProBuilder.MeshOperations;
+
+[RequireComponent(typeof(CharacterController))]
 public class Climb : MonoBehaviour
 {
     private CharacterController characterController;
+    private InputAction moveInput;
 
     [Header("Climbing")]
     [SerializeField] private float scanDistanceInClimb;
@@ -20,9 +17,6 @@ public class Climb : MonoBehaviour
 
     [SerializeField] private EPlayerState playerState;
 
-    private InputAction moveInput;
-    private InputAction jumpInput;
-    private InputAction crouchInput;
 
     [SerializeField] private Vector3 directionVector = Vector3.zero;
     [SerializeField] private Vector2 climbDirection = Vector2.zero;
@@ -52,23 +46,11 @@ public class Climb : MonoBehaviour
 
     private void OnEnable()
     {
-        moveInput = InputSystem.actions["move"];
-        jumpInput = InputSystem.actions["jump"];
-        crouchInput = InputSystem.actions["crouch"];
-
-        jumpInput.performed += Jumped;
-        moveInput.started += Moved;
-        crouchInput.performed += Crouched;
-
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
         freeLookCameraAngleChangedEvent .OnEventRaised += UpdateLookAngle;
     }
     private void OnDisable()
     {
-        moveInput.started -= Moved;
-        jumpInput.performed -= Jumped;
-        crouchInput.performed -= Crouched;
-
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;
         freeLookCameraAngleChangedEvent.OnEventRaised -= UpdateLookAngle;
     }
@@ -158,8 +140,12 @@ public class Climb : MonoBehaviour
             UpdateClimb();
         }
     }
+    public void Init(InputAction moveInput)
+    {
+        this.moveInput = moveInput;
 
-    private void Moved(InputAction.CallbackContext ctx)
+    }
+    public void OnMove(InputAction.CallbackContext ctx)
     {
         if (playerState == EPlayerState.Climbing && !isTransitioning)
         {
@@ -169,7 +155,7 @@ public class Climb : MonoBehaviour
             UpdateClimb();
         }
     }
-    private void Jumped(InputAction.CallbackContext ctx)
+    public void OnJump(InputAction.CallbackContext ctx)
     {
 
         // ADD MORE JUMP MECHANICS DURING CLIMB HERE
@@ -228,7 +214,7 @@ public class Climb : MonoBehaviour
         //    }
         //}
     }
-    private void Crouched(InputAction.CallbackContext ctx)
+    public void OnCrouch(InputAction.CallbackContext ctx)
     {
         if(playerState == EPlayerState.Climbing && !isTransitioning)
         {
