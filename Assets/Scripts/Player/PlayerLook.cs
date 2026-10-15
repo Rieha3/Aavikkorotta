@@ -183,8 +183,8 @@ public class PlayerLook : MonoBehaviour
     }
     private void ResetCameraRotation()
     {
-        //transform.localRotation = Quaternion.identity;
-        //freeLookRotatepoint.localRotation = Quaternion.identity;
+        transform.localRotation = Quaternion.identity;
+        freeLookRotatepoint.localRotation = Quaternion.identity;
     }
     private void LockCamera(bool locked)
     {
