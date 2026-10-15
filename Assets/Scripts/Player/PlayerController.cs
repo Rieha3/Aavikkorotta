@@ -268,6 +268,9 @@ public class PlayerController : MonoBehaviour
     }
     public void OnJump(InputAction.CallbackContext context)
     {
+        if (playerState.CurrentPlayerState == EPlayerState.WallRunning)
+            return;
+
         if (!characterController.enabled)
             return;
 

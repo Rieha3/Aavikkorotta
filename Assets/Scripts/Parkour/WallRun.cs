@@ -78,7 +78,10 @@ public class WallRun : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if(playerState == EPlayerState.WallRunning)
+        CheckWallRun(RayDirection.Right);
+        CheckWallRun(RayDirection.Left);
+
+        if (playerState == EPlayerState.WallRunning)
         {
             CheckWallRun(RayDirection.Right);
             CheckWallRun(RayDirection.Left);
@@ -106,8 +109,8 @@ public class WallRun : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext ctx)
     {
-        CheckWallRun(RayDirection.Right);
-        CheckWallRun(RayDirection.Left);
+        //CheckWallRun(RayDirection.Right);
+        //CheckWallRun(RayDirection.Left);
 
         if (wallRunLeft && playerState != EPlayerState.WallRunning || wallRunRight && playerState != EPlayerState.WallRunning)
         {
