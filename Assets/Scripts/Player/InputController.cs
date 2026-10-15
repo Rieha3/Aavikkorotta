@@ -150,9 +150,12 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        wallRun.OnJump(context);
-        playerController.OnJump(context);
-        climb.OnJump(context);
+        if(context.started)
+        {
+            wallRun.OnJump(context);
+            playerController.OnJump(context);
+            climb.OnJump(context);
+        }
     }
 
     public void OnPrevious(InputAction.CallbackContext context)

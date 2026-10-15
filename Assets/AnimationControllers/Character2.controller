@@ -25,6 +25,32 @@ AnimatorStateTransition:
   m_InterruptionSource: 1
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!1102 &-6167936235623459630
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: WallRunLeft
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: -1497911417332869056, guid: 6a536c1ef1ca1d94aa488ebaa406b989, type: 3}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
 --- !u!1101 &-5908626068741076054
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -414,7 +440,7 @@ AnimatorStateMachine:
     m_Position: {x: 590, y: 180, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1792562554212379558}
-    m_Position: {x: 370, y: -210, z: 0}
+    m_Position: {x: 1100, y: 470, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 504490830531753907}
     m_Position: {x: 930, y: -170, z: 0}
@@ -427,6 +453,9 @@ AnimatorStateMachine:
   - serializedVersion: 1
     m_State: {fileID: 1222034802654132509}
     m_Position: {x: 520, y: 20, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: -6167936235623459630}
+    m_Position: {x: 860, y: 480, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: 4400067514325609853}
@@ -801,7 +830,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: New State
+  m_Name: WallRunRight
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []
@@ -814,7 +843,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
+  m_Motion: {fileID: 7400000, guid: 9ba639ad117c2fc429b6f3427148ee80, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
