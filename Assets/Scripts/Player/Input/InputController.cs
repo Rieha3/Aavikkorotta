@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +12,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     private Slide slide;
     private Climb climb;
     private WallRun wallRun;
+    private ParkourScanner scanner;
 
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
@@ -38,6 +41,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         slide = GetComponent<Slide>();
         climb = GetComponent<Climb>();
         wallRun = GetComponent<WallRun>();
+        scanner = GetComponent<ParkourScanner>();
 
         InjectInputDependencies();
 
@@ -58,7 +62,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         }
         else if (playerState == EPlayerState.Hanging)
         {
-            inputs.Player.Move.Disable();
+            //inputs.Player.Move.Disable();
 
             playerController.stopGravity = true;
         }
@@ -92,10 +96,12 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     }
     private void InjectInputDependencies()
     {
-        climb.Init(inputs.Player.Move);
-        slide.Init(inputs.Player.Move);
-        playerLook.Init(inputs.Player.Look);
-        playerController.Init(inputs.Player.Move);
+        IEnumerable<IPlayerInput> inputDependants = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include).OfType<IPlayerInput>();
+
+        foreach (var item in inputDependants)
+        {
+            item.Init(inputs.Player);
+        }
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -126,6 +132,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     {
         if (context.started)
         {
+            Debug.Log("Kick");
             changePlayerStateEvent.RaiseEvent(EPlayerState.Kicking);
         }
     }

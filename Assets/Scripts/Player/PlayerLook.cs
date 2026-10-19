@@ -2,7 +2,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerLook : MonoBehaviour
+public class PlayerLook : MonoBehaviour, IPlayerInput
 {
     private InputAction lookInput;
 
@@ -21,6 +21,8 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] private bool lockCursor = true;
 
     [SerializeField] private bool lockCamera = false;
+    [SerializeField] private bool blockLookRight = false;
+    [SerializeField] private bool blockLookLeft = false;
     private bool lookAt = false;
     [SerializeField] private bool freeLook  = false;
     [SerializeField] private Quaternion lookAtTarget;
@@ -105,20 +107,46 @@ public class PlayerLook : MonoBehaviour
         }
         if(freeLook)
         {
+
             float angleDiffrence = Quaternion.Angle(transform.rotation, transform.root.rotation);
-            Debug.Log("Freelook Angle: " + angleDiffrence);
 
-            // PLAYER CAN MOVING QUICKLY BREAK THE LIMITS!
-            //if (angleDiffrence < yawLimit && look.x != 0)
-            //{
-            //    transform.Rotate(Vector3.up * look.x);
-            //    freeLookRotatepoint.Rotate(Vector3.up * look.x);
-            //}
-            //else if(angleDiffrence > yawLimit)
-            //{
+            Debug.Log("Freelook Angle: " + angleDiffrence + " angleLimit: " + yawLimit);
 
-                
-            //}
+            //PLAYER CAN MOVING QUICKLY BREAK THE LIMITS! FIIIIIIIIIIIIIIXXXX!!!!!
+
+            if(look.x < 0)
+            {
+                if (angleDiffrence < yawLimit || freeLookRotatepoint.rotation.eulerAngles.y <= 0)
+                {
+                    transform.Rotate(Vector3.up * look.x);
+                    freeLookRotatepoint.Rotate(Vector3.up * look.x);
+                }
+                else if(angleDiffrence >= yawLimit)
+                {
+                    blockLookLeft = true;
+                }
+                else
+                {
+                    blockLookLeft = false;
+                }
+            }
+            else if(look.x > 0)
+            {
+                if (angleDiffrence < yawLimit || freeLookRotatepoint.rotation.eulerAngles.y <= 0)
+                {
+                    transform.Rotate(Vector3.up * look.x);
+                    freeLookRotatepoint.Rotate(Vector3.up * look.x);
+                }
+                else if (angleDiffrence >= yawLimit)
+                {
+                    blockLookRight = true;
+                }
+                else
+                {
+                    blockLookRight = false;
+                }
+            }
+
             freeLookCameraAngleChangedEvent.RaiseEvent(freeLookRotatepoint.rotation.eulerAngles.y);
         }
         //if (freeLook)
@@ -146,10 +174,9 @@ public class PlayerLook : MonoBehaviour
         }
 
     }
-    public void Init(InputAction lookInput)
+    public void Init(InputActionMap moveInputMap)
     {
-        this.lookInput = lookInput;
-
+        this.lookInput = moveInputMap.FindAction("look");
     }
     public void SetLookDirection(Vector2 lookDir)
     {

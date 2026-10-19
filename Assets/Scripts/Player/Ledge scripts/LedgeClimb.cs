@@ -28,12 +28,10 @@ public class LedgeClimb : MonoBehaviour
     [SerializeField] private float regrabDelay = 0.35f;
     [SerializeField] private float dropPushBack = 0.15f;
 
-    
-
-
     private CharacterController cc;
     private InputAction jumpInput;
     private InputAction moveInput;
+
     [SerializeField] private EPlayerState state = EPlayerState.Moving;
 
     [Header("Broadcast Events")]
