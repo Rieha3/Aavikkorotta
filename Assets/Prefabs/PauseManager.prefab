@@ -551,10 +551,10 @@ RectTransform:
   - {fileID: 7160997932099103668}
   m_Father: {fileID: 5122230026253240718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 200, y: -35}
+  m_SizeDelta: {x: 400, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5148302769128690406
 CanvasRenderer:
@@ -707,6 +707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
   text: {fileID: 8068915922256958791}
+  highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
   transitionSpeed: 10
   useColorChange: 1
@@ -839,10 +840,10 @@ RectTransform:
   - {fileID: 5305722394501818066}
   m_Father: {fileID: 5122230026253240718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 200, y: -215}
+  m_SizeDelta: {x: 400, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6442577152018537327
 CanvasRenderer:
@@ -983,6 +984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
   text: {fileID: 8886090839592185351}
+  highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
   transitionSpeed: 10
   useColorChange: 1
@@ -1020,7 +1022,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2022639198795285674
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1130,7 +1132,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -200, y: 0}
-  m_SizeDelta: {x: 400, y: 0}
+  m_SizeDelta: {x: 400, y: 250}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1513900825186569048
 MonoBehaviour:
@@ -1225,10 +1227,10 @@ RectTransform:
   - {fileID: 1940171291869000181}
   m_Father: {fileID: 5122230026253240718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 200, y: -125}
+  m_SizeDelta: {x: 400, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4235219595752051232
 CanvasRenderer:
@@ -1369,6 +1371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
   text: {fileID: 435570374662496607}
+  highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
   transitionSpeed: 10
   useColorChange: 0
