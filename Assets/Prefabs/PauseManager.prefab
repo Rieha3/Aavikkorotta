@@ -707,6 +707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
   text: {fileID: 8068915922256958791}
+  overrideMaterialFaceColor: 1
   transitionSpeed: 10
   useColorChange: 1
   normalColor: {r: 0, g: 0, b: 0, a: 1}
@@ -735,6 +736,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6535376672618527600}
   - component: {fileID: 2894416232133402803}
+  - component: {fileID: 1519439523335493407}
   m_Layer: 0
   m_Name: PauseManager
   m_TagString: Untagged
@@ -788,6 +790,18 @@ MonoBehaviour:
       m_Calls: []
   disableWhilePaused: []
   gamePausedEvent: {fileID: 11400000, guid: daba6f8abd2665e468134b82aae7dd47, type: 2}
+--- !u!114 &1519439523335493407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2956243291556040073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: add4a42f5a557ce42834b81f612fec35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuNavDebug
 --- !u!1 &3692047386812034143
 GameObject:
   m_ObjectHideFlags: 0
@@ -969,9 +983,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
   text: {fileID: 8886090839592185351}
+  overrideMaterialFaceColor: 1
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  normalColor: {r: 0, g: 0, b: 0, a: 1}
   hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   useScaleChange: 1
   normalScale: 1
@@ -1354,9 +1369,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
   text: {fileID: 435570374662496607}
+  overrideMaterialFaceColor: 1
   transitionSpeed: 10
   useColorChange: 0
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  normalColor: {r: 0, g: 0, b: 0, a: 1}
   hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   useScaleChange: 1
   normalScale: 1

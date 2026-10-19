@@ -1,15 +1,27 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class TMPMenuHoverEffect : MonoBehaviour,
     IPointerEnterHandler,
-    IPointerExitHandler,
-    ISelectHandler,
-    IDeselectHandler
+    IPointerExitHandler
 {
     [Header("References")]
     [SerializeField] private TMP_Text text;
+
+    [Header("Highlight")]
+    [Tooltip("Päällä: myös pelkkä hiiren hover korostaa napin, vaikka nappi ei ole valittuna. " +
+             "Pidä POIS, jos napissa on MenuButtonHover (se valitsee napin hoverilla), " +
+             "jolloin hiiri, nuolet, WASD ja gamepad käyttävät samaa tilaa.")]
+    [SerializeField] private bool highlightOnPointerHover = false;
+
+    [Header("Material")]
+    [Tooltip("Asettaa tekstin materiaalin Face Colorin valkoiseksi tämän tekstin omassa " +
+             "materiaali-instanssissa. Silloin lopullinen väri tulee pelkästään tämän skriptin " +
+             "väreistä (Normal Color / Hover Color), eikä materiaalin Face Color sekoitu siihen. " +
+             "Muihin teksteihin tämä ei vaikuta.")]
+    [SerializeField] private bool overrideMaterialFaceColor = true;
 
     [Header("Animation")]
     [SerializeField] private float transitionSpeed = 10f;
@@ -42,7 +54,11 @@ public class TMPMenuHoverEffect : MonoBehaviour,
     [SerializeField] private float hoverSpacing = 5f;
 
     private bool isHovered;
-    private bool isSelected;
+    private bool highlighted;
+
+    // Nappi (Selectable), jonka valintaa seurataan. Löytyy tältä objektilta tai sen vanhemmilta,
+    // joten skripti toimii sekä napissa että napin lapsiobjektissa.
+    private Selectable selectable;
 
     private Material materialInstance;
 
@@ -66,8 +82,19 @@ public class TMPMenuHoverEffect : MonoBehaviour,
         if (text == null)
             text = GetComponentInChildren<TMP_Text>();
 
+        selectable = GetComponentInParent<Selectable>();
+
+        if (selectable == null)
+            Debug.LogWarning("TMPMenuHoverEffect: Selectable (Button) ei löytynyt. " +
+                             "Korostus ei seuraa valintaa, vain hoveria (jos Highlight On Pointer Hover on päällä).", this);
+
         materialInstance = Instantiate(text.fontMaterial);
         text.fontMaterial = materialInstance;
+
+        // TMP: lopullinen väri = text.color x materiaalin Face Color.
+        // Asetetaan Face Color valkoiseksi, jolloin vain text.color vaikuttaa.
+        if (overrideMaterialFaceColor)
+            materialInstance.SetColor(ShaderUtilities.ID_FaceColor, Color.white);
 
         currentTextColor = normalColor;
         targetTextColor = normalColor;
@@ -84,15 +111,38 @@ public class TMPMenuHoverEffect : MonoBehaviour,
         targetScale = Vector3.one * normalScale;
         baseTargetScale = targetScale;
 
-        text.color = normalColor;
+        // Ei ylikirjoiteta tekstin omaa väriä, jos värinmuutos ei ole käytössä
+        if (useColorChange)
+            text.color = normalColor;
+    }
+
+    // Kun valikko suljetaan (paneeli kytketään pois), nappi palautetaan heti normaalitilaan,
+    // jotta se ei näy korostettuna, kun valikko avataan uudestaan.
+    private void OnDisable()
+    {
+        ResetToNormalImmediate();
+    }
+
+    private void OnDestroy()
+    {
+        if (materialInstance != null)
+            Destroy(materialInstance);
     }
 
     private void Update()
     {
-        
-        bool active = isHovered || isSelected;
+        // Korostus seuraa napin valintaa suoraan EventSystemistä (hiiri, nuolet, WASD ja gamepad).
+        bool shouldHighlight = IsSelected() || (highlightOnPointerHover && isHovered);
 
-        if (active && usePulse)
+        if (shouldHighlight != highlighted)
+        {
+            highlighted = shouldHighlight;
+
+            if (highlighted) ApplyHoverState();
+            else ApplyNormalState();
+        }
+
+        if (highlighted && usePulse)
         {
             float pulse =
                 Mathf.Sin(Time.unscaledTime * pulseSpeed)
@@ -151,32 +201,23 @@ public class TMPMenuHoverEffect : MonoBehaviour,
         }
     }
 
+    private bool IsSelected()
+    {
+        EventSystem es = EventSystem.current;
+
+        return es != null &&
+               selectable != null &&
+               es.currentSelectedGameObject == selectable.gameObject;
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         isHovered = true;
-        ApplyHoverState();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         isHovered = false;
-
-        if (!isSelected)
-            ApplyNormalState();
-    }
-
-    public void OnSelect(BaseEventData eventData)
-    {
-        isSelected = true;
-        ApplyHoverState();
-    }
-
-    public void OnDeselect(BaseEventData eventData)
-    {
-        isSelected = false;
-
-        if (!isHovered)
-            ApplyNormalState();
     }
 
     private void ApplyHoverState()
@@ -209,5 +250,36 @@ public class TMPMenuHoverEffect : MonoBehaviour,
 
         targetSpacing =
             normalSpacing;
+    }
+
+    // Palauttaa kaiken heti normaalitilaan ilman siirtymää
+    private void ResetToNormalImmediate()
+    {
+        isHovered = false;
+        highlighted = false;
+
+        if (text == null || materialInstance == null) return;
+
+        ApplyNormalState();
+
+        currentTextColor = targetTextColor;
+        currentOutlineColor = targetOutlineColor;
+        currentOutlineWidth = targetOutlineWidth;
+        currentSpacing = targetSpacing;
+
+        if (useColorChange)
+            text.color = currentTextColor;
+
+        if (useScaleChange)
+            transform.localScale = targetScale;
+
+        if (useSpacing)
+            text.characterSpacing = currentSpacing;
+
+        if (useOutline)
+        {
+            materialInstance.SetColor(ShaderUtilities.ID_OutlineColor, currentOutlineColor);
+            materialInstance.SetFloat(ShaderUtilities.ID_OutlineWidth, currentOutlineWidth);
+        }
     }
 }
