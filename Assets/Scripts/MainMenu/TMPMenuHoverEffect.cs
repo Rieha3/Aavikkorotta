@@ -11,7 +11,7 @@ public class TMPMenuHoverEffect : MonoBehaviour,
     [SerializeField] private TMP_Text text;
 
     [Header("Highlight")]
-    [Tooltip("Päällä: myös pelkkä hiiren hover korostaa napin, vaikka nappi ei ole valittuna. " +
+    [Tooltip("Päällä: pelkkä hiiren hover korostaa napin, vaikka nappi ei ole valittuna. " +
              "Pidä POIS, jos napissa on MenuButtonHover (se valitsee napin hoverilla), " +
              "jolloin hiiri, nuolet, WASD ja gamepad käyttävät samaa tilaa.")]
     [SerializeField] private bool highlightOnPointerHover = false;
@@ -37,6 +37,8 @@ public class TMPMenuHoverEffect : MonoBehaviour,
     [SerializeField] private float hoverScale = 1.1f;
 
     [Header("Outline / Glow")]
+    [Tooltip("Päällä: skripti ohjaa ääriviivaa kokonaan ja ohittaa materiaalin omat " +
+             "Outline-asetukset (väri ja paksuus). Pois: materiaalin omat asetukset jäävät voimaan.")]
     [SerializeField] private bool useOutline = true;
     [SerializeField] private Color normalOutlineColor = Color.black;
     [SerializeField] private Color hoverOutlineColor = Color.yellow;
@@ -60,6 +62,7 @@ public class TMPMenuHoverEffect : MonoBehaviour,
     // joten skripti toimii sekä napissa että napin lapsiobjektissa.
     private Selectable selectable;
 
+    // Tämän tekstin OMA materiaali-instanssi (ei jaettu muiden tekstien kanssa)
     private Material materialInstance;
 
     private Color currentTextColor;
@@ -88,13 +91,26 @@ public class TMPMenuHoverEffect : MonoBehaviour,
             Debug.LogWarning("TMPMenuHoverEffect: Selectable (Button) ei löytynyt. " +
                              "Korostus ei seuraa valintaa, vain hoveria (jos Highlight On Pointer Hover on päällä).", this);
 
-        materialInstance = Instantiate(text.fontMaterial);
-        text.fontMaterial = materialInstance;
+        // TMP:n fontMaterial palauttaa tälle tekstille oman instanssin (luo sen ensimmäisellä kerralla).
+        // Käytetään juuri sitä, jotta muutokset kohdistuvat materiaaliin, jolla teksti oikeasti piirtyy.
+        // (Ei Instantiate eikä asetusta takaisin, koska silloin TMP voi tehdä siitä vielä oman kopionsa.)
+        materialInstance = text.fontMaterial;
 
         // TMP: lopullinen väri = text.color x materiaalin Face Color.
         // Asetetaan Face Color valkoiseksi, jolloin vain text.color vaikuttaa.
         if (overrideMaterialFaceColor)
             materialInstance.SetColor(ShaderUtilities.ID_FaceColor, Color.white);
+
+        // Ääriviiva: kytketään shaderin ääriviivatoiminto päälle ja asetetaan alkuarvot,
+        // jolloin materiaalin omat Outline-asetukset eivät jää voimaan.
+        if (useOutline)
+        {
+            materialInstance.EnableKeyword("OUTLINE_ON");
+            ApplyOutline(normalOutlineColor, normalOutlineWidth);
+
+            // Lisätila kirjainten ympärille, ettei ääriviiva leikkaudu reunoilta
+            text.extraPadding = true;
+        }
 
         currentTextColor = normalColor;
         targetTextColor = normalColor;
@@ -117,16 +133,10 @@ public class TMPMenuHoverEffect : MonoBehaviour,
     }
 
     // Kun valikko suljetaan (paneeli kytketään pois), nappi palautetaan heti normaalitilaan,
-    // jotta se ei näy korostettuna, kun valikko avataan uudestaan.
+    // jotta se ei näy korostettuna, kun valikko avataan uudelleen.
     private void OnDisable()
     {
         ResetToNormalImmediate();
-    }
-
-    private void OnDestroy()
-    {
-        if (materialInstance != null)
-            Destroy(materialInstance);
     }
 
     private void Update()
@@ -151,53 +161,36 @@ public class TMPMenuHoverEffect : MonoBehaviour,
             targetScale = baseTargetScale * (1f + pulse);
         }
 
-        if (useColorChange)
-        {
-            currentTextColor = Color.Lerp(
-                currentTextColor,
-                targetTextColor,
-                Time.unscaledDeltaTime * transitionSpeed);
+        float t = Time.unscaledDeltaTime * transitionSpeed;
 
+        // Päivitetään vain, kun arvo ei ole vielä perillä (säästää suorituskykyä,
+        // koska TMP rakentaa tekstin uudelleen jokaisesta muutoksesta)
+
+        if (useColorChange && currentTextColor != targetTextColor)
+        {
+            currentTextColor = Color.Lerp(currentTextColor, targetTextColor, t);
             text.color = currentTextColor;
         }
 
-        if (useScaleChange)
+        if (useScaleChange && transform.localScale != targetScale)
         {
-            transform.localScale = Vector3.Lerp(
-                transform.localScale,
-                targetScale,
-                Time.unscaledDeltaTime * transitionSpeed);
+            transform.localScale = Vector3.Lerp(transform.localScale, targetScale, t);
         }
 
-        if (useSpacing)
+        if (useSpacing && !Mathf.Approximately(currentSpacing, targetSpacing))
         {
-            currentSpacing = Mathf.Lerp(
-                currentSpacing,
-                targetSpacing,
-                Time.unscaledDeltaTime * transitionSpeed);
-
+            currentSpacing = Mathf.Lerp(currentSpacing, targetSpacing, t);
             text.characterSpacing = currentSpacing;
         }
 
-        if (useOutline)
+        if (useOutline &&
+            (currentOutlineColor != targetOutlineColor ||
+             !Mathf.Approximately(currentOutlineWidth, targetOutlineWidth)))
         {
-            currentOutlineColor = Color.Lerp(
-                currentOutlineColor,
-                targetOutlineColor,
-                Time.unscaledDeltaTime * transitionSpeed);
+            currentOutlineColor = Color.Lerp(currentOutlineColor, targetOutlineColor, t);
+            currentOutlineWidth = Mathf.Lerp(currentOutlineWidth, targetOutlineWidth, t);
 
-            currentOutlineWidth = Mathf.Lerp(
-                currentOutlineWidth,
-                targetOutlineWidth,
-                Time.unscaledDeltaTime * transitionSpeed);
-
-            materialInstance.SetColor(
-                ShaderUtilities.ID_OutlineColor,
-                currentOutlineColor);
-
-            materialInstance.SetFloat(
-                ShaderUtilities.ID_OutlineWidth,
-                currentOutlineWidth);
+            ApplyOutline(currentOutlineColor, currentOutlineWidth);
         }
     }
 
@@ -218,6 +211,12 @@ public class TMPMenuHoverEffect : MonoBehaviour,
     public void OnPointerExit(PointerEventData eventData)
     {
         isHovered = false;
+    }
+
+    private void ApplyOutline(Color color, float width)
+    {
+        materialInstance.SetColor(ShaderUtilities.ID_OutlineColor, color);
+        materialInstance.SetFloat(ShaderUtilities.ID_OutlineWidth, width);
     }
 
     private void ApplyHoverState()
@@ -277,9 +276,6 @@ public class TMPMenuHoverEffect : MonoBehaviour,
             text.characterSpacing = currentSpacing;
 
         if (useOutline)
-        {
-            materialInstance.SetColor(ShaderUtilities.ID_OutlineColor, currentOutlineColor);
-            materialInstance.SetFloat(ShaderUtilities.ID_OutlineWidth, currentOutlineWidth);
-        }
+            ApplyOutline(currentOutlineColor, currentOutlineWidth);
     }
 }
