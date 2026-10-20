@@ -29967,11 +29967,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71d9baf2953b42343a2e5ad3e766a6b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Notepad
-  Notes: "Laita ParkourObject component parkourattaviin objecteihin.\n \nMuuta Climbing
-    state nimi / Jaa eri stateihn (LedgeClimb & Climb)\nLedgeClimb & Climbing sotii
-    kesken\xE4\xE4n\n\nWallBounce playercontrollerista pois (Gravity ongelma??)\n\nPLANE
-    TYYPPIST\xC4 CLIMBINGIA ILMAN TILE\xC4!!! (Refactor Climb script)\n\nVARPAISIIN
-    EHK\xC4 COLLIDER \xC4\xC4NI SCRIPTI\n"
+  Notes: "WallBounce playercontrollerista pois (Gravity ongelma??)VARPAISIIN EHK\xC4
+    COLLIDER \xC4\xC4NI SCRIPTI\n"
 --- !u!143 &2326891226799331085
 CharacterController:
   m_ObjectHideFlags: 0
@@ -29991,7 +29988,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 2
-  m_Radius: 0.45
+  m_Radius: 0.42
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -30430,8 +30427,8 @@ MonoBehaviour:
   shoulderPoint: {fileID: 9038355548076769634}
   waistPoint: {fileID: 7616615572501402296}
   groundPoint: {fileID: 1318126520744295798}
-  wallRayHeight: 1.72
-  wallRayLength: 0.78
+  wallRayHeight: 1.67
+  wallRayLength: 0.85
   edgeCheckRayLength: 0.6
   edgeCheckRayHeightOffset: 0
   edgeRayStartHeight: 0.5
@@ -30446,7 +30443,7 @@ MonoBehaviour:
   climbMask:
     serializedVersion: 2
     m_Bits: 1024
-  wallCheckRayLength: 1.8
+  wallCheckRayLength: 1.95
   <WallRunRightDetected>k__BackingField: 0
   <WallRunLeftDetected>k__BackingField: 0
   wallrunMask:
@@ -30467,10 +30464,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c1bdad406034b4419657671f0ae9a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClimbV2
-  climbSpeed: 2
+  minClimbSpeed: 1
+  climbSpeed: 1
+  pingPongSpeed: 4
   blockClimb: 0
-  cooldownTimer: 0
-  useRaySphere: 0
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   lockPlayerModelRotationEvent: {fileID: 11400000, guid: 4abcb25a097738c499ea106dbfd2ff55, type: 2}

@@ -14,15 +14,11 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
 
 
     [Header("Climb Parameters")]
+    [SerializeField] private float minClimbSpeed;
     [SerializeField] private float climbSpeed;
+    [SerializeField] private float pingPongSpeed = 2f;
     [SerializeField] private bool blockClimb = false;
-    [SerializeField] float cooldownTimer = 0f;
-
-    [SerializeField] private bool useRaySphere = false;
-
-
-
-
+    private float cooldownTimer = 0f;
 
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
@@ -87,9 +83,11 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
         if (playerState != EPlayerState.Climbing)
             return;
 
+        float climbSwaySpeed = Mathf.PingPong(Time.time * pingPongSpeed, climbSpeed);
+
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
         Vector3 moveDir = transform.right * moveVector.x + transform.up * moveVector.y;
-        Vector3 finalMove = (moveDir * climbSpeed) + transform.forward * 2;
+        Vector3 finalMove = (moveDir * (climbSwaySpeed + minClimbSpeed)) + transform.forward * 2;
 
         characterController.Move(finalMove * Time.deltaTime);
     }

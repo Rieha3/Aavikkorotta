@@ -109,6 +109,7 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
 
     private void UpdateHang()
     {
+        cc.Move(transform.forward * Time.deltaTime);
         if (jumpInput.WasPressedThisFrame())
         {
             StartCoroutine(ClimbRoutine()); 
