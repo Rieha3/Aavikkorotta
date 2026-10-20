@@ -224,7 +224,6 @@ GameObject:
   - component: {fileID: 143366329}
   - component: {fileID: 143366328}
   - component: {fileID: 143366331}
-  - component: {fileID: 143366333}
   - component: {fileID: 143366332}
   m_Layer: 5
   m_Name: Button_Credits
@@ -359,39 +358,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 0}
+  text: {fileID: 455841995}
+  preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 0.3764706, g: 0.35686275, b: 0.35686275, a: 1}
-  hoverColor: {r: 0.8679245, g: 0.8679245, b: 0.8392666, a: 1}
+  normalColor: {r: 0.4433962, g: 0.4245728, b: 0.4245728, a: 1}
+  hoverColor: {r: 1, g: 1, b: 0.5424528, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
   useOutline: 0
-  normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  normalOutlineColor: {r: 0.9339623, g: 0.039649326, b: 0.039649326, a: 1}
   hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalOutlineWidth: 0
   hoverOutlineWidth: 0.2
-  usePulse: 0
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
+  usePulse: 1
   pulseAmount: 0.03
   pulseSpeed: 4
-  useSpacing: 0
+  useSpacing: 1
   normalSpacing: 0
   hoverSpacing: 5
---- !u!114 &143366333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 143366326}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
 --- !u!1 &279209125
 GameObject:
   m_ObjectHideFlags: 0
@@ -539,21 +540,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 0}
+  text: {fileID: 310497564}
+  preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 0.3773585, g: 0.35777858, b: 0.35777858, a: 1}
-  hoverColor: {r: 0.9433962, g: 0.9433962, b: 0.93004626, a: 1}
+  normalColor: {r: 0.4433962, g: 0.4245728, b: 0.4245728, a: 1}
+  hoverColor: {r: 1, g: 1, b: 0.5424528, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
   useOutline: 0
-  normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  normalOutlineColor: {r: 0.9339623, g: 0.039649326, b: 0.039649326, a: 1}
   hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalOutlineWidth: 0
   hoverOutlineWidth: 0.2
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
   usePulse: 1
   pulseAmount: 0.03
   pulseSpeed: 4
@@ -722,7 +737,6 @@ GameObject:
   - component: {fileID: 334758491}
   - component: {fileID: 334758490}
   - component: {fileID: 334758493}
-  - component: {fileID: 334758495}
   - component: {fileID: 334758494}
   m_Layer: 5
   m_Name: Button_Settings
@@ -770,7 +784,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.98039216, g: 0.9529412, b: 0.25490198, a: 1}
@@ -869,39 +883,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 0}
+  text: {fileID: 1640445246}
+  preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
   transitionSpeed: 10
-  useColorChange: 0
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
-  hoverColor: {r: 0.7921569, g: 0.7921569, b: 0.7647059, a: 1}
+  useColorChange: 1
+  normalColor: {r: 0.4433962, g: 0.4245728, b: 0.4245728, a: 1}
+  hoverColor: {r: 1, g: 1, b: 0.5424528, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
-  useOutline: 1
-  normalOutlineColor: {r: 0.3773585, g: 0.35686275, b: 0.35686275, a: 1}
-  hoverOutlineColor: {r: 0.7921569, g: 0.7921569, b: 0.7647059, a: 1}
+  useOutline: 0
+  normalOutlineColor: {r: 0.9339623, g: 0.039649326, b: 0.039649326, a: 1}
+  hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalOutlineWidth: 0
   hoverOutlineWidth: 0.2
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
   usePulse: 1
   pulseAmount: 0.03
   pulseSpeed: 4
   useSpacing: 1
   normalSpacing: 0
   hoverSpacing: 5
---- !u!114 &334758495
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 334758488}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
 --- !u!1 &455841993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1180,7 +1196,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 639049680}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_RenderMode: 0
   m_Camera: {fileID: 0}
@@ -1404,7 +1420,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.98039216, g: 0.9529412, b: 0.25490198, a: 1}
@@ -1491,25 +1507,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 0}
+  text: {fileID: 1636202710}
+  preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
   transitionSpeed: 10
-  useColorChange: 0
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
-  hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  useColorChange: 1
+  normalColor: {r: 0.4433962, g: 0.4245728, b: 0.4245728, a: 1}
+  hoverColor: {r: 1, g: 1, b: 0.5424528, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
-  useOutline: 1
-  normalOutlineColor: {r: 0.3764706, g: 0.35686275, b: 0.35686275, a: 1}
-  hoverOutlineColor: {r: 0.7921569, g: 0.7921569, b: 0.7647059, a: 1}
+  useOutline: 0
+  normalOutlineColor: {r: 0.9339623, g: 0.039649326, b: 0.039649326, a: 1}
+  hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalOutlineWidth: 0
   hoverOutlineWidth: 0.2
-  usePulse: 0
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
+  usePulse: 1
   pulseAmount: 0.03
   pulseSpeed: 4
-  useSpacing: 0
+  useSpacing: 1
   normalSpacing: 0
   hoverSpacing: 5
 --- !u!114 &764452298
