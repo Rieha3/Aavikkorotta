@@ -3,14 +3,18 @@ using System.Collections;
 using UnityEngine.InputSystem;
 
 
-public class LedgeClimb : MonoBehaviour
+public class LedgeClimb : MonoBehaviour, IPlayerInput
 {
     //private enum EPlayerState { Moving, Hanging, Climbing }
+    private CharacterController cc;
+    private InputAction jumpInput;
+    private InputAction moveInput;
   
   
-   [Header("Wiring")]
-   //[SerializeField] private PlayerController playerController;
-    [SerializeField] private LedgeDetector ledgeDetector;
+    [Header("Wiring")]
+    //[SerializeField] private PlayerController playerController;
+    private ParkourScanner scanner;
+
     [SerializeField] private Transform playerRig;
 
 
@@ -28,9 +32,6 @@ public class LedgeClimb : MonoBehaviour
     [SerializeField] private float regrabDelay = 0.35f;
     [SerializeField] private float dropPushBack = 0.15f;
 
-    private CharacterController cc;
-    private InputAction jumpInput;
-    private InputAction moveInput;
 
     [SerializeField] private EPlayerState state = EPlayerState.Moving;
 
@@ -59,8 +60,7 @@ public class LedgeClimb : MonoBehaviour
     {
         state = EPlayerState.Moving;
         cc = transform.root.GetComponent<CharacterController>();
-        jumpInput = InputSystem.actions["Jump"];
-        moveInput = InputSystem.actions["Move"];
+        scanner = GetComponent<ParkourScanner>();
         prevY = transform.position.y;
     }
 
@@ -70,10 +70,11 @@ public class LedgeClimb : MonoBehaviour
         switch (state)
         {
             //case EPlayerState.Moving: TryGrab(); break;
-            case EPlayerState.Jumping: TryGrab(); break;
-            case EPlayerState.Falling: TryGrab(); break;
+            case EPlayerState.Jumping:  TryGrab(); break;
+            case EPlayerState.Falling:  TryGrab(); break;
+            case EPlayerState.Climbing: TryGrab(); break;
+
             case EPlayerState.Hanging: UpdateHang(); break;
-            case EPlayerState.Climbing:  break;
             case EPlayerState.Vaulting: break;
         }
         prevY = transform.position.y;
@@ -83,8 +84,8 @@ public class LedgeClimb : MonoBehaviour
     {
         if (Time.time - releaseAt < regrabDelay) { Debug.Log("[Ledge] blocked: regrab delay", this); return; }
         if (cc.isGrounded)      return; 
-        if (!ledgeDetector.LedgeDetected) return;
-        if (requireFalling && transform.position.y >= prevY - 0.0001f)  { Debug.Log("[Ledge] blocked: not falling", this);   return; }
+        if (!scanner.LedgeDetected) return;
+        //if (requireFalling && transform.position.y >= prevY - 0.0001f)  { Debug.Log("[Ledge] blocked: not falling", this);   return; }
 
         Debug.Log("Start Hang");
         StartHang();
@@ -94,7 +95,7 @@ public class LedgeClimb : MonoBehaviour
     {
         //if (playerController!= null) playerController.enabled = false;
 
-        Vector3 hangPos = ledgeDetector.LedgePoint + ledgeDetector.WallNormal * hangBackOffset + Vector3.down * hangDownOffset;
+        Vector3 hangPos = scanner.LedgePoint + scanner.WallNormal * hangBackOffset + Vector3.down * hangDownOffset;
         //Warp(hangPos);
 
 
@@ -103,7 +104,7 @@ public class LedgeClimb : MonoBehaviour
 
         state = EPlayerState.Hanging;
         changePlayerStateEvent?.RaiseEvent(EPlayerState.Hanging);
-        onClimbPointUpdatedEvent.RaiseEvent(ledgeDetector.LedgeTransform);
+        onClimbPointUpdatedEvent.RaiseEvent(scanner.LedgeTransform);
     }
 
     private void UpdateHang()
@@ -125,7 +126,7 @@ public class LedgeClimb : MonoBehaviour
         state = EPlayerState.Vaulting;
 
         Vector3 start = transform.position;
-        Vector3 end = ledgeDetector.LedgePoint - ledgeDetector.WallNormal * climbForwardInset + Vector3.up * climbStandUp;
+        Vector3 end = scanner.LedgePoint - scanner.WallNormal * climbForwardInset + Vector3.up * climbStandUp;
 
         cc.enabled = false;
 
@@ -144,7 +145,7 @@ public class LedgeClimb : MonoBehaviour
 
     private void Release()
     {
-        //Warp(transform.position - ledgeDetector.WallNormal * dropPushBack);
+        //Warp(transform.position - scanner.WallNormal * dropPushBack);
         releaseAt = Time.time;
         EndMove();
     }
@@ -161,11 +162,17 @@ public class LedgeClimb : MonoBehaviour
         this.state = state;
     }
 
-   /* private void Warp(Vector3 position)
+    public void Init(InputActionMap inputActionMap)
     {
-        cc.enabled = false;
-        transform.position = position;
-        cc.enabled = true;
-    } */
+        this.moveInput = inputActionMap.FindAction("move");
+        this.jumpInput = inputActionMap.FindAction("jump");
+    }
+
+    /* private void Warp(Vector3 position)
+     {
+         cc.enabled = false;
+         transform.position = position;
+         cc.enabled = true;
+     } */
 
 }

@@ -113,7 +113,7 @@ public class WallRun : MonoBehaviour
         }
         else if(playerState == EPlayerState.WallRunning)
         {
-            Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightHit.normal : scanner.LeftHit.normal;
+            Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightWallrunHit.normal : scanner.LeftWallrunHit.normal;
             if (scanner.WallRunLeftDetected)
             {
                 wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical; // + Vector3.forward * wallRunJumpForceForward;
@@ -158,7 +158,7 @@ public class WallRun : MonoBehaviour
         wallRunTimer = 0;
         changePlayerStateEvent.RaiseEvent(EPlayerState.WallRunning);
 
-        Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightHit.normal : scanner.LeftHit.normal;
+        Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightWallrunHit.normal : scanner.LeftWallrunHit.normal;
         Vector3 wallForward = Vector3.Cross(wallNormal, Vector3.up);
 
         // FIX REFERENCE! DEPENDENCY INJECTION?
@@ -220,7 +220,7 @@ public class WallRun : MonoBehaviour
         heightBoost = Mathf.Lerp(wallRunHeightBoostRate, -wallRunHeightDegradeRate, perc);
 
         Vector3 yMove = new Vector3(0, heightBoost, 0);
-        Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightHit.normal : scanner.LeftHit.normal;
+        Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightWallrunHit.normal : scanner.LeftWallrunHit.normal;
         Vector3 wallForward = Vector3.Cross(wallNormal, transform.TransformDirection(Vector3.up));
         Vector3 finalMove = wallForward * wallRunSpeed;
 

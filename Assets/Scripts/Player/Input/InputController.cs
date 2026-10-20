@@ -11,6 +11,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     private PlayerLook playerLook;
     private Slide slide;
     private Climb climb;
+    private ClimbV2 climbV2;
     private WallRun wallRun;
     private ParkourScanner scanner;
 
@@ -40,6 +41,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         playerLook = GetComponentInChildren<PlayerLook>();
         slide = GetComponent<Slide>();
         climb = GetComponent<Climb>();
+        climbV2 = GetComponent<ClimbV2>();
         wallRun = GetComponent<WallRun>();
         scanner = GetComponent<ParkourScanner>();
 
@@ -115,7 +117,9 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         {
             playerController.StopMove();
         }
-        climb.OnMove(context);
+
+        //climbV2.OnMove(context);
+        //climb.OnMove(context);
     }
 
     public void OnLook(InputAction.CallbackContext context)
@@ -152,7 +156,8 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         {
             slide.ResetLandingRoll();
         }
-        climb.OnCrouch(context);
+        //climb.OnCrouch(context);
+        climbV2.OnCrouch(context);
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -160,7 +165,9 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         if(context.started)
         {
             wallRun.OnJump(context);
-            climb.OnJump(context);
+
+            climbV2.OnJump(context);
+            //climb.OnJump(context);
             playerController.OnJump(context);
         }
     }
