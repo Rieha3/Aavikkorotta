@@ -1,9 +1,10 @@
 using UnityEngine;
 
-public class Waypoint : MonoBehaviour
+public class PatrolPath : MonoBehaviour
 {
     private void OnDrawGizmos()
     {
+        Gizmos.color = Color.purple;
         for (int i = 0; i < transform.childCount; i++)
         {
             int j = GetNextIndex(i);
