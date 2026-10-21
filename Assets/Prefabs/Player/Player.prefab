@@ -2357,7 +2357,7 @@ Transform:
   m_GameObject: {fileID: 613649920439757779}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0, y: 1.3612051, z: 0.4440689}
+  m_LocalPosition: {x: 0, y: 1.389715, z: 0.34821224}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2489,7 +2489,7 @@ MonoBehaviour:
     Enabled: 0
     DefaultMode: 2
   DefaultBlend:
-    Style: 2
+    Style: 0
     Time: 0.1
     CustomCurve:
       serializedVersion: 2
@@ -7120,7 +7120,7 @@ Transform:
   m_GameObject: {fileID: 1865025290957221697}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0, y: 1.3612051, z: 0.4440689}
+  m_LocalPosition: {x: 0, y: 1.389715, z: 0.34821224}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7187,7 +7187,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 0, y: 0, z: 0}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 0.12, z: 0.2}
+  FollowOffset: {x: 0, y: 0.12, z: 0.1}
 --- !u!114 &6239490791970716630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29887,7 +29887,7 @@ CharacterController:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 1024
+    m_Bits: 1088
   m_LayerOverridePriority: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
@@ -30159,8 +30159,8 @@ MonoBehaviour:
   minSpeedForSlide: 4
   maxSlideTime: 0.66
   slideSpeedDegradeRate: 1.5
-  forwardRollSpeed: 7
-  maxRollTime: 1.05
+  forwardRollSpeed: 2.35
+  maxRollTime: 1.15
   landingRollEnabled: 0
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
@@ -30183,7 +30183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b31d4e76349f8c479f58f776c465234, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WallRun
-  wallCheckRayLength: 1.5
+  wallCheckRayLength: 1.8
   wallRunLayerMask:
     serializedVersion: 2
     m_Bits: 512
@@ -30198,9 +30198,9 @@ MonoBehaviour:
   wallRunMaxTime: 1.2
   wallRunComboCurrent: 1
   wallRunComboMax: 222
-  canWallRun: 1
-  canWallRunLeft: 1
-  canWallRunRight: 1
+  canWallRun: 0
+  canWallRunLeft: 0
+  canWallRunRight: 0
   wallRunRight: 0
   wallRunLeft: 0
   playerState: 0

@@ -153,8 +153,8 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         if(context.started)
         {
             wallRun.OnJump(context);
-            playerController.OnJump(context);
             climb.OnJump(context);
+            playerController.OnJump(context);
         }
     }
 

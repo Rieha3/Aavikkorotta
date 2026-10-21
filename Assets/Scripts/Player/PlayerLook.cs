@@ -109,15 +109,16 @@ public class PlayerLook : MonoBehaviour
             Debug.Log("Freelook Angle: " + angleDiffrence);
 
             // PLAYER CAN MOVING QUICKLY BREAK THE LIMITS!
-            if(angleDiffrence < yawLimit && look.x != 0)
-            {
-                transform.Rotate(Vector3.up * look.x);
-                freeLookRotatepoint.Rotate(Vector3.up * look.x);
-            }
-            else if(angleDiffrence > yawLimit)
-            {
+            //if (angleDiffrence < yawLimit && look.x != 0)
+            //{
+            //    transform.Rotate(Vector3.up * look.x);
+            //    freeLookRotatepoint.Rotate(Vector3.up * look.x);
+            //}
+            //else if(angleDiffrence > yawLimit)
+            //{
 
-            }
+                
+            //}
             freeLookCameraAngleChangedEvent.RaiseEvent(freeLookRotatepoint.rotation.eulerAngles.y);
         }
         //if (freeLook)
@@ -183,8 +184,8 @@ public class PlayerLook : MonoBehaviour
     }
     private void ResetCameraRotation()
     {
-        //transform.localRotation = Quaternion.identity;
-        //freeLookRotatepoint.localRotation = Quaternion.identity;
+        transform.localRotation = Quaternion.identity;
+        freeLookRotatepoint.localRotation = Quaternion.identity;
     }
     private void LockCamera(bool locked)
     {
