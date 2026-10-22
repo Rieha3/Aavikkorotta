@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+public class ChaseStrategy : IStrategy
+{
+    private readonly Transform entity;
+    private readonly NavMeshAgent agent;
+    private readonly Transform moveTarget;
+    private readonly float chaseSpeed;
+    Func<bool> aggro;
+
+    // float loiterTimeAtWaypoint?
+
+    public ChaseStrategy(Transform entity, NavMeshAgent agent, Transform moveTarget, float chaseSpeed, Func<bool> aggro)
+    {
+        this.entity = entity;
+        this.agent = agent;
+        this.chaseSpeed = chaseSpeed;
+        this.moveTarget = moveTarget;
+        this.aggro = aggro;
+    }
+
+    private bool StopChase() => !aggro();
+
+    public Node.Status Process()
+    {
+        agent.speed = chaseSpeed;
+        agent.updateRotation = false;
+
+        LerpRotation(moveTarget);
+        agent.SetDestination(moveTarget.position);
+
+
+        //entity.LookAt(target, Vector3.up);
+
+        if (!agent.pathPending && agent.remainingDistance < 0.1f)
+        {
+            return Node.Status.Success;
+        }
+        else if(StopChase())
+        {
+            return Node.Status.Failure;
+        }
+        return Node.Status.Running;
+    }
+
+    private void LerpRotation(Transform targetTransform)
+    {
+        if (targetTransform == null)
+            return;
+
+        Vector3 lookPoint = targetTransform.position;
+        Quaternion lookOnLook = Quaternion.LookRotation(lookPoint - entity.transform.position, Vector3.up);
+
+        if (entity.transform.rotation == lookOnLook)
+            return;
+
+
+        //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
+
+        entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, lookOnLook, Time.deltaTime * 8);
+        //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
+    }
+}

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
-public class Slide : MonoBehaviour
+public class Slide : MonoBehaviour, IPlayerInput
 {
     private CharacterController characterController;
     private InputAction moveInput;
@@ -109,9 +109,9 @@ public class Slide : MonoBehaviour
         }
         canStand = !CheckCeilingSphere(blockingLayers, ceilingCheckDistance);
     }
-    public void Init(InputAction moveInput)
+    public void Init(InputActionMap moveInputMap)
     {
-        this.moveInput = moveInput;
+        this.moveInput = moveInputMap.FindAction("move");
     }
     public void HandleCrouchInput()
     {

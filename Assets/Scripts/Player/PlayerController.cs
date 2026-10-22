@@ -8,11 +8,13 @@ using UnityEngine.LowLevel;
 using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController), typeof(PlayerState))]
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IPlayerInput
 {
     [SerializeField] private float startBoost = 1f;
     [SerializeField] private float startSpeed = 0.2f;
-    [SerializeField] private float maxSpeed = 9.0f;
+    [SerializeField] private float maxRunSpeed = 9.0f;
+    [SerializeField] private float maxBackwardSpeed = 4.0f;
+    [SerializeField] private float hangMoveSpeed = 2.0f;
     [SerializeField] private float crouchSpeed = 4.5f;
     [SerializeField] private float acceleration = 1f;
     [SerializeField] private float deceleration = 5f;
@@ -91,12 +93,16 @@ public class PlayerController : MonoBehaviour
 
         playerVelocityChangeEvent.RaiseEvent(characterController.velocity);
 
+        Vector2 moveVector = moveInput.ReadValue<Vector2>();
+
         if (playerState.CurrentPlayerState == EPlayerState.Crouching)
             SetMoveSpeed(crouchSpeed, false);
+        else if(playerState.CurrentPlayerState == EPlayerState.Hanging)
+            SetMoveSpeed(hangMoveSpeed, false);
+        //else if(moveVector.y < 0 && moveVector.x == 0)
+        //    SetMoveSpeed(maxBackwardSpeed, false);
         else
-            SetMoveSpeed(maxSpeed, false);
-
-        Vector2 moveVector = moveInput.ReadValue<Vector2>();
+            SetMoveSpeed(maxRunSpeed, false);
 
         if (moveVector.x < 0 && blockMoveLeft)
             return;
@@ -129,15 +135,19 @@ public class PlayerController : MonoBehaviour
             isMoving = true;
             return;
         }
-        if(playerState.CurrentPlayerState == EPlayerState.Hanging)
+        if (playerState.CurrentPlayerState == EPlayerState.Kicking)
+        {
+            return;
+        }
+        if (playerState.CurrentPlayerState == EPlayerState.Hanging)
         {
 
         }
         HandleMovement(moveVector);
     }
-    public void Init(InputAction moveInput)
+    public void Init(InputActionMap moveInputMap)
     {
-        this.moveInput = moveInput;
+        this.moveInput = moveInputMap.FindAction("move");
     }
     public void StopMove()
     {
@@ -173,10 +183,7 @@ public class PlayerController : MonoBehaviour
             float perc = currentLerpTime / lerpTime;
             perc = perc * perc * (3f - 2f * perc);
 
-            if (playerState.CurrentPlayerState == EPlayerState.Crouching)
-                currentMoveSpeed = Mathf.Clamp(startSpeed + Mathf.Lerp(0, maxVelocity, perc), 0, crouchSpeed);
-            else
-                currentMoveSpeed = Mathf.Clamp(startSpeed + Mathf.Lerp(0, maxVelocity, perc), 0, maxSpeed);
+            currentMoveSpeed = Mathf.Clamp(startSpeed + Mathf.Lerp(0, maxVelocity, perc), 0, maxVelocity);
         }
         else if (!isMoving)
         {
@@ -244,7 +251,6 @@ public class PlayerController : MonoBehaviour
             jumped = false;
         }
         Vector3 finalMove = moveDirection + wallBounce;
-
 
         if (!characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Falling && playerState.CurrentPlayerState != EPlayerState.Rolling && finalMove.y < 0)
         {

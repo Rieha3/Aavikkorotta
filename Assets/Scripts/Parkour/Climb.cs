@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
-public class Climb : MonoBehaviour
+public class Climb : MonoBehaviour, IPlayerInput
 {
     private CharacterController characterController;
     private InputAction moveInput;
@@ -140,10 +140,9 @@ public class Climb : MonoBehaviour
             UpdateClimb();
         }
     }
-    public void Init(InputAction moveInput)
+    public void Init(InputActionMap moveInputMap)
     {
-        this.moveInput = moveInput;
-
+        this.moveInput = moveInputMap.FindAction("move");
     }
     public void OnMove(InputAction.CallbackContext ctx)
     {

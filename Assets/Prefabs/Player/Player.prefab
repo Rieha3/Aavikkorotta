@@ -2233,6 +2233,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7549301263125189472}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &584943911047040948
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1318126520744295798}
+  m_Layer: 0
+  m_Name: GroundPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1318126520744295798
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584943911047040948}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8158799929547377464}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &586200500393473439
 GameObject:
   m_ObjectHideFlags: 0
@@ -2357,7 +2388,7 @@ Transform:
   m_GameObject: {fileID: 613649920439757779}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0, y: 1.389715, z: 0.34821224}
+  m_LocalPosition: {x: 0, y: 1.3754616, z: 0.39613724}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7120,7 +7151,7 @@ Transform:
   m_GameObject: {fileID: 1865025290957221697}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0, y: 1.389715, z: 0.34821224}
+  m_LocalPosition: {x: 0, y: 1.3754616, z: 0.39613724}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7187,7 +7218,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 0, y: 0, z: 0}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 0.12, z: 0.1}
+  FollowOffset: {x: 0, y: 0.12, z: 0.15}
 --- !u!114 &6239490791970716630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13858,6 +13889,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8158799929547377464}
   - {fileID: 3467327341813078900}
   - {fileID: 7204277397589055562}
   - {fileID: 1335805147562334174}
@@ -14330,6 +14362,37 @@ Transform:
   m_Children:
   - {fileID: 7701384521852965146}
   m_Father: {fileID: 2072265817914360297}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3987829040132697442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7616615572501402296}
+  m_Layer: 0
+  m_Name: WaistPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7616615572501402296
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3987829040132697442}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.76, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8158799929547377464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3987864997773020827
 GameObject:
@@ -16300,6 +16363,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2491092497409257372}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4437154035125021096
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9038355548076769634}
+  m_Layer: 0
+  m_Name: ShoulderPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9038355548076769634
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4437154035125021096}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.396, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8158799929547377464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4437969717217696312
 GameObject:
@@ -22664,7 +22758,7 @@ Transform:
   m_GameObject: {fileID: 6102299788111815498}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0, y: 1.3032026, z: 0.2181549}
+  m_LocalPosition: {x: 0, y: 1.3032036, z: 0.21815109}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -27027,6 +27121,8 @@ MonoBehaviour:
   yawLimit: 145
   lockCursor: 0
   lockCamera: 0
+  blockLookRight: 0
+  blockLookLeft: 0
   freeLook: 0
   lookAtTarget: {x: 0, y: 0, z: 0, w: 0}
   cameraLocalYaw: 0
@@ -29943,11 +30039,11 @@ GameObject:
   - component: {fileID: 3317447804901697157}
   - component: {fileID: 7592606781059886211}
   - component: {fileID: 3860647009975677711}
-  - component: {fileID: 6583976747244858347}
   - component: {fileID: 8610413767119953432}
-  - component: {fileID: 3061476217622909873}
   - component: {fileID: 4786839562083332851}
   - component: {fileID: 5305079275075225}
+  - component: {fileID: 4249344503516416435}
+  - component: {fileID: 4994480099860445018}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -29985,9 +30081,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71d9baf2953b42343a2e5ad3e766a6b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Notepad
-  Notes: "Laita ParkourObject component parkourattaviin objecteihin.\n \nMuuta Climbing
-    state nimi / Jaa eri stateihn (LedgeClimb & Climb)\nLedgeClimb & Climbing sotii
-    kesken\xE4\xE4n\n\nWallBounce playercontrollerista pois (Gravity ongelma??)"
+  Notes: "WallBounce playercontrollerista pois (Gravity ongelma??)VARPAISIIN EHK\xC4
+    COLLIDER \xC4\xC4NI SCRIPTI\n"
 --- !u!143 &2326891226799331085
 CharacterController:
   m_ObjectHideFlags: 0
@@ -30007,7 +30102,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 2
-  m_Radius: 0.45
+  m_Radius: 0.42
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -30210,11 +30305,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90025da277f926597ad5f5641f3f0dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  startBoost: 1.65
-  startSpeed: 1.65
-  maxSpeed: 8
+  startBoost: 2
+  startSpeed: 2
+  maxRunSpeed: 9
+  maxBackwardSpeed: 4
+  hangMoveSpeed: 1.75
   crouchSpeed: 5.5
-  acceleration: 1.66
+  acceleration: 1
   deceleration: 2
   JumpForce: 8
   targetGravity: 20
@@ -30302,6 +30399,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   wallRunSpeed: 8
+  wallRunMinSpeedRequired: 5
   wallRunJumpForceHorizontal: 3
   wallRunJumpForceVertical: 3
   wallRunJumpForceForward: 4
@@ -30313,52 +30411,13 @@ MonoBehaviour:
   wallRunComboCurrent: 1
   wallRunComboMax: 222
   canWallRun: 0
-  canWallRunLeft: 0
-  canWallRunRight: 0
-  wallRunRight: 0
-  wallRunLeft: 0
+  <CanWallRunLeft>k__BackingField: 0
+  <CanWallRunRight>k__BackingField: 0
   playerState: 0
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   tiltCameraEvent: {fileID: 11400000, guid: 2beac36a0b95d744fa6f35749f65b703, type: 2}
   wallBounceEvent: {fileID: 11400000, guid: 036e78bdf19bdd0428dee5204f1ff92b, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
---- !u!114 &6583976747244858347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7958544585786106383}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 12e772d77b73b814e8e31097f3e87c2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Climb
-  scanDistanceInClimb: 0.8
-  scanDistanceInJump: 0.33
-  scanRadius: 0.55
-  climbLayers:
-    serializedVersion: 2
-    m_Bits: 1088
-  climbSpeed: 2
-  climbLerpSpeed: 5
-  playerState: 1
-  directionVector: {x: 0, y: 0, z: 0}
-  climbDirection: {x: 0, y: 0}
-  isTransitioning: 0
-  climbPointTransform: {fileID: 1335805147562334174}
-  targetClimbTransform: {fileID: 0}
-  currentClimbTransform: {fileID: 0}
-  lookAngle: 0
-  canClimbJump: 0
-  cooldownTimer: 0
-  changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
-  changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
-  lockPlayerModelRotationEvent: {fileID: 11400000, guid: 4abcb25a097738c499ea106dbfd2ff55, type: 2}
-  onClimbPointUpdatedEvent: {fileID: 11400000, guid: 41ec2169d18681f418eead26ea73001f, type: 2}
-  CanClimbJumpEvent: {fileID: 11400000, guid: 71aeedcdc7d6a004a8f332739e49c561, type: 2}
-  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
-  freeLookCameraAngleChangedEvent: {fileID: 11400000, guid: 9106d346decd4bc428506192963da9ff, type: 2}
 --- !u!114 &8610413767119953432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30371,7 +30430,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543927a6c8e552aa7a6271f8e6fd6cfe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LedgeClimb
-  ledgeDetector: {fileID: 3061476217622909873}
   playerRig: {fileID: 8504983621610058541}
   hangDownOffset: 1.6
   hangBackOffset: 0.33
@@ -30385,30 +30443,6 @@ MonoBehaviour:
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   onClimbPointUpdatedEvent: {fileID: 11400000, guid: 41ec2169d18681f418eead26ea73001f, type: 2}
   onChangePlayerStateEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
---- !u!114 &3061476217622909873
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7958544585786106383}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bee2ae641bc70fd3990118b8b172efcc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LedgeDetector
-  wallRayHeight: 1.72
-  wallRayLength: 0.78
-  edgeCheckRayLength: 0.6
-  edgeCheckRayHeightOffset: 0
-  edgeRayStartHeight: 0.5
-  edgeRayLength: 0.9
-  minEdgeFlatness: 0.7
-  climbableMask:
-    serializedVersion: 2
-    m_Bits: 64
-  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
-  onEdgeDetectedOnHangingEvent: {fileID: 11400000, guid: e926b2cb8877fae47b7b03b1fe725108, type: 2}
 --- !u!114 &4786839562083332851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30491,6 +30525,70 @@ MonoBehaviour:
   _isKicking: 0
   _isRolling: 0
   _isFalling: 0
+--- !u!114 &4249344503516416435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958544585786106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4c2f490faddbfa41848a98b3c2e3117, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkourScanner
+  playerRig: {fileID: 8504983621610058541}
+  shoulderPoint: {fileID: 9038355548076769634}
+  waistPoint: {fileID: 7616615572501402296}
+  groundPoint: {fileID: 1318126520744295798}
+  wallRayHeight: 1.67
+  wallRayLength: 0.85
+  edgeCheckRayLength: 0.6
+  edgeCheckRayHeightOffset: 0
+  edgeRayStartHeight: 0.5
+  edgeRayLength: 0.9
+  minEdgeFlatness: 0.7
+  ledgeMask:
+    serializedVersion: 2
+    m_Bits: 64
+  climbScanRadius: 0.35
+  climbScanDistance: 1.1
+  useRaySphereForClimb: 0
+  climbMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  wallCheckRayLength: 1.95
+  <WallRunRightDetected>k__BackingField: 0
+  <WallRunLeftDetected>k__BackingField: 0
+  wallrunMask:
+    serializedVersion: 2
+    m_Bits: 512
+  <ClimbableWallDetected>k__BackingField: 0
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  onEdgeDetectedOnHangingEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
+--- !u!114 &4994480099860445018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958544585786106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c1bdad406034b4419657671f0ae9a4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClimbV2
+  minClimbSpeed: 1
+  climbSpeed: 1
+  pingPongSpeed: 4
+  blockClimb: 0
+  changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
+  changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
+  lockPlayerModelRotationEvent: {fileID: 11400000, guid: 4abcb25a097738c499ea106dbfd2ff55, type: 2}
+  onClimbPointUpdatedEvent: {fileID: 11400000, guid: 41ec2169d18681f418eead26ea73001f, type: 2}
+  CanClimbJumpEvent: {fileID: 11400000, guid: 71aeedcdc7d6a004a8f332739e49c561, type: 2}
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  freeLookCameraAngleChangedEvent: {fileID: 11400000, guid: 9106d346decd4bc428506192963da9ff, type: 2}
 --- !u!1 &7971286389970856964
 GameObject:
   m_ObjectHideFlags: 0
@@ -35180,6 +35278,40 @@ Transform:
   m_Children:
   - {fileID: 4445872841763084317}
   m_Father: {fileID: 3351531285350525940}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8727010627607817982
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8158799929547377464}
+  m_Layer: 0
+  m_Name: ParkourPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8158799929547377464
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8727010627607817982}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9038355548076769634}
+  - {fileID: 7616615572501402296}
+  - {fileID: 1318126520744295798}
+  m_Father: {fileID: 8504983621610058541}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8752476759313556341
 GameObject:
