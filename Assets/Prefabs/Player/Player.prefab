@@ -14107,6 +14107,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 590650934138038676}
+  - {fileID: 9115753864491849165}
   m_Father: {fileID: 3041724147792696671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3931273814646158179
@@ -20154,6 +20155,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4088615837978483582}
+  - {fileID: 6032524039047712681}
   m_Father: {fileID: 2170713519641234072}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5448438111430149896
@@ -21775,6 +21777,62 @@ Transform:
   - {fileID: 4158354317004264817}
   m_Father: {fileID: 2318742469236693312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5877948890393377283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9115753864491849165}
+  - component: {fileID: 7810046441964877873}
+  m_Layer: 0
+  m_Name: FootTrigger_R
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9115753864491849165
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5877948890393377283}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.00001, y: 0.00021, z: 0.00034}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2204153419801449723}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7810046441964877873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5877948890393377283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42cedf3501908dd4f8845659325ccf81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepFoot
+  soundPrefix: Footstep_
+  defaultSurface: 0
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 1783
+  touchDistance: 0.3
+  releaseDistance: 0.4
+  minTimeBetweenSteps: 0.15
+  minPlayerSpeed: 0.5
+  moveGraceTime: 0.35
+  playerRoot: {fileID: 0}
+  showDebug: 0
 --- !u!1 &5894222530534288363
 GameObject:
   m_ObjectHideFlags: 0
@@ -24398,6 +24456,62 @@ Transform:
   - {fileID: 115906279361745227}
   m_Father: {fileID: 4329674736984199925}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6553211511370712773
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6032524039047712681}
+  - component: {fileID: 697639984964651648}
+  m_Layer: 0
+  m_Name: FootTrigger_L
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6032524039047712681
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6553211511370712773}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.00001, y: 0.00082, z: 0.00025}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4665888363498032244}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &697639984964651648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6553211511370712773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42cedf3501908dd4f8845659325ccf81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepFoot
+  soundPrefix: Footstep_
+  defaultSurface: 0
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 1783
+  touchDistance: 0.3
+  releaseDistance: 0.4
+  minTimeBetweenSteps: 0.15
+  minPlayerSpeed: 0.5
+  moveGraceTime: 0.35
+  playerRoot: {fileID: 0}
+  showDebug: 0
 --- !u!1 &6562248217943382786
 GameObject:
   m_ObjectHideFlags: 0
