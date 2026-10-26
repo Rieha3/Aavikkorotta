@@ -10,7 +10,6 @@ public class ChaseStrategy : IStrategy
     private readonly Transform moveTarget;
     private readonly float chaseSpeed;
     Func<bool> aggro;
-
     // float loiterTimeAtWaypoint?
 
     public ChaseStrategy(Transform entity, NavMeshAgent agent, Transform moveTarget, float chaseSpeed, Func<bool> aggro)
@@ -30,20 +29,36 @@ public class ChaseStrategy : IStrategy
         agent.updateRotation = false;
 
         LerpRotation(moveTarget);
-        agent.SetDestination(moveTarget.position);
 
+        SetMoveDestination();
 
         //entity.LookAt(target, Vector3.up);
 
-        if (!agent.pathPending && agent.remainingDistance < 0.1f)
-        {
-            return Node.Status.Success;
-        }
-        else if(StopChase())
+        //if (!agent.pathPending && agent.remainingDistance < 0.1f)
+        //{
+        //    return Node.Status.Success;
+        //}
+        if(StopChase())
         {
             return Node.Status.Failure;
         }
         return Node.Status.Running;
+    }
+
+    public void SetMoveDestination()
+    {
+        NavMeshPath path = new NavMeshPath();
+        if (agent.CalculatePath(moveTarget.position, path))
+        {
+            if (path.status == NavMeshPathStatus.PathPartial)
+            {
+                agent.SetDestination(path.corners[path.corners.Length - 1]);
+            }
+            else
+            {
+                agent.SetDestination(moveTarget.position);
+            }
+        }
     }
 
     private void LerpRotation(Transform targetTransform)
@@ -60,7 +75,7 @@ public class ChaseStrategy : IStrategy
 
         //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
 
-        entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, lookOnLook, Time.deltaTime * 8);
+        entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, lookOnLook, Time.deltaTime * 15);
         //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
     }
 }

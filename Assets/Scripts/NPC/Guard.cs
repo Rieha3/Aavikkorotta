@@ -7,17 +7,19 @@ using UnityEngine.AI;
 public class Guard : NPC
 {
     private BehaviourTree tree;
+    private FieldOfView fov;
+    private Hearing hearing;
 
 
     [SerializeField] private GameObject player;
     [SerializeField] private PatrolPath patrolPath;
 
-    [SerializeField] private float chaseDistance = 5f;
+    [SerializeField] private float calmDownRadius = 5f;
     [SerializeField] private float suspicionDistance = 9f;
     [SerializeField] private float patrolSpeed;
     [SerializeField] private float chaseSpeed;
     [SerializeField] private float calmDownTime = 2f;
-
+    [SerializeField] private bool isActive = false;
 
     [Header("DEBUG")]
     [SerializeField] private float timer = 0;
@@ -30,6 +32,8 @@ public class Guard : NPC
 
     private void Awake()
     {
+        fov = GetComponent<FieldOfView>();
+        hearing = GetComponent<Hearing>();
         agent = GetComponent<NavMeshAgent>();
         patrolWaypoints = patrolPath.GetComponentsInChildren<Transform>().ToList();
         patrolWaypoints.RemoveAt(0);
@@ -51,7 +55,7 @@ public class Guard : NPC
 
         bool PlayerNotNearby()
         {
-            if(!playerDetected)
+            if(!fov.CanSeePlayer && !hearing.CanHearPlayer)
             {
                 chasePlayerSeq.Reset();
                 return false;
@@ -92,7 +96,13 @@ public class Guard : NPC
 
         //tree.AddChild(goToPlayer);
 
+
+
         animator.SetFloat("Speed", 0.5F);
+
+
+        //if (!isActive)
+        //    gameObject.SetActive(false);
     }
 
     private void Update()
@@ -120,9 +130,7 @@ public class Guard : NPC
                 // Set test animator to Walk blend
                 animator.SetFloat("Speed", 0.5F);
             }
-        }
-
-        
+        }   
     }
 
     private List<Transform> SetPatrolRoute()
@@ -135,21 +143,26 @@ public class Guard : NPC
     private bool InAttackRange()
     {
         float distanceToPlayer = Vector3.Distance(player.transform.position, transform.position);
-        if (player.GetComponent<PlayerState>().CurrentPlayerState == EPlayerState.Crouching)
+
+        if(hearing.CanHearPlayer)
+            return true;
+
+        if (player.GetComponent<PlayerState>().CurrentPlayerState == EPlayerState.Crouching || !fov.CanSeePlayer)
             return false;
 
-        return distanceToPlayer < chaseDistance;
+        return true;
+    }
+    public void ActivateGuard(bool status)
+    {
+        gameObject.SetActive(status);
     }
 
     private void OnDrawGizmos()
     {
-        if(!hideGizmos)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, chaseDistance);
-
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(transform.position, suspicionDistance);
-        }
+        //if(!hideGizmos)
+        //{
+        //    Gizmos.color = Color.yellow;
+        //    Gizmos.DrawWireSphere(transform.position, suspicionDistance);
+        //}
     }
 }
