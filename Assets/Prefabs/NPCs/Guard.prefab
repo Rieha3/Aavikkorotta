@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &718736994480000618
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6422839494382071566}
+  m_Layer: 0
+  m_Name: ForwardPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6422839494382071566
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718736994480000618}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4322504422348011720}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1483459176173030349
 GameObject:
   m_ObjectHideFlags: 0
@@ -15,6 +46,8 @@ GameObject:
   - component: {fileID: 344352718996129550}
   - component: {fileID: 4448083680202424006}
   - component: {fileID: 8521388429573437521}
+  - component: {fileID: 6744011672209271745}
+  - component: {fileID: 8354023337620795143}
   m_Layer: 0
   m_Name: Guard
   m_TagString: Untagged
@@ -36,6 +69,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6348829502523922973}
+  - {fileID: 4932265534699431019}
+  - {fileID: 6422839494382071566}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8996249869604744674
@@ -182,16 +217,90 @@ MonoBehaviour:
   animator: {fileID: 944597051735970171}
   player: {fileID: 0}
   patrolPath: {fileID: 0}
-  chaseDistance: 7.84
-  suspicionDistance: 12.68
+  calmDownRadius: 5
+  suspicionDistance: 0
   patrolSpeed: 1.5
-  chaseSpeed: 8
+  chaseSpeed: 6
   calmDownTime: 2
+  isActive: 1
   timer: 0
   playerDetected: 0
   isChasingPlayer: 0
   patrolWaypoints: []
   hideGizmos: 0
+--- !u!114 &6744011672209271745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1483459176173030349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37c5cad02ced5049820d6331e0fa698, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FieldOfView
+  playerTransform: {fileID: 0}
+  viewPointTransform: {fileID: 4932265534699431019}
+  viewRadius: 14.4
+  angle: 138
+  playerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 1729
+  <CanSeePlayer>k__BackingField: 0
+--- !u!114 &8354023337620795143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1483459176173030349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17dd186850ee9884bb99447ec672115b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hearing
+  playerTransform: {fileID: 0}
+  hearPointTransform: {fileID: 4932265534699431019}
+  hearingRadius: 7.23
+  playerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  <CanHearPlayer>k__BackingField: 0
+--- !u!1 &3433832502681789267
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4932265534699431019}
+  m_Layer: 0
+  m_Name: detectionPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4932265534699431019
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3433832502681789267}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.11, y: 0.861, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4322504422348011720}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6886333370134445558
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -251,6 +360,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d82dce2e0dd38994492ee1517d5caacd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 944597051735970171}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d82dce2e0dd38994492ee1517d5caacd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3248411419504266169}
   m_SourcePrefab: {fileID: 100100000, guid: d82dce2e0dd38994492ee1517d5caacd, type: 3}
 --- !u!1 &6003371313966940327 stripped
 GameObject:
@@ -279,6 +391,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3248411419504266169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6003371313966940327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 521a9b0c44421ee4290d15ad8015ee06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RotateObject
+  targetToRotate: {fileID: 6348829502523922973}
+  pointToRotateTowards: {fileID: 0}
+  rotateSpeed: 0
 --- !u!4 &6348829502523922973 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d82dce2e0dd38994492ee1517d5caacd, type: 3}
