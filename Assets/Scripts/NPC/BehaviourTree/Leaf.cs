@@ -9,6 +9,16 @@ public class Leaf : Node
         this.strategy = strategy;
     }
 
-    public override Node.Status Process() => strategy.Process();
+    public override Node.Status Process() => ProcessStatus();
     public override void Reset() => strategy.Reset();
+
+
+    private Node.Status ProcessStatus()
+    {
+        if (Debugger.Instance != null && Debugger.Instance.IsDebugging)
+        {
+            Debugger.Instance.SetNPCTaskText(name);
+        }
+        return strategy.Process();
+    }
 }

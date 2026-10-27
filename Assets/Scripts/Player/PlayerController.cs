@@ -158,14 +158,12 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     }
     public void StopMove()
     {
-        Debug.Log("MOVE STOP");
         isMoving = false;
         currentLerpTime = 0f;
     }
 
     public void StartMove()
     {
-        Debug.Log("MOVE START");
         isMoving = true;
         startSpeed = currentMoveSpeed;
         if (currentMoveSpeed <= startBoost)
@@ -290,14 +288,12 @@ public class PlayerController : MonoBehaviour, IPlayerInput
 
         if (characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Climbing)
         {
-            Debug.Log("JUMPED FROM GROUND");
             jumped = true;
 
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
         }
         else if (playerState.CurrentPlayerState == EPlayerState.Climbing && canJumpFromClimb)
         {
-            Debug.Log("JUMPED FROM CLIMB");
             jumped = true;
 
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
