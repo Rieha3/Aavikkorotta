@@ -1564,6 +1564,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1550514412580984892, guid: 134a65cdf0f6e9bceaf71b2e0b7df52a, type: 3}
+--- !u!114 &102377644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 102377635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2670a2561847fc947a613c3fa74c77c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  kind: 6
+  customName: 
 --- !u!1 &110001657 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ce152fe3dd8b4d4889288af400e3ef1, type: 3}
@@ -2204,7 +2218,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: soundEffects.Array.size
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: soundEffects.Array.data[3].volume
@@ -2219,6 +2233,10 @@ PrefabInstance:
       value: slide
       objectReference: {fileID: 0}
     - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
+      propertyPath: soundEffects.Array.data[6].audioName
+      value: Footstep_Gravel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: soundEffects.Array.data[5].mixerGroup
       value: 
       objectReference: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
@@ -2230,6 +2248,10 @@ PrefabInstance:
       propertyPath: 'soundEffects.Array.data[5].clips.Array.data[0]'
       value: 
       objectReference: {fileID: 8300000, guid: e1422737f0fc5c048b2ebbfec12b08b7, type: 3}
+    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
+      propertyPath: 'soundEffects.Array.data[6].clips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 4ca6f955461a0954a9bcafe1ea1767be, type: 3}
     - target: {fileID: 7732815122578432051, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: m_Name
       value: AudioManager
@@ -6068,6 +6090,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 541406138787842754, guid: 957f2b93091c8ec40b5b6163594eef51, type: 3}
+      propertyPath: defaultSurface
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3150403818167406234, guid: 957f2b93091c8ec40b5b6163594eef51, type: 3}
       propertyPath: m_Name
       value: Player_TeroTestailee
@@ -6127,6 +6153,10 @@ PrefabInstance:
     - target: {fileID: 8722503319803088702, guid: 957f2b93091c8ec40b5b6163594eef51, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.39613724
+      objectReference: {fileID: 0}
+    - target: {fileID: 8822252335447444811, guid: 957f2b93091c8ec40b5b6163594eef51, type: 3}
+      propertyPath: defaultSurface
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14482,6 +14512,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6590491682074146820, guid: db0ab5255de89ef4b80dca027a717f9f, type: 3}
+      propertyPath: clickSoundName
+      value: Submit_Sound
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18303,6 +18337,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2493779678761955353, guid: 2e8485756b7d65c8bbb005660ff8682c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 102377639}
+    - targetCorrespondingSourceObject: {fileID: 2493779678761955353, guid: 2e8485756b7d65c8bbb005660ff8682c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 102377644}
   m_SourcePrefab: {fileID: 100100000, guid: 2e8485756b7d65c8bbb005660ff8682c, type: 3}
 --- !u!1001 &1818990861
 PrefabInstance:

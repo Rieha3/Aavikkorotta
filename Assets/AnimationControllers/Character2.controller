@@ -1349,6 +1349,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StateSound
   mode: 0
   audioName: slide
+  stopOnStateExit: 1
+  stopFadeTime: 0.1
   loopClips:
   - {fileID: 8300000, guid: e1422737f0fc5c048b2ebbfec12b08b7, type: 3}
   loopMixerGroup: {fileID: 0}
