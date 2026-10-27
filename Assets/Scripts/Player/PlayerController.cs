@@ -10,6 +10,8 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(CharacterController), typeof(PlayerState))]
 public class PlayerController : MonoBehaviour, IPlayerInput
 {
+    private InputAction moveInput;
+
     [SerializeField] private float startBoost = 1f;
     [SerializeField] private float startSpeed = 0.2f;
     [SerializeField] private float maxRunSpeed = 9.0f;
@@ -25,13 +27,13 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [SerializeField] private float groundedGravity = -2.0f;
 
 
+
     [SerializeField] private bool canJumpFromClimb = false;
 
     private CharacterController characterController;
     private PlayerState playerState;
     [SerializeField] private RotateBodyToMoveDir rotateBodyToMoveDir;
 
-    private InputAction moveInput;
 
     private bool jumped = false;
     [SerializeField] public bool stopGravity = false;
@@ -40,6 +42,10 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [SerializeField] private Vector3 wallBounce = Vector3.zero;
 
     [field: SerializeField] public static Vector3 FinalMove { get; set; } = Vector3.zero;
+
+    [Header("Smooth Slope")]
+    [SerializeField] private float smoothSlopeDistance = 0.5f;
+    [SerializeField] private LayerMask walkableLayers;
 
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
@@ -92,6 +98,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             return;
 
         playerVelocityChangeEvent.RaiseEvent(characterController.velocity);
+
 
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
 
@@ -257,7 +264,8 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             changePlayerStateEvent.RaiseEvent(EPlayerState.Falling);
         }
 
-        characterController.Move(finalMove * Time.deltaTime);
+        characterController.Move(Tools.SmoothSlope(transform, characterController, playerState.CurrentPlayerState, walkableLayers, smoothSlopeDistance) + finalMove * Time.deltaTime);
+        //SmoothSlope();
 
         changePlayerSpeedEvent.RaiseEvent(currentMoveSpeed);
     }
