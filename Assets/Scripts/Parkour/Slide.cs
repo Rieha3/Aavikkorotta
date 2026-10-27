@@ -84,9 +84,9 @@ public class Slide : MonoBehaviour, IPlayerInput
             // ANIMATION SHOULD CONTROL DURATION????
 
             // new Vector3(0, -2, 0) is slight gravity so CharacterController sets "isGrounded"
-            Vector3 finalRoll = new Vector3(0, -2, 0) + transform.forward * Mathf.Clamp(forwardRollSpeed, 0, 999) + Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance);
+            Vector3 finalRoll = new Vector3(0, -2, 0) + transform.forward * Mathf.Clamp(forwardRollSpeed, 0, 999);
 
-            characterController.Move(finalRoll * Time.deltaTime);
+            characterController.Move(Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance) + finalRoll * Time.deltaTime);
 
             //currentSlideSpeed -= Time.deltaTime * slideSpeedDegradeRate;
             currentRollTime += Time.deltaTime;
@@ -102,7 +102,7 @@ public class Slide : MonoBehaviour, IPlayerInput
             // new Vector3(0, -2, 0) is slight gravity so CharacterController sets "isGrounded"
             Vector3 finalSlide = new Vector3(0, -2, 0) + moveDirection * Mathf.Clamp(currentSlideSpeed, 0, 999) + Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance);
 
-            characterController.Move(finalSlide * Time.deltaTime);
+            characterController.Move(Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance) + finalSlide * Time.deltaTime);
             
             currentSlideSpeed -= Time.deltaTime * slideSpeedDegradeRate;
             currentSlideTime += Time.deltaTime;

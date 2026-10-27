@@ -41,8 +41,6 @@ public static class Tools
             if (Physics.Raycast(playerTransform.position + rayDir, -rayDir, out hit, 1f + smoothingDistance, walkLayers))
             {
                 float distance = hit.distance - 1f;
-                cc.Move(-Vector3.up * distance);
-
                 return -Vector3.up * distance;
             }
         }
