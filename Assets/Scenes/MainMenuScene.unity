@@ -224,8 +224,8 @@ GameObject:
   - component: {fileID: 143366329}
   - component: {fileID: 143366328}
   - component: {fileID: 143366331}
-  - component: {fileID: 143366333}
   - component: {fileID: 143366332}
+  - component: {fileID: 143366333}
   m_Layer: 5
   m_Name: Button_Credits
   m_TagString: Untagged
@@ -272,7 +272,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.98039216, g: 0.9529412, b: 0.25490198, a: 1}
@@ -359,25 +359,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 0}
+  text: {fileID: 455841995}
+  preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 0, g: 0, b: 0, a: 1}
-  hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalColor: {r: 0.4433962, g: 0.4245728, b: 0.4245728, a: 1}
+  hoverColor: {r: 0.7254902, g: 0.03137255, b: 0.10980392, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
   useOutline: 0
-  normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
   hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalOutlineWidth: 0
   hoverOutlineWidth: 0.2
-  usePulse: 0
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
+  usePulse: 1
   pulseAmount: 0.03
   pulseSpeed: 4
-  useSpacing: 0
+  useSpacing: 1
   normalSpacing: 0
   hoverSpacing: 5
 --- !u!114 &143366333
@@ -389,9 +403,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 143366326}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
+  m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
+  text: {fileID: 0}
+  onlyWhenSelected: 1
+  fadeSpeed: 8
+  sparkleCount: 8
+  gemSprites: []
+  colors:
+  - {r: 0.8627451, g: 0.078431375, b: 0.3137255, a: 1}
+  sparkleMaterial: {fileID: 0}
+  sizeRange: {x: 10, y: 24}
+  lifetimeRange: {x: 0.6, y: 1.4}
+  maxDelay: 0.8
+  rotationSpeed: 40
+  edgeOffset: 4
+  brightness: 1
+  useGlobalLight: 1
+  localLightAngle: 135
+  lightSource: {fileID: 0}
+  lightInfluence: 1
+  lightSharpness: 2.5
 --- !u!1 &279209125
 GameObject:
   m_ObjectHideFlags: 0
@@ -406,6 +439,7 @@ GameObject:
   - component: {fileID: 279209127}
   - component: {fileID: 279209132}
   - component: {fileID: 279209131}
+  - component: {fileID: 279209133}
   m_Layer: 5
   m_Name: Button_Start
   m_TagString: Untagged
@@ -452,7 +486,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.98039216, g: 0.9529412, b: 0.25490198, a: 1}
@@ -539,21 +573,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 0}
+  text: {fileID: 310497564}
+  preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 0, g: 0, b: 0, a: 1}
-  hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalColor: {r: 0.4433962, g: 0.4245728, b: 0.4245728, a: 1}
+  hoverColor: {r: 0.7264151, g: 0.030838363, b: 0.108249, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
   useOutline: 0
-  normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
   hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalOutlineWidth: 0
   hoverOutlineWidth: 0.2
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
   usePulse: 1
   pulseAmount: 0.03
   pulseSpeed: 4
@@ -572,6 +620,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+--- !u!114 &279209133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279209125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
+  text: {fileID: 0}
+  onlyWhenSelected: 1
+  fadeSpeed: 8
+  sparkleCount: 8
+  gemSprites: []
+  colors:
+  - {r: 0.8627451, g: 0.078431375, b: 0.3137255, a: 1}
+  sparkleMaterial: {fileID: 0}
+  sizeRange: {x: 10, y: 24}
+  lifetimeRange: {x: 0.6, y: 1.4}
+  maxDelay: 0.8
+  rotationSpeed: 40
+  edgeOffset: 4
+  brightness: 1
+  useGlobalLight: 1
+  localLightAngle: 135
+  lightSource: {fileID: 0}
+  lightInfluence: 1
+  lightSharpness: 2.5
 --- !u!1 &310497562
 GameObject:
   m_ObjectHideFlags: 0
@@ -722,8 +801,8 @@ GameObject:
   - component: {fileID: 334758491}
   - component: {fileID: 334758490}
   - component: {fileID: 334758493}
-  - component: {fileID: 334758495}
   - component: {fileID: 334758494}
+  - component: {fileID: 334758495}
   m_Layer: 5
   m_Name: Button_Settings
   m_TagString: Untagged
@@ -770,7 +849,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.98039216, g: 0.9529412, b: 0.25490198, a: 1}
@@ -869,21 +948,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 0}
+  text: {fileID: 1640445246}
+  preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
   transitionSpeed: 10
-  useColorChange: 0
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
-  hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  useColorChange: 1
+  normalColor: {r: 0.4433962, g: 0.4245728, b: 0.4245728, a: 1}
+  hoverColor: {r: 0.7254902, g: 0.03137255, b: 0.10980392, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
-  useOutline: 1
-  normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  useOutline: 0
+  normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
   hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalOutlineWidth: 0
   hoverOutlineWidth: 0.2
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
   usePulse: 1
   pulseAmount: 0.03
   pulseSpeed: 4
@@ -899,9 +992,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 334758488}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
+  m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
+  text: {fileID: 0}
+  onlyWhenSelected: 1
+  fadeSpeed: 8
+  sparkleCount: 8
+  gemSprites: []
+  colors:
+  - {r: 0.8627451, g: 0.078431375, b: 0.3137255, a: 1}
+  sparkleMaterial: {fileID: 0}
+  sizeRange: {x: 10, y: 24}
+  lifetimeRange: {x: 0.6, y: 1.4}
+  maxDelay: 0.8
+  rotationSpeed: 40
+  edgeOffset: 4
+  brightness: 1
+  useGlobalLight: 1
+  localLightAngle: 135
+  lightSource: {fileID: 0}
+  lightInfluence: 1
+  lightSharpness: 2.5
 --- !u!1 &455841993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1358,6 +1470,7 @@ GameObject:
   - component: {fileID: 764452293}
   - component: {fileID: 764452298}
   - component: {fileID: 764452297}
+  - component: {fileID: 764452299}
   m_Layer: 5
   m_Name: Button_Exit
   m_TagString: Untagged
@@ -1404,7 +1517,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.98039216, g: 0.9529412, b: 0.25490198, a: 1}
@@ -1491,25 +1604,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 0}
+  text: {fileID: 1636202710}
+  preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
   transitionSpeed: 10
-  useColorChange: 0
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
-  hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  useColorChange: 1
+  normalColor: {r: 0.4433962, g: 0.4245728, b: 0.4245728, a: 1}
+  hoverColor: {r: 0.7254902, g: 0.03137255, b: 0.10980392, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
-  useOutline: 1
-  normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  useOutline: 0
+  normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
   hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalOutlineWidth: 0
   hoverOutlineWidth: 0.2
-  usePulse: 0
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
+  usePulse: 1
   pulseAmount: 0.03
   pulseSpeed: 4
-  useSpacing: 0
+  useSpacing: 1
   normalSpacing: 0
   hoverSpacing: 5
 --- !u!114 &764452298
@@ -1524,6 +1651,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+--- !u!114 &764452299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 764452291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
+  text: {fileID: 0}
+  onlyWhenSelected: 1
+  fadeSpeed: 8
+  sparkleCount: 8
+  gemSprites: []
+  colors:
+  - {r: 0.8627451, g: 0.078431375, b: 0.3137255, a: 1}
+  sparkleMaterial: {fileID: 0}
+  sizeRange: {x: 10, y: 24}
+  lifetimeRange: {x: 0.6, y: 1.4}
+  maxDelay: 0.8
+  rotationSpeed: 40
+  edgeOffset: 4
+  brightness: 1
+  useGlobalLight: 1
+  localLightAngle: 135
+  lightSource: {fileID: 0}
+  lightInfluence: 1
+  lightSharpness: 2.5
 --- !u!1001 &876862900
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1733,6 +1891,7 @@ GameObject:
   - component: {fileID: 1144596702}
   - component: {fileID: 1144596701}
   - component: {fileID: 1144596700}
+  - component: {fileID: 1144596704}
   m_Layer: 5
   m_Name: Canvas_Menu
   m_TagString: Untagged
@@ -1825,6 +1984,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1144596704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144596699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c4971eb422bec4ab61ef230d5b562d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuLightDirection
+  angle: 20
+  lightMarker: {fileID: 0}
 --- !u!1 &1151754511 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1796398495409421310, guid: 7a8f445d7d621b34586e8b6eae0c2ffa, type: 3}
@@ -2419,7 +2592,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6e082572303a92c40ac100bc6054e106, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7b44cf97b17b64e48aba0f0dabbc540d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

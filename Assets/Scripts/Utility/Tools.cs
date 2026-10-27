@@ -1,4 +1,8 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using System;
 
 public static class Tools
 {
@@ -53,5 +57,24 @@ public class Lerp
     public void ResetLerp()
     {
         currentLerpTime = 0;
+    }
+}
+public class Countdown
+{
+    public float time;
+
+    public Countdown(float time)
+    {
+        this.time = time;
+    }
+
+    public bool Count()
+    {
+        time -= Time.deltaTime;
+
+        if (time <= 0)
+            return true;
+
+        return false;
     }
 }

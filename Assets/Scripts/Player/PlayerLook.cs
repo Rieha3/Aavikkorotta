@@ -109,13 +109,13 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
         {
             float angleDiffrence = Quaternion.Angle(transform.rotation, transform.root.rotation);
 
-            //Debug.Log("Freelook Angle: " + angleDiffrence + " angleLimit: " + yawLimit + " Rotate point: " + freeLookRotatepoint.localRotation.eulerAngles.y);
+            Debug.Log("Freelook Angle: " + angleDiffrence + " angleLimit: " + yawLimit + " Rotate point: " + freeLookRotatepoint.localRotation.eulerAngles.y);
 
             //PLAYER CAN MOVING QUICKLY BREAK THE LIMITS! FIIIIIIIIIIIIIIXXXX!!!!!
 
             if(look.x < 0)
             {
-                if (angleDiffrence < yawLimit || freeLookRotatepoint.localRotation.eulerAngles.y <= 360 - yawLimit)
+                if (angleDiffrence < yawLimit && !blockLookLeft)
                 {
                     transform.Rotate(Vector3.up * look.x);
                     freeLookRotatepoint.Rotate(Vector3.up * look.x);
@@ -131,7 +131,7 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
             }
             else if(look.x > 0)
             {
-                if (angleDiffrence < yawLimit || freeLookRotatepoint.localRotation.eulerAngles.y >= 360 - yawLimit)
+                if (angleDiffrence < yawLimit && !blockLookRight)
                 {
                     transform.Rotate(Vector3.up * look.x);
                     freeLookRotatepoint.Rotate(Vector3.up * look.x);
