@@ -80,7 +80,7 @@ public class FootstepFoot : MonoBehaviour
         return 999f;
     }
 
-    private SurfaceKind GetSurface()
+    private string GetSurfaceName()
     {
         Collider[] zones = Physics.OverlapSphere(
             transform.position, 0.1f, ~0, QueryTriggerInteraction.Collide);
@@ -89,7 +89,7 @@ public class FootstepFoot : MonoBehaviour
         {
             if (!zone.isTrigger) continue;
             FootstepSurface s = zone.GetComponentInParent<FootstepSurface>();
-            if (s != null) return s.kind;
+            if (s != null) return s.SurfaceName;
         }
 
         Vector3 origin = transform.position + Vector3.up * 0.1f;
@@ -97,15 +97,15 @@ public class FootstepFoot : MonoBehaviour
             groundMask, QueryTriggerInteraction.Ignore))
         {
             FootstepSurface s = hit.collider.GetComponentInParent<FootstepSurface>();
-            if (s != null) return s.kind;
+            if (s != null) return s.SurfaceName;
         }
 
-        return defaultSurface;
+        return defaultSurface.ToString();
     }
 
     private void PlayStep()
     {
-        SurfaceKind surface = GetSurface();
+        string surface = GetSurfaceName();
 
         if (showDebug)
             Debug.Log("ASKEL LAUKESI: " + soundPrefix + surface);

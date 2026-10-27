@@ -55,6 +55,11 @@ public class MenuButtonSounds : MonoBehaviour
              "tämän ajan (sekuntia) sisällä.")]
     [SerializeField] private float ignoreSelectionAfterEnable = 0.15f;
 
+    [Header("Vianetsintä")]
+    [Tooltip("Päällä: kirjoittaa Consoleen, mitkä napit rekisteröitiin ja mikä ääni soitetaan. " +
+             "Laita pois, kun kaikki toimii.")]
+    [SerializeField] private bool debugLog = false;
+
     private readonly List<Button> buttons = new List<Button>();
     private readonly Dictionary<Button, UnityAction> clickHandlers = new Dictionary<Button, UnityAction>();
     private readonly Dictionary<GameObject, SoundOverride> overrideLookup = new Dictionary<GameObject, SoundOverride>();
@@ -92,6 +97,12 @@ public class MenuButtonSounds : MonoBehaviour
         lastSelected = EventSystem.current != null
             ? EventSystem.current.currentSelectedGameObject
             : null;
+
+        if (debugLog)
+        {
+            Debug.Log($"[MenuButtonSounds] {name}: {buttons.Count} nappia rekisteröity. " +
+                      $"Select='{selectSoundName}', Click='{clickSoundName}', overrides={overrides.Count}", this);
+        }
     }
 
     private void OnDisable()
@@ -130,7 +141,13 @@ public class MenuButtonSounds : MonoBehaviour
     private void PlayClick(Button button)
     {
         if (button == null) return;
-        Play(ClickNameFor(button.gameObject));
+
+        string soundName = ClickNameFor(button.gameObject);
+
+        if (debugLog)
+            Debug.Log($"[MenuButtonSounds] Klikattu: {button.name}, click-ääni '{soundName}'", this);
+
+        Play(soundName);
     }
 
     private string SelectNameFor(GameObject target)
@@ -158,7 +175,16 @@ public class MenuButtonSounds : MonoBehaviour
     private void Play(string soundName)
     {
         if (string.IsNullOrEmpty(soundName)) return;
-        if (AudioManager.Instance == null) return;
+
+        if (AudioManager.Instance == null)
+        {
+            if (debugLog)
+                Debug.LogWarning("[MenuButtonSounds] AudioManager.Instance puuttuu, ääntä ei soiteta.", this);
+            return;
+        }
+
+        if (debugLog)
+            Debug.Log($"[MenuButtonSounds] Soitetaan UI-ääni '{soundName}'", this);
 
         AudioManager.Instance.PlayUI(soundName);
     }
