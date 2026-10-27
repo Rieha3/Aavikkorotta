@@ -68,7 +68,7 @@ MonoBehaviour:
   m_text: Quit Game
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -92,13 +92,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -205,7 +205,7 @@ MonoBehaviour:
   m_text: Continue Game
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -229,13 +229,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -445,14 +445,14 @@ MonoBehaviour:
   m_text: Save Game
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -469,13 +469,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -528,6 +528,7 @@ GameObject:
   - component: {fileID: 1143760553638335318}
   - component: {fileID: 5582723861802286800}
   - component: {fileID: 517032208501490737}
+  - component: {fileID: 4067203225127365478}
   m_Layer: 5
   m_Name: ContinueButton
   m_TagString: Untagged
@@ -576,7 +577,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -693,6 +694,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+--- !u!114 &4067203225127365478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2830734680478924903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
+  text: {fileID: 8068915922256958791}
+  highlightOnPointerHover: 0
+  overrideMaterialFaceColor: 1
+  transitionSpeed: 10
+  useColorChange: 1
+  normalColor: {r: 0, g: 0, b: 0, a: 1}
+  hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  useScaleChange: 1
+  normalScale: 1
+  hoverScale: 1.1
+  useOutline: 0
+  normalOutlineColor: {r: 0, g: 0, b: 0, a: 0}
+  hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalOutlineWidth: 0
+  hoverOutlineWidth: 0.3
+  usePulse: 1
+  pulseAmount: 0.03
+  pulseSpeed: 4
+  useSpacing: 1
+  normalSpacing: 0
+  hoverSpacing: 3
 --- !u!1 &2956243291556040073
 GameObject:
   m_ObjectHideFlags: 0
@@ -703,6 +737,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6535376672618527600}
   - component: {fileID: 2894416232133402803}
+  - component: {fileID: 1519439523335493407}
   m_Layer: 0
   m_Name: PauseManager
   m_TagString: Untagged
@@ -756,6 +791,18 @@ MonoBehaviour:
       m_Calls: []
   disableWhilePaused: []
   gamePausedEvent: {fileID: 11400000, guid: daba6f8abd2665e468134b82aae7dd47, type: 2}
+--- !u!114 &1519439523335493407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2956243291556040073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: add4a42f5a557ce42834b81f612fec35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuNavDebug
 --- !u!1 &3692047386812034143
 GameObject:
   m_ObjectHideFlags: 0
@@ -770,6 +817,7 @@ GameObject:
   - component: {fileID: 723945215323442651}
   - component: {fileID: 9201142037633814582}
   - component: {fileID: 8217860738731208177}
+  - component: {fileID: 98291459959455856}
   m_Layer: 5
   m_Name: QuitGameButton
   m_TagString: Untagged
@@ -818,7 +866,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -923,6 +971,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+--- !u!114 &98291459959455856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3692047386812034143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
+  text: {fileID: 8886090839592185351}
+  highlightOnPointerHover: 0
+  overrideMaterialFaceColor: 1
+  transitionSpeed: 10
+  useColorChange: 1
+  normalColor: {r: 0, g: 0, b: 0, a: 1}
+  hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  useScaleChange: 1
+  normalScale: 1
+  hoverScale: 1.1
+  useOutline: 0
+  normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalOutlineWidth: 0
+  hoverOutlineWidth: 0.2
+  usePulse: 0
+  pulseAmount: 0.03
+  pulseSpeed: 4
+  useSpacing: 0
+  normalSpacing: 0
+  hoverSpacing: 5
 --- !u!1 &3792971786295295696
 GameObject:
   m_ObjectHideFlags: 0
@@ -1123,6 +1204,7 @@ GameObject:
   - component: {fileID: 8286625030568419293}
   - component: {fileID: 5085730331295030337}
   - component: {fileID: 7725050896869411840}
+  - component: {fileID: 3877332613974069295}
   m_Layer: 5
   m_Name: SaveGameButton
   m_TagString: Untagged
@@ -1171,7 +1253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1276,3 +1358,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+--- !u!114 &3877332613974069295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6477504356166404401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
+  text: {fileID: 435570374662496607}
+  highlightOnPointerHover: 0
+  overrideMaterialFaceColor: 1
+  transitionSpeed: 10
+  useColorChange: 0
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  useScaleChange: 1
+  normalScale: 1
+  hoverScale: 1.1
+  useOutline: 1
+  normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalOutlineWidth: 0
+  hoverOutlineWidth: 0.2
+  usePulse: 1
+  pulseAmount: 0.03
+  pulseSpeed: 4
+  useSpacing: 1
+  normalSpacing: 0
+  hoverSpacing: 5
