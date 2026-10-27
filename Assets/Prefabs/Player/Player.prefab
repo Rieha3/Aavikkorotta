@@ -30314,7 +30314,6 @@ MonoBehaviour:
   acceleration: 1
   deceleration: 2
   JumpForce: 8
-  smoothSlopeDistance: 0.6
   targetGravity: 20
   currentGravity: 20
   groundedGravity: -2
@@ -30324,6 +30323,7 @@ MonoBehaviour:
   currentMoveSpeed: 0
   moveDirection: {x: 0, y: 0, z: 0}
   wallBounce: {x: 0, y: 0, z: 0}
+  smoothSlopeDistance: 0.6
   walkableLayers:
     serializedVersion: 2
     m_Bits: 1
@@ -30377,6 +30377,10 @@ MonoBehaviour:
   forwardRollSpeed: 2.35
   maxRollTime: 1.15
   landingRollEnabled: 0
+  smoothSlopeDistance: 1
+  walkableLayers:
+    serializedVersion: 2
+    m_Bits: 1
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
