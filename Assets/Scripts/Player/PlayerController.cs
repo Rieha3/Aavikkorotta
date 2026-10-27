@@ -10,6 +10,8 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(CharacterController), typeof(PlayerState))]
 public class PlayerController : MonoBehaviour, IPlayerInput
 {
+    private InputAction moveInput;
+
     [SerializeField] private float startBoost = 1f;
     [SerializeField] private float startSpeed = 0.2f;
     [SerializeField] private float maxRunSpeed = 9.0f;
@@ -25,13 +27,13 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [SerializeField] private float groundedGravity = -2.0f;
 
 
+
     [SerializeField] private bool canJumpFromClimb = false;
 
     private CharacterController characterController;
     private PlayerState playerState;
     [SerializeField] private RotateBodyToMoveDir rotateBodyToMoveDir;
 
-    private InputAction moveInput;
 
     private bool jumped = false;
     [SerializeField] public bool stopGravity = false;
@@ -40,6 +42,10 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [SerializeField] private Vector3 wallBounce = Vector3.zero;
 
     [field: SerializeField] public static Vector3 FinalMove { get; set; } = Vector3.zero;
+
+    [Header("Smooth Slope")]
+    [SerializeField] private float smoothSlopeDistance = 0.5f;
+    [SerializeField] private LayerMask walkableLayers;
 
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
@@ -92,6 +98,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             return;
 
         playerVelocityChangeEvent.RaiseEvent(characterController.velocity);
+
 
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
 
@@ -250,7 +257,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             moveDirection.y = oldY - currentGravity * Time.deltaTime;
             jumped = false;
         }
-        Vector3 finalMove = moveDirection + wallBounce;
+        Vector3 finalMove = moveDirection + wallBounce + Tools.SmoothSlope(transform, characterController, playerState.CurrentPlayerState, walkableLayers, smoothSlopeDistance);
 
         if (!characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Falling && playerState.CurrentPlayerState != EPlayerState.Rolling && finalMove.y < 0)
         {
@@ -258,6 +265,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         }
 
         characterController.Move(finalMove * Time.deltaTime);
+        //SmoothSlope();
 
         changePlayerSpeedEvent.RaiseEvent(currentMoveSpeed);
     }
@@ -271,6 +279,31 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             moveDirection.y = 0;
 
         wallBounce = moveForce;
+    }
+    private Vector3 SmoothSlope()
+    {
+        if(playerState.CurrentPlayerState != EPlayerState.Jumping && playerState.CurrentPlayerState != EPlayerState.Falling)
+        {
+            Vector3 rayDir = Vector3.zero;
+            RaycastHit hit = new();
+            if(playerState.CurrentPlayerState == EPlayerState.Crouching || playerState.CurrentPlayerState == EPlayerState.Sliding || playerState.CurrentPlayerState == EPlayerState.Rolling)
+            {
+                rayDir = Vector3.up;
+            }
+            else
+            {
+                rayDir = Vector3.up;
+            }
+
+            if(Physics.Raycast(transform.position + rayDir, -rayDir, out hit, 1f + smoothSlopeDistance, walkableLayers))
+            {
+                float distance = hit.distance - 1f;
+                characterController.Move(-Vector3.up * distance);
+
+                return -Vector3.up * distance;
+            }
+        }
+        return Vector3.zero;
     }
     public void OnJump(InputAction.CallbackContext context)
     {
