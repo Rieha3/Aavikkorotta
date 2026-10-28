@@ -245,14 +245,17 @@ public class AnimationConroller : MonoBehaviour
             case EPlayerState.Jumping:
                 ResetStates();
                 IsJumping = true;
+                animator.Play("Jumping");
                 break;
             case EPlayerState.Falling:
                 ResetStates();
                 IsFalling = true;
+                animator.Play("Falling");
                 break;
             case EPlayerState.Climbing:
                 ResetStates();
                 IsClimbing = true;
+                animator.Play("ClimbIdle");
                 break;
             case EPlayerState.WallRunning:
                 ResetStates();
@@ -261,6 +264,7 @@ public class AnimationConroller : MonoBehaviour
             case EPlayerState.Sliding:
                 ResetStates();
                 IsSliding = true;
+                animator.Play("SlideStart");
                 break;
             case EPlayerState.Hanging:
                 ResetStates();
@@ -281,14 +285,17 @@ public class AnimationConroller : MonoBehaviour
             case EPlayerState.Vaulting:
                 ResetStates();
                 IsVaulting = true;
+                animator.Play("Vault");
                 break;
             case EPlayerState.Kicking:
                 ResetStates();
                 IsKicking = true;
+                animator.Play("Kicking");
                 break;
             case EPlayerState.Rolling:
                 ResetStates();
                 IsRolling = true;
+                animator.Play("Roll");
                 break;
 
         }

@@ -4469,7 +4469,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FootstepFoot
   soundPrefix: Footstep_
-  defaultSurface: 0
+  defaultSurface: 1
   groundMask:
     serializedVersion: 2
     m_Bits: 1783
@@ -22340,7 +22340,7 @@ Transform:
   m_GameObject: {fileID: 5540288129910833934}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0, y: 1.3754616, z: 0.39613724}
+  m_LocalPosition: {x: 0, y: 1.3754606, z: 0.39614105}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32249,7 +32249,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FootstepFoot
   soundPrefix: Footstep_
-  defaultSurface: 0
+  defaultSurface: 1
   groundMask:
     serializedVersion: 2
     m_Bits: 1783
@@ -36212,6 +36212,10 @@ MonoBehaviour:
   currentMoveSpeed: 0
   moveDirection: {x: 0, y: 0, z: 0}
   wallBounce: {x: 0, y: 0, z: 0}
+  smoothSlopeDistance: 0.5
+  walkableLayers:
+    serializedVersion: 2
+    m_Bits: 0
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   playerVelocityChangeEvent: {fileID: 11400000, guid: 31ce2b5608437244dbd99619f9e4dcfd, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
@@ -36262,6 +36266,10 @@ MonoBehaviour:
   forwardRollSpeed: 2.35
   maxRollTime: 1.15
   landingRollEnabled: 0
+  smoothSlopeDistance: 0.5
+  walkableLayers:
+    serializedVersion: 2
+    m_Bits: 0
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
@@ -36402,6 +36410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimationConroller
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
+  playerVelocityChangedEvent: {fileID: 11400000, guid: 31ce2b5608437244dbd99619f9e4dcfd, type: 2}
   _isWallrunning: 0
   _isJumping: 0
   _isClimbing: 0
