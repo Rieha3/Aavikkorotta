@@ -625,7 +625,6 @@ public class AudioManager : MonoBehaviour
     // 11.1 //
     public void PlaySFXAtPosition(string audioName, Vector3 position)
     {
-        Debug.Log("AUDIO 1");
         PlaySFXInternal(audioName, position);
     }
 
@@ -636,7 +635,6 @@ public class AudioManager : MonoBehaviour
     /// </summary>
     public AudioSource PlaySFXAttached(string audioName, Transform target)
     {
-        Debug.Log("AUDIO 2");
         return PlaySFXAttachedInternal(audioName, target);
     }
 
