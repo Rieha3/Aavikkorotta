@@ -199,11 +199,21 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, 180 - targetTransform.rotation.eulerAngles.y, transform.root.rotation.eulerAngles.z);
 
 
-
-        if (targetTransform.rotation.eulerAngles.y < 0)
-            targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -1 * targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
+        if(playerState.CurrentPlayerState == EPlayerState.Hanging)
+        {
+            if (targetTransform.rotation.eulerAngles.y < 0)
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -1 * targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
+            else
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
+        }
         else
-            targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
+        {
+            if (targetTransform.rotation.eulerAngles.y < 0)
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -1 * targetTransform.rotation.eulerAngles.y - 90, transform.root.rotation.eulerAngles.z);
+            else
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, targetTransform.rotation.eulerAngles.y - 90, transform.root.rotation.eulerAngles.z);
+        }
+
 
         //if(targetTransform.rotation.eulerAngles.y < 0)
         //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -targetTransform.rotation.eulerAngles.y + 180, transform.root.rotation.eulerAngles.z);

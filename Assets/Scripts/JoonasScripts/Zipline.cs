@@ -57,6 +57,7 @@ public class Zipline : MonoBehaviour
         GameObject player = localZip.transform.GetChild(0).gameObject;
         player.GetComponent<PlayerController>().enabled = true; // enabling player controls again
         player.transform.parent = null;
+        player.transform.position = targetZip.transform.position;
         Destroy(localZip); // getting rid of localZip after the zipline so it doesn't remain in the scene when not needed
         localZip = null;
         isZiplining = false; // setting this to false when zipline ride ends
