@@ -115,6 +115,9 @@ public class Debugger : MonoBehaviour
         if (!IsDebugging)
             return;
 
+        if (Selection.activeGameObject == null)
+            return;
+
         if(Selection.activeGameObject.TryGetComponent<Guard>(out Guard guard))
         {
             UpdateNPC_Debug(guard);

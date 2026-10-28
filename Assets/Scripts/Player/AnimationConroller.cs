@@ -4,12 +4,16 @@ using UnityEngine.InputSystem;
 
 public class AnimationConroller : MonoBehaviour
 {
-    private static readonly int SpeedHash = Animator.StringToHash("Speed");
-
     private Animator animator;
+    private CharacterController characterController;
+
+
+    private static readonly int SpeedHash = Animator.StringToHash("Speed"); 
+
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
+    [SerializeField] private Vector3EventChannelSO playerVelocityChangedEvent;
 
 
     [Header("Animator Parameters")]
@@ -208,15 +212,18 @@ public class AnimationConroller : MonoBehaviour
     {
         onPlayerStateChangedEvent.OnEventRaised += ChangeAnimationState;
         changePlayerSpeedEvent.OnEventRaised += SetAnimatorSpeed;
+        //playerVelocityChangedEvent.OnEventRaised += SetAnimatorSpeed;
     }
     private void OnDisable()
     {
         onPlayerStateChangedEvent.OnEventRaised -= ChangeAnimationState;
         changePlayerSpeedEvent.OnEventRaised -= SetAnimatorSpeed;
+        //playerVelocityChangedEvent.OnEventRaised -= SetAnimatorSpeed;
     }
     private void Awake()
     {
-        animator = GetComponentInChildren<Animator>();        
+        animator = GetComponentInChildren<Animator>();
+        characterController = transform.root.GetComponent<CharacterController>();
     }
     private void Start()
     {
@@ -228,8 +235,8 @@ public class AnimationConroller : MonoBehaviour
         Vector2 moveDir = moveInput.ReadValue<Vector2>();
         animator.SetFloat("xDir", moveDir.x);
         animator.SetFloat("yDir", moveDir.y);
-        
 
+        
     }
     private void ChangeAnimationState(EPlayerState playerState)
     {
@@ -308,5 +315,10 @@ public class AnimationConroller : MonoBehaviour
     private void SetAnimatorSpeed(float speed)
     {
         animator.SetFloat(SpeedHash, speed);
+    }
+    private void SetAnimatorSpeed(Vector3 velocity)
+    {
+        Vector3 horVelocity = new Vector3(velocity.x, 0, velocity.z);
+        animator.SetFloat(SpeedHash, horVelocity.magnitude);
     }
 }

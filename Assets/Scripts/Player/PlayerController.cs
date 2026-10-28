@@ -111,6 +111,8 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         else
             SetMoveSpeed(maxRunSpeed, false);
 
+        changePlayerSpeedEvent.RaiseEvent(currentMoveSpeed);
+
         if (moveVector.x < 0 && blockMoveLeft)
             return;
         else if (moveVector.x > 0 && blockMoveRight)
@@ -139,7 +141,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         }
         if (playerState.CurrentPlayerState == EPlayerState.Rolling)
         {
-            isMoving = true;
+            //isMoving = true;
             return;
         }
         if (playerState.CurrentPlayerState == EPlayerState.Kicking)
@@ -265,7 +267,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         characterController.Move(Tools.SmoothSlope(transform, characterController, playerState.CurrentPlayerState, walkableLayers, smoothSlopeDistance) + finalMove * Time.deltaTime);
         //SmoothSlope();
 
-        changePlayerSpeedEvent.RaiseEvent(currentMoveSpeed);
+        //changePlayerSpeedEvent.RaiseEvent(currentMoveSpeed);
     }
     private void SetCanJumpFromClimb(bool canJump)
     {
