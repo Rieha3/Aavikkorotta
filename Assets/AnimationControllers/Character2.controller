@@ -52,6 +52,56 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!114 &-7231897386747649142
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 690401236e45b44469c0c314e28f4c15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateSound
+  mode: 0
+  audioName: 
+  stopOnStateExit: 0
+  stopFadeTime: 0.1
+  loopClips: []
+  loopMixerGroup: {fileID: 0}
+  loopVolume: 1
+  loopPitch: 1
+  loopSpatialBlend: 1
+  loopMinDistance: 1
+  loopMaxDistance: 50
+  rolloffMode: 0
+  dopplerLevel: 1
+  spread: 0
+  customRolloffCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: -1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1102 &-6167936235623459630
 AnimatorState:
   serializedVersion: 6
@@ -143,7 +193,8 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 520589086456962813}
-  m_StateMachineBehaviours: []
+  m_StateMachineBehaviours:
+  - {fileID: 6558285507053390466}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -172,7 +223,8 @@ AnimatorState:
   - {fileID: -3170528387543301629}
   - {fileID: 1798176775716490471}
   - {fileID: 7267552413940354283}
-  m_StateMachineBehaviours: []
+  m_StateMachineBehaviours:
+  - {fileID: -7231897386747649142}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -417,8 +469,7 @@ AnimatorState:
   m_Transitions:
   - {fileID: -2668799116453470169}
   - {fileID: 4175585095674186358}
-  m_StateMachineBehaviours:
-  - {fileID: -1784961968668971110}
+  m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -433,56 +484,6 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!114 &-1784961968668971110
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 690401236e45b44469c0c314e28f4c15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StateSound
-  mode: 0
-  audioName: slide
-  stopOnStateExit: 1
-  stopFadeTime: 0.1
-  loopClips: []
-  loopMixerGroup: {fileID: 0}
-  loopVolume: 1
-  loopPitch: 1
-  loopSpatialBlend: 1
-  loopMinDistance: 1
-  loopMaxDistance: 50
-  rolloffMode: 0
-  dopplerLevel: 1
-  spread: 0
-  customRolloffCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: -1
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: -1
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1101 &-1578963642694586254
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -534,7 +535,7 @@ AnimatorStateMachine:
     m_Position: {x: 810, y: 270, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2518522953737932361}
-    m_Position: {x: 760, y: -20, z: 0}
+    m_Position: {x: 760, y: -10, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 8971437110932200085}
     m_Position: {x: 820, y: 110, z: 0}
@@ -546,7 +547,7 @@ AnimatorStateMachine:
     m_Position: {x: 1110, y: 130, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 504490830531753907}
-    m_Position: {x: 870, y: -170, z: 0}
+    m_Position: {x: 870, y: -140, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4943915009743406569}
     m_Position: {x: -80, y: 160, z: 0}
@@ -555,16 +556,13 @@ AnimatorStateMachine:
     m_Position: {x: -80, y: 10, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1222034802654132509}
-    m_Position: {x: 460, y: -60, z: 0}
+    m_Position: {x: 360, y: -120, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -6167936235623459630}
     m_Position: {x: 1110, y: 190, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -7312390766082386831}
     m_Position: {x: 550, y: 120, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: 7662976019618676190}
-    m_Position: {x: 1110, y: 70, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: 4400067514325609853}
@@ -572,7 +570,7 @@ AnimatorStateMachine:
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 640, y: -160, z: 0}
+  m_AnyStatePosition: {x: 640, y: -140, z: 0}
   m_EntryPosition: {x: -110, y: 340, z: 0}
   m_ExitPosition: {x: 70, y: -280, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
@@ -786,7 +784,8 @@ AnimatorState:
   - {fileID: -1578963642694586254}
   - {fileID: 5793775338061518176}
   - {fileID: 7384938795343737525}
-  m_StateMachineBehaviours: []
+  m_StateMachineBehaviours:
+  - {fileID: 1374586120065077348}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -931,6 +930,56 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!114 &1374586120065077348
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 690401236e45b44469c0c314e28f4c15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateSound
+  mode: 1
+  audioName: 
+  stopOnStateExit: 0
+  stopFadeTime: 0.1
+  loopClips: []
+  loopMixerGroup: {fileID: 0}
+  loopVolume: 1
+  loopPitch: 1
+  loopSpatialBlend: 1
+  loopMinDistance: 1
+  loopMaxDistance: 50
+  rolloffMode: 0
+  dopplerLevel: 1
+  spread: 0
+  customRolloffCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: -1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1101 &1636021019323622060
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -1314,7 +1363,8 @@ AnimatorState:
   - {fileID: -4973360807549074848}
   - {fileID: -8926075636855514538}
   - {fileID: 2048696209336177541}
-  m_StateMachineBehaviours: []
+  m_StateMachineBehaviours:
+  - {fileID: 8544667556933326396}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -1385,6 +1435,56 @@ BlendTree:
   m_UseAutomaticThresholds: 0
   m_NormalizedBlendValues: 0
   m_BlendType: 2
+--- !u!114 &6558285507053390466
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 690401236e45b44469c0c314e28f4c15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateSound
+  mode: 0
+  audioName: slide
+  stopOnStateExit: 1
+  stopFadeTime: 0.1
+  loopClips: []
+  loopMixerGroup: {fileID: 0}
+  loopVolume: 1
+  loopPitch: 1
+  loopSpatialBlend: 1
+  loopMinDistance: 1
+  loopMaxDistance: 50
+  rolloffMode: 0
+  dopplerLevel: 1
+  spread: 0
+  customRolloffCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: -1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!206 &6856551946516452538
 BlendTree:
   m_ObjectHideFlags: 1
@@ -1466,32 +1566,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1102 &7662976019618676190
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: "TEE N\xC4IST\xC4 BLEND TREE??"
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions: []
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
 --- !u!1101 &7703482642916324115
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -1514,6 +1588,56 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!114 &8544667556933326396
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 690401236e45b44469c0c314e28f4c15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateSound
+  mode: 0
+  audioName: 
+  stopOnStateExit: 0
+  stopFadeTime: 0.1
+  loopClips: []
+  loopMixerGroup: {fileID: 0}
+  loopVolume: 1
+  loopPitch: 1
+  loopSpatialBlend: 1
+  loopMinDistance: 1
+  loopMaxDistance: 50
+  rolloffMode: 0
+  dopplerLevel: 1
+  spread: 0
+  customRolloffCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: -1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1102 &8971437110932200085
 AnimatorState:
   serializedVersion: 6
