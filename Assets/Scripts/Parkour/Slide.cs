@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
-public class Slide : MonoBehaviour
+public class Slide : MonoBehaviour, IPlayerInput
 {
     private CharacterController characterController;
     private InputAction moveInput;
@@ -21,6 +21,8 @@ public class Slide : MonoBehaviour
 
     [SerializeField] private float forwardRollSpeed = 5.5f;
 
+
+
     private float currentSlideSpeed;
     private float currentSlideTime;
 
@@ -33,6 +35,10 @@ public class Slide : MonoBehaviour
 
     private Vector3 moveDirection = Vector2.zero;
     private EPlayerState playerState = EPlayerState.Idle;
+
+    [Header("Smooth Slope")]
+    [SerializeField] private float smoothSlopeDistance = 0.5f;
+    [SerializeField] private LayerMask walkableLayers;
 
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
@@ -80,7 +86,7 @@ public class Slide : MonoBehaviour
             // new Vector3(0, -2, 0) is slight gravity so CharacterController sets "isGrounded"
             Vector3 finalRoll = new Vector3(0, -2, 0) + transform.forward * Mathf.Clamp(forwardRollSpeed, 0, 999);
 
-            characterController.Move(finalRoll * Time.deltaTime);
+            characterController.Move(Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance) + finalRoll * Time.deltaTime);
 
             //currentSlideSpeed -= Time.deltaTime * slideSpeedDegradeRate;
             currentRollTime += Time.deltaTime;
@@ -94,9 +100,9 @@ public class Slide : MonoBehaviour
         else if (playerState == EPlayerState.Sliding)
         {
             // new Vector3(0, -2, 0) is slight gravity so CharacterController sets "isGrounded"
-            Vector3 finalSlide = new Vector3(0, -2, 0) + moveDirection * Mathf.Clamp(currentSlideSpeed, 0, 999);
+            Vector3 finalSlide = new Vector3(0, -2, 0) + moveDirection * Mathf.Clamp(currentSlideSpeed, 0, 999) + Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance);
 
-            characterController.Move(finalSlide * Time.deltaTime);
+            characterController.Move(Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance) + finalSlide * Time.deltaTime);
             
             currentSlideSpeed -= Time.deltaTime * slideSpeedDegradeRate;
             currentSlideTime += Time.deltaTime;
@@ -109,13 +115,12 @@ public class Slide : MonoBehaviour
         }
         canStand = !CheckCeilingSphere(blockingLayers, ceilingCheckDistance);
     }
-    public void Init(InputAction moveInput)
+    public void Init(InputActionMap moveInputMap)
     {
-        this.moveInput = moveInput;
+        this.moveInput = moveInputMap.FindAction("move");
     }
     public void HandleCrouchInput()
     {
-        Debug.Log("Crouch: Velocity Magnitude: " + characterController.velocity.magnitude);
         float currentMoveSpeed = characterController.velocity.magnitude;
         // Magic number. Make walk & run state to check or smth
 

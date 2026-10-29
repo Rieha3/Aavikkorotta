@@ -133,27 +133,27 @@ public class LedgeDetector : MonoBehaviour
         return true;
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction * wallRayLength);
+    //private void OnDrawGizmos()
+    //{
+    //    Gizmos.color = Color.red;
+    //    Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction * wallRayLength);
 
-        Gizmos.color = wallRayHit ? Color.green : Color.yellow;
-        Gizmos.DrawRay(wallRay.origin, wallRay.direction * wallRayLength);
+    //    Gizmos.color = wallRayHit ? Color.green : Color.yellow;
+    //    Gizmos.DrawRay(wallRay.origin, wallRay.direction * wallRayLength);
 
-        Gizmos.color = edgeRayHit ? Color.green : (wallRayHit ? Color.red : Color.gray);
-        Gizmos.DrawRay(edgeRay.origin, edgeRay.direction * edgeRayLength);
+    //    Gizmos.color = edgeRayHit ? Color.green : (wallRayHit ? Color.red : Color.gray);
+    //    Gizmos.DrawRay(edgeRay.origin, edgeRay.direction * edgeRayLength);
 
-        if (LedgeDetected)
-        {
-            Gizmos.color = Color.cyan;
-            Gizmos.DrawSphere(LedgePoint, 0.06f);
-            Gizmos.DrawRay(LedgePoint, WallNormal * 0.4f);
-        }
-        if(EdgeDetected)
-        {
-            Gizmos.color = Color.green;
-            Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction * wallRayLength);
-        }
-    }
+    //    if (LedgeDetected)
+    //    {
+    //        Gizmos.color = Color.cyan;
+    //        Gizmos.DrawSphere(LedgePoint, 0.06f);
+    //        Gizmos.DrawRay(LedgePoint, WallNormal * 0.4f);
+    //    }
+    //    if(EdgeDetected)
+    //    {
+    //        Gizmos.color = Color.green;
+    //        Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction * wallRayLength);
+    //    }
+    //}
 }

@@ -13,6 +13,7 @@ public enum RayDirection
 public class WallRun : MonoBehaviour
 {
     private CharacterController characterController;
+    private ParkourScanner scanner;
     private Vector3 wallBounceVector;
 
     [SerializeField] private float wallCheckRayLength = 1f;
@@ -21,6 +22,7 @@ public class WallRun : MonoBehaviour
 
     [Header("Wallrunning")]
     [SerializeField] private float wallRunSpeed;
+    [SerializeField] private float wallRunMinSpeedRequired;
     [SerializeField] private float wallRunJumpForceHorizontal;
     [SerializeField] private float wallRunJumpForceVertical;
     [SerializeField] private float wallRunJumpForceForward;
@@ -34,15 +36,8 @@ public class WallRun : MonoBehaviour
     [SerializeField] private int wallRunComboMax = 2;
 
     [SerializeField] private bool canWallRun = true;
-    [SerializeField] private bool canWallRunLeft = true;
-    [SerializeField] private bool canWallRunRight = true;
-
-    [SerializeField] private bool wallRunRight = true;
-    [SerializeField] private bool wallRunLeft = true;
-
-    private RaycastHit rightHit;
-    private RaycastHit leftHit;
-
+    [field: SerializeField] public bool CanWallRunLeft { get; private set; }
+    [field: SerializeField] public bool CanWallRunRight { get; private set; }
     private bool isBouncingFromWall = false;
 
     private float wallBounceLerpTime = 0;
@@ -74,18 +69,14 @@ public class WallRun : MonoBehaviour
     }
     private void Start()
     {
+        scanner = GetComponent<ParkourScanner>();
         characterController = GetComponent<CharacterController>();
     }
     private void FixedUpdate()
     {
-        CheckWallRun(RayDirection.Right);
-        CheckWallRun(RayDirection.Left);
-
         if (playerState == EPlayerState.WallRunning)
         {
-            CheckWallRun(RayDirection.Right);
-            CheckWallRun(RayDirection.Left);
-            if (!wallRunLeft && !wallRunRight)
+            if (!scanner.WallRunLeftDetected && !scanner.WallRunRightDetected)
             {
                 StopWallRun();
                 return;
@@ -112,20 +103,24 @@ public class WallRun : MonoBehaviour
         //CheckWallRun(RayDirection.Right);
         //CheckWallRun(RayDirection.Left);
 
-        if (wallRunLeft && playerState != EPlayerState.WallRunning || wallRunRight && playerState != EPlayerState.WallRunning)
+        if (scanner.WallRunLeftDetected && playerState != EPlayerState.WallRunning || scanner.WallRunRightDetected && playerState != EPlayerState.WallRunning)
         {
-            StartWallRun();
+            Vector3 horVelocity = new Vector3(characterController.velocity.x, 0, characterController.velocity.z);
+            if (horVelocity.magnitude >= wallRunMinSpeedRequired)
+                StartWallRun();
+            else
+                Debug.Log("Not enough speed for wallrun! Needed: " + wallRunMinSpeedRequired + " Current: " + horVelocity.magnitude);
         }
         else if(playerState == EPlayerState.WallRunning)
         {
-            Vector3 wallNormal = wallRunRight ? rightHit.normal : leftHit.normal;
-            if (wallRunLeft)
+            Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightWallrunHit.normal : scanner.LeftWallrunHit.normal;
+            if (scanner.WallRunLeftDetected)
             {
                 wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical; // + Vector3.forward * wallRunJumpForceForward;
                 wallBounceVector += transform.forward * wallRunJumpForceForward;
 
             }
-            else if(wallRunRight)
+            else if(scanner.WallRunRightDetected)
             {
                 wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical;
                 wallBounceVector += transform.forward * wallRunJumpForceForward;
@@ -139,6 +134,11 @@ public class WallRun : MonoBehaviour
             wallBounceEvent.RaiseEvent(wallBounceVector);
             isBouncingFromWall = true;
 
+            if (scanner.WallRunLeftDetected)
+                CanWallRunLeft = false;
+            else if (scanner.WallRunRightDetected)
+                CanWallRunRight = false;
+
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
             StopWallRun();
         }
@@ -148,9 +148,9 @@ public class WallRun : MonoBehaviour
         if (!canWallRun)
             return;
 
-        if (wallRunLeft && !canWallRunLeft)
+        if (scanner.WallRunLeftDetected && !CanWallRunLeft)
             return;
-        if (wallRunRight && !canWallRunRight)
+        if (scanner.WallRunRightDetected && !CanWallRunRight)
             return;
 
         perc = 0;
@@ -158,23 +158,23 @@ public class WallRun : MonoBehaviour
         wallRunTimer = 0;
         changePlayerStateEvent.RaiseEvent(EPlayerState.WallRunning);
 
-        Vector3 wallNormal = wallRunRight ? rightHit.normal : leftHit.normal;
+        Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightWallrunHit.normal : scanner.LeftWallrunHit.normal;
         Vector3 wallForward = Vector3.Cross(wallNormal, Vector3.up);
 
         // FIX REFERENCE! DEPENDENCY INJECTION?
         PlayerLook playerLook = FindAnyObjectByType<PlayerLook>();
         if (playerLook != null)
         {
-            if(wallRunLeft)
+            if(scanner.WallRunLeftDetected)
                 playerLook.SetLookDirection(wallForward);
-            else if(wallRunRight)
+            else if(scanner.WallRunRightDetected)
                 playerLook.SetLookDirection(-wallForward);
         }
 
         // MAGIC NUMBERS!! -1 means left, 1 means right, 0 means reset to normal
-        if (wallRunLeft)
+        if (scanner.WallRunLeftDetected)
             tiltCameraEvent.RaiseEvent(-1);
-        else if (wallRunRight)
+        else if (scanner.WallRunRightDetected)
             tiltCameraEvent.RaiseEvent(1);
 
         if (wallRunComboCurrent >= wallRunComboMax)
@@ -189,18 +189,6 @@ public class WallRun : MonoBehaviour
         if(playerState != EPlayerState.Jumping)
             changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
 
-        if(wallRunRight)
-        {
-            canWallRunRight = false;
-            canWallRunLeft = true;
-        }
-        else if(wallRunLeft)
-        {
-            canWallRunLeft = false;
-            canWallRunRight = true;
-        }
-        wallRunLeft = false;
-        wallRunRight = false;
         wallRunTimer = 0;
 
         // FIX REFERENCE! DEPENDENCY INJECTION?
@@ -232,51 +220,16 @@ public class WallRun : MonoBehaviour
         heightBoost = Mathf.Lerp(wallRunHeightBoostRate, -wallRunHeightDegradeRate, perc);
 
         Vector3 yMove = new Vector3(0, heightBoost, 0);
-        Vector3 wallNormal = wallRunRight ? rightHit.normal : leftHit.normal;
+        Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightWallrunHit.normal : scanner.LeftWallrunHit.normal;
         Vector3 wallForward = Vector3.Cross(wallNormal, transform.TransformDirection(Vector3.up));
         Vector3 finalMove = wallForward * wallRunSpeed;
 
-        if(wallRunLeft)
+        if(scanner.WallRunLeftDetected)
             characterController.Move((finalMove + yMove) * Time.deltaTime);
-        else if(wallRunRight)
+        else if(scanner.WallRunRightDetected)
             characterController.Move((-finalMove + yMove) * Time.deltaTime);
 
 
-    }
-    private bool CheckWallRun(RayDirection rayDirection)
-    {
-        RaycastHit hit;
-        if(rayDirection == RayDirection.Right)
-        {
-            Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.right) * wallCheckRayLength, Color.mediumSpringGreen);
-            if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.right), out hit, wallCheckRayLength, wallRunLayerMask))
-            {
-                wallRunRight = true;
-                rightHit = hit;
-                return true;
-            }
-            wallRunRight = false;
-            return false;
-        }
-        else if (rayDirection == RayDirection.Left)
-        {
-            Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.left) * wallCheckRayLength, Color.mediumSpringGreen);
-            if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.left), out hit, wallCheckRayLength, wallRunLayerMask))
-            {
-                wallRunLeft = true;
-                leftHit = hit;
-                return true;
-            }
-            wallRunLeft = false;
-            return false;
-        }
-        else
-        {
-            wallRunLeft = false;
-            wallRunRight = false;
-            Debug.LogWarning("No WallRun direction!");
-            return false;
-        }
     }
     private void OnChangePlayerState(EPlayerState state)
     {
@@ -284,10 +237,9 @@ public class WallRun : MonoBehaviour
         if(playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
         {
             wallRunComboCurrent = 1;
+            CanWallRunRight = true;
+            CanWallRunLeft = true;
             canWallRun = true;
-            canWallRunLeft = true;
-            canWallRunRight = true;
-
         }
     }
 }
