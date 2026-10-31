@@ -42,6 +42,29 @@ public class TMPMenuHoverEffect : MonoBehaviour,
              "Vaikuttaa vain tämän tekstin omaan materiaalikopioon.")]
     [SerializeField] private bool resetMaterialEffects = true;
 
+    [Header("Custom Material (esim. kulta)")]
+    [Tooltip("Valinnainen: valmis TMP-materiaali (esim. grafiikkataiteilijan tekemä kulta), jolla teksti piirretään. " +
+             "Tyhjä = käytetään fontin omaa materiaalia kuten ennen. Kun tähän on vedetty materiaali, " +
+             "skripti EI nollaa materiaalin tehosteita eikä aseta Face Coloria valkoiseksi, vaan materiaalin " +
+             "oma ulkoasu säilyy. Jokainen teksti saa oman kopion, joten eri napeilla voi olla eri materiaali. " +
+             "Materiaalin pitää käyttää TextMeshPro/Distance Field -shaderia.")]
+    [SerializeField] private Material customMaterial;
+
+    [Tooltip("Päällä: materiaalin valon suunta seuraa valikon yhteistä valoa (MenuLightDirection). " +
+             "Valo tulee siis samalta puolelta kuin kimaltavat jalokivet, ja metallin kiilto osuu oikealle puolelle kirjainta. " +
+             "Vaatii materiaalin, jossa on Lighting-osio (Bevel / Specular).")]
+    [SerializeField] private bool followMenuLight = true;
+
+    [Tooltip("Hienosäätö asteina, jos kiilto näyttää tulevan väärältä puolelta (kokeile 180 kääntääksesi).")]
+    [Range(-180f, 180f)][SerializeField] private float lightAngleOffset = 0f;
+
+    [Tooltip("Kuinka monta astetta valo heilahtelee edestakaisin korostetussa napissa. " +
+             "Tekee metallin pinnalle liikkuvan kimalluksen. 0 = ei liikettä, 10-25 sopii.")]
+    [Range(0f, 90f)][SerializeField] private float lightSwingAmount = 0f;
+
+    [Tooltip("Heilahtelun nopeus. 1-3 on rauhallinen.")]
+    [SerializeField] private float lightSwingSpeed = 2f;
+
     [Header("Animation")]
     [SerializeField] private float transitionSpeed = 10f;
 
@@ -135,6 +158,12 @@ public class TMPMenuHoverEffect : MonoBehaviour,
     private Vector3 targetScale;
     private Vector3 baseTargetScale;
 
+    // Materiaalin valon kulma (TMP:n Lighting-osio)
+    private static readonly int LightAngleId = Shader.PropertyToID("_LightAngle");
+    private float baseLightAngle;   // materiaalin oma kulma radiaaneina
+    private float lastLightAngle = float.NaN;
+    private float swingMix;         // 0 = ei heilahtelua, 1 = täysi heilahtelu
+
     private void Awake()
     {
         ApplyPreset();
@@ -213,6 +242,8 @@ public class TMPMenuHoverEffect : MonoBehaviour,
             EnsureMaterial();
 
         if (materialInstance == null) return; // TMP ei ole vielä valmis
+
+        UpdateMaterialLight();
 
         // Korostus seuraa napin valintaa suoraan EventSystemistä (hiiri, nuolet, WASD ja gamepad).
         bool shouldHighlight = IsSelected() || (highlightOnPointerHover && isHovered);
@@ -325,8 +356,16 @@ public class TMPMenuHoverEffect : MonoBehaviour,
 
         if (materialInstance == null)
         {
-            materialInstance = new Material(shared);
-            materialInstance.name = shared.name + " (MenuHover)";
+            // Oma materiaali (esim. kulta) tai fontin oma materiaali pohjaksi
+            Material source = customMaterial != null ? customMaterial : shared;
+
+            materialInstance = new Material(source);
+            materialInstance.name = source.name + " (MenuHover)";
+
+            // Valmis materiaali on voitu tehdä toiselle fontille. Kopioidaan tämän tekstin fontin
+            // kirjainkartta (atlas) ja sen mitat, jotta kirjaimet piirtyvät oikein.
+            if (customMaterial != null)
+                CopyFontAtlas(materialInstance, shared);
         }
 
         text.fontSharedMaterial = materialInstance;
@@ -334,16 +373,62 @@ public class TMPMenuHoverEffect : MonoBehaviour,
         ConfigureMaterial();
     }
 
+    private void CopyFontAtlas(Material target, Material fontMaterial)
+    {
+        Material src = (text.font != null && text.font.material != null) ? text.font.material : fontMaterial;
+        if (src == null) return;
+
+        if (src.HasProperty("_MainTex") && target.HasProperty("_MainTex"))
+            target.SetTexture("_MainTex", src.GetTexture("_MainTex"));
+
+        string[] floats = { "_TextureWidth", "_TextureHeight", "_GradientScale", "_WeightNormal", "_WeightBold" };
+        foreach (string f in floats)
+        {
+            if (src.HasProperty(f) && target.HasProperty(f))
+                target.SetFloat(f, src.GetFloat(f));
+        }
+    }
+
+    // Ohjaa materiaalin Lighting-osion valon kulmaa valikon yhteisen valon mukaan.
+    // MenuSparkles-valon kulma: 0 = oikealta, 90 = ylhäältä. TMP:n kulma mitataan ylhäältä myötäpäivään.
+    private void UpdateMaterialLight()
+    {
+        if (customMaterial == null) return;
+        if (!followMenuLight && lightSwingAmount <= 0f) return;
+        if (!materialInstance.HasProperty(LightAngleId)) return;
+
+        swingMix = Mathf.Lerp(swingMix, highlighted ? 1f : 0f, Time.unscaledDeltaTime * transitionSpeed);
+
+        float angle = followMenuLight
+            ? (90f - MenuSparkles.GlobalLightAngle + lightAngleOffset) * Mathf.Deg2Rad
+            : baseLightAngle;
+
+        if (lightSwingAmount > 0f)
+            angle += Mathf.Sin(Time.unscaledTime * lightSwingSpeed) * lightSwingAmount * swingMix * Mathf.Deg2Rad;
+
+        if (float.IsNaN(lastLightAngle) || Mathf.Abs(angle - lastLightAngle) > 0.0005f)
+        {
+            lastLightAngle = angle;
+            materialInstance.SetFloat(LightAngleId, angle);
+        }
+    }
+
     // Asettaa materiaaliin nykyiset arvot. Kutsutaan alussa ja aina, kun materiaali asetetaan uudelleen.
     private void ConfigureMaterial()
     {
-        // Nollataan materiaalin muut tehosteet ja tekstin oma väriliuku, jotta ulkoasu tulee vain tästä skriptistä
-        if (resetMaterialEffects)
+        bool hasCustom = customMaterial != null;
+
+        if (hasCustom && materialInstance.HasProperty(LightAngleId))
+            baseLightAngle = materialInstance.GetFloat(LightAngleId);
+
+        // Nollataan materiaalin muut tehosteet ja tekstin oma väriliuku, jotta ulkoasu tulee vain tästä skriptistä.
+        // Oman materiaalin (esim. kulta) ulkoasua ei nollata.
+        if (resetMaterialEffects && !hasCustom)
             ResetMaterialEffects();
 
         // TMP: lopullinen väri = text.color x materiaalin Face Color.
         // Asetetaan Face Color valkoiseksi, jolloin vain text.color vaikuttaa.
-        if (overrideMaterialFaceColor)
+        if (overrideMaterialFaceColor && !hasCustom)
             materialInstance.SetColor(ShaderUtilities.ID_FaceColor, Color.white);
 
         // Ääriviiva: kytketään shaderin ääriviivatoiminto päälle ja asetetaan nykyiset arvot,
@@ -458,6 +543,18 @@ public class TMPMenuHoverEffect : MonoBehaviour,
 
     private void ApplyHoverState()
     {
+        // Jos reuna tai hehku on näkymätön, vaihdetaan väri heti korostusväriin.
+        // Muuten väri ehtisi liukua normaaliväristä (esim. punainen) korostusväriin näkyvissä.
+        if (currentOutlineWidth <= 0.001f)
+            currentOutlineColor = hoverOutlineColor;
+
+        if (currentGlowColor.a <= 0.001f)
+        {
+            Color g = hoverGlowColor;
+            g.a = 0f;
+            currentGlowColor = g;
+        }
+
         targetTextColor = hoverColor;
 
         baseTargetScale =
@@ -481,13 +578,27 @@ public class TMPMenuHoverEffect : MonoBehaviour,
         targetScale =
             Vector3.one * normalScale;
 
-        targetOutlineColor =
-            normalOutlineColor;
+        // Jos normaalitilassa reunaa ei näy (leveys 0), pidetään nykyinen väri, kun reuna häipyy.
+        // Muuten reuna vaihtaisi väriä näkyvästi ennen kuin katoaa.
+        targetOutlineColor = normalOutlineWidth > 0.001f
+            ? normalOutlineColor
+            : currentOutlineColor;
 
         targetOutlineWidth =
             normalOutlineWidth;
 
-        targetGlowColor = normalGlowColor;
+        // Sama hehkulle: jos normaalitilassa hehkua ei ole (alpha 0), väri pysyy, kun hehku häipyy
+        if (normalGlowColor.a > 0.001f)
+        {
+            targetGlowColor = normalGlowColor;
+        }
+        else
+        {
+            Color g = currentGlowColor;
+            g.a = 0f;
+            targetGlowColor = g;
+        }
+
         targetGlowOuter = normalGlowOuter;
 
         targetSpacing =
