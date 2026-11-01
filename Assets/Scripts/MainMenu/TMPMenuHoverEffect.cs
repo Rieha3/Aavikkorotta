@@ -65,6 +65,35 @@ public class TMPMenuHoverEffect : MonoBehaviour,
     [Tooltip("Heilahtelun nopeus. 1-3 on rauhallinen.")]
     [SerializeField] private float lightSwingSpeed = 2f;
 
+    [Header("Valon puoleinen kirkkaus (gradientti)")]
+    [Tooltip("Päällä: tekstin valon puoleinen reuna on vaaleampi ja vastakkainen reuna tummempi. " +
+             "Suunta seuraa valikon valoa (MenuLightDirection) + Light Angle Offset. Toimii myös ilman Custom Materialia.")]
+    [SerializeField] private bool useLightGradient = false;
+
+    [Tooltip("Väri valon puoleisessa reunassa. Valkoinen = materiaalin oma väri sellaisenaan.")]
+    [SerializeField] private Color lightSideColor = Color.white;
+
+    [Tooltip("Väri varjon puoleisessa reunassa. Tummempi = suurempi ero. Esim. (0.5, 0.45, 0.35).")]
+    [SerializeField] private Color shadowSideColor = new Color(0.5f, 0.45f, 0.35f, 1f);
+
+    [Tooltip("Kuinka jyrkkä siirtymä valon ja varjon välillä on. 1 = tasainen, 2-3 = terävämpi.")]
+    [Range(0.5f, 3f)][SerializeField] private float lightGradientContrast = 1.5f;
+
+    [Header("Shine (liikkuva kiilto)")]
+    [Tooltip("Päällä: kun painike korostetaan, kirkas kiiltovana liukuu tekstin yli. " +
+             "Vaatii materiaalin Face Texture -kuvan (Gold_Face_Shine.png), jonka Tiling on X 0.5, Y 1.")]
+    [SerializeField] private bool useShine = false;
+
+    [Tooltip("Kuinka kauan yksi kiiltosipaisu kestää sekunteina. 0.6-1.2 on luonteva.")]
+    [Min(0.05f)][SerializeField] private float shineDuration = 0.8f;
+
+    [Tooltip("0 = kiilto sipaisee vain kerran, kun painike valitaan. " +
+             "Suurempi arvo = toistuu tämän väliajan (sekunteina) välein, kun painike pysyy valittuna.")]
+    [Min(0f)][SerializeField] private float shineRepeatInterval = 0f;
+
+    [Tooltip("Päällä: kiilto kulkee toiseen suuntaan.")]
+    [SerializeField] private bool shineReverse = false;
+
     [Header("Animation")]
     [SerializeField] private float transitionSpeed = 10f;
 
@@ -163,6 +192,12 @@ public class TMPMenuHoverEffect : MonoBehaviour,
     private float baseLightAngle;   // materiaalin oma kulma radiaaneina
     private float lastLightAngle = float.NaN;
     private float swingMix;         // 0 = ei heilahtelua, 1 = täysi heilahtelu
+    private float lastGradientAngle = float.NaN;
+
+    // Shine
+    private static readonly int FaceTexId = Shader.PropertyToID("_FaceTex");
+    private float shineT = -1f;          // -1 = ei käynnissä
+    private float nextShineTime;
 
     private void Awake()
     {
@@ -244,6 +279,8 @@ public class TMPMenuHoverEffect : MonoBehaviour,
         if (materialInstance == null) return; // TMP ei ole vielä valmis
 
         UpdateMaterialLight();
+        UpdateLightGradient();
+        UpdateShine();
 
         // Korostus seuraa napin valintaa suoraan EventSystemistä (hiiri, nuolet, WASD ja gamepad).
         bool shouldHighlight = IsSelected() || (highlightOnPointerHover && isHovered);
@@ -252,7 +289,7 @@ public class TMPMenuHoverEffect : MonoBehaviour,
         {
             highlighted = shouldHighlight;
 
-            if (highlighted) ApplyHoverState();
+            if (highlighted) { ApplyHoverState(); StartShine(); }
             else ApplyNormalState();
         }
 
@@ -411,6 +448,80 @@ public class TMPMenuHoverEffect : MonoBehaviour,
             lastLightAngle = angle;
             materialInstance.SetFloat(LightAngleId, angle);
         }
+    }
+
+    // Liikuttaa Face Texture -kuvan offsetia, jolloin tekstuurin kirkas vana kulkee tekstin yli.
+    // Kuva on tehty niin, että X-offset 0 ja 1 näyttävät samalta, joten liike alkaa ja päättyy saumattomasti.
+    private void StartShine()
+    {
+        if (!useShine || materialInstance == null) return;
+        shineT = 0f;
+    }
+
+    private void UpdateShine()
+    {
+        if (!useShine || materialInstance == null || !materialInstance.HasProperty(FaceTexId)) return;
+
+        if (shineT < 0f)
+        {
+            bool repeatNow = highlighted && shineRepeatInterval > 0f && Time.unscaledTime >= nextShineTime;
+            if (!repeatNow) return;
+            shineT = 0f;
+        }
+
+        shineT += Time.unscaledDeltaTime / Mathf.Max(0.05f, shineDuration);
+
+        float e = Mathf.Clamp01(shineT);
+        e = e * e * (3f - 2f * e);
+
+        materialInstance.SetTextureOffset(FaceTexId, new Vector2(shineReverse ? -e : e, 0f));
+
+        if (shineT >= 1f)
+        {
+            shineT = -1f;
+            nextShineTime = Time.unscaledTime + shineRepeatInterval;
+            materialInstance.SetTextureOffset(FaceTexId, Vector2.zero);
+        }
+    }
+
+    // Tekee tekstiin neljän kulman värigradientin, jossa valon puoleinen reuna on vaaleampi.
+    // Kulma: 0 = valo oikealta, 90 = ylhäältä (sama kuin MenuSparkles.GlobalLightAngle).
+    private void UpdateLightGradient()
+    {
+        if (!useLightGradient)
+        {
+            if (!float.IsNaN(lastGradientAngle))
+            {
+                text.enableVertexGradient = false;
+                lastGradientAngle = float.NaN;
+            }
+            return;
+        }
+
+        float angleDeg = MenuSparkles.GlobalLightAngle + lightAngleOffset;
+
+        if (!float.IsNaN(lastGradientAngle) && Mathf.Abs(Mathf.DeltaAngle(angleDeg, lastGradientAngle)) < 0.2f)
+            return;
+
+        lastGradientAngle = angleDeg;
+
+        float a = angleDeg * Mathf.Deg2Rad;
+        Vector2 light = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+
+        text.enableVertexGradient = true;
+        text.colorGradient = new VertexGradient(
+            CornerColor(new Vector2(-1f, 1f), light),
+            CornerColor(new Vector2(1f, 1f), light),
+            CornerColor(new Vector2(-1f, -1f), light),
+            CornerColor(new Vector2(1f, -1f), light));
+    }
+
+    private Color CornerColor(Vector2 corner, Vector2 light)
+    {
+        // corner on (+-1, +-1). Pistetulo kertoo, kuinka lähellä valon suuntaa kulma on (-1 ... 1).
+        float d = Vector2.Dot(corner.normalized, light);
+        float t = Mathf.Clamp01(0.5f + d * 0.5f * lightGradientContrast);
+        return Color.Lerp(shadowSideColor, lightSideColor, t);
     }
 
     // Asettaa materiaaliin nykyiset arvot. Kutsutaan alussa ja aina, kun materiaali asetetaan uudelleen.
@@ -614,6 +725,10 @@ public class TMPMenuHoverEffect : MonoBehaviour,
         if (text == null) return;
 
         ApplyNormalState();
+
+        shineT = -1f;
+        if (materialInstance != null && materialInstance.HasProperty(FaceTexId))
+            materialInstance.SetTextureOffset(FaceTexId, Vector2.zero);
 
         currentTextColor = targetTextColor;
         currentOutlineColor = targetOutlineColor;
