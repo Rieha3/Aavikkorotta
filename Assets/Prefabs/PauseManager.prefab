@@ -707,15 +707,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 8068915922256958791}
+  text: {fileID: 0}
   preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
   resetMaterialEffects: 1
+  customMaterial: {fileID: 2100000, guid: e28711cf96d887d47a519c8bcde678ef, type: 2}
+  followMenuLight: 1
+  lightAngleOffset: 95
+  lightSwingAmount: 0
+  lightSwingSpeed: 2
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 0.1, g: 0.1, b: 0.1, a: 1}
-  hoverColor: {r: 0.7264151, g: 0.030838363, b: 0.108249, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
@@ -754,20 +759,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
-  text: {fileID: 0}
+  text: {fileID: 8068915922256958791}
   onlyWhenSelected: 1
   fadeSpeed: 8
   sparkleCount: 8
   gemSprites: []
   colors:
-  - {r: 0.8627451, g: 0.078431375, b: 0.3137255, a: 1}
+  - {r: 1, g: 0.9137255, b: 0.65882355, a: 1}
+  - {r: 1, g: 0.7882353, b: 0.3019608, a: 1}
+  - {r: 1, g: 0.972549, b: 0.8784314, a: 1}
   sparkleMaterial: {fileID: 0}
-  sizeRange: {x: 10, y: 24}
+  sizeRange: {x: 12, y: 26}
   lifetimeRange: {x: 0.6, y: 1.4}
   maxDelay: 0.8
   rotationSpeed: 40
   edgeOffset: 4
-  brightness: 1
+  brightness: 1.2
   useGlobalLight: 1
   localLightAngle: 135
   lightSource: {fileID: 0}
@@ -1030,15 +1037,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 8886090839592185351}
+  text: {fileID: 0}
   preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
   resetMaterialEffects: 1
+  customMaterial: {fileID: 2100000, guid: e28711cf96d887d47a519c8bcde678ef, type: 2}
+  followMenuLight: 1
+  lightAngleOffset: 95
+  lightSwingAmount: 0
+  lightSwingSpeed: 2
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 0.1, g: 0.1, b: 0.1, a: 1}
-  hoverColor: {r: 0.7264151, g: 0.030838363, b: 0.108249, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
@@ -1077,20 +1089,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
-  text: {fileID: 0}
+  text: {fileID: 8886090839592185351}
   onlyWhenSelected: 1
   fadeSpeed: 8
   sparkleCount: 8
   gemSprites: []
   colors:
-  - {r: 0.8627451, g: 0.078431375, b: 0.3137255, a: 1}
+  - {r: 1, g: 0.9137255, b: 0.65882355, a: 1}
+  - {r: 1, g: 0.7882353, b: 0.3019608, a: 1}
+  - {r: 1, g: 0.972549, b: 0.8784314, a: 1}
   sparkleMaterial: {fileID: 0}
-  sizeRange: {x: 10, y: 24}
+  sizeRange: {x: 12, y: 26}
   lifetimeRange: {x: 0.6, y: 1.4}
   maxDelay: 0.8
   rotationSpeed: 40
   edgeOffset: 4
-  brightness: 1
+  brightness: 1.2
   useGlobalLight: 1
   localLightAngle: 135
   lightSource: {fileID: 0}
@@ -1279,9 +1293,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonSounds
   selectSoundName: Select_Sound
-  clickSoundName: Click_Sound
+  clickSoundName: Submit_Sound
   overrides: []
   ignoreSelectionAfterEnable: 0.15
+  debugLog: 0
 --- !u!1 &6477504356166404401
 GameObject:
   m_ObjectHideFlags: 0
@@ -1463,15 +1478,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 435570374662496607}
+  text: {fileID: 0}
   preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
   resetMaterialEffects: 1
+  customMaterial: {fileID: 2100000, guid: e28711cf96d887d47a519c8bcde678ef, type: 2}
+  followMenuLight: 1
+  lightAngleOffset: 95
+  lightSwingAmount: 0
+  lightSwingSpeed: 2
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 0.1, g: 0.1, b: 0.1, a: 1}
-  hoverColor: {r: 0.7264151, g: 0.030838363, b: 0.108249, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
   useScaleChange: 1
   normalScale: 1
   hoverScale: 1.1
@@ -1510,20 +1530,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
-  text: {fileID: 0}
+  text: {fileID: 435570374662496607}
   onlyWhenSelected: 1
   fadeSpeed: 8
   sparkleCount: 8
   gemSprites: []
   colors:
-  - {r: 0.8627451, g: 0.078431375, b: 0.3137255, a: 1}
+  - {r: 1, g: 0.9137255, b: 0.65882355, a: 1}
+  - {r: 1, g: 0.7882353, b: 0.3019608, a: 1}
+  - {r: 1, g: 0.972549, b: 0.8784314, a: 1}
   sparkleMaterial: {fileID: 0}
-  sizeRange: {x: 10, y: 24}
+  sizeRange: {x: 12, y: 26}
   lifetimeRange: {x: 0.6, y: 1.4}
   maxDelay: 0.8
   rotationSpeed: 40
   edgeOffset: 4
-  brightness: 1
+  brightness: 1.2
   useGlobalLight: 1
   localLightAngle: 135
   lightSource: {fileID: 0}
