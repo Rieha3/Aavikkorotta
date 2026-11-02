@@ -633,9 +633,9 @@ public class AudioManager : MonoBehaviour
     /// Plays an SFX that follows a Transform while the sound is active.
     /// Useful for moving sound sources such as vehicles, animals or projectiles.
     /// </summary>
-    public void PlaySFXAttached(string audioName, Transform target)
+    public AudioSource PlaySFXAttached(string audioName, Transform target)
     {
-        PlaySFXAttachedInternal(audioName, target);
+        return PlaySFXAttachedInternal(audioName, target);
     }
 
     // 11.2 //
@@ -656,6 +656,8 @@ public class AudioManager : MonoBehaviour
         // sound while this one is waiting for a delayed start.
         reservedSfxSources.Add(source);
         source.transform.position = worldPosition ?? transform.position;
+
+
 
         source.clip = clip;
         source.volume = entry.volume;
@@ -683,6 +685,7 @@ public class AudioManager : MonoBehaviour
         StartCoroutine(
             ReleaseSfxSourceWhenFinished(source, entry.delay)
         );
+        MakeNoiseForGuard(worldPosition, source);
     }
 
     // 11.2.1 //
@@ -691,7 +694,7 @@ public class AudioManager : MonoBehaviour
     /// The AudioSource will later be kept at the target's position
     /// for as long as the sound is active.
     /// </summary>
-    private void PlaySFXAttachedInternal(string audioName, Transform target)
+    private AudioSource PlaySFXAttachedInternal(string audioName, Transform target)
     {
         if (target == null)
         {
@@ -699,14 +702,14 @@ public class AudioManager : MonoBehaviour
                 $"AudioManager: Cannot play '{audioName}' because the target Transform is null."
             );
 
-            return;
+            return null;
         }
 
         AudioEntry entry = FindEntry(soundEffects, audioName);
 
         if (entry == null || !HasClips(entry, audioName))
         {
-            return;
+            return null;
         }
 
         AudioClip clip = entry.clips[Random.Range(0, entry.clips.Length)];
@@ -719,6 +722,7 @@ public class AudioManager : MonoBehaviour
 
         // Start the AudioSource at the target's current world position.
         source.transform.position = target.position;
+
 
         source.clip = clip;
         source.volume = entry.volume;
@@ -749,7 +753,11 @@ public class AudioManager : MonoBehaviour
             FollowSfxTarget(source, target, entry.delay)
         );
 
+        // Palautetaan soiva AudioSource, jotta kutsuja voi pysäyttää äänen
+        // myöhemmin (StopSFXSource), esim. kun animaatiotila loppuu.
 
+        MakeNoiseForGuard(target, source);
+        return source;
     }
 
     // 11.2.2 //
@@ -876,6 +884,64 @@ public class AudioManager : MonoBehaviour
         // Removing the reservations also tells delayed SFX coroutines
         // that their playback has been cancelled.
         reservedSfxSources.Clear();
+    }
+
+    // 13.1 //
+    /// <summary>
+    /// Pysäyttää yhden PlaySFXAttached-kutsun palauttaman äänen, valinnaisesti häivyttäen.
+    ///
+    /// expectedClip suojaa tilanteelta, jossa ääni on ehtinyt loppua itsestään ja
+    /// poolin AudioSource on jo annettu toiselle äänelle. Silloin mitään ei pysäytetä.
+    /// </summary>
+    public void StopSFXSource(AudioSource source, AudioClip expectedClip, float fadeTime = 0f)
+    {
+        if (source == null)
+        {
+            return;
+        }
+
+        // Ääni on jo loppunut tai lähde soittaa nyt jotain muuta.
+        if (!source.isPlaying || source.clip != expectedClip)
+        {
+            return;
+        }
+
+        if (fadeTime <= 0f)
+        {
+            source.Stop();
+            return;
+        }
+
+        StartCoroutine(FadeOutAndStopSfx(source, expectedClip, fadeTime));
+    }
+
+    // 13.2 //
+    private IEnumerator FadeOutAndStopSfx(
+        AudioSource source,
+        AudioClip expectedClip,
+        float duration)
+    {
+        float startVolume = source.volume;
+        float timer = 0f;
+
+        while (timer < duration)
+        {
+            // Ääni loppui itsestään, se pysäytettiin muualla tai lähde otettiin
+            // toiseen käyttöön. Ei kosketa enää.
+            if (source == null || !source.isPlaying || source.clip != expectedClip)
+            {
+                yield break;
+            }
+
+            timer += Time.unscaledDeltaTime;
+            source.volume = Mathf.Lerp(startVolume, 0f, timer / duration);
+            yield return null;
+        }
+
+        if (source != null && source.clip == expectedClip)
+        {
+            source.Stop();
+        }
     }
 
 
@@ -1112,6 +1178,46 @@ public class AudioManager : MonoBehaviour
             if (entry.maxDistance < entry.minDistance)
             {
                 entry.maxDistance = entry.minDistance;
+            }
+        }
+    }
+
+    private static void MakeNoiseForGuard(Transform target, AudioSource source)
+    {
+        if (target.root.gameObject.CompareTag("Player"))
+        {
+            Collider[] colliders = Physics.OverlapSphere(target.position, source.maxDistance, LayerMask.GetMask("Guard"));
+
+            foreach (var vartijaCollider in colliders)
+            {
+                if (vartijaCollider.TryGetComponent<Hearing>(out Hearing hearing))
+                {
+                    hearing.PlayerHeard(source);
+                }
+            }
+        }
+    }
+    private static void MakeNoiseForGuard(Vector3? position, AudioSource source)
+    {
+        Vector3 pos = Vector3.zero;
+
+        if (position != null)
+        {
+            pos = (Vector3)position;
+        }
+
+        Collider[] colliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Player"));
+
+        if (colliders.Length != 0)
+        {
+            Collider[] guardColliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Guard"));
+
+            foreach (var vartijaCollider in guardColliders)
+            {
+                if (vartijaCollider.TryGetComponent<Hearing>(out Hearing hearing))
+                {
+                    hearing.PlayerHeard(source);
+                }
             }
         }
     }

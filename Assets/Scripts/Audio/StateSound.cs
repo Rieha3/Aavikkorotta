@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public enum StateSoundMode
 {
-    OneShot,          // soi kerran, esim. Jump, Landing, Vault-aloitus
+    OneShot,          // soi kerran, esim. Jump, Landing, Vault-aloitus (voi halutessa katketa tilasta poistuttaessa)
     LoopWhileInState  // soi niin kauan kuin tilassa ollaan, esim. Fly, Zipline
 }
 
@@ -16,6 +16,14 @@ public class StateSound : StateMachineBehaviour
     [Header("OneShot – käyttää olemassa olevaa AudioManageria")]
     [Tooltip("Täytyy vastata AudioManagerin SFX-listan audioNamea.")]
     public string audioName;
+
+    [Tooltip("Päällä: ääni pysäytetään, kun animaatiotila loppuu (esim. Slide). " +
+             "Pois: ääni soi loppuun asti, vaikka tila loppuisi.")]
+    public bool stopOnStateExit = false;
+
+    [Tooltip("Kuinka kauan äänen häivytys kestää sekunteina, kun se pysäytetään tilasta poistuttaessa. " +
+             "0 = ääni katkeaa heti. Toimii vain, kun Stop On State Exit on päällä.")]
+    [Min(0f)] public float stopFadeTime = 0.1f;
 
     [Header("Loop – määritellään suoraan tässä, AudioManageria ei tarvita")]
     public AudioClip[] loopClips;
@@ -34,21 +42,24 @@ public class StateSound : StateMachineBehaviour
     public AnimationCurve customRolloffCurve =
         AnimationCurve.Linear(0f, 1f, 1f, 0f);
 
-    // Muistaa jokaisen Animatorin oman loop-AudioSourcen,
-    // jotta esim. monta lintua ei sekoitu keskenään.
-    private static readonly Dictionary<EntityId, AudioSource> activeLoops =
-    new Dictionary<EntityId, AudioSource>();
+    // Jokainen (Animator, tämä StateSound) -pari saa oman merkinnän.
+    // Näin esim. monta lintua tai monta loop-tilaa samassa Animatorissa ei sekoitu keskenään.
+    private static readonly Dictionary<(EntityId, EntityId), AudioSource> loopSources =
+        new Dictionary<(EntityId, EntityId), AudioSource>();
+
+    private static readonly Dictionary<(EntityId, EntityId), (AudioSource source, AudioClip clip)> activeOneShots =
+        new Dictionary<(EntityId, EntityId), (AudioSource source, AudioClip clip)>();
+
+    private (EntityId, EntityId) MakeKey(Animator animator)
+    {
+        return (animator.GetEntityId(), GetEntityId());
+    }
 
     public override void OnStateEnter(Animator animator, AnimatorStateInfo info, int layer)
     {
         if (mode == StateSoundMode.OneShot)
         {
-            if (AudioManager.Instance == null || string.IsNullOrEmpty(audioName))
-            {
-                return;
-            }
-
-            AudioManager.Instance.PlaySFXAttached(audioName, animator.transform);
+            PlayOneShot(animator);
         }
         else
         {
@@ -62,21 +73,71 @@ public class StateSound : StateMachineBehaviour
         {
             StopLoop(animator);
         }
+        else if (stopOnStateExit)
+        {
+            StopOneShot(animator, stopFadeTime);
+        }
     }
+
+    // ---------- ONESHOT ----------
+
+    private void PlayOneShot(Animator animator)
+    {
+        if (AudioManager.Instance == null || string.IsNullOrEmpty(audioName))
+        {
+            return;
+        }
+
+        // Jos edellinen ääni tästä tilasta soi vielä, katkaistaan se ennen uutta
+        if (stopOnStateExit)
+        {
+            StopOneShot(animator, 0f);
+        }
+
+        AudioSource source = AudioManager.Instance.PlaySFXAttached(audioName, animator.transform);
+
+        // Muistetaan ääni vain, jos se pitää pysäyttää tilasta poistuttaessa
+        if (stopOnStateExit && source != null)
+        {
+            activeOneShots[MakeKey(animator)] = (source, source.clip);
+        }
+    }
+
+    private void StopOneShot(Animator animator, float fadeTime)
+    {
+        (EntityId, EntityId) key = MakeKey(animator);
+
+        if (!activeOneShots.TryGetValue(key, out (AudioSource source, AudioClip clip) active))
+        {
+            return;
+        }
+
+        activeOneShots.Remove(key);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopSFXSource(active.source, active.clip, fadeTime);
+        }
+    }
+
+    // ---------- LOOP ----------
 
     private void StartLoop(Animator animator)
     {
-        EntityId id = animator.GetEntityId();
-        if (activeLoops.ContainsKey(id)) return; // jo soimassa, ei aloiteta uudestaan
-
         if (loopClips == null || loopClips.Length == 0) return;
 
-        AudioSource source = animator.GetComponent<AudioSource>();
-        if (source == null)
+        (EntityId, EntityId) key = MakeKey(animator);
+
+        // Jokaisella loop-tilalla on OMA AudioSource. Näin kaksi loop-tilaa peräkkäin
+        // (Unity kutsuu uuden tilan Enteriä ennen vanhan tilan Exitiä) ei katkaise toistensa ääntä.
+        if (!loopSources.TryGetValue(key, out AudioSource source) || source == null)
         {
             source = animator.gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
+            loopSources[key] = source;
         }
+
+        if (source.isPlaying) return; // jo soimassa, ei aloiteta uudestaan
 
         source.clip = loopClips[Random.Range(0, loopClips.Length)];
         source.volume = loopVolume;
@@ -100,17 +161,13 @@ public class StateSound : StateMachineBehaviour
 
         source.outputAudioMixerGroup = loopMixerGroup;
         source.Play();
-
-        activeLoops[id] = source;
     }
 
     private void StopLoop(Animator animator)
     {
-        EntityId id = animator.GetEntityId();
-        if (activeLoops.TryGetValue(id, out AudioSource source))
+        if (loopSources.TryGetValue(MakeKey(animator), out AudioSource source) && source != null)
         {
-            if (source != null) source.Stop();
-            activeLoops.Remove(id);
+            source.Stop();
         }
     }
 }
