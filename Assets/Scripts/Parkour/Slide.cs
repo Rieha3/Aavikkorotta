@@ -121,7 +121,6 @@ public class Slide : MonoBehaviour, IPlayerInput
     }
     public void HandleCrouchInput()
     {
-        Debug.Log("Crouch: Velocity Magnitude: " + characterController.velocity.magnitude);
         float currentMoveSpeed = characterController.velocity.magnitude;
         // Magic number. Make walk & run state to check or smth
 

@@ -111,6 +111,8 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         else
             SetMoveSpeed(maxRunSpeed, false);
 
+        changePlayerSpeedEvent.RaiseEvent(currentMoveSpeed);
+
         if (moveVector.x < 0 && blockMoveLeft)
             return;
         else if (moveVector.x > 0 && blockMoveRight)
@@ -139,7 +141,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         }
         if (playerState.CurrentPlayerState == EPlayerState.Rolling)
         {
-            isMoving = true;
+            //isMoving = true;
             return;
         }
         if (playerState.CurrentPlayerState == EPlayerState.Kicking)
@@ -158,14 +160,12 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     }
     public void StopMove()
     {
-        Debug.Log("MOVE STOP");
         isMoving = false;
         currentLerpTime = 0f;
     }
 
     public void StartMove()
     {
-        Debug.Log("MOVE START");
         isMoving = true;
         startSpeed = currentMoveSpeed;
         if (currentMoveSpeed <= startBoost)
@@ -267,7 +267,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         characterController.Move(Tools.SmoothSlope(transform, characterController, playerState.CurrentPlayerState, walkableLayers, smoothSlopeDistance) + finalMove * Time.deltaTime);
         //SmoothSlope();
 
-        changePlayerSpeedEvent.RaiseEvent(currentMoveSpeed);
+        //changePlayerSpeedEvent.RaiseEvent(currentMoveSpeed);
     }
     private void SetCanJumpFromClimb(bool canJump)
     {
@@ -290,14 +290,12 @@ public class PlayerController : MonoBehaviour, IPlayerInput
 
         if (characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Climbing)
         {
-            Debug.Log("JUMPED FROM GROUND");
             jumped = true;
 
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
         }
         else if (playerState.CurrentPlayerState == EPlayerState.Climbing && canJumpFromClimb)
         {
-            Debug.Log("JUMPED FROM CLIMB");
             jumped = true;
 
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);

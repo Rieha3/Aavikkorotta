@@ -625,6 +625,7 @@ public class AudioManager : MonoBehaviour
     // 11.1 //
     public void PlaySFXAtPosition(string audioName, Vector3 position)
     {
+        Debug.Log("AUDIO 1");
         PlaySFXInternal(audioName, position);
     }
 
@@ -635,6 +636,7 @@ public class AudioManager : MonoBehaviour
     /// </summary>
     public AudioSource PlaySFXAttached(string audioName, Transform target)
     {
+        Debug.Log("AUDIO 2");
         return PlaySFXAttachedInternal(audioName, target);
     }
 
@@ -656,6 +658,8 @@ public class AudioManager : MonoBehaviour
         // sound while this one is waiting for a delayed start.
         reservedSfxSources.Add(source);
         source.transform.position = worldPosition ?? transform.position;
+
+
 
         source.clip = clip;
         source.volume = entry.volume;
@@ -683,6 +687,7 @@ public class AudioManager : MonoBehaviour
         StartCoroutine(
             ReleaseSfxSourceWhenFinished(source, entry.delay)
         );
+        MakeNoiseForGuard(worldPosition, source);
     }
 
     // 11.2.1 //
@@ -720,6 +725,7 @@ public class AudioManager : MonoBehaviour
         // Start the AudioSource at the target's current world position.
         source.transform.position = target.position;
 
+
         source.clip = clip;
         source.volume = entry.volume;
 
@@ -751,6 +757,8 @@ public class AudioManager : MonoBehaviour
 
         // Palautetaan soiva AudioSource, jotta kutsuja voi pysäyttää äänen
         // myöhemmin (StopSFXSource), esim. kun animaatiotila loppuu.
+
+        MakeNoiseForGuard(target, source);
         return source;
     }
 
@@ -1172,6 +1180,46 @@ public class AudioManager : MonoBehaviour
             if (entry.maxDistance < entry.minDistance)
             {
                 entry.maxDistance = entry.minDistance;
+            }
+        }
+    }
+
+    private static void MakeNoiseForGuard(Transform target, AudioSource source)
+    {
+        if (target.root.gameObject.CompareTag("Player"))
+        {
+            Collider[] colliders = Physics.OverlapSphere(target.position, source.maxDistance, LayerMask.GetMask("Guard"));
+
+            foreach (var vartijaCollider in colliders)
+            {
+                if (vartijaCollider.TryGetComponent<Hearing>(out Hearing hearing))
+                {
+                    hearing.PlayerHeard(source);
+                }
+            }
+        }
+    }
+    private static void MakeNoiseForGuard(Vector3? position, AudioSource source)
+    {
+        Vector3 pos = Vector3.zero;
+
+        if (position != null)
+        {
+            pos = (Vector3)position;
+        }
+
+        Collider[] colliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Player"));
+
+        if (colliders.Length != 0)
+        {
+            Collider[] guardColliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Guard"));
+
+            foreach (var vartijaCollider in guardColliders)
+            {
+                if (vartijaCollider.TryGetComponent<Hearing>(out Hearing hearing))
+                {
+                    hearing.PlayerHeard(source);
+                }
             }
         }
     }

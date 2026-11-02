@@ -43,6 +43,15 @@ public class Hearing : MonoBehaviour
             CanHearPlayer = false;
     }
 
+    public void PlayerHeard(AudioSource src)
+    {
+
+        float distance = Vector3.Distance(src.transform.position, transform.position);
+        Debug.Log($"HEARING GUARD: {distance}");
+
+
+    }
+
 
     private void OnDrawGizmos()
     {

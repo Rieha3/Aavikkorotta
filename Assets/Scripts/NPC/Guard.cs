@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.EventSystems;
 
 public class Guard : NPC
 {
@@ -127,6 +128,7 @@ public class Guard : NPC
             if(timer >= calmDownTime)
             {
                 isChasingPlayer = false;
+                state = NPC_State.Calm;
                 // Set test animator to Walk blend
                 animator.SetFloat("Speed", 0.5F);
             }
@@ -145,18 +147,23 @@ public class Guard : NPC
         float distanceToPlayer = Vector3.Distance(player.transform.position, transform.position);
 
         if(hearing.CanHearPlayer)
+        {
+            state = NPC_State.Alert;
             return true;
+        }
 
         if (player.GetComponent<PlayerState>().CurrentPlayerState == EPlayerState.Crouching || !fov.CanSeePlayer)
+        {
             return false;
+        }
 
+        state = NPC_State.Alert;
         return true;
     }
     public void ActivateGuard(bool status)
     {
         gameObject.SetActive(status);
     }
-
     private void OnDrawGizmos()
     {
         //if(!hideGizmos)
@@ -165,4 +172,5 @@ public class Guard : NPC
         //    Gizmos.DrawWireSphere(transform.position, suspicionDistance);
         //}
     }
+
 }
