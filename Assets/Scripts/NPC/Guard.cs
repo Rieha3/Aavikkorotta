@@ -19,7 +19,7 @@ public class Guard : NPC
     [SerializeField] private float suspicionDistance = 9f;
     [SerializeField] private float patrolSpeed;
     [SerializeField] private float chaseSpeed;
-    [SerializeField] private float calmDownTime = 2f;
+    [SerializeField] private float calmDownTime = 5f;
     [SerializeField] private bool isActive = false;
 
     [Header("Combat")]
@@ -32,11 +32,15 @@ public class Guard : NPC
     [SerializeField] private List<Transform> patrolWaypoints = new();
     [SerializeField] private bool hideGizmos = false;
 
-    bool CanSeePlayer()
+    Vector3 LastNoiseLocation()
+    {
+        return hearing.lastNoiseLocation;
+    }
+    public bool CanSeePlayer()
     {
         return fov.CanSeePlayer;
     }
-    bool CanHearPlayer()
+    public bool CanHearPlayer()
     {
         return hearing.CanHearPlayer;
     }
@@ -58,6 +62,18 @@ public class Guard : NPC
         }
         return true;
     }
+
+    public bool PlayerDetected()
+    {
+        return playerDetected;
+    }
+
+    public NPC_State GetState()
+    {
+        return state;
+    }
+
+
     private void Awake()
     {
         fov = GetComponent<FieldOfView>();
@@ -79,75 +95,43 @@ public class Guard : NPC
 
         actions.AddChild(calmSelector);
 
-        Selector cautiousSelector = new Selector("Cautious Selector");
+        Selector cautiousSelector = new Selector("Cautious Selector", 50);
 
         Sequence sawPlayerSeq = new("Saw Player Sequence", 0);
         sawPlayerSeq.AddChild(new Leaf("Saw Player", new Condition(CanSeePlayer)));
-        sawPlayerSeq.AddChild(new Leaf("Confirm Sight", new ConfirmSightStrategy(this)));
+        sawPlayerSeq.AddChild(new Leaf("Confirm Sight", new ConfirmSightStrategy(this, player.transform, agent)));
 
         cautiousSelector.AddChild(sawPlayerSeq);
 
         Sequence heardPlayerSeq = new("Heard Player Sequence", 0);
         heardPlayerSeq.AddChild(new Leaf("Heard Player", new Condition(CanHearPlayer)));
-        heardPlayerSeq.AddChild(new Leaf("Huh?", new HuhStrategy()));
-        heardPlayerSeq.AddChild(new Leaf("Move To Sound", new MoveToLocation(transform, agent, hearing.lastNoiseLocation, patrolSpeed)));
-        heardPlayerSeq.AddChild(new Leaf("Investigate", new InvestgateStrategy()));
+        heardPlayerSeq.AddChild(new Leaf("Huh?", new HuhStrategy(agent, this)));
+        heardPlayerSeq.AddChild(new Leaf("Move To Sound", new MoveToLocation(transform, agent, LastNoiseLocation, patrolSpeed, this)));
+        heardPlayerSeq.AddChild(new Leaf("Investigate", new InvestgateStrategy(this)));
 
         cautiousSelector.AddChild(heardPlayerSeq);
 
         actions.AddChild(cautiousSelector);
 
-        // ChaseSequence: Try detect player -> chase player -> SUCCESS;
-
-        Selector alertSelector = new Selector("Alert Selector", 0);
+        Selector alertSelector = new Selector("Alert Selector", 100);
 
         Sequence attackSequence = new Sequence("Attack Player Sequence", 100);
         attackSequence.AddChild(new Leaf("Check Range", new Condition(InAttackRange)));
-        attackSequence.AddChild(new Leaf("Attack Player", new AttackStrategy()));
+        attackSequence.AddChild(new Leaf("Attack Player", new AttackStrategy(agent)));
 
         alertSelector.AddChild(attackSequence);
 
         Sequence chasePlayerSeq = new Sequence("Chase Player", 100);
         chasePlayerSeq.AddChild(new Leaf("IsAggroed", new Condition(IsAggroed)));
-        chasePlayerSeq.AddChild(new Leaf("Go To Player", new ChaseStrategy(transform, agent, player.transform, chaseSpeed, IsAggroed)));
+        chasePlayerSeq.AddChild(new Leaf("Chase Player", new ChaseStrategy(transform, agent, player.transform, chaseSpeed, IsAggroed, attackRange)));
 
         alertSelector.AddChild(chasePlayerSeq);
 
         actions.AddChild(alertSelector);
 
-
-
-        //Sequence chasePlayerSeq = new Sequence("Chase Player", 100);
-        //chasePlayerSeq.AddChild(new Leaf("IsPlayerDetected", new Condition(PlayerNotNearby)));
-        //chasePlayerSeq.AddChild(new Leaf("IsAggroed", new Condition(IsAggroed)));
-        //chasePlayerSeq.AddChild(new Leaf("Go To Player", new ChaseStrategy(transform, agent, player.transform, chaseSpeed, IsAggroed)));
-
-        //actions.AddChild(chasePlayerSeq);
-
-        // if nothing above is running -> Patrol with priority 0
-
-
         tree.AddChild(actions);
-        //Leaf chasePlayer = new Leaf("ChasePlayer", new ActionStrategy(() => agent.SetDestination(player.transform.position)));
-
-
-        //tree.AddChild(new Leaf("Patrol", new PatrolStrategy(transform, agent, patrolWaypoints, patrolSpeed)));
-
-        //Leaf isPlayerNearby = new Leaf("IsPlayerNearby", new Condition(() => InAttackRange()));
-
-        //Sequence goToPlayer = new Sequence("GoToPlayer");
-        //goToPlayer.AddChild(isPlayerNearby);
-        //goToPlayer.AddChild(chasePlayer);
-
-        //tree.AddChild(goToPlayer);
-
-
 
         animator.SetFloat("Speed", 0.5F);
-
-
-        //if (!isActive)
-        //    gameObject.SetActive(false);
     }
 
     private void Update()
@@ -155,33 +139,68 @@ public class Guard : NPC
        
         tree.Process();
 
-        if(InAttackRange())
+
+        if(fov.CanSeePlayer)
         {
+            playerDetected = true;
+        }
+
+        if(state == NPC_State.Alert)
+        {
+            if(!fov.CanSeePlayer && timer < calmDownTime)
+            {
+                timer += Time.deltaTime;
+                if(timer >= calmDownTime)
+                {
+                    playerDetected = false;
+                    isChasingPlayer = false;
+                    ChangeAlertState(NPC_State.Calm, false);
+                }
+            }
+        }
+        else if(state == NPC_State.Cautious)
+        {
+            if(playerDetected)
+            {
+                isChasingPlayer = true;
+                animator.SetFloat("Speed", 1);
+                ChangeAlertState(NPC_State.Alert, false);
+            }
+        }
+        else if (state == NPC_State.Calm)
+        {
+            if (playerDetected)
+            {
+                isChasingPlayer = true;
+                animator.SetFloat("Speed", 1);
+                ChangeAlertState(NPC_State.Alert, false);
+            }
+
             timer = 0;
+            isChasingPlayer = false;
+            animator.SetFloat("Speed", 0.5F);
+        }  
+    }
+    public void AggroPlayer()
+    {
+        isChasingPlayer = true;
+    }
+    public void DetectPlayer()
+    {
+        playerDetected = true;
+    }
+    public void ChangeAlertState(NPC_State state, bool resetTree)
+    {
+        if(state == NPC_State.Alert)
+        {
             playerDetected = true;
             isChasingPlayer = true;
-
-            // Set test animator to RUN blend
             animator.SetFloat("Speed", 1);
         }
-        else
-        {
-            timer += Time.deltaTime;
-            playerDetected = false;
-
-            if(timer >= calmDownTime)
-            {
-                isChasingPlayer = false;
-                state = NPC_State.Calm;
-                // Set test animator to Walk blend
-                animator.SetFloat("Speed", 0.5F);
-            }
-        }   
-    }
-
-    public void ChangeAlertState(NPC_State state)
-    {
         this.state = state;
+
+        if(resetTree)
+            tree.Reset();
     }
 
     private List<Transform> SetPatrolRoute()
@@ -195,7 +214,7 @@ public class Guard : NPC
     {
         float distanceToPlayer = Vector3.Distance(player.transform.position, transform.position);
 
-        if(distanceToPlayer <= attackRange)
+        if(distanceToPlayer <= attackRange && playerDetected)
             return true;
         return false;
     }

@@ -1,16 +1,20 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class AttackStrategy : IStrategy
 {
-    float countdown = 0.5f;
+    NavMeshAgent agent;
+    float countdown = 0.2f;
 
-    public AttackStrategy()
+    public AttackStrategy(NavMeshAgent agent)
     {
-
+        this.agent = agent;
     }
 
     public Node.Status Process()
     {
+
+        agent.isStopped = true;
         if (countdown > 0)
         {
             countdown -= Time.deltaTime;
@@ -18,7 +22,9 @@ public class AttackStrategy : IStrategy
             return Node.Status.Running;
         }
 
-        return Node.Status.Success;
+
+        countdown = 0;
+        return Node.Status.Failure;
 
     }
 }

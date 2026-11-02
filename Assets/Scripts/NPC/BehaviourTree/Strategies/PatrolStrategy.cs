@@ -10,7 +10,6 @@ public class PatrolStrategy : IStrategy
     private readonly List<Transform> patrolWaypoints;
     private readonly float patrolSpeed;
     private int currentWaypointIndex;
-    private bool isPathCalculated;
 
     // float loiterTimeAtWaypoint?
 
@@ -34,6 +33,7 @@ public class PatrolStrategy : IStrategy
 
         //Debug.Log("Patrolling: Current waypoint: " + patrolWaypoints[currentWaypointIndex].name);
         Transform target = patrolWaypoints[currentWaypointIndex];
+        agent.isStopped = false;
         agent.speed = patrolSpeed;
         agent.updateRotation = true;
         agent.SetDestination(target.position);

@@ -3035,6 +3035,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2437
   m_Size: {x: 8, y: 6, z: 10}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -3745,6 +3746,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2687
   m_Size: {x: 1, y: 6, z: 1}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -5251,6 +5253,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2437
   m_Size: {x: 8, y: 6, z: 10}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -10490,6 +10493,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2687
   m_Size: {x: 1, y: 6, z: 1}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -11954,7 +11958,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 863787516081121808, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -16.06
+      value: 2.67
       objectReference: {fileID: 0}
     - target: {fileID: 863787516081121808, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_LocalPosition.y
@@ -14305,6 +14309,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 3451
   m_Size: {x: 6.439501, y: 0, z: 11.403761}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -16009,6 +16014,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2437
   m_Size: {x: 8, y: 6, z: 10}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -18208,6 +18214,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 3686
   m_Size: {x: 8, y: 2, z: 6}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -19646,6 +19653,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2437
   m_Size: {x: 8, y: 6, z: 10}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -20002,6 +20010,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2437
   m_Size: {x: 8, y: 6, z: 10}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -20358,6 +20367,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2437
   m_Size: {x: 8, y: 6, z: 10}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -21259,6 +21269,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 5425
   m_Size: {x: 7, y: 2, z: 1}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -24610,6 +24621,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1178134588}
     - target: {fileID: 8354023337620795143, guid: 54bf9e7c5ec3fe64d9f91b2bd4efaabc, type: 3}
+      propertyPath: cooldownTime
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8354023337620795143, guid: 54bf9e7c5ec3fe64d9f91b2bd4efaabc, type: 3}
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 1178134588}
@@ -24618,9 +24633,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1049770681}
     - target: {fileID: 8521388429573437521, guid: 54bf9e7c5ec3fe64d9f91b2bd4efaabc, type: 3}
+      propertyPath: chaseSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521388429573437521, guid: 54bf9e7c5ec3fe64d9f91b2bd4efaabc, type: 3}
       propertyPath: patrolPath
       value: 
       objectReference: {fileID: 190447038}
+    - target: {fileID: 8521388429573437521, guid: 54bf9e7c5ec3fe64d9f91b2bd4efaabc, type: 3}
+      propertyPath: patrolSpeed
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24686,6 +24709,10 @@ PrefabInstance:
       propertyPath: m_NavMeshData
       value: 
       objectReference: {fileID: 23800000, guid: 5ecedad8b02d33b4b8c12fe13429b510, type: 2}
+    - target: {fileID: 8248663424858569977, guid: 75190e1226f496340888ebeffd7e18c9, type: 3}
+      propertyPath: m_BuildHeightMesh
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24700,7 +24727,6 @@ SceneRoots:
   - {fileID: 2088788809}
   - {fileID: 968935480}
   - {fileID: 361054153}
-  - {fileID: 1662513899}
   - {fileID: 1275965852}
   - {fileID: 2101681269}
   - {fileID: 1313288902}
@@ -24761,3 +24787,4 @@ SceneRoots:
   - {fileID: 5711411938325468068}
   - {fileID: 8845180034039344417}
   - {fileID: 4205015327401346579}
+  - {fileID: 1662513899}
