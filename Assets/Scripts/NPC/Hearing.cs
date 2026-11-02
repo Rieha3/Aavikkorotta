@@ -8,9 +8,12 @@ public class Hearing : MonoBehaviour
     [SerializeField] private Transform hearPointTransform;
     [SerializeField] private float hearingRadius;
     [SerializeField] private LayerMask playerMask;
+
+    public Vector3 lastNoiseLocation = Vector3.zero;
+
+
+
     [field: SerializeField] public bool CanHearPlayer { get; private set; } = false;
-
-
 
 
     void Start()
@@ -48,6 +51,9 @@ public class Hearing : MonoBehaviour
         float distance = Vector3.Distance(src.transform.position, transform.position);
 
         Vector3 direction = (src.transform.position - transform.position).normalized;
+
+
+        lastNoiseLocation = src.transform.position;
 
         Debug.Log($"HEARING GUARD: {distance} DIRECTION: {direction}");
     }
