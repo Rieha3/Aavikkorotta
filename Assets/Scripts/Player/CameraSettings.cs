@@ -56,9 +56,13 @@ public class CameraSettings : MonoBehaviour
         freeLookRotatePointTransform.position = headTransform.position;
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         //CrouchCameraPositioning();
+        freeLookRotatePointTransform.position = headTransform.position;
+
+        //freeLookRotatePointTransform.position = new Vector3(freeLookRotatePointTransform.position.x, headTransform.position.y, freeLookRotatePointTransform.position.z);
+
         WallrunCameraDutch();
     }
 
@@ -122,7 +126,7 @@ public class CameraSettings : MonoBehaviour
     }
     private void CheckFreeLook(EPlayerState playerState)
     {
-        if(playerState == EPlayerState.Climbing || playerState == EPlayerState.Hanging)
+        if (playerState == EPlayerState.Climbing || playerState == EPlayerState.Hanging)
         {
             _camera.Follow = freeLookRotatePointTransform;
         }

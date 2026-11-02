@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8333312716588932858}
   - component: {fileID: 172422348472915582}
   - component: {fileID: 4438163808108638142}
+  - component: {fileID: 5441489448929399197}
   m_Layer: 0
   m_Name: Bird
   m_TagString: Untagged
@@ -130,10 +131,10 @@ MonoBehaviour:
   horizontalScatterAngle: 100
   minClimbAngle: 15
   maxClimbAngle: 80
-  takeoffSpeed: 1
-  acceleration: 1
-  maxSpeed: 3
-  climbForce: 1
+  takeoffSpeed: 6
+  acceleration: 4
+  maxSpeed: 10
+  climbForce: 3
   wanderTime: 8
   wanderStrength: 10
   wanderFrequency: 3
@@ -148,6 +149,103 @@ MonoBehaviour:
   fleeTriggerName: Flee
   landTriggerName: Land
   showDebugLogs: 1
+--- !u!82 &5441489448929399197
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949826457096711523}
+  m_Enabled: 0
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 5a5c2db9fe1d3f9499e876022819c1e4, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 35
+  Pan2D: 0
+  rolloffMode: 2
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.008583069
+      value: 0.99367905
+      inSlope: -1.2493182
+      outSlope: -1.2493182
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.39393976
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -0.046030883
+      outSlope: -0.046030883
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.27705616
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &867018039730974175
 PrefabInstance:
   m_ObjectHideFlags: 0

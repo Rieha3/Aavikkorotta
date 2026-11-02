@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class AnimationConroller : MonoBehaviour
 {
@@ -7,12 +8,15 @@ public class AnimationConroller : MonoBehaviour
     private CharacterController characterController;
 
 
+    private static readonly int SpeedHash = Animator.StringToHash("Speed"); 
+
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+    [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
+    [SerializeField] private Vector3EventChannelSO playerVelocityChangedEvent;
 
 
     [Header("Animator Parameters")]
-
 
     [SerializeField] private bool _isWallrunning = false;
     public bool IsWallrunning
@@ -129,6 +133,22 @@ public class AnimationConroller : MonoBehaviour
             }
         }
     }
+    [SerializeField] private bool _isIdling = false;
+    public bool IsIdling
+    {
+        get
+        {
+            return _isIdling;
+        }
+        set
+        {
+            if (_isIdling != value)
+            {
+                _isIdling = value;
+                animator.SetBool("isIdling", value);
+            }
+        }
+    }
     [SerializeField] private bool _isVaulting = false;
     public bool IsVaulting
     {
@@ -154,83 +174,158 @@ public class AnimationConroller : MonoBehaviour
         }
         set
         {
-            animator.SetTrigger("isKicking");
+            if( _isKicking == true)
+                animator.SetTrigger("isKicking");
         }
     }
-
+    [SerializeField] private bool _isRolling = false;
+    public bool IsRolling
+    {
+        get
+        {
+            return _isRolling;
+        }
+        set
+        {
+            if (_isRolling != value)
+            {
+                _isRolling = value;
+                animator.SetBool("isRolling", value);
+            }
+        }
+    }
+    [SerializeField] private bool _isFalling = false;
+    public bool IsFalling
+    {
+        get
+        {
+            return _isFalling;
+        }
+        set
+        {
+            _isFalling = value;
+            animator.SetBool("isFalling", value);
+        }
+    }
+    private InputAction moveInput;
     private void OnEnable()
     {
         onPlayerStateChangedEvent.OnEventRaised += ChangeAnimationState;
+        changePlayerSpeedEvent.OnEventRaised += SetAnimatorSpeed;
+        //playerVelocityChangedEvent.OnEventRaised += SetAnimatorSpeed;
     }
     private void OnDisable()
     {
         onPlayerStateChangedEvent.OnEventRaised -= ChangeAnimationState;
+        changePlayerSpeedEvent.OnEventRaised -= SetAnimatorSpeed;
+        //playerVelocityChangedEvent.OnEventRaised -= SetAnimatorSpeed;
     }
-
-    private void Start()
+    private void Awake()
     {
         animator = GetComponentInChildren<Animator>();
-        characterController = GetComponent<CharacterController>();
+        characterController = transform.root.GetComponent<CharacterController>();
+    }
+    private void Start()
+    {
+        moveInput = InputSystem.actions["move"];
     }
 
     private void FixedUpdate()
     {
+        Vector2 moveDir = moveInput.ReadValue<Vector2>();
+        animator.SetFloat("xDir", moveDir.x);
+        animator.SetFloat("yDir", moveDir.y);
 
+        
     }
-
-
     private void ChangeAnimationState(EPlayerState playerState)
     {
         switch(playerState)
         {
             case EPlayerState.Jumping:
+                ResetStates();
                 IsJumping = true;
+                animator.Play("Jumping");
                 break;
             case EPlayerState.Falling:
-                IsHanging = false;
-                IsClimbing = false;
-                IsJumping = false;
+                ResetStates();
+                IsFalling = true;
+                animator.Play("Falling");
                 break;
             case EPlayerState.Climbing:
-                IsHanging = false;
-                IsJumping = false;
+                ResetStates();
                 IsClimbing = true;
+                animator.Play("ClimbIdle");
                 break;
             case EPlayerState.WallRunning:
+                ResetStates();
                 IsWallrunning = true;
-                IsClimbing = false;
-                IsHanging = false;
-                IsJumping = false;
                 break;
             case EPlayerState.Sliding:
+                ResetStates();
                 IsSliding = true;
-                IsCrouching = false;
-                IsWallrunning = false;
+                animator.Play("SlideStart");
                 break;
             case EPlayerState.Hanging:
+                ResetStates();
                 IsHanging = true;
                 break;
             case EPlayerState.Crouching:
+                ResetStates();
                 IsCrouching = true;
                 break;
             case EPlayerState.Moving:
+                ResetStates();
                 IsMoving = true;
-                IsSliding = false;
-                IsVaulting = false;
                 break;
             case EPlayerState.Idle:
-                IsMoving = false;
-                IsCrouching = false;
-                IsVaulting = false;
+                ResetStates();
+                IsIdling = true;
                 break;
             case EPlayerState.Vaulting:
+                ResetStates();
                 IsVaulting = true;
+                animator.Play("Vault");
                 break;
             case EPlayerState.Kicking:
-                animator.SetTrigger("isKicking");
-                IsMoving = false;
+                ResetStates();
+                IsKicking = true;
+                animator.Play("Kicking");
+                break;
+            case EPlayerState.Rolling:
+                ResetStates();
+                IsRolling = true;
+                animator.Play("Roll");
                 break;
 
         }
+    }
+    private void ResetStates()
+    {
+
+        animator.ResetTrigger("isKicking");
+        animator.ResetTrigger("isRolling");
+
+        IsIdling = false;
+        IsMoving = false;
+        IsJumping = false;
+        IsFalling = false;
+        IsRolling = false;
+        IsCrouching = false;
+        IsSliding = false;
+        IsKicking = false;
+        IsClimbing = false;
+        IsHanging = false;
+        IsVaulting = false;
+        IsWallrunning = false;
+    }
+    private void SetAnimatorSpeed(float speed)
+    {
+        animator.SetFloat(SpeedHash, speed);
+    }
+    private void SetAnimatorSpeed(Vector3 velocity)
+    {
+        Vector3 horVelocity = new Vector3(velocity.x, 0, velocity.z);
+        animator.SetFloat(SpeedHash, horVelocity.magnitude);
     }
 }

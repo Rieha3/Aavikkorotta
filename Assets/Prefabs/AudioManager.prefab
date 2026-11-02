@@ -49,45 +49,66 @@ MonoBehaviour:
   mainAudioMixer: {fileID: 24100000, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
   musicSource: {fileID: 3743646682731755521}
   music:
+  - audioName: MainMenuTheme
+    mixerGroup: {fileID: -6534711492072576860, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 9176d643a6a17f54698a1df07dd60b8d, type: 3}
+    volume: 0.523
+    pitch: 1
+    useRandomPitch: 0
+    minPitch: 0
+    maxPitch: 0
+    delay: 0
+    loop: 1
+    spatialBlend: 0
+    minDistance: 0
+    maxDistance: 0
   - audioName: ArabMusic
     mixerGroup: {fileID: -6534711492072576860, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: 0e3db2c526d3dcb49a4009ef72fae8fc, type: 3}
     volume: 1
-    pitch: 1.06
+    pitch: 1
     useRandomPitch: 0
     minPitch: 0
     maxPitch: 0
-    delay: 0.04
-    loop: 0
+    delay: 0
+    loop: 1
     spatialBlend: 0
     minDistance: 0
     maxDistance: 0
+  sceneMusic:
+  - sceneName: MainMenuScene
+    musicName: MainMenuTheme
+  - sceneName: Bazaar_Maz
+    musicName: ArabMusic
+  sceneAmbient: []
   defaultMusicFadeDuration: 4
   uiSource: {fileID: 315630092427241081}
   uiSoundEffects:
-  - audioName: TestUI
+  - audioName: Select_Sound
     mixerGroup: {fileID: -987793069179454227, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
-    - {fileID: 8300000, guid: 78d391b8104176942be2076d898b1dc4, type: 3}
+    - {fileID: 8300000, guid: 0996e7efa4aeec74095ae6b31ba79b85, type: 3}
     volume: 1
-    pitch: 1.17
+    pitch: 1
     useRandomPitch: 0
-    minPitch: 0
-    maxPitch: 0
+    minPitch: 1
+    maxPitch: 1
     delay: 0
     loop: 0
     spatialBlend: 0
     minDistance: 0
     maxDistance: 0
-  - audioName: 
-    mixerGroup: {fileID: 0}
-    clips: []
-    volume: 0
-    pitch: 0
+  - audioName: Submit_Sound
+    mixerGroup: {fileID: -987793069179454227, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 60dcce7017749ba4990658b56c57c25c, type: 3}
+    volume: 1
+    pitch: 1
     useRandomPitch: 0
-    minPitch: 0
-    maxPitch: 0
+    minPitch: 1
+    maxPitch: 1
     delay: 0
     loop: 0
     spatialBlend: 0
@@ -122,6 +143,62 @@ MonoBehaviour:
     spatialBlend: 1
     minDistance: 20
     maxDistance: 20
+  - audioName: BirdWhistle
+    mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 5a5c2db9fe1d3f9499e876022819c1e4, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 0
+    minPitch: 2
+    maxPitch: 2
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 35
+  - audioName: Footstep_Stone
+    mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 4ca6f955461a0954a9bcafe1ea1767be, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 15
+  - audioName: Footstep_Sand
+    mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: f23f38c2c09ff0040b7159d74cb67041, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 15
+  - audioName: slide
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: e1422737f0fc5c048b2ebbfec12b08b7, type: 3}
+    volume: 1
+    pitch: 0.88
+    useRandomPitch: 1
+    minPitch: 0.67
+    maxPitch: 0.72
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 15
   initialSfxPoolSize: 12
   ambient:
   - audioName: Camel
@@ -160,8 +237,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 0.5
+  MaxDistance: 5
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0

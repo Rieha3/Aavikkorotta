@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 
 
@@ -43,6 +44,14 @@ public class AudioManager : MonoBehaviour
 
     [Header("MUSIC")]
     public AudioEntry[] music;
+
+    [Header("SCENE MUSIC")]
+    [Tooltip("Scenen nimi -> musiikin nimi. Musiikki vaihtuu automaattisesti, kun kyseinen scene latautuu. Jos scene ei ole listassa, edellinen musiikki jatkuu.")]
+    public SceneMusicEntry[] sceneMusic;
+
+    [Header("SCENE AMBIENT")]
+    [Tooltip("Scenen nimi -> ympäristöäänet. Kun kyseinen scene latautuu, listaamattomat ambientit pysäytetään ja listatut käynnistetään. Tyhjä lista pysäyttää kaikki ambientit. Jos scene ei ole listassa, ambientit jatkavat entisellään.")]
+    public SceneAmbientEntry[] sceneAmbient;
 
     [Header("FADE SETTINGS")]
     [Tooltip("Oletuskesto musiikin fade in/out -efektille sekunteina.")]
@@ -149,8 +158,6 @@ public class AudioManager : MonoBehaviour
     //
     // ======== METHODS ======== //
 
-
-
     // 1 //
     private void Awake()
     {
@@ -158,11 +165,96 @@ public class AudioManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            // Kuunnellaan scenen vaihtumista, jotta scenekohtainen musiikki
+            // voidaan käynnistää automaattisesti.
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
         else
         {
             Destroy(gameObject);
             return;
+        }
+    }
+    // Kutsutaan automaattisesti aina, kun uusi scene on latautunut.
+    // Hoitaa scenekohtaisen musiikin ja ympäristöäänet.
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        ApplySceneMusic(scene.name);
+        ApplySceneAmbient(scene.name);
+    }
+
+    // Etsii sceneMusic-listasta scenen nimeä vastaavan musiikin ja soittaa sen.
+    private void ApplySceneMusic(string sceneName)
+    {
+        if (sceneMusic == null || musicSource == null)
+        {
+            return;
+        }
+
+        foreach (SceneMusicEntry entry in sceneMusic)
+        {
+            if (entry != null && entry.sceneName == sceneName)
+            {
+                PlayMusic(entry.musicName);
+                return;
+            }
+        }
+    }
+
+    // Etsii sceneAmbient-listasta scenen nimeä vastaavat ympäristöäänet.
+    // Pysäyttää ambientit, jotka eivät kuulu uuteen sceneen, ja käynnistää
+    // listatut. Jo soivaa ambienttia ei käynnistetä uudelleen.
+    private void ApplySceneAmbient(string sceneName)
+    {
+        if (sceneAmbient == null)
+        {
+            return;
+        }
+
+        foreach (SceneAmbientEntry entry in sceneAmbient)
+        {
+            if (entry == null || entry.sceneName != sceneName)
+            {
+                continue;
+            }
+
+            string[] wanted = entry.ambientNames ?? new string[0];
+
+            // Pysäytetään ambientit, joita uusi scene ei halua.
+            // Kopioidaan avaimet ensin, koska StopAmbient muokkaa sanakirjaa.
+            List<string> playingNames =
+                new List<string>(activeAmbientSources.Keys);
+
+            foreach (string playingName in playingNames)
+            {
+                if (System.Array.IndexOf(wanted, playingName) < 0)
+                {
+                    StopAmbient(playingName);
+                }
+            }
+
+            // Käynnistetään uuden scenen ambientit.
+            foreach (string ambientName in wanted)
+            {
+                if (!string.IsNullOrEmpty(ambientName))
+                {
+                    PlayAmbient(ambientName);
+                }
+            }
+
+            return;
+        }
+    }
+
+    // Poistetaan kuuntelija, kun AudioManager tuhoutuu.
+    // Tuplakappale (joka tuhoaa itsensä Awakessa) ei ole koskaan
+    // tilannut kuuntelijaa, joten se ei saa poistaa oikean managerin tilausta.
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
     }
 
@@ -239,7 +331,7 @@ public class AudioManager : MonoBehaviour
     // ---------------------------------------------------------
     // MUSIC - normaali soitto ilman fadea
     // ---------------------------------------------------------
-     // 4 //
+    // 4 //
     public void PlayMusic(string audioName)
     {
         AudioEntry entry = FindEntry(music, audioName);
@@ -541,9 +633,9 @@ public class AudioManager : MonoBehaviour
     /// Plays an SFX that follows a Transform while the sound is active.
     /// Useful for moving sound sources such as vehicles, animals or projectiles.
     /// </summary>
-    public void PlaySFXAttached(string audioName, Transform target)
+    public AudioSource PlaySFXAttached(string audioName, Transform target)
     {
-        PlaySFXAttachedInternal(audioName, target);
+        return PlaySFXAttachedInternal(audioName, target);
     }
 
     // 11.2 //
@@ -564,6 +656,8 @@ public class AudioManager : MonoBehaviour
         // sound while this one is waiting for a delayed start.
         reservedSfxSources.Add(source);
         source.transform.position = worldPosition ?? transform.position;
+
+
 
         source.clip = clip;
         source.volume = entry.volume;
@@ -591,6 +685,7 @@ public class AudioManager : MonoBehaviour
         StartCoroutine(
             ReleaseSfxSourceWhenFinished(source, entry.delay)
         );
+        MakeNoiseForGuard(worldPosition, source);
     }
 
     // 11.2.1 //
@@ -599,7 +694,7 @@ public class AudioManager : MonoBehaviour
     /// The AudioSource will later be kept at the target's position
     /// for as long as the sound is active.
     /// </summary>
-    private void PlaySFXAttachedInternal(string audioName, Transform target)
+    private AudioSource PlaySFXAttachedInternal(string audioName, Transform target)
     {
         if (target == null)
         {
@@ -607,14 +702,14 @@ public class AudioManager : MonoBehaviour
                 $"AudioManager: Cannot play '{audioName}' because the target Transform is null."
             );
 
-            return;
+            return null;
         }
 
         AudioEntry entry = FindEntry(soundEffects, audioName);
 
         if (entry == null || !HasClips(entry, audioName))
         {
-            return;
+            return null;
         }
 
         AudioClip clip = entry.clips[Random.Range(0, entry.clips.Length)];
@@ -627,6 +722,7 @@ public class AudioManager : MonoBehaviour
 
         // Start the AudioSource at the target's current world position.
         source.transform.position = target.position;
+
 
         source.clip = clip;
         source.volume = entry.volume;
@@ -657,7 +753,11 @@ public class AudioManager : MonoBehaviour
             FollowSfxTarget(source, target, entry.delay)
         );
 
+        // Palautetaan soiva AudioSource, jotta kutsuja voi pysäyttää äänen
+        // myöhemmin (StopSFXSource), esim. kun animaatiotila loppuu.
 
+        MakeNoiseForGuard(target, source);
+        return source;
     }
 
     // 11.2.2 //
@@ -700,7 +800,7 @@ public class AudioManager : MonoBehaviour
         }
 
         // Continue following the target while the sound is playing.
-        while(source != null &&
+        while (source != null &&
            source.isPlaying &&
            reservedSfxSources.Contains(source))
         {
@@ -786,6 +886,64 @@ public class AudioManager : MonoBehaviour
         reservedSfxSources.Clear();
     }
 
+    // 13.1 //
+    /// <summary>
+    /// Pysäyttää yhden PlaySFXAttached-kutsun palauttaman äänen, valinnaisesti häivyttäen.
+    ///
+    /// expectedClip suojaa tilanteelta, jossa ääni on ehtinyt loppua itsestään ja
+    /// poolin AudioSource on jo annettu toiselle äänelle. Silloin mitään ei pysäytetä.
+    /// </summary>
+    public void StopSFXSource(AudioSource source, AudioClip expectedClip, float fadeTime = 0f)
+    {
+        if (source == null)
+        {
+            return;
+        }
+
+        // Ääni on jo loppunut tai lähde soittaa nyt jotain muuta.
+        if (!source.isPlaying || source.clip != expectedClip)
+        {
+            return;
+        }
+
+        if (fadeTime <= 0f)
+        {
+            source.Stop();
+            return;
+        }
+
+        StartCoroutine(FadeOutAndStopSfx(source, expectedClip, fadeTime));
+    }
+
+    // 13.2 //
+    private IEnumerator FadeOutAndStopSfx(
+        AudioSource source,
+        AudioClip expectedClip,
+        float duration)
+    {
+        float startVolume = source.volume;
+        float timer = 0f;
+
+        while (timer < duration)
+        {
+            // Ääni loppui itsestään, se pysäytettiin muualla tai lähde otettiin
+            // toiseen käyttöön. Ei kosketa enää.
+            if (source == null || !source.isPlaying || source.clip != expectedClip)
+            {
+                yield break;
+            }
+
+            timer += Time.unscaledDeltaTime;
+            source.volume = Mathf.Lerp(startVolume, 0f, timer / duration);
+            yield return null;
+        }
+
+        if (source != null && source.clip == expectedClip)
+        {
+            source.Stop();
+        }
+    }
+
 
     // ---------------------------------------------------------
     // AMBIENT
@@ -815,7 +973,7 @@ public class AudioManager : MonoBehaviour
         AudioClip clip = entry.clips[Random.Range(0, entry.clips.Length)];
 
         AudioSource source = GetAvailableSource(ambientPool, "Ambient");
-        
+
         // Reserve this AudioSource immediately.
         // This prevents another Ambient sound from reusing it
         // while it is waiting for a delayed start.
@@ -1023,5 +1181,69 @@ public class AudioManager : MonoBehaviour
             }
         }
     }
-    
+
+    private static void MakeNoiseForGuard(Transform target, AudioSource source)
+    {
+        if (target.root.gameObject.CompareTag("Player"))
+        {
+            Collider[] colliders = Physics.OverlapSphere(target.position, source.maxDistance, LayerMask.GetMask("Guard"));
+
+            foreach (var vartijaCollider in colliders)
+            {
+                if (vartijaCollider.TryGetComponent<Hearing>(out Hearing hearing))
+                {
+                    hearing.PlayerHeard(source);
+                }
+            }
+        }
+    }
+    private static void MakeNoiseForGuard(Vector3? position, AudioSource source)
+    {
+        Vector3 pos = Vector3.zero;
+
+        if (position != null)
+        {
+            pos = (Vector3)position;
+        }
+
+        Collider[] colliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Player"));
+
+        if (colliders.Length != 0)
+        {
+            Collider[] guardColliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Guard"));
+
+            foreach (var vartijaCollider in guardColliders)
+            {
+                if (vartijaCollider.TryGetComponent<Hearing>(out Hearing hearing))
+                {
+                    hearing.PlayerHeard(source);
+                }
+            }
+        }
+    }
+
+}
+
+
+/// <summary>
+/// Yhdistää scenen nimen musiikin nimeen.
+/// Käytetään AudioManagerin sceneMusic-listassa.
+/// </summary>
+[System.Serializable]
+public class SceneMusicEntry
+{
+    public string sceneName;
+    public string musicName;
+}
+
+
+/// <summary>
+/// Yhdistää scenen nimen ympäristöääniin.
+/// Käytetään AudioManagerin sceneAmbient-listassa.
+/// </summary>
+[System.Serializable]
+public class SceneAmbientEntry
+{
+    public string sceneName;
+    public string[] ambientNames;
 }

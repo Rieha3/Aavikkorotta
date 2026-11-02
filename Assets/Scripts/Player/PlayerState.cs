@@ -15,6 +15,7 @@ public enum EPlayerState
     Jumping = 9,
     Falling = 10,
     Kicking = 11,
+    Rolling = 12,
 
 }
 public class PlayerState : MonoBehaviour

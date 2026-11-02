@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -18,6 +20,8 @@ public class RotateBodyToMoveDir : MonoBehaviour
 
     [Header("Listening to Events")]
     [SerializeField] private Vector3EventChannelSO onLockPlayerModelRotationEvent;
+    [SerializeField] private TransformEventChannelSO onClimbPointUpdatedEvent;
+    [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
 
 
     // FIX REFERENCE!
@@ -31,14 +35,20 @@ public class RotateBodyToMoveDir : MonoBehaviour
     [SerializeField] private Transform lockTargetTransform = null;
     private Vector3 hitNormal;
 
+    private IEnumerator turnRootToTarget = null;
+
 
     private void OnEnable()
     {
         onLockPlayerModelRotationEvent.OnEventRaised += LockPlayerBodyRotationToTarget;
+        onClimbPointUpdatedEvent.OnEventRaised += FaceRootGameObjectToTarget;
+        onPlayerStateChangedEvent.OnEventRaised += UpdateRotations;
     }
     private void OnDisable()
     {
         onLockPlayerModelRotationEvent.OnEventRaised -= LockPlayerBodyRotationToTarget;
+        onClimbPointUpdatedEvent.OnEventRaised -= FaceRootGameObjectToTarget;
+        onPlayerStateChangedEvent.OnEventRaised -= UpdateRotations;
     }
 
     private void Awake()
@@ -87,11 +97,15 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //    playerRig.LookAt(lookPointForward);
 
         if (playerState.CurrentPlayerState == EPlayerState.Hanging)
-            return;
-
-        if (playerState.CurrentPlayerState == EPlayerState.Climbing && rotationLocked && hitNormal != null)
         {
-            LerpRotationTowards(hitNormal);
+            LerpRotation(lookPointForward);
+            Debug.Log("Rotate body to wall");
+            return;
+        }
+
+        if (playerState.CurrentPlayerState == EPlayerState.Climbing)
+        {
+            LerpRotation(lookPointForward);
             Debug.Log("Rotate body to wall");
             return;
         }
@@ -133,6 +147,11 @@ public class RotateBodyToMoveDir : MonoBehaviour
 
         Vector3 lookPoint = targetTransform.position;
         Quaternion lookOnLook = Quaternion.LookRotation(lookPoint - playerRig.transform.position, Vector3.up);
+
+        if (playerRig.transform.rotation == lookOnLook)
+            return;
+
+
         //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
 
         playerRig.transform.rotation = Quaternion.Slerp(playerRig.transform.rotation, lookOnLook, Time.deltaTime * lerpSpeed);
@@ -161,14 +180,74 @@ public class RotateBodyToMoveDir : MonoBehaviour
     private void LerpRotationTowards(Vector3 normal)
     {
         //playerRig.transform.rotation = Quaternion.LookRotation(-hitNormal, transform.up);
-        //playerRig.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitNormal);
+        playerRig.transform.rotation = Quaternion.FromToRotation(Vector3.forward, hitNormal);
 
-        //playerRig.transform.rotation = Quaternion.LookRotation(Vector3.up, -hitNormal);
+        //playerRig.transform.rotation = Quaternion.LookRotation(transform.forward, -hitNormal);
 
         //transform.root.transform.rotation = Quaternion.LookRotation(-normal, Vector3.up);
         //playerRig.transform.rotation = Quaternion.LookRotation(-normal, Vector3.up);
+    }
 
 
+    private IEnumerator RotatePlayerModelCoRoutine(Transform targetTransform)
+    {
+        Quaternion targetRotation = Quaternion.identity;
 
+        //if (targetTransform.rotation.eulerAngles.y < 0)
+        //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, 180 - targetTransform.rotation.eulerAngles.y, transform.root.rotation.eulerAngles.z);
+        //else
+        //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, 180 - targetTransform.rotation.eulerAngles.y, transform.root.rotation.eulerAngles.z);
+
+
+        if(playerState.CurrentPlayerState == EPlayerState.Hanging)
+        {
+            if (targetTransform.rotation.eulerAngles.y < 0)
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -1 * targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
+            else
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
+        }
+        else
+        {
+            if (targetTransform.rotation.eulerAngles.y < 0)
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -1 * targetTransform.rotation.eulerAngles.y - 90, transform.root.rotation.eulerAngles.z);
+            else
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, targetTransform.rotation.eulerAngles.y - 90, transform.root.rotation.eulerAngles.z);
+        }
+
+
+        //if(targetTransform.rotation.eulerAngles.y < 0)
+        //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -targetTransform.rotation.eulerAngles.y + 180, transform.root.rotation.eulerAngles.z);
+        //else
+        //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
+
+
+        Debug.Log("Rotate Player to: " + targetTransform.name + ". Target Y Rotation = " + targetTransform.rotation.eulerAngles.y + " Target Y LocalRotation = " + targetTransform.localRotation.eulerAngles.y);
+
+        while (transform.root.rotation != targetRotation)
+        {
+            transform.root.rotation = Quaternion.Slerp(transform.root.rotation, targetRotation, Time.deltaTime * lerpSpeed);
+            yield return null;
+        }
+    }
+
+    private void FaceRootGameObjectToTarget(Transform targetTransform)
+    {
+        if(turnRootToTarget != null)
+        {
+            StopCoroutine(turnRootToTarget);
+            turnRootToTarget = null;
+        }
+
+        turnRootToTarget = RotatePlayerModelCoRoutine(targetTransform);
+        StartCoroutine(turnRootToTarget);
+    }
+
+    private void UpdateRotations(EPlayerState state)
+    {
+        if (turnRootToTarget != null)
+        {
+            StopCoroutine(turnRootToTarget);
+            turnRootToTarget = null;
+        }
     }
 }

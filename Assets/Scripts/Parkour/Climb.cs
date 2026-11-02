@@ -1,13 +1,11 @@
-using System;
-using System.Collections;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Animations;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-public class Climb : MonoBehaviour
+
+[RequireComponent(typeof(CharacterController))]
+public class Climb : MonoBehaviour, IPlayerInput
 {
     private CharacterController characterController;
+    private InputAction moveInput;
 
     [Header("Climbing")]
     [SerializeField] private float scanDistanceInClimb;
@@ -15,12 +13,10 @@ public class Climb : MonoBehaviour
     [SerializeField] private float scanRadius;
     [SerializeField] private LayerMask climbLayers;
     [SerializeField] private float climbSpeed = 2f;
+    [SerializeField] private float climbLerpSpeed = 2f;
 
     [SerializeField] private EPlayerState playerState;
 
-    private InputAction moveInput;
-    private InputAction jumpInput;
-    private InputAction crouchInput;
 
     [SerializeField] private Vector3 directionVector = Vector3.zero;
     [SerializeField] private Vector2 climbDirection = Vector2.zero;
@@ -30,35 +26,33 @@ public class Climb : MonoBehaviour
     [SerializeField] private Transform targetClimbTransform = null;
     [SerializeField] private Transform currentClimbTransform = null;
     private RaycastHit wallHit;
+    [SerializeField] private float lookAngle = 0;
+    [SerializeField] private bool canClimbJump = false;
+    [SerializeField] float cooldownTimer = 0f;
+
+    private Lerp lerp = new();
 
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
     [SerializeField] private Vector3EventChannelSO lockPlayerModelRotationEvent;
+    [SerializeField] private TransformEventChannelSO onClimbPointUpdatedEvent;
+    [SerializeField] private BoolEventChannelSO CanClimbJumpEvent;
 
 
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+    [SerializeField] private FloatEventChannelSO freeLookCameraAngleChangedEvent;
 
     private void OnEnable()
     {
-        moveInput = InputSystem.actions["move"];
-        jumpInput = InputSystem.actions["jump"];
-        crouchInput = InputSystem.actions["crouch"];
-
-        jumpInput.performed += Jumped;
-        moveInput.started += Moved;
-        crouchInput.performed += Crouched;
-
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
+        freeLookCameraAngleChangedEvent .OnEventRaised += UpdateLookAngle;
     }
     private void OnDisable()
     {
-        moveInput.started -= Moved;
-        jumpInput.performed -= Jumped;
-        crouchInput.performed -= Crouched;
-
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;
+        freeLookCameraAngleChangedEvent.OnEventRaised -= UpdateLookAngle;
     }
     private void Start()
     {
@@ -67,20 +61,42 @@ public class Climb : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (lookAngle > 90 && lookAngle < 180 && !canClimbJump)
+        {
+            canClimbJump = true;
+            CanClimbJumpEvent.RaiseEvent(true);
+        }
+        else if (lookAngle > 180 && lookAngle < 270 && !canClimbJump)
+        {
+            canClimbJump = true;
+            CanClimbJumpEvent.RaiseEvent(true);
+        }
+        else if (canClimbJump && lookAngle < 90 || canClimbJump && lookAngle > 270)
+        {
+            canClimbJump = false;
+            CanClimbJumpEvent.RaiseEvent(false);
+        }
+
         if (characterController == null)
             return;
 
+        cooldownTimer += Time.deltaTime;
+        if (cooldownTimer < 1)
+        {
+            Debug.Log("CLIMB COOLDOWN");
+            return;
+        }
 
         // Race conditon with "Moved" method. climbDirection will be 0!
         climbDirection = moveInput.ReadValue<Vector2>();
 
-
-        if(playerState == EPlayerState.Jumping && Physics.SphereCast(climbPointTransform.position, scanRadius, Vector3.forward, out RaycastHit hit, scanDistanceInJump, climbLayers))
+        if(playerState == EPlayerState.Jumping && Physics.SphereCast(climbPointTransform.position, scanRadius, Vector3.up, out RaycastHit hit, scanDistanceInJump, climbLayers))
         {
             wallHit = hit;
             changePlayerStateEvent.RaiseEvent(EPlayerState.Climbing);
             targetClimbTransform = hit.transform;
             lockPlayerModelRotationEvent.RaiseEvent(wallHit.normal);
+            onClimbPointUpdatedEvent.RaiseEvent(wallHit.transform);
             changePlayerSpeedEvent.RaiseEvent(0);
             directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
             isTransitioning = true;
@@ -88,11 +104,14 @@ public class Climb : MonoBehaviour
 
         if (playerState != EPlayerState.Climbing || targetClimbTransform == null || !isTransitioning)
         {
+            lerp.ResetLerp();
             return;
         }
         if (directionVector != Vector3.zero)
         {
-            characterController.Move(directionVector * climbSpeed * Time.deltaTime);
+            float speed = lerp.LerpFloatSmooth(0.5f, climbSpeed, climbLerpSpeed);
+
+            characterController.Move(directionVector * speed * Time.deltaTime);
             directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
             Debug.Log("Climbing to: " + targetClimbTransform.name + "Distance: " + Vector3.Distance(targetClimbTransform.position, climbPointTransform.position));
         }
@@ -111,6 +130,7 @@ public class Climb : MonoBehaviour
 
             targetClimbTransform = null;
             isTransitioning = false;
+            lerp.ResetLerp();
         }
 
         if(climbDirection != Vector2.zero && !isTransitioning)
@@ -120,8 +140,11 @@ public class Climb : MonoBehaviour
             UpdateClimb();
         }
     }
-
-    private void Moved(InputAction.CallbackContext ctx)
+    public void Init(InputActionMap moveInputMap)
+    {
+        this.moveInput = moveInputMap.FindAction("move");
+    }
+    public void OnMove(InputAction.CallbackContext ctx)
     {
         if (playerState == EPlayerState.Climbing && !isTransitioning)
         {
@@ -131,12 +154,12 @@ public class Climb : MonoBehaviour
             UpdateClimb();
         }
     }
-    private void Jumped(InputAction.CallbackContext ctx)
+    public void OnJump(InputAction.CallbackContext ctx)
     {
 
         // ADD MORE JUMP MECHANICS DURING CLIMB HERE
 
-        if(characterController.isGrounded)
+        if(characterController.isGrounded && !canClimbJump && cooldownTimer < 1)
         {
             FindNextClimbPoint(new Vector2(0, 1));
             if(targetClimbTransform != null)
@@ -165,10 +188,16 @@ public class Climb : MonoBehaviour
                 isTransitioning = true;
 
                 lockPlayerModelRotationEvent.RaiseEvent(normal);
+                onClimbPointUpdatedEvent.RaiseEvent(wallHit.transform);
                 changePlayerSpeedEvent.RaiseEvent(0);
             }
         }
-
+        else if(!characterController.isGrounded && canClimbJump)
+        {
+            Debug.Log("CLIMB JUMP");
+            cooldownTimer = 0;
+            StopClimb();
+        }
         // "Hanging" state may cause problems here
 
         //else if(playerState == EPlayerState.Climbing)
@@ -184,7 +213,7 @@ public class Climb : MonoBehaviour
         //    }
         //}
     }
-    private void Crouched(InputAction.CallbackContext ctx)
+    public void OnCrouch(InputAction.CallbackContext ctx)
     {
         if(playerState == EPlayerState.Climbing && !isTransitioning)
         {
@@ -216,8 +245,17 @@ public class Climb : MonoBehaviour
         Transform farthestClimbTransform = null;
         float longestClimbDistance = 0;
         // DrawRay shows only the direction, not the radius of the spherecast
-        Debug.DrawRay(climbPointTransform.position, direction * scanDistanceInClimb, Color.darkRed);
-        RaycastHit[] climbPoints = Physics.SphereCastAll(climbPointTransform.position, scanRadius, direction, scanDistanceInClimb, climbLayers);
+
+
+
+        //Vector3 rayDir = new Vector3(climbPointTransform.right * direction.x, climbPointTransform.up * direction.y, 0);
+
+        Vector3 rayDir = (climbPointTransform.right * direction.x) + (climbPointTransform.up * direction.y);
+
+
+        Debug.DrawRay(climbPointTransform.position, rayDir * scanDistanceInClimb, Color.darkRed, 0.33f);
+
+        RaycastHit[] climbPoints = Physics.SphereCastAll(climbPointTransform.position, scanRadius, rayDir, scanDistanceInClimb, climbLayers);
         for (int i = 0; i < climbPoints.Length; i++)
         {
             if (climbPoints[i].transform.TryGetComponent<ParkourObject>(out var obj))
@@ -254,6 +292,7 @@ public class Climb : MonoBehaviour
             normal.Normalize();
 
             lockPlayerModelRotationEvent.RaiseEvent(normal);
+            onClimbPointUpdatedEvent.RaiseEvent(wallHit.transform);
             changePlayerSpeedEvent.RaiseEvent(0);
 
             isTransitioning = true;
@@ -265,12 +304,17 @@ public class Climb : MonoBehaviour
         currentClimbTransform = null;
         targetClimbTransform = null;
     }
+    private void UpdateLookAngle(float angle)
+    {
+        lookAngle = angle;
+    }
     private void OnChangePlayerState(EPlayerState state)
     {
         playerState = state;
 
-        if(playerState != EPlayerState.Climbing || playerState != EPlayerState.Hanging)
+        if(playerState != EPlayerState.Climbing || playerState != EPlayerState.Hanging || playerState != EPlayerState.Jumping || playerState != EPlayerState.Falling)
         {
+            Debug.Log("Stop Climb PlayerState Change");
             StopClimb();
         }
     }

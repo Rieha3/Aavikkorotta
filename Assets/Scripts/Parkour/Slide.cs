@@ -1,14 +1,11 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class Slide : MonoBehaviour
+[RequireComponent(typeof(CharacterController))]
+public class Slide : MonoBehaviour, IPlayerInput
 {
-    private InputAction crouchInput;
-    private Animator animator;
     private CharacterController characterController;
-    [SerializeField] private CapsuleCollider spaceCheckCollider;
+    private InputAction moveInput;
 
     [SerializeField] private float colliderStandCenter;
     [SerializeField] private float colliderStandRadius;
@@ -21,108 +18,144 @@ public class Slide : MonoBehaviour
     [SerializeField] private float minSpeedForSlide = 4f;
     [SerializeField] private float maxSlideTime = 1.5f;
     [SerializeField] private float slideSpeedDegradeRate = 1.5f;
+
+    [SerializeField] private float forwardRollSpeed = 5.5f;
+
+
+
     private float currentSlideSpeed;
     private float currentSlideTime;
 
-    private Vector2 moveInput = Vector2.zero;
+
+    [SerializeField] private float maxRollTime = 1.5f;
+    private float currentRollSpeed;
+    private float currentRollTime;
+
+    [SerializeField] private bool landingRollEnabled = false;
+
     private Vector3 moveDirection = Vector2.zero;
     private EPlayerState playerState = EPlayerState.Idle;
 
+    [Header("Smooth Slope")]
+    [SerializeField] private float smoothSlopeDistance = 0.5f;
+    [SerializeField] private LayerMask walkableLayers;
+
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+
+
+
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
+    [SerializeField] private BoolEventChannelSO lockCameraEvent;
 
     [SerializeField] private bool canStand = true;
     [SerializeField] private LayerMask blockingLayers;
     [SerializeField] private float ceilingCheckDistance = 2f;
 
-
     // Here be Repeating Code from player controller, Refactor me later
 
     private void OnEnable()
     {
-        crouchInput = InputSystem.actions["crouch"];
-
-        crouchInput.started += ctx =>
-        {
-
-            float currentMoveSpeed = animator.GetFloat("Speed");
-            // Magic number. Make walk & run state to check or smth
-            if (currentMoveSpeed >= minSpeedForSlide && playerState == EPlayerState.Moving)
-            {
-                StartSlide();
-                return;
-            }
-            
-            if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
-            {
-                changePlayerStateEvent.RaiseEvent(EPlayerState.Crouching);
-                Crouch();
-                return;
-            }
-
-            if (!canStand)
-                return;
-
-            else if (playerState == EPlayerState.Crouching && currentMoveSpeed > 0)
-            {
-                changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
-                UnCrouch();
-            }
-            else if (playerState == EPlayerState.Crouching && currentMoveSpeed == 0)
-            {
-                changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
-                UnCrouch();
-            }
-        };
-        crouchInput.canceled += ctx =>
-        {
-            // Player Interrupt slide?
-            //StopSlide();
-        };
-
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
     }
+
     private void OnDisable()
     {
-        crouchInput.started -= ctx =>
-        {
-            StartSlide();
-        };
-        crouchInput.canceled -= ctx =>
-        {
-            //StopSlide();
-        };
-
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;
     }
     void Start()
     {
-        animator = GetComponentInChildren<Animator>();
         characterController = GetComponent<CharacterController>();
     }
     private void FixedUpdate()
     {
-        if (playerState == EPlayerState.Sliding)
+        if(characterController.isGrounded && landingRollEnabled && playerState != EPlayerState.Rolling)
         {
-            Vector3 finalSlide = moveDirection * Mathf.Clamp(currentSlideSpeed, 0, 999);
+            currentRollTime = 0;
+            lockCameraEvent.RaiseEvent(true);
+            SetCrouchColliderSize();
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Rolling);
+        }
 
-            characterController.Move(finalSlide * Time.deltaTime);
-            animator.SetFloat("Speed", currentSlideSpeed);
+        if(playerState == EPlayerState.Rolling) // Same as slide for now. Combine?? 
+        {
+            // ANIMATION SHOULD CONTROL DURATION????
 
+            // new Vector3(0, -2, 0) is slight gravity so CharacterController sets "isGrounded"
+            Vector3 finalRoll = new Vector3(0, -2, 0) + transform.forward * Mathf.Clamp(forwardRollSpeed, 0, 999);
+
+            characterController.Move(Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance) + finalRoll * Time.deltaTime);
+
+            //currentSlideSpeed -= Time.deltaTime * slideSpeedDegradeRate;
+            currentRollTime += Time.deltaTime;
+            if (currentRollTime > maxRollTime)
+            {
+                TryStandUp();
+                lockCameraEvent.RaiseEvent(false);
+            }
+            changePlayerSpeedEvent.RaiseEvent(currentRollSpeed);
+        }
+        else if (playerState == EPlayerState.Sliding)
+        {
+            // new Vector3(0, -2, 0) is slight gravity so CharacterController sets "isGrounded"
+            Vector3 finalSlide = new Vector3(0, -2, 0) + moveDirection * Mathf.Clamp(currentSlideSpeed, 0, 999) + Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance);
+
+            characterController.Move(Tools.SmoothSlope(transform, characterController, playerState, walkableLayers, smoothSlopeDistance) + finalSlide * Time.deltaTime);
+            
             currentSlideSpeed -= Time.deltaTime * slideSpeedDegradeRate;
             currentSlideTime += Time.deltaTime;
             if(currentSlideTime > maxSlideTime)
             {
-                StopSlide();
+                TryStandUp();
+                lockCameraEvent.RaiseEvent(false);
             }
             changePlayerSpeedEvent.RaiseEvent(currentSlideSpeed);
         }
-
-        LayerMask layerMask = LayerMask.GetMask("Wall", "Vault");
         canStand = !CheckCeilingSphere(blockingLayers, ceilingCheckDistance);
+    }
+    public void Init(InputActionMap moveInputMap)
+    {
+        this.moveInput = moveInputMap.FindAction("move");
+    }
+    public void HandleCrouchInput()
+    {
+        float currentMoveSpeed = characterController.velocity.magnitude;
+        // Magic number. Make walk & run state to check or smth
+
+        if (playerState == EPlayerState.Jumping || playerState == EPlayerState.Falling)
+        {
+            landingRollEnabled = true;
+        }
+
+        if (currentMoveSpeed >= minSpeedForSlide && playerState == EPlayerState.Moving)
+        {
+            StartSlide();
+            return;
+        }
+
+        if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
+        {
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Crouching);
+            SetCrouchColliderSize();
+            return;
+        }
+
+        if (!canStand)
+            return;
+
+        else if (playerState == EPlayerState.Crouching && currentMoveSpeed > 0)
+        {
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
+            SetStandingColliderSize();
+        }
+        else if (playerState == EPlayerState.Crouching && currentMoveSpeed == 0)
+        {
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
+            SetStandingColliderSize();
+        }
+        return;
     }
     private bool CheckCeilingSphere(LayerMask layerMask, float distance)
     {
@@ -130,17 +163,18 @@ public class Slide : MonoBehaviour
         Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.up) * distance, Color.mediumSpringGreen);
         if (Physics.SphereCast(transform.position, colliderStandHeight / 4, transform.TransformDirection(Vector3.up), out hit, distance, layerMask))
         {
+            Debug.Log("Can't stand");
             return true;
         }
         return false;
     }
-    private void Crouch()
+    private void SetCrouchColliderSize()
     {
         characterController.height = colliderCrouchHeight;
         characterController.center = new Vector3(0, colliderCrouchCenter, 0);
         characterController.radius = colliderCrouchRadius;
     }
-    private void UnCrouch()
+    private void SetStandingColliderSize()
     {
         characterController.height = colliderStandHeight;
         characterController.center = new Vector3(0, colliderStandCenter, 0);
@@ -148,35 +182,35 @@ public class Slide : MonoBehaviour
     }
     private void StartSlide()
     {
-        moveInput = InputSystem.actions["move"].ReadValue<Vector2>();
-        if (moveInput != Vector2.up)
+        if (moveInput.ReadValue<Vector2>() != Vector2.up)
             return;
 
         currentSlideTime = 0;
-        currentSlideSpeed = animator.GetFloat("Speed");
+        currentSlideSpeed = characterController.velocity.magnitude;
 
-        characterController.height = colliderCrouchHeight;
-        characterController.center = new Vector3(0, colliderCrouchCenter, 0);
-        characterController.radius = colliderCrouchRadius;
+        SetCrouchColliderSize();
 
         Vector3 forward = transform.TransformDirection(Vector3.forward);
         moveDirection = (forward * 1);
 
         changePlayerStateEvent.RaiseEvent(EPlayerState.Sliding);
     }
-    private void StopSlide()
+    private void TryStandUp()
     {
         if(canStand)
         {
-            characterController.height = colliderStandHeight;
-            characterController.center = new Vector3(0,colliderStandCenter,0);
-            characterController.radius = colliderStandRadius;
+            SetStandingColliderSize();
             changePlayerStateEvent.RaiseEvent(EPlayerState.Moving);
         }
         else
         {
             changePlayerStateEvent.RaiseEvent(EPlayerState.Crouching);
         }
+        landingRollEnabled = false;
+    }
+    public void ResetLandingRoll()
+    {
+        landingRollEnabled = false;
     }
     private void OnChangePlayerState(EPlayerState state)
     {
