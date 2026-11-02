@@ -22,6 +22,8 @@ public class MoveToTarget : IStrategy
     public Node.Status Process()
     {
         //Debug.Log("Patrolling: Current waypoint: " + patrolWaypoints[currentWaypointIndex].name);
+        agent.isStopped = false;
+        agent.speed = patrolSpeed;
 
         agent.SetDestination(moveTarget.position);
         //entity.LookAt(target, Vector3.up);

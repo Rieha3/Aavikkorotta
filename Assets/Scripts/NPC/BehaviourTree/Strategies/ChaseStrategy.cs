@@ -9,22 +9,25 @@ public class ChaseStrategy : IStrategy
     private readonly NavMeshAgent agent;
     private readonly Transform moveTarget;
     private readonly float chaseSpeed;
+    private readonly float attackRange;
     Func<bool> aggro;
     // float loiterTimeAtWaypoint?
 
-    public ChaseStrategy(Transform entity, NavMeshAgent agent, Transform moveTarget, float chaseSpeed, Func<bool> aggro)
+    public ChaseStrategy(Transform entity, NavMeshAgent agent, Transform moveTarget, float chaseSpeed, Func<bool> aggro, float attackRange)
     {
         this.entity = entity;
         this.agent = agent;
         this.chaseSpeed = chaseSpeed;
         this.moveTarget = moveTarget;
         this.aggro = aggro;
+        this.attackRange = attackRange; 
     }
 
     private bool StopChase() => !aggro();
 
     public Node.Status Process()
     {
+        agent.isStopped = false;
         agent.speed = chaseSpeed;
         agent.updateRotation = false;
 
@@ -40,6 +43,7 @@ public class ChaseStrategy : IStrategy
         //}
         if(StopChase())
         {
+            entity.GetComponent<Guard>().ChangeAlertState(NPC_State.Calm, true);
             return Node.Status.Failure;
         }
         return Node.Status.Running;

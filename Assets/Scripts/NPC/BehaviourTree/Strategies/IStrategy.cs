@@ -1,4 +1,6 @@
 
+using System.Xml.Linq;
+
 public interface IStrategy
 {
     Node.Status Process();
@@ -6,4 +8,9 @@ public interface IStrategy
     {
         // default behaviour here
     }
+    void Debug(string name)
+    {
+
+    }
 }
+
