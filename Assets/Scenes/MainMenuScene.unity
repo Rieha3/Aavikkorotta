@@ -1790,8 +1790,8 @@ MonoBehaviour:
   backgroundCanvas: {fileID: 639049683}
   menuCanvas: {fileID: 1144596702}
   hideMenuCanvas: 1
-  backgroundFadeTime: 1
-  menuFadeTime: 0.7
+  backgroundFadeTime: 2
+  menuFadeTime: 1.5
   videoClip: {fileID: 32900000, guid: b209b0c987931e24d84af77aa03f6cff, type: 3}
   videoFit: 0
   videoArea: {fileID: 0}
@@ -1811,7 +1811,7 @@ MonoBehaviour:
   onFinished:
     m_PersistentCalls:
       m_Calls: []
-  restoreAfterFinish: 1
+  restoreAfterFinish: 0
   debugLog: 0
 --- !u!1001 &876862900
 PrefabInstance:
