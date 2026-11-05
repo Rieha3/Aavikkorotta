@@ -6,13 +6,26 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+// =====================================================================
+// MUUTOKSET (5.11.2026)
+//
+// 1. gamePausedEvent tarkistetaan ennen käyttöä (Pause ja Resume).
+//    Jos kenttä on tyhjä Inspectorissa, peli ei enää kaadu virheeseen
+//    kesken pausen. Consoleen tulee varoitus, jotta puute huomataan.
+//
+// HUOM: myös GameSettingsController reagoi Esc-näppäimeen. Jos molemmat
+// ovat samassa scenessä, laita toisesta Esc pois päältä (tässä Use Escape Key).
+//
+// Kaikki muutoskohdat on merkitty koodiin kommentilla "MUUTOS".
+// =====================================================================
+
 // Liitetään "PauseManager"-GameObjectiin. PauseManagerin pitää olla koko ajan aktiivinen,
 // vain PausePanel on aluksi pois päältä.
 public class PauseMenu : MonoBehaviour
 {
     // Muut scriptit (esim. pelaajan input) voivat tarkistaa: if (PauseMenu.IsPaused) return;
     [field: SerializeField] public static bool IsPaused { get; private set; }
-    [field: SerializeField]public bool isPaused => IsPaused;
+    [field: SerializeField] public bool isPaused => IsPaused;
 
     [Header("UI")]
     [Tooltip("PausePanel-objekti (Canvasin alla)")]
@@ -72,6 +85,7 @@ public class PauseMenu : MonoBehaviour
         AudioManager.Instance != null ? AudioManager.Instance.mainAudioMixer : null;
 
     [Header("Broadcasting Events")]
+    [Tooltip("Ilmoittaa muille järjestelmille, kun peli pysäytetään tai jatkuu. Pitää olla asetettuna.")]
     [SerializeField] private BoolEventChannelSO gamePausedEvent;
 
 
@@ -165,7 +179,8 @@ public class PauseMenu : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(firstSelected);
         }
 
-        gamePausedEvent.RaiseEvent(true);
+        // MUUTOS: tarkistetaan, että event on asetettu, ennen kuin sitä kutsutaan.
+        RaisePausedEvent(true);
     }
 
     // Liitä Continue-napin OnClick()-tapahtumaan
@@ -190,7 +205,22 @@ public class PauseMenu : MonoBehaviour
 
         mixerTarget = 0f; // vaimennus häviää pehmeästi
 
-        gamePausedEvent.RaiseEvent(false);
+        // MUUTOS: tarkistetaan, että event on asetettu, ennen kuin sitä kutsutaan.
+        RaisePausedEvent(false);
+    }
+
+    // MUUTOS: uusi apumetodi. Kutsuu gamePausedEventiä vain, jos se on asetettu
+    // Inspectorissa. Muuten Consoleen tulee varoitus eikä peli kaadu.
+    private void RaisePausedEvent(bool paused)
+    {
+        if (gamePausedEvent != null)
+        {
+            gamePausedEvent.RaiseEvent(paused);
+        }
+        else
+        {
+            Debug.LogWarning("PauseMenu: Game Paused Event puuttuu Inspectorista. Muut järjestelmät eivät saa tietoa pausesta.", this);
+        }
     }
 
     // ---------- NAPIT ----------
