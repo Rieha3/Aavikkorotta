@@ -7061,6 +7061,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5495902117074765545, guid: 4ce152fe3dd8b4d4889288af400e3ef1, type: 3}
+--- !u!4 &454989854 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4679565818509969682, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+  m_PrefabInstance: {fileID: 1178134587}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &471810323
 GameObject:
   m_ObjectHideFlags: 0
@@ -16304,13 +16309,39 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7958544585786106383, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      insertIndex: 6
+      addedObject: {fileID: 1178134603}
   m_SourcePrefab: {fileID: 100100000, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
 --- !u!4 &1178134588 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 863787516081121808, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
   m_PrefabInstance: {fileID: 1178134587}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1178134603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049770681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22c7d8b25eb9ad7d598e1e483284c77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  kickOrigin: {fileID: 454989854}
+  hitDelay: 0.25
+  reach: 1
+  height: 0.8
+  radius: 0.6
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 10240
+  kickForce: 300
+  kickLift: 100
 --- !u!1 &1178764960 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3824631726052641049, guid: a70af5cdacd3840f7a20f5200a0cd787, type: 3}
