@@ -43,7 +43,7 @@ public class Zipline : MonoBehaviour
         localZip.AddComponent<Rigidbody>().useGravity = false; // localZip sphere doesn't use gravity
         localZip.GetComponent<Collider>().isTrigger = true; // localZip sphere is trigger
         
-        //localZip.GetComponent<MeshRenderer>().enabled = false;    // uncommenting this one once the whole thing is working, so that the sphere is not visible
+        localZip.GetComponent<MeshRenderer>().enabled = false;    // Hides the sphere that spawns when player starts ziplining
 
         player.GetComponent<PlayerController>().enabled = false; // disable player controls for the zipline duration
         player.transform.parent = localZip.transform; // setting player parent to localZip transform so that player will follow along the movement of the localZip

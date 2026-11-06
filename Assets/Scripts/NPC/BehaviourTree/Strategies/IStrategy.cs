@@ -1,4 +1,7 @@
 
+using System.Xml.Linq;
+using UnityEngine;
+
 public interface IStrategy
 {
     Node.Status Process();
@@ -6,4 +9,11 @@ public interface IStrategy
     {
         // default behaviour here
     }
+    void Debug(string name)
+    {
+
+    }
+    public abstract GameObject GetEntity();
+
 }
+

@@ -4,9 +4,22 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
-
-
-
+// =====================================================================
+// MUUTOKSET (5.11.2026)
+//
+// 1. PlaySFXAtPosition sai valinnaisen parametrin alertGuards (oletus true).
+//    Sillä voi estää ääntä hälyttämästä vartijoita, esim. vartijan omat
+//    askeleet. Vanhat kutsut (AudioTrigger, FootstepFoot) toimivat ennallaan.
+// 2. PlaySFXInternal välittää alertGuards-tiedon eteenpäin ja kutsuu
+//    MakeNoiseForGuardia vain, kun se on true.
+// 3. PlaySFX (ilman sijaintia) ei enää tarkista vartijoiden kuulemista.
+//    Ennen tarkistus tehtiin maailman nollapisteestä (0,0,0), mikä oli bugi.
+// 4. Poistettu testitulosteet "AUDIO 1" ja "AUDIO 2", jotka tulostuivat
+//    Consoleen jokaisella askeleella.
+// 5. MakeNoiseForGuard(Vector3?) palaa heti, jos sijaintia ei ole.
+//
+// Kaikki muutoskohdat on merkitty koodiin kommentilla "MUUTOS".
+// =====================================================================
 
 
 /// <summary>
@@ -21,6 +34,10 @@ using UnityEngine.SceneManagement;
 /// Kaikki äänten asetukset määritellään AudioEntryissä.
 /// Pelin muu koodi käyttää vain AudioManageria, esim:
 /// AudioManager.Instance.PlaySFX("Jump");
+///
+/// HUOM: SFX-äänet voivat hälyttää vartijat (ks. MakeNoiseForGuard
+/// tiedoston lopussa). Äänen Max Distance on samalla matka, jolta
+/// vartijat voivat kuulla sen.
 /// </summary>
 public class AudioManager : MonoBehaviour
 {
@@ -82,7 +99,7 @@ public class AudioManager : MonoBehaviour
     [Header("SOUND EFFECTS")]
     public AudioEntry[] soundEffects;
 
-    [Tooltip("Kuinka monta AudioSourcea luodaan valmiiksi SFX-poolliin.")]
+    [Tooltip("Kuinka monta AudioSourcea luodaan valmiiksi SFX-poolliin. Nosta (esim. 24), jos scenessä on useita vartijoita tai NPC:itä, joilla on askeläänet.")]
     [Min(0)]  //estää käyttäjävirheen negatiivinen arvo
     public int initialSfxPoolSize = 12;
 
@@ -118,43 +135,43 @@ public class AudioManager : MonoBehaviour
     // ======== METHODS ======== //
     //
     // 1.   private void    Awake()
+    //      private void    OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    //      private void    ApplySceneMusic(string sceneName)
+    //      private void    ApplySceneAmbient(string sceneName)
+    //      private void    OnDestroy()
     // 2.   private void    Start()
     // 3.   private         AudioSource CreatePooledSource(List<AudioSource> pool, string sourceName)
     // 3.1  private AudioSource GetAvailableSource(List<AudioSource> pool, string poolName)
     // 4.   public void     PlayMusic(string audioName)
-    // 
-
     // 4.1  public void     StopMusic()
-    // 4.2  Public void     SetMusicVolume(float volume)
+    // 4.2  public void     SetMusicVolume / SetAmbientVolume / SetSFXVolume / SetUIVolume(float volume)
     // 5.   public void     FadeInMusic(string audioName)
     // 6.   public void     FadeInMusic(string audioName, float duration)
     // 7.   private IEnumerator FadeInMusicRoutine(string audioName, float duration)
     // 8.   public void     FadeOutMusic()
-
-
     // 8.1  public void     FadeOutMusic(float duration)
     // 9.   private IEnumerator FadeOutMusicRoutine(float duration)
     // 10.  public void     PlayUI(string audioName)
     // 11.  public void     PlaySFX(string audioName)
-    // 11.1 public void     PlaySFXAtPosition(string audioName, Vector3 position)
-    // 11.1.1 public void   PlaySFXAttached(string audioName, Transform target)
-
-    // 11.2 private void    PlaySFXInternal(string audioName, Vector3? worldPosition)
-    // 11.2.1 private void  PlaySFXAttachedInternal(string audioName, Transform target)
-    // 11.2.2 private IEnumerator FollowSfxTarget( AudioSource source,Transform target,float delay)
-    // 12.  private IEnumerator ReleaseSfxSourceWhenFinished(AudioSource source)
+    // 11.1 public void     PlaySFXAtPosition(string audioName, Vector3 position, bool alertGuards = true)   (MUUTOS)
+    // 11.1.1 public AudioSource PlaySFXAttached(string audioName, Transform target)
+    // 11.2 private void    PlaySFXInternal(string audioName, Vector3? worldPosition, bool alertGuards)       (MUUTOS)
+    // 11.2.1 private AudioSource PlaySFXAttachedInternal(string audioName, Transform target)
+    // 11.2.2 private IEnumerator FollowSfxTarget(AudioSource source, Transform target, float delay)
+    // 12.  private IEnumerator ReleaseSfxSourceWhenFinished(AudioSource source, float delay)
     // 13.  public void     StopAllSFX()
+    // 13.1 public void     StopSFXSource(AudioSource source, AudioClip expectedClip, float fadeTime = 0f)
+    // 13.2 private IEnumerator FadeOutAndStopSfx(AudioSource source, AudioClip expectedClip, float duration)
     // 14.  public void     PlayAmbient(string audioName)
-    // 14.1 private IEnumerator ReleaseAmbientSourceWhenFinished(AudioSource source,float delay)
+    // 14.1 private IEnumerator ReleaseAmbientSourceWhenFinished(string audioName, AudioSource source, float delay)
     // 15.  public void     StopAmbient(string audioName)
-
-
     // 16.  public void     StopAllAmbient()
     // 17.  private AudioEntry FindEntry(AudioEntry[] entries, string audioName)
     // 18.  private bool    HasClips(AudioEntry entry, string audioName)
     // 18.1 private void    OnValidate()
     // 18.2 private void    ValidateEntries(AudioEntry[] entries)
-    //
+    // 19.  private static void MakeNoiseForGuard(Transform target, AudioSource source)
+    // 19.1 private static void MakeNoiseForGuard(Vector3? position, AudioSource source)              (MUUTOS)
     //
     // ======== METHODS ======== //
 
@@ -617,29 +634,49 @@ public class AudioManager : MonoBehaviour
     // ---------------------------------------------------------
 
     // 11 //
+    // Soittaa SFX-äänen AudioManagerin omasta sijainnista.
+    // MUUTOS: alertGuards = false. Äänellä ei ole paikkaa pelimaailmassa,
+    // joten vartijoiden kuulemista ei tarkisteta. Aiemmin tarkistus tehtiin
+    // maailman nollapisteestä (0,0,0), mikä oli virhe.
     public void PlaySFX(string audioName)
     {
-        PlaySFXInternal(audioName, null);
+        PlaySFXInternal(audioName, null, false);
     }
 
     // 11.1 //
-    public void PlaySFXAtPosition(string audioName, Vector3 position)
+    // Soittaa SFX-äänen annetusta sijainnista (3D-ääni).
+    //
+    // MUUTOS: uusi valinnainen parametri alertGuards (oletus true).
+    //   true  = ääni voi hälyttää vartijat, jos pelaaja on äänen lähellä
+    //           (pelaajan askeleet, ruukun hajoaminen jne.)
+    //   false = ääni ei koskaan hälytä vartijoita
+    //           (vartijoiden ja NPC:iden omat askeleet)
+    // Vanhat kutsut kahdella parametrilla toimivat kuten ennenkin.
+    //
+    // MUUTOS: poistettu testituloste Debug.Log("AUDIO 1").
+    public void PlaySFXAtPosition(string audioName, Vector3 position, bool alertGuards = true)
     {
-        PlaySFXInternal(audioName, position);
+        PlaySFXInternal(audioName, position, alertGuards);
     }
 
-    // 11.1.1 // 
+    // 11.1.1 //
     /// <summary>
     /// Plays an SFX that follows a Transform while the sound is active.
     /// Useful for moving sound sources such as vehicles, animals or projectiles.
+    ///
+    /// Hälyttää vartijat vain, jos target kuuluu pelaajaan (root-objektin tagi Player).
+    /// Vartijoiden ja NPC:iden omat äänet (esim. miekanlyönti StateSoundilla)
+    /// eivät siis hälytä ketään.
     /// </summary>
+    // MUUTOS: poistettu testituloste Debug.Log("AUDIO 2").
     public AudioSource PlaySFXAttached(string audioName, Transform target)
     {
         return PlaySFXAttachedInternal(audioName, target);
     }
 
     // 11.2 //
-    private void PlaySFXInternal(string audioName, Vector3? worldPosition)
+    // MUUTOS: uusi parametri alertGuards. Ks. PlaySFXAtPosition.
+    private void PlaySFXInternal(string audioName, Vector3? worldPosition, bool alertGuards)
     {
         AudioEntry entry = FindEntry(soundEffects, audioName);
 
@@ -685,7 +722,12 @@ public class AudioManager : MonoBehaviour
         StartCoroutine(
             ReleaseSfxSourceWhenFinished(source, entry.delay)
         );
-        MakeNoiseForGuard(worldPosition, source);
+
+        // MUUTOS: vartijoiden kuuleminen tarkistetaan vain, kun alertGuards on true.
+        if (alertGuards)
+        {
+            MakeNoiseForGuard(worldPosition, source);
+        }
     }
 
     // 11.2.1 //
@@ -1182,11 +1224,25 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+
+    // ---------------------------------------------------------
+    // VARTIJOIDEN KUULEMINEN
+    // ---------------------------------------------------------
+    // Näillä AudioManager kertoo vartijoille (Hearing-komponentti),
+    // että ne kuulivat pelaajan aiheuttaman äänen. Kuulomatka on
+    // äänen Max Distance AudioManagerin listassa.
+    //
+    // Vartijan reaktio (mitä vartija tekee kuultuaan) on Hearing.cs:n
+    // PlayerHeard-metodissa, ei tässä tiedostossa.
+
+    // 19 //
+    // Käytetään PlaySFXAttachedin kanssa (esim. StateSound).
+    // Hälyttää vain, jos ääni kuuluu pelaajalle (root-objektin tagi Player).
     private static void MakeNoiseForGuard(Transform target, AudioSource source)
     {
         if (target.root.gameObject.CompareTag("Player"))
         {
-            Collider[] colliders = Physics.OverlapSphere(target.position, source.maxDistance, LayerMask.GetMask("Guard"));
+            Collider[] colliders = Physics.OverlapSphere(target.position, source.maxDistance, LayerMask.GetMask("Guard", "Civilian"));
 
             foreach (var vartijaCollider in colliders)
             {
@@ -1197,20 +1253,27 @@ public class AudioManager : MonoBehaviour
             }
         }
     }
+
+    // 19.1 //
+    // Käytetään PlaySFXAtPositionin kanssa (askeleet, AudioTrigger).
+    // Hälyttää äänen Max Distance -säteellä olevat vartijat, jos myös
+    // pelaaja on saman säteen sisällä.
     private static void MakeNoiseForGuard(Vector3? position, AudioSource source)
     {
-        Vector3 pos = Vector3.zero;
-
-        if (position != null)
+        // MUUTOS: ilman sijaintia ei tarkisteta mitään. Aiemmin käytettiin
+        // maailman nollapistettä (0,0,0), mikä antoi vääriä hälytyksiä.
+        if (position == null)
         {
-            pos = (Vector3)position;
+            return;
         }
+
+        Vector3 pos = (Vector3)position;
 
         Collider[] colliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Player"));
 
         if (colliders.Length != 0)
         {
-            Collider[] guardColliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Guard"));
+            Collider[] guardColliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Guard", "Civilian"));
 
             foreach (var vartijaCollider in guardColliders)
             {
