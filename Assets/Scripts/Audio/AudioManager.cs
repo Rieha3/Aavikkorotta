@@ -1242,7 +1242,7 @@ public class AudioManager : MonoBehaviour
     {
         if (target.root.gameObject.CompareTag("Player"))
         {
-            Collider[] colliders = Physics.OverlapSphere(target.position, source.maxDistance, LayerMask.GetMask("Guard"));
+            Collider[] colliders = Physics.OverlapSphere(target.position, source.maxDistance, LayerMask.GetMask("Guard", "Civilian"));
 
             foreach (var vartijaCollider in colliders)
             {
@@ -1273,7 +1273,7 @@ public class AudioManager : MonoBehaviour
 
         if (colliders.Length != 0)
         {
-            Collider[] guardColliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Guard"));
+            Collider[] guardColliders = Physics.OverlapSphere(pos, source.maxDistance, LayerMask.GetMask("Guard", "Civilian"));
 
             foreach (var vartijaCollider in guardColliders)
             {
