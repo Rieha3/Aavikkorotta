@@ -29,4 +29,8 @@ public class HuhStrategy : IStrategy
         countdown = 1f;
         return Node.Status.Success;
     }
+    public GameObject GetEntity()
+    {
+        return guard.gameObject;
+    }
 }

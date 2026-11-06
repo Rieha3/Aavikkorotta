@@ -24,6 +24,7 @@ public class NPC : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        Debug.Log("NAVMESHAGENT: " + agent);
     }
     public string GetNameString()
     {
