@@ -206,6 +206,13 @@ public class RotateBodyToMoveDir : MonoBehaviour
             else
                 targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
         }
+        else if(playerState.CurrentPlayerState == EPlayerState.Climbing)
+        {
+            if (targetTransform.rotation.eulerAngles.y < 0)
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -1 * targetTransform.rotation.eulerAngles.y + 180, transform.root.rotation.eulerAngles.z);
+            else
+                targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
+        }
         else
         {
             if (targetTransform.rotation.eulerAngles.y < 0)
