@@ -83,6 +83,10 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
             inputs.Player.Move.Disable();
             inputs.Player.Jump.Disable();
         }
+        else if (playerState == EPlayerState.Dead)
+        {
+            inputs.Player.Disable();
+        }
     }
 
     private void ToggleInputs(bool isPaused)

@@ -6,12 +6,9 @@ public class IdleStrategy : IStrategy
 {
     private Transform entity;
     private NavMeshAgent agent;
-
-
     private float chanceToEndIdle = 66f;
     private float stopIdleTime = 2f;
     private float timer = 0;
-
     public IdleStrategy(Transform entity, NavMeshAgent agent)
     {
         this.entity = entity;
@@ -40,8 +37,6 @@ public class IdleStrategy : IStrategy
                     return Node.Status.Success;
                 }
             }
-
-
             agent.isStopped = true;
         }
         return Node.Status.Running;
