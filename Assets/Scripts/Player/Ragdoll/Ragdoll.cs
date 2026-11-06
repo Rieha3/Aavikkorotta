@@ -18,6 +18,9 @@ public class Ragdoll : MonoBehaviour
     private readonly List<Collider> boneColliders = new();
 
     public Transform Hips => ragBody.transform;
+    public Rigidbody RagBody => ragBody;
+
+    private readonly List<Transform> orginalParents = new();
     public bool IsActive { get; private set; }
 
     private void Awake()
@@ -32,18 +35,39 @@ public class Ragdoll : MonoBehaviour
         SetPhysics(false);
     }
 
-    public void Enable()
+     public void Enable()
     {
         if (IsActive) return;
         if (animator == null) return;
         animator.enabled = false;
 
+        orginalParents.Clear();
         foreach (Reparent r in reparentOnDeath)
+        {
+            orginalParents.Add(r.bone != null ? r.bone.parent : null);
             if (r.bone != null && r.newParent != null)
                 r.bone.SetParent(r.newParent, true);
+        }
 
         SetPhysics(true);
         IsActive = true;
+    }
+
+     public void Disable()
+    {
+        if (!IsActive) return;
+        SetPhysics(false);
+
+        for (int i = 0; i < reparentOnDeath.Count && i < orginalParents.Count; i++)
+        {
+            Transform bone = reparentOnDeath[i].bone;
+            if (bone != null && orginalParents[i] != null)
+                bone.SetParent(orginalParents[i], true);
+        }
+
+        if (animator != null)
+            animator.enabled = true;
+        IsActive = false;
     }
 
     public void SetVelocity(Vector3 velocity)
