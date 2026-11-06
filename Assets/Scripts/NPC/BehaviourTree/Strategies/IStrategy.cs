@@ -1,5 +1,6 @@
 
 using System.Xml.Linq;
+using UnityEngine;
 
 public interface IStrategy
 {
@@ -12,5 +13,7 @@ public interface IStrategy
     {
 
     }
+    public abstract GameObject GetEntity();
+
 }
 

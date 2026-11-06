@@ -18,7 +18,6 @@ public class MoveToTarget : IStrategy
         this.patrolSpeed = patrolSpeed;
         this.moveTarget = moveTarget;
     }
-
     public Node.Status Process()
     {
         //Debug.Log("Patrolling: Current waypoint: " + patrolWaypoints[currentWaypointIndex].name);
@@ -41,5 +40,9 @@ public class MoveToTarget : IStrategy
 
         //Debug.Log("Patrolling: Path Calculated: " + isPathCalculated);
         return Node.Status.Running;
+    }
+    public GameObject GetEntity()
+    {
+        return entity.gameObject;
     }
 }

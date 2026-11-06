@@ -11,4 +11,8 @@ public class Condition : IStrategy
         
     }
     public Node.Status Process() => predicate() ? Node.Status.Success : Node.Status.Failure;
+    public GameObject GetEntity()
+    {
+        return null;
+    }
 }

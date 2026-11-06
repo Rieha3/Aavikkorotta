@@ -24,7 +24,8 @@ public class Leaf : Node
 
             }
             else
-                Debugger.Instance.SetNPCTaskText(name);
+                Debugger.Instance.SetNPCTaskText(name, strategy.GetEntity());
+
         }
         return strategy.Process();
     }

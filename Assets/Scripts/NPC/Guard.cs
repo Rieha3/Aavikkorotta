@@ -11,7 +11,6 @@ public class Guard : NPC
     private FieldOfView fov;
     private Hearing hearing;
 
-
     [SerializeField] private GameObject player;
     [SerializeField] private PatrolPath patrolPath;
 
@@ -23,7 +22,11 @@ public class Guard : NPC
     [SerializeField] private bool isActive = false;
 
     [Header("Combat")]
-    [SerializeField] private float attackRange = 1.5f;
+    [field: SerializeField] public float AttackRange { get; private set; } = 1.5f;
+    [field: SerializeField] public float AttackCooldown { get; private set; } = 0.5f;
+
+    [Header("Suscpicion")]
+    [field: SerializeField] public float InvestigateTime { get; private set; } = 1.5f;
 
     [Header("DEBUG")]
     [SerializeField] private float timer = 0;
@@ -62,18 +65,14 @@ public class Guard : NPC
         }
         return true;
     }
-
     public bool PlayerDetected()
     {
         return playerDetected;
     }
-
     public NPC_State GetState()
     {
         return state;
     }
-
-
     private void Awake()
     {
         fov = GetComponent<FieldOfView>();
@@ -84,7 +83,6 @@ public class Guard : NPC
     }
     private void Start()
     {
-       
         tree = new BehaviourTree("Guard");
 
         PrioritySelector actions = new PrioritySelector("Guard Logic");
@@ -117,13 +115,13 @@ public class Guard : NPC
 
         Sequence attackSequence = new Sequence("Attack Player Sequence", 100);
         attackSequence.AddChild(new Leaf("Check Range", new Condition(InAttackRange)));
-        attackSequence.AddChild(new Leaf("Attack Player", new AttackStrategy(agent)));
+        attackSequence.AddChild(new Leaf("Attack Player", new AttackStrategy(this, player, agent)));
 
         alertSelector.AddChild(attackSequence);
 
         Sequence chasePlayerSeq = new Sequence("Chase Player", 100);
         chasePlayerSeq.AddChild(new Leaf("IsAggroed", new Condition(IsAggroed)));
-        chasePlayerSeq.AddChild(new Leaf("Chase Player", new ChaseStrategy(transform, agent, player.transform, chaseSpeed, IsAggroed, attackRange)));
+        chasePlayerSeq.AddChild(new Leaf("Chase Player", new ChaseStrategy(transform, agent, player.transform, chaseSpeed, IsAggroed, AttackRange)));
 
         alertSelector.AddChild(chasePlayerSeq);
 
@@ -139,7 +137,7 @@ public class Guard : NPC
        
         tree.Process();
 
-
+        
         if(fov.CanSeePlayer)
         {
             playerDetected = true;
@@ -210,11 +208,11 @@ public class Guard : NPC
         return path;
     }
 
-    private bool InAttackRange()
+    public bool InAttackRange()
     {
         float distanceToPlayer = Vector3.Distance(player.transform.position, transform.position);
 
-        if(distanceToPlayer <= attackRange && playerDetected)
+        if(distanceToPlayer <= AttackRange && playerDetected)
             return true;
         return false;
     }
