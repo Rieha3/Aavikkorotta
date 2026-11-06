@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Playables;
 using UnityEngine.UIElements;
 
@@ -46,7 +47,33 @@ public static class Tools
         }
         return Vector3.zero;
     }
+    public static void SetMoveDestination(NavMeshAgent agent, Vector3 pos)
+    {
+        NavMeshPath path = new NavMeshPath();
+        if (agent.CalculatePath(pos, path))
+        {
+            if (path.status == NavMeshPathStatus.PathPartial)
+            {
+                agent.SetDestination(path.corners[path.corners.Length - 1]);
+            }
+            else
+            {
+                agent.SetDestination(pos);
+            }
+        }
+    }
 
+    public static bool RandomChanceSuccess(float percent)
+    {
+        float rnd = UnityEngine.Random.Range(0, 100);
+
+        if(rnd > percent)
+        {
+            return false;
+        }
+        else
+            return true;
+    }
 }
 public class Lerp
 {

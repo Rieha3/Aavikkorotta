@@ -123,11 +123,15 @@ public class Debugger : MonoBehaviour
             UpdateNPC_Debug(guard);
             npc_debug_panel.SetActive(true);
         }
+        else if (Selection.activeGameObject.TryGetComponent<Civilian>(out Civilian civ))
+        {
+            UpdateNPC_Debug(civ);
+            npc_debug_panel.SetActive(true);
+        }
         else
         {
             npc_debug_panel.SetActive(false);
         }
-
         if(animator != null)
         {
             float speed = animator.GetFloat("Speed");
@@ -138,6 +142,11 @@ public class Debugger : MonoBehaviour
     {
         npc_name_text.text = $"Name: {guard.GetNameString()}";
         npc_state_text.text = $"State: {guard.GetStateString()}";
+    }
+    public void UpdateNPC_Debug(Civilian civ)
+    {
+        npc_name_text.text = $"Name: {civ.GetNameString()}";
+        npc_state_text.text = $"State: {civ.GetStateString()}";
     }
 
     private void UpdatePlayerStateText(EPlayerState playerState)
@@ -158,8 +167,19 @@ public class Debugger : MonoBehaviour
 
     }
 
-    public void SetNPCTaskText(string state)
+    public void SetNPCTaskText(string task, GameObject entity)
     {
-        npc_task_text.text = $"Task: {state}";
+        if (entity == null)
+            return;
+        if (Selection.activeGameObject == null)
+            return;
+        //if (!Selection.activeGameObject.TryGetComponent<Civilian>(out Civilian civ) || !Selection.activeGameObject.TryGetComponent<Guard>(out Guard guard))
+        //    return;
+
+        if(Selection.activeGameObject.name == entity.name)
+        {
+            Debug.Log("NPC TASK: " + task);
+            npc_task_text.text = $"Task: {task}";
+        }
     }
 }

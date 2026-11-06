@@ -235,8 +235,6 @@ public class AnimationConroller : MonoBehaviour
         Vector2 moveDir = moveInput.ReadValue<Vector2>();
         animator.SetFloat("xDir", moveDir.x);
         animator.SetFloat("yDir", moveDir.y);
-
-        
     }
     private void ChangeAnimationState(EPlayerState playerState)
     {

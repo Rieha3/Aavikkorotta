@@ -53,5 +53,10 @@ public class PatrolStrategy : IStrategy
         //Debug.Log("Patrolling: Path Calculated: " + isPathCalculated);
         return Node.Status.Running;
     }
+
+    public GameObject GetEntity()
+    {
+        return entity.gameObject;
+    }
     public void Reset() => currentWaypointIndex = 0;
 }

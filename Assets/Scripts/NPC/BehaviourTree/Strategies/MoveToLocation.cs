@@ -61,5 +61,9 @@ public class MoveToLocation : IStrategy
             }
         }
     }
+    public GameObject GetEntity()
+    {
+        return entity.gameObject;
+    }
     private Vector3 GetLocation() => location();
 }

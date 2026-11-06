@@ -66,7 +66,6 @@ public class Hearing : MonoBehaviour
         lastNoiseLocation = new Vector3(playerTransform.position.x, playerTransform.position.y, playerTransform.position.z);
 
         HearPlayer();
-        Debug.Log($"HEARING GUARD: {distance} DIRECTION: {direction}");
     }
 
     private void HearPlayer()

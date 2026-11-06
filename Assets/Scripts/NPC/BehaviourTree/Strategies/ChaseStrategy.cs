@@ -37,11 +37,13 @@ public class ChaseStrategy : IStrategy
 
         //entity.LookAt(target, Vector3.up);
 
-        //if (!agent.pathPending && agent.remainingDistance < 0.1f)
-        //{
-        //    return Node.Status.Success;
-        //}
-        if(StopChase())
+        if (!agent.pathPending && agent.remainingDistance < attackRange)
+        {
+            agent.isStopped = true;
+            Debug.Log("Chase Success");
+            return Node.Status.Success;
+        }
+        if (StopChase())
         {
             entity.GetComponent<Guard>().ChangeAlertState(NPC_State.Calm, true);
             return Node.Status.Failure;
@@ -81,5 +83,9 @@ public class ChaseStrategy : IStrategy
 
         entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, lookOnLook, Time.deltaTime * 15);
         //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
+    }
+    public GameObject GetEntity()
+    {
+        return entity.gameObject;
     }
 }
