@@ -1,6 +1,23 @@
 UI:
 
-ÄÄNET JOITA ON JO OLEMASSA
+ÄÄNET JOITA ON JO OLEMASSA:
+-Alkuperäinen nimi
+---
+
+\-Tekijä
+-Meidän nimi (Käyttötarkoitus)
+-Omistajaoikeudet
+-Osoite josta ääni löydetty
+-Kansio-osoite eli polku ääneen sijaintiin
+---
+
+### 
+
+### Numerot ovat vain keskustelun helpottamista varten.
+
+
+
+Nov 6, 2026· @Timo
 
 
 ---
@@ -298,7 +315,7 @@ Audio > SFX > Environment > Wildlife
 
 ### SIRPITYS
 
-Ei metatietoja
+### Ei metatietoja
 
 Our name: LinnunaaniTesti
 Audio > SFX > Environment > Wildlife
