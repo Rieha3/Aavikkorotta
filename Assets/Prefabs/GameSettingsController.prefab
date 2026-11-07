@@ -243,6 +243,9 @@ GameObject:
   - component: {fileID: 507666840862868952}
   - component: {fileID: 5749058242364193464}
   - component: {fileID: 2500654625202979626}
+  - component: {fileID: 2030702930846455838}
+  - component: {fileID: 9055416391696815319}
+  - component: {fileID: 5681603868038242382}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -329,10 +332,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 0}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    m_SelectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 0}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -396,6 +399,109 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &2030702930846455838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 341298510837097289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+--- !u!114 &9055416391696815319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 341298510837097289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
+  text: {fileID: 843614976529960040}
+  preset: 0
+  highlightOnPointerHover: 0
+  overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
+  customMaterial: {fileID: 2100000, guid: d049b15b46786a6448c4bfa80d6b279b, type: 2}
+  followMenuLight: 1
+  lightAngleOffset: 95
+  lightSwingAmount: 0
+  lightSwingSpeed: 2
+  useLightGradient: 0
+  lightSideColor: {r: 1, g: 1, b: 1, a: 1}
+  shadowSideColor: {r: 0.5, g: 0.45, b: 0.35, a: 1}
+  lightGradientContrast: 1.5
+  useShine: 1
+  shineDuration: 3.55
+  shineRepeatInterval: 0.33
+  shineReverse: 0
+  transitionSpeed: 10
+  useColorChange: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  useScaleChange: 1
+  normalScale: 1
+  hoverScale: 1.1
+  useOutline: 0
+  normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
+  hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalOutlineWidth: 0
+  hoverOutlineWidth: 0.2
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
+  usePulse: 1
+  pulseAmount: 0.03
+  pulseSpeed: 4
+  useSpacing: 1
+  normalSpacing: 0
+  hoverSpacing: 5
+--- !u!114 &5681603868038242382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 341298510837097289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
+  text: {fileID: 843614976529960040}
+  onlyWhenSelected: 1
+  fadeSpeed: 8
+  sparkleCount: 8
+  gemSprites: []
+  colors:
+  - {r: 1, g: 0.9, b: 0.6, a: 1}
+  sparkleMaterial: {fileID: 0}
+  sizeRange: {x: 10, y: 24}
+  lifetimeRange: {x: 0.6, y: 1.4}
+  maxDelay: 0.8
+  rotationSpeed: 40
+  edgeOffset: 4
+  brightness: 1
+  useGlobalLight: 1
+  localLightAngle: 135
+  lightSource: {fileID: 0}
+  lightInfluence: 0.7
+  lightSharpness: 1.5
 --- !u!1 &388397990354977943
 GameObject:
   m_ObjectHideFlags: 0
@@ -484,6 +590,9 @@ GameObject:
   - component: {fileID: 8575863703813272090}
   - component: {fileID: 8454639148389914606}
   - component: {fileID: 3186506528386624817}
+  - component: {fileID: 7803514272041121871}
+  - component: {fileID: 2510647722962121042}
+  - component: {fileID: 7184644860568306596}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -532,7 +641,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -570,10 +679,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 0}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    m_SelectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 0}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -649,6 +758,109 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &7803514272041121871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431313086972991497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
+  text: {fileID: 622798964128844412}
+  onlyWhenSelected: 1
+  fadeSpeed: 8
+  sparkleCount: 8
+  gemSprites: []
+  colors:
+  - {r: 1, g: 0.9, b: 0.6, a: 1}
+  sparkleMaterial: {fileID: 0}
+  sizeRange: {x: 10, y: 24}
+  lifetimeRange: {x: 0.6, y: 1.4}
+  maxDelay: 0.8
+  rotationSpeed: 40
+  edgeOffset: 4
+  brightness: 1
+  useGlobalLight: 1
+  localLightAngle: 135
+  lightSource: {fileID: 0}
+  lightInfluence: 0.7
+  lightSharpness: 1.5
+--- !u!114 &2510647722962121042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431313086972991497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
+  text: {fileID: 622798964128844412}
+  preset: 0
+  highlightOnPointerHover: 0
+  overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
+  customMaterial: {fileID: 2100000, guid: d049b15b46786a6448c4bfa80d6b279b, type: 2}
+  followMenuLight: 1
+  lightAngleOffset: 95
+  lightSwingAmount: 0
+  lightSwingSpeed: 2
+  useLightGradient: 0
+  lightSideColor: {r: 1, g: 1, b: 1, a: 1}
+  shadowSideColor: {r: 0.5, g: 0.45, b: 0.35, a: 1}
+  lightGradientContrast: 1.5
+  useShine: 1
+  shineDuration: 3.55
+  shineRepeatInterval: 0.33
+  shineReverse: 0
+  transitionSpeed: 10
+  useColorChange: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  useScaleChange: 1
+  normalScale: 1
+  hoverScale: 1.1
+  useOutline: 0
+  normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
+  hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalOutlineWidth: 0
+  hoverOutlineWidth: 0.2
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
+  usePulse: 1
+  pulseAmount: 0.03
+  pulseSpeed: 4
+  useSpacing: 1
+  normalSpacing: 0
+  hoverSpacing: 5
+--- !u!114 &7184644860568306596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431313086972991497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
 --- !u!1 &446452624838841296
 GameObject:
   m_ObjectHideFlags: 0
@@ -2844,13 +3056,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 34
+  m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -6187,13 +6399,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 34
+  m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -7721,6 +7933,9 @@ GameObject:
   - component: {fileID: 400477063782518434}
   - component: {fileID: 1839910872244170422}
   - component: {fileID: 6178214500436258449}
+  - component: {fileID: 3348915768851058477}
+  - component: {fileID: 5393536151027891120}
+  - component: {fileID: 8835184383890236140}
   m_Layer: 5
   m_Name: ControlsButton
   m_TagString: Untagged
@@ -7769,7 +7984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7810,7 +8025,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    m_SelectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 0}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -7874,6 +8089,111 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &3348915768851058477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5419733576792602043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
+  text: {fileID: 3894610933639499493}
+  preset: 0
+  highlightOnPointerHover: 0
+  overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
+  customMaterial: {fileID: 2100000, guid: d049b15b46786a6448c4bfa80d6b279b, type: 2}
+  followMenuLight: 0
+  lightAngleOffset: 95
+  lightSwingAmount: 0
+  lightSwingSpeed: 2
+  useLightGradient: 0
+  lightSideColor: {r: 1, g: 1, b: 1, a: 1}
+  shadowSideColor: {r: 0.5, g: 0.45, b: 0.35, a: 1}
+  lightGradientContrast: 1.5
+  useShine: 1
+  shineDuration: 3.55
+  shineRepeatInterval: 0.33
+  shineReverse: 0
+  transitionSpeed: 10
+  useColorChange: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  useScaleChange: 1
+  normalScale: 1
+  hoverScale: 1.1
+  useOutline: 0
+  normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
+  hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalOutlineWidth: 0
+  hoverOutlineWidth: 0.2
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
+  usePulse: 1
+  pulseAmount: 0.03
+  pulseSpeed: 4
+  useSpacing: 1
+  normalSpacing: 0
+  hoverSpacing: 5
+--- !u!114 &5393536151027891120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5419733576792602043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
+  text: {fileID: 3894610933639499493}
+  onlyWhenSelected: 1
+  fadeSpeed: 8
+  sparkleCount: 8
+  gemSprites: []
+  colors:
+  - {r: 1, g: 0.9137255, b: 0.65882355, a: 1}
+  - {r: 1, g: 0.7882353, b: 0.3019608, a: 1}
+  - {r: 1, g: 0.972549, b: 0.8784314, a: 1}
+  sparkleMaterial: {fileID: 0}
+  sizeRange: {x: 12, y: 26}
+  lifetimeRange: {x: 0.6, y: 1.4}
+  maxDelay: 0.8
+  rotationSpeed: 40
+  edgeOffset: 4
+  brightness: 1.2
+  useGlobalLight: 1
+  localLightAngle: 135
+  lightSource: {fileID: 0}
+  lightInfluence: 0.721
+  lightSharpness: 2.5
+--- !u!114 &8835184383890236140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5419733576792602043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
 --- !u!1 &5421305650088327735
 GameObject:
   m_ObjectHideFlags: 0
@@ -8342,13 +8662,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 34
+  m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -9672,6 +9992,8 @@ GameObject:
   - component: {fileID: 5181698930755839665}
   - component: {fileID: 30780439924745344}
   - component: {fileID: 3235057401860459538}
+  - component: {fileID: 3601342129629928880}
+  - component: {fileID: 8961136874913399832}
   m_Layer: 5
   m_Name: BottomButtonsRow
   m_TagString: Untagged
@@ -9747,6 +10069,35 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &3601342129629928880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6517795423066111654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93289c20abcd97e4b83158b5f4ddd1dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonSounds
+  selectSoundName: Select_Sound
+  clickSoundName: Submit_Sound
+  overrides: []
+  ignoreSelectionAfterEnable: 0.15
+  debugLog: 0
+--- !u!114 &8961136874913399832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6517795423066111654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48a1f37148baab043a818a9eb5b99357, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSelectionKeeper
 --- !u!1 &6519319913006980385
 GameObject:
   m_ObjectHideFlags: 0
@@ -11954,6 +12305,9 @@ GameObject:
   - component: {fileID: 2398313195031313368}
   - component: {fileID: 42965127132262425}
   - component: {fileID: 5906033404351722507}
+  - component: {fileID: 5176428542761160885}
+  - component: {fileID: 6942321699151271250}
+  - component: {fileID: 7388457339756931537}
   m_Layer: 5
   m_Name: ApplyButton
   m_TagString: Untagged
@@ -12002,7 +12356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12040,10 +12394,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 0}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    m_SelectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 0}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -12095,6 +12449,109 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &5176428542761160885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8533363655543305172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+--- !u!114 &6942321699151271250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8533363655543305172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
+  text: {fileID: 3955033603978500632}
+  preset: 0
+  highlightOnPointerHover: 0
+  overrideMaterialFaceColor: 1
+  resetMaterialEffects: 1
+  customMaterial: {fileID: 2100000, guid: d049b15b46786a6448c4bfa80d6b279b, type: 2}
+  followMenuLight: 1
+  lightAngleOffset: 95
+  lightSwingAmount: 0
+  lightSwingSpeed: 2
+  useLightGradient: 0
+  lightSideColor: {r: 1, g: 1, b: 1, a: 1}
+  shadowSideColor: {r: 0.5, g: 0.45, b: 0.35, a: 1}
+  lightGradientContrast: 1.5
+  useShine: 1
+  shineDuration: 3.55
+  shineRepeatInterval: 0.33
+  shineReverse: 0
+  transitionSpeed: 10
+  useColorChange: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  useScaleChange: 1
+  normalScale: 1
+  hoverScale: 1.1
+  useOutline: 0
+  normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
+  hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalOutlineWidth: 0
+  hoverOutlineWidth: 0.2
+  useGlow: 0
+  normalGlowColor: {r: 0.3962264, g: 0.39408594, b: 0.38688144, a: 0}
+  hoverGlowColor: {r: 0.7735849, g: 0.7694059, b: 0.75534, a: 0.8}
+  normalGlowOuter: 0.3
+  hoverGlowOuter: 0.5
+  glowInner: 0.05
+  glowPower: 0.75
+  useShimmer: 0
+  shimmerColor: {r: 1, g: 0.97, b: 0.85, a: 1}
+  shimmerSpeed: 3
+  shimmerColorMix: 0.5
+  shimmerIntensity: 0.35
+  usePulse: 1
+  pulseAmount: 0.03
+  pulseSpeed: 4
+  useSpacing: 1
+  normalSpacing: 0
+  hoverSpacing: 5
+--- !u!114 &7388457339756931537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8533363655543305172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSparkles
+  text: {fileID: 3955033603978500632}
+  onlyWhenSelected: 1
+  fadeSpeed: 8
+  sparkleCount: 8
+  gemSprites: []
+  colors:
+  - {r: 1, g: 0.9, b: 0.6, a: 1}
+  sparkleMaterial: {fileID: 0}
+  sizeRange: {x: 10, y: 24}
+  lifetimeRange: {x: 0.6, y: 1.4}
+  maxDelay: 0.8
+  rotationSpeed: 40
+  edgeOffset: 4
+  brightness: 1
+  useGlobalLight: 1
+  localLightAngle: 135
+  lightSource: {fileID: 0}
+  lightInfluence: 0.7
+  lightSharpness: 1.5
 --- !u!1 &8540822502172431872
 GameObject:
   m_ObjectHideFlags: 0
@@ -12905,13 +13362,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
