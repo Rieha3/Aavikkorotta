@@ -191,7 +191,7 @@ Maker:deleted_user_7146007 (Freesound)
 Our name: Markiisi_short (Markiisille tippuminen)
 Attribution text: No example, free to use commercial and Personal.
 Osoite: https://pixabay.com/sound-effects/film-special-effects-jumping-on-a-bed-80357/
-Audio > SFX > Player > Actions
+Audio > SFX > Bazaar
 ON VIELÄ UNEDITED KANSIOSSA
 (Myös markiisi_long)
 
