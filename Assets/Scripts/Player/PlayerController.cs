@@ -11,6 +11,7 @@ using UnityEngine.SceneManagement;
 public class PlayerController : MonoBehaviour, IPlayerInput
 {
     [SerializeField] private RotateBodyToMoveDir rotateBodyToMoveDir;
+    [SerializeField] private Transform wallJumpDirection;
     private CharacterController characterController;
     private PlayerState playerState;
     private InputAction moveInput;
@@ -48,6 +49,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private Vector3EventChannelSO playerVelocityChangeEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
+    [SerializeField] private VoidEventChannelSO wallJumpEvent;
 
     [Header("Listening to Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
@@ -151,6 +153,10 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         if (playerState.CurrentPlayerState == EPlayerState.Hanging)
         {
 
+        }
+        if(playerState.CurrentPlayerState == EPlayerState.Dead)
+        {
+            return;
         }
         HandleMovement(moveVector);
     }
@@ -282,24 +288,32 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     }
     public void OnJump(InputAction.CallbackContext context)
     {
+        if (!characterController.enabled)
+            return;
         if (playerState.CurrentPlayerState == EPlayerState.WallRunning)
             return;
-
-        if (!characterController.enabled)
+        if (playerState.CurrentPlayerState == EPlayerState.Hanging)
             return;
 
         if (characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Climbing)
         {
             jumped = true;
-
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
         }
         else if (playerState.CurrentPlayerState == EPlayerState.Climbing && canJumpFromClimb)
         {
+            //wallJumpEvent.RaiseEvent();
             jumped = true;
-
+            //StartCoroutine(ClimbJumpRoutine());
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
         }
-        return;
+    }
+
+    public IEnumerator ClimbJumpRoutine()
+    {
+        
+        characterController.Move(wallJumpDirection.forward);
+        yield return new WaitForFixedUpdate();
+
     }
 }

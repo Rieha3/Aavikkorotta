@@ -20,6 +20,23 @@ public class AnimationConroller : MonoBehaviour
 
     [Header("Animator Parameters")]
 
+    [SerializeField] private bool _isDead = false;
+
+    public bool IsDead
+    {
+        get
+        {
+            return _isDead;
+        }
+        set
+        {
+            if (_isDead != value)
+            {
+                _isDead = value;
+                animator.SetBool("isDead", value);
+            }
+        }
+    }
     [SerializeField] private bool _isWallrunning = false;
     public bool IsWallrunning
     {

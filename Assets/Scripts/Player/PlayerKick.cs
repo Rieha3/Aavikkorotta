@@ -57,7 +57,7 @@ public class PlayerKick : MonoBehaviour
 
             Vector3 force = kickOrigin.forward * kickForce + Vector3.up * kickLift;
             Rigidbody bone = guard.IsDown ? hit.attachedRigidbody : null;
-            guard.Knockdown(force, bone);
+            //guard.Knockdown(force, bone);
         }
     }
 

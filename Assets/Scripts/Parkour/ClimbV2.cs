@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder;
@@ -8,10 +10,7 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
     private CharacterController characterController;
     private ParkourScanner scanner;
     private InputAction moveInput;
-
     private EPlayerState playerState;
-
-
 
     [Header("Climb Parameters")]
     [SerializeField] private float minClimbSpeed;
@@ -27,18 +26,20 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
     [SerializeField] private TransformEventChannelSO onClimbPointUpdatedEvent;
     [SerializeField] private BoolEventChannelSO CanClimbJumpEvent;
 
-
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
     [SerializeField] private FloatEventChannelSO freeLookCameraAngleChangedEvent;
+    [SerializeField] private VoidEventChannelSO wallJumpEvent;
 
     private void OnEnable()
     {
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
+        wallJumpEvent.OnEventRaised += LockClimb;
     }
     private void OnDisable()
     {
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;
+        wallJumpEvent.OnEventRaised -= LockClimb;
     }
     private void Start()
     {
@@ -54,7 +55,6 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
         cooldownTimer += Time.deltaTime;
         if (cooldownTimer < 0.7f)
         {
-            Debug.Log("CLIMB COOLDOWN");
             return;
         }
 
@@ -74,7 +74,6 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
         {
             if (scanner.ClimbableWallDetected && !blockClimb)
             {
-                Debug.Log("CLIIIIIIIIIIIMMB");
                 StartClimb();
             }
         }
@@ -128,6 +127,18 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
         {
             Debug.Log("Stop Climb PlayerState Change");
         }
+    }
+
+    private void LockClimb()
+    {
+        StartCoroutine(LockClimbRoutine());
+    }
+
+    private IEnumerator LockClimbRoutine()
+    {
+        blockClimb = true;
+        yield return new WaitForSeconds(0.2f);
+        blockClimb = false;
     }
 
     public void Init(InputActionMap moveInputMap)

@@ -22,6 +22,7 @@ public class Guard : NPC
     [SerializeField] private float chaseSpeed;
     [SerializeField] private float calmDownTime = 5f;
     [SerializeField] private bool isActive = false;
+    [SerializeField] public bool playerDead = false;
 
     [Header("Combat")]
     [field: SerializeField] public float AttackRange { get; private set; } = 1.5f;
@@ -97,7 +98,10 @@ public class Guard : NPC
 
         actions.AddChild(calmSelector);
 
-        Selector cautiousSelector = new Selector("Cautious Selector", 50);
+        Sequence playerAliveSeq = new Sequence("Player Alive Sequence", 50);
+        playerAliveSeq.AddChild(new Leaf("IsAlive", new Condition(IsPlayerAlive)));
+
+        Selector cautiousSelector = new Selector("Cautious Selector", 0);
 
         Sequence sawPlayerSeq = new("Saw Player Sequence", 0);
         sawPlayerSeq.AddChild(new Leaf("Saw Player", new Condition(CanSeePlayer)));
@@ -113,7 +117,9 @@ public class Guard : NPC
 
         cautiousSelector.AddChild(heardPlayerSeq);
 
-        actions.AddChild(cautiousSelector);
+        playerAliveSeq.AddChild(cautiousSelector);
+
+        actions.AddChild(playerAliveSeq);
 
         Selector alertSelector = new Selector("Alert Selector", 100);
 
@@ -145,6 +151,13 @@ public class Guard : NPC
     {
        
         tree.Process();
+
+        //if(playerDead)
+        //{
+        //    playerDetected = false;
+        //    isChasingPlayer = false;
+        //    return;
+        //}
 
         
         if(fov.CanSeePlayer)
@@ -221,13 +234,17 @@ public class Guard : NPC
     {
         float distanceToPlayer = Vector3.Distance(player.transform.position, transform.position);
 
-        if(distanceToPlayer <= AttackRange && playerDetected)
+        if(distanceToPlayer <= AttackRange && IsAggroed())
             return true;
         return false;
     }
     public void ActivateGuard(bool status)
     {
         gameObject.SetActive(status);
+    }
+    public bool IsPlayerAlive()
+    {
+        return !playerDead;
     }
     private void OnDrawGizmos()
     {

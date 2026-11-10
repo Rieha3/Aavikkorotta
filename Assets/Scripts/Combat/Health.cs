@@ -7,6 +7,8 @@ public class Health : MonoBehaviour, IDamageable
     [field: SerializeField] public float HealthRegenPerSecondv { get; private set; }
     [field: SerializeField] public bool IsDead { get; private set; }
 
+    private PlayerDeath playerDeath;
+
     private bool gotDamaged = false;
 
     private float currentLerpTime = 0;
@@ -22,6 +24,8 @@ public class Health : MonoBehaviour, IDamageable
     {
         if(!IsPlayer)
             origColor = colorLerpMaterial.color;
+
+        playerDeath = GetComponent<PlayerDeath>();
     }
 
     private void Update()
@@ -46,6 +50,10 @@ public class Health : MonoBehaviour, IDamageable
         gotDamaged = true;
         if (HealthAmount <= 0)
         {
+            if(IsPlayer && playerDeath != null)
+            {
+                playerDeath.Die();
+            }
             IsDead = true;
         }
     }
@@ -73,6 +81,11 @@ public class Health : MonoBehaviour, IDamageable
         }
     }
     public bool IsGuardDead()
+    {
+        return IsDead;
+    }
+
+    bool IDamageable.IsDead()
     {
         return IsDead;
     }

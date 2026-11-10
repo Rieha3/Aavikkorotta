@@ -42,8 +42,8 @@ public class GuardKnockdown : MonoBehaviour
             agent.isStopped = true;
         agent.enabled = false;
 
-        foreach (Behaviour b in pauseWhileDown)
-            if (b != null) b.enabled = false;
+        //foreach (Behaviour b in pauseWhileDown)
+        //    if (b != null) b.enabled = false;
         foreach (Collider c in disableWhileDown)
             if (c != null) c.enabled = false;
 
