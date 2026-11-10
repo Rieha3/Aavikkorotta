@@ -62,7 +62,7 @@ public class GuardKnockdown : MonoBehaviour
     }
 
     [ContextMenu("Debug Knockdown (push backwards)")]
-    private void DebugKnockdown()
+    public void DebugKnockdown()
     {
         Knockdown(-transform.forward * debugForce + Vector3.up * debugForce * 0.3f);
     }

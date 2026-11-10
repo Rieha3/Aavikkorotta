@@ -3,10 +3,12 @@ using UnityEngine;
 public class RagdollStrategy : IStrategy
 {
     private Guard guard;
+    private GuardKnockdown guardKnockdown;
 
-    public RagdollStrategy(Guard guard)
+    public RagdollStrategy(Guard guard, GuardKnockdown guardKnockdown)
     {
         this.guard = guard;
+        this.guardKnockdown = guardKnockdown;
     }
 
     public GameObject GetEntity()
@@ -20,6 +22,7 @@ public class RagdollStrategy : IStrategy
         {
             guard.ChangeAlertState(NPC_State.Dead, false);
             guard.EnableAnimator(false);
+            guardKnockdown.DebugKnockdown();
         }
         return Node.Status.Running;
     }

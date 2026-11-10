@@ -11,6 +11,7 @@ public class Guard : NPC
     private FieldOfView fov;
     private Hearing hearing;
     private Health health;
+    private GuardKnockdown knockdown;
 
     [SerializeField] private GameObject player;
     [SerializeField] private PatrolPath patrolPath;
@@ -80,6 +81,7 @@ public class Guard : NPC
         hearing = GetComponent<Hearing>();
         health = GetComponent<Health>();
         agent = GetComponent<NavMeshAgent>();
+        knockdown = GetComponent<GuardKnockdown>();
         patrolWaypoints = patrolPath.GetComponentsInChildren<Transform>().ToList();
         patrolWaypoints.RemoveAt(0);
     }
@@ -130,7 +132,7 @@ public class Guard : NPC
 
         Sequence deathSequence = new Sequence("Death Sequence", 150);
         deathSequence.AddChild(new Leaf("IsDead", new Condition(health.IsGuardDead)));
-        deathSequence.AddChild(new Leaf("Ragdolling", new RagdollStrategy(this)));
+        deathSequence.AddChild(new Leaf("Ragdolling", new RagdollStrategy(this, knockdown)));
 
         actions.AddChild(deathSequence);
 
