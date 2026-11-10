@@ -15,6 +15,8 @@ public class AnimationConroller : MonoBehaviour
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
     [SerializeField] private Vector3EventChannelSO playerVelocityChangedEvent;
 
+    [Header("Broadcast Events")]
+    [SerializeField] private FloatEventChannelSO setKickDurationEvent;
 
     [Header("Animator Parameters")]
 
@@ -212,6 +214,7 @@ public class AnimationConroller : MonoBehaviour
     {
         onPlayerStateChangedEvent.OnEventRaised += ChangeAnimationState;
         changePlayerSpeedEvent.OnEventRaised += SetAnimatorSpeed;
+
         //playerVelocityChangedEvent.OnEventRaised += SetAnimatorSpeed;
     }
     private void OnDisable()
@@ -229,7 +232,6 @@ public class AnimationConroller : MonoBehaviour
     {
         moveInput = InputSystem.actions["move"];
     }
-
     private void FixedUpdate()
     {
         Vector2 moveDir = moveInput.ReadValue<Vector2>();
@@ -247,7 +249,7 @@ public class AnimationConroller : MonoBehaviour
                 break;
             case EPlayerState.Falling:
                 ResetStates();
-                IsFalling = true;
+                IsFalling = true; 
                 animator.Play("Falling");
                 break;
             case EPlayerState.Climbing:
@@ -289,6 +291,8 @@ public class AnimationConroller : MonoBehaviour
                 ResetStates();
                 IsKicking = true;
                 animator.Play("Kicking");
+                setKickDurationEvent.RaiseEvent(animator.GetCurrentAnimatorStateInfo(0).length);
+
                 break;
             case EPlayerState.Rolling:
                 ResetStates();

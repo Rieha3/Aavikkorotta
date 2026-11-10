@@ -10,8 +10,12 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(CharacterController), typeof(PlayerState))]
 public class PlayerController : MonoBehaviour, IPlayerInput
 {
+    [SerializeField] private RotateBodyToMoveDir rotateBodyToMoveDir;
+    private CharacterController characterController;
+    private PlayerState playerState;
     private InputAction moveInput;
 
+    [Header("Variables")]
     [SerializeField] private float startBoost = 1f;
     [SerializeField] private float startSpeed = 0.2f;
     [SerializeField] private float maxRunSpeed = 9.0f;
@@ -25,14 +29,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [SerializeField] private float targetGravity = 20.0f;
     [SerializeField] private float currentGravity = 20.0f;
     [SerializeField] private float groundedGravity = -2.0f;
-
-
-
     [SerializeField] private bool canJumpFromClimb = false;
-
-    private CharacterController characterController;
-    private PlayerState playerState;
-    [SerializeField] private RotateBodyToMoveDir rotateBodyToMoveDir;
 
 
     private bool jumped = false;
@@ -51,7 +48,6 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private Vector3EventChannelSO playerVelocityChangeEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
-
 
     [Header("Listening to Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
@@ -142,6 +138,10 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         if (playerState.CurrentPlayerState == EPlayerState.Rolling)
         {
             //isMoving = true;
+            return;
+        }
+        if (playerState.CurrentPlayerState == EPlayerState.Kicking)
+        {
             return;
         }
         if (playerState.CurrentPlayerState == EPlayerState.Kicking)

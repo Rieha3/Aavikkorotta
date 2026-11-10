@@ -74,6 +74,10 @@ public static class Tools
         else
             return true;
     }
+    public static float GetAnimatorStateLength(AnimatorStateInfo info)
+    {
+        return info.length;
+    }
 }
 public class Lerp
 {

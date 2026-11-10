@@ -12,6 +12,7 @@ public enum NPC_State
     Calm = 0,
     Cautious = 50,
     Alert = 100,
+    Dead = 150,
 }
 
 
@@ -26,6 +27,12 @@ public class NPC : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         Debug.Log("NAVMESHAGENT: " + agent);
     }
+
+    public void EnableAnimator(bool state)
+    {
+        animator.enabled = state;
+    }
+
     public string GetNameString()
     {
         return gameObject.name;

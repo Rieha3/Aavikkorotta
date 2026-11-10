@@ -10,6 +10,7 @@ public class Guard : NPC
     private BehaviourTree tree;
     private FieldOfView fov;
     private Hearing hearing;
+    private Health health;
 
     [SerializeField] private GameObject player;
     [SerializeField] private PatrolPath patrolPath;
@@ -77,6 +78,7 @@ public class Guard : NPC
     {
         fov = GetComponent<FieldOfView>();
         hearing = GetComponent<Hearing>();
+        health = GetComponent<Health>();
         agent = GetComponent<NavMeshAgent>();
         patrolWaypoints = patrolPath.GetComponentsInChildren<Transform>().ToList();
         patrolWaypoints.RemoveAt(0);
@@ -124,8 +126,13 @@ public class Guard : NPC
         chasePlayerSeq.AddChild(new Leaf("Chase Player", new ChaseStrategy(transform, agent, player.transform, chaseSpeed, IsAggroed, AttackRange)));
 
         alertSelector.AddChild(chasePlayerSeq);
-
         actions.AddChild(alertSelector);
+
+        Sequence deathSequence = new Sequence("Death Sequence", 150);
+        deathSequence.AddChild(new Leaf("IsDead", new Condition(health.IsGuardDead)));
+        deathSequence.AddChild(new Leaf("Ragdolling", new RagdollStrategy(this)));
+
+        actions.AddChild(deathSequence);
 
         tree.AddChild(actions);
 

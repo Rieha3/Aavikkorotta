@@ -41,8 +41,12 @@ public class Debugger : MonoBehaviour
         }
         set
         {
-            _isDebugging = value;
-            Debug.Log("DEBUG_MODE: " + IsDebugging);
+            if (_isDebugging != value)
+            {
+                _isDebugging = value;
+                debugCanvas.gameObject.SetActive(IsDebugging);
+                Debug.Log("DEBUG_MODE: " + IsDebugging);
+            }
         }
     }
 
