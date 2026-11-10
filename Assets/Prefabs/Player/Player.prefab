@@ -2387,8 +2387,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 613649920439757779}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.16776909, y: 0.51830363, z: -0.10450842, w: 0.8320413}
-  m_LocalPosition: {x: -4.957095, y: -6.062172, z: 8.627682}
+  m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
+  m_LocalPosition: {x: 0, y: 1.3754616, z: 0.39613724}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -27912,6 +27912,7 @@ MonoBehaviour:
   gamepadSensitivity: 180
   pitchLimit: 70
   yawLimit: 145
+  canWallJump: 0
   lockCursor: 1
   lockCamera: 0
   blockLookRight: 0
@@ -27920,6 +27921,7 @@ MonoBehaviour:
   lookAtTarget: {x: 0, y: 0, z: 0, w: 0}
   cameraLocalYaw: 0
   freeLookCameraAngleChangedEvent: {fileID: 11400000, guid: 9106d346decd4bc428506192963da9ff, type: 2}
+  canClimbJumpEvent: {fileID: 11400000, guid: 71aeedcdc7d6a004a8f332739e49c561, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   lockCameraEvent: {fileID: 11400000, guid: dea6f42c7890f5f4a8094ed459dcc262, type: 2}
 --- !u!114 &8426444104715994859
@@ -31300,6 +31302,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   rotateBodyToMoveDir: {fileID: 0}
+  wallJumpDirection: {fileID: 888014619143253185}
   startBoost: 2
   startSpeed: 2
   maxRunSpeed: 7
@@ -31324,6 +31327,7 @@ MonoBehaviour:
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   playerVelocityChangeEvent: {fileID: 11400000, guid: 31ce2b5608437244dbd99619f9e4dcfd, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
+  wallJumpEvent: {fileID: 11400000, guid: 43cc4935a16514b459de016eea8c5155, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   onEdgeDetectedOnHangingEvent: {fileID: 11400000, guid: e926b2cb8877fae47b7b03b1fe725108, type: 2}
   onChangePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
@@ -31517,6 +31521,7 @@ MonoBehaviour:
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   playerVelocityChangedEvent: {fileID: 11400000, guid: 31ce2b5608437244dbd99619f9e4dcfd, type: 2}
   setKickDurationEvent: {fileID: 11400000, guid: c3d755a607611444b8a5288ec8896545, type: 2}
+  _isDead: 0
   _isWallrunning: 0
   _isJumping: 0
   _isClimbing: 0
@@ -31593,6 +31598,7 @@ MonoBehaviour:
   CanClimbJumpEvent: {fileID: 11400000, guid: 71aeedcdc7d6a004a8f332739e49c561, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   freeLookCameraAngleChangedEvent: {fileID: 11400000, guid: 9106d346decd4bc428506192963da9ff, type: 2}
+  wallJumpEvent: {fileID: 11400000, guid: 43cc4935a16514b459de016eea8c5155, type: 2}
 --- !u!114 &599645897899738290
 MonoBehaviour:
   m_ObjectHideFlags: 0
