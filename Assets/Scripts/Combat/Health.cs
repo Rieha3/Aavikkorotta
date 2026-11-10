@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -16,7 +17,13 @@ public class Health : MonoBehaviour, IDamageable
 
     [field: Header("Fall Damage")]
     [field: SerializeField] public bool IsFallDamageEnabled { get; private set; }
+
     [field: SerializeField] public float FallTimeDeathThreshold { get; private set; }
+
+    [field: SerializeField] public float FallTimeHighDmgPercent { get; private set; }
+    [field: SerializeField] public float FallTimeMedDmgPercent { get; private set; }
+    [field: SerializeField] public float FallTimeLowDmgPercent { get; private set; }
+
     [field: SerializeField] public float FallTimeRollReduction { get; private set; }
     [field: SerializeField] public float FallTime { get; private set; }
 
@@ -26,6 +33,9 @@ public class Health : MonoBehaviour, IDamageable
     [Header("Listening to Events")]
     [SerializeField] private PlayerStateEventChannelSO playerStateChangeEvent;
     [SerializeField] private BoolEventChannelSO fallDamageEvent;
+
+    private IEnumerator healthRegenRoutine;
+    private float healthRegenTimer = 0;
 
     private void OnEnable()
     {
@@ -41,7 +51,9 @@ public class Health : MonoBehaviour, IDamageable
     private void Start()
     {
         playerDeath = GetComponent<PlayerDeath>();
-        StartCoroutine(HealthRegenRoutine());
+        healthRegenRoutine = HealthRegenRoutine();
+        StartCoroutine(healthRegenRoutine);
+
     }
 
     private void Update()
@@ -60,17 +72,19 @@ public class Health : MonoBehaviour, IDamageable
         {
             FallTime = 0;
         }
-
     }
 
     public void TakeDamage(float damage)
     {
         HealthAmount -= damage;
+        healthRegenTimer = 0;
+
         if (HealthAmount <= 0)
         {
             if(IsPlayer && playerDeath != null)
             {
                 playerDeath.Die();
+                StopCoroutine(healthRegenRoutine);
             }
             IsDead = true;
         }
@@ -84,6 +98,9 @@ public class Health : MonoBehaviour, IDamageable
         if (!IsPlayer)
             return;
 
+        if (!IsFallDamageEnabled)
+            return;
+
         float damageAmount = 0;
         float percent = 0;
 
@@ -93,29 +110,22 @@ public class Health : MonoBehaviour, IDamageable
         else
             percent = (FallTime / FallTimeDeathThreshold) * 100;
 
-
         FallPercent = percent;
-
 
         if (percent >= 100)
             damageAmount = HealthMax;
-        else if (percent >= 75)
-            damageAmount = 3;
-        else if (percent >= 50)
-            damageAmount = 2;
-        else if (percent >= 30)
-            damageAmount = 1;
+        else if (percent >= FallTimeHighDmgPercent)
+            damageAmount = HealthMax * 0.75f;
+        else if (percent >= FallTimeMedDmgPercent)
+            damageAmount = HealthMax * 0.5f;
+        else if (percent >= FallTimeLowDmgPercent)
+            damageAmount = HealthMax * 0.25f;
 
         if (damageAmount > 0)
         {
             TakeDamage(damageAmount);
             Debug.Log("Fall Damage Taken: " + damageAmount);
         }
-        else
-        {
-            Debug.Log("Fall Damage Taken: " + 0);
-        }
-
     }
     //private void ColorLerp(Color targetColor, Color fromColor)
     //{
@@ -157,9 +167,16 @@ public class Health : MonoBehaviour, IDamageable
             if (HealthRegenTime <= 0 || IsDead)
                 yield break;
 
-            yield return new WaitForSeconds(HealthRegenTime);
-            if (HealthAmount < HealthMax)
-                HealthAmount++;
+            healthRegenTimer += Time.deltaTime;
+            if(healthRegenTimer >=  HealthRegenTime)
+            {
+                if (HealthAmount < HealthMax)
+                {
+                    HealthAmount++;
+                }
+                healthRegenTimer = 0;
+            }
+            yield return new WaitForFixedUpdate();
         }
     }
 }
