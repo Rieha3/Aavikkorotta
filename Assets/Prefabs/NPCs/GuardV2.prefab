@@ -293,11 +293,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   <IsPlayer>k__BackingField: 0
-  <HealthAmount>k__BackingField: 3
-  <HealthRegenPerSecondv>k__BackingField: 0
   <IsDead>k__BackingField: 0
+  <HealthAmount>k__BackingField: 3
+  <HealthMax>k__BackingField: 0
+  <HealthRegenTime>k__BackingField: 0
+  <IsFallDamageEnabled>k__BackingField: 0
+  <DeathThreshold>k__BackingField: 0
+  <FallSpeed>k__BackingField: 0
   colorLerpMaterial: {fileID: 6699446615349125189, guid: b9dad960b6affad49870d36b6c056cc8, type: 3}
   colorLerpSpeed: 3
+  fallDamageEvent: {fileID: 11400000, guid: d8d3107c604f2ed46a3c3b3309325d0e, type: 2}
 --- !u!114 &4529554917954262823
 MonoBehaviour:
   m_ObjectHideFlags: 0

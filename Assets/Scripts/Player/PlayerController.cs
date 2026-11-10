@@ -139,7 +139,6 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         }
         if (playerState.CurrentPlayerState == EPlayerState.Rolling)
         {
-            //isMoving = true;
             return;
         }
         if (playerState.CurrentPlayerState == EPlayerState.Kicking)
@@ -151,6 +150,10 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             return;
         }
         if (playerState.CurrentPlayerState == EPlayerState.Hanging)
+        {
+
+        }
+        if(playerState.CurrentPlayerState == EPlayerState.Falling)
         {
 
         }

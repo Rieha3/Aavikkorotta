@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Playables;
 using UnityEngine.UIElements;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public static class Tools
 {
@@ -74,64 +75,19 @@ public static class Tools
         else
             return true;
     }
+    public static void LerpRotation(Transform entity, Transform targetTransform)
+    {
+        if (targetTransform == null)
+            return;
+
+        Vector3 lookPoint = targetTransform.position;
+        Quaternion lookOnLook = Quaternion.LookRotation(lookPoint - entity.transform.position, Vector3.up);
+        Quaternion targetRotation = Quaternion.Euler(0, lookOnLook.eulerAngles.y, 0);
+
+        entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, targetRotation, Time.deltaTime * 15);
+    }
     public static float GetAnimatorStateLength(AnimatorStateInfo info)
     {
         return info.length;
-    }
-}
-public class Lerp
-{
-    private float maxLerpTime = 1;
-    private float currentLerpTime = 0;
-
-    public Lerp()
-    {
-
-    }
-
-
-
-    public float LerpFloatSmooth(float valueToLerpFrom, float valueToLerpTo, float speed)
-    {
-        currentLerpTime += Time.deltaTime * speed;
-        
-        float perc = currentLerpTime / maxLerpTime;
-        perc = currentLerpTime;
-
-        if (currentLerpTime > maxLerpTime)
-        {
-            currentLerpTime = maxLerpTime;
-        }
-
-        //lerp!
-        perc = perc * perc * (3f - 2f * perc);
-
-        float lerpedValue = Mathf.Lerp(valueToLerpFrom, valueToLerpTo, perc);
-
-        return lerpedValue;
-    }
-    public void ResetLerp()
-    {
-        currentLerpTime = 0;
-    }
-}
-
-public class Countdown
-{
-    public float time;
-
-    public Countdown(float time)
-    {
-        this.time = time;
-    }
-
-    public bool Count()
-    {
-        time -= Time.deltaTime;
-
-        if (time <= 0)
-            return true;
-
-        return false;
     }
 }

@@ -31374,7 +31374,8 @@ MonoBehaviour:
   slideSpeedDegradeRate: 1.5
   forwardRollSpeed: 2.35
   maxRollTime: 1.15
-  landingRollEnabled: 1
+  landingrollFallDamageThresholdModifier: 10
+  landingRollEnabled: 0
   smoothSlopeDistance: 1
   walkableLayers:
     serializedVersion: 2
@@ -31383,6 +31384,7 @@ MonoBehaviour:
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   lockCameraEvent: {fileID: 11400000, guid: dea6f42c7890f5f4a8094ed459dcc262, type: 2}
+  fallDamageEvent: {fileID: 11400000, guid: d8d3107c604f2ed46a3c3b3309325d0e, type: 2}
   canStand: 1
   blockingLayers:
     serializedVersion: 2
@@ -31466,7 +31468,7 @@ MonoBehaviour:
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   onChangePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   obstacleRayHeight: 0.6
-  reach: 0.9
+  reach: 1.75
   landing: 0.2
   topRayStartHeight: 1.4
   topRayLength: 2
@@ -31476,8 +31478,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   minVaultDuration: 0.15
-  maxVaultDuration: 0.5
-  minExitSpeed: 3
+  maxVaultDuration: 0.3
+  minExitSpeed: 5
   easing:
     serializedVersion: 2
     m_Curve:
@@ -31503,7 +31505,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   standUp: 1
-  cooldown: 0.3
+  cooldown: 0.1
   debugLogs: 0
 --- !u!114 &5305079275075225
 MonoBehaviour:
@@ -31650,10 +31652,10 @@ MonoBehaviour:
     m_Bits: 2048
   <KickPoint>k__BackingField: {fileID: 7616615572501402296}
   <KickRadius>k__BackingField: 1
-  <KickDistance>k__BackingField: 1
+  <KickDistance>k__BackingField: 1.4
   <KickDamage>k__BackingField: 1
   state: 0
-  kickDuration: 1
+  kickDuration: 0.5
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   setKickDurationEvent: {fileID: 11400000, guid: c3d755a607611444b8a5288ec8896545, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
@@ -31669,12 +31671,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca4bc7da37db4b34a904ca715f810ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+  playerState: 0
   <IsPlayer>k__BackingField: 1
-  <HealthAmount>k__BackingField: 4
-  <HealthRegenPerSecondv>k__BackingField: 0
   <IsDead>k__BackingField: 0
-  colorLerpMaterial: {fileID: 0}
-  colorLerpSpeed: 3
+  <HealthAmount>k__BackingField: 4
+  <HealthMax>k__BackingField: 4
+  <HealthRegenTime>k__BackingField: 4
+  <IsFallDamageEnabled>k__BackingField: 1
+  <FallTimeDeathThreshold>k__BackingField: 1.4
+  <FallTimeRollReduction>k__BackingField: 0.33
+  <FallTime>k__BackingField: 0
+  <FallPercent>k__BackingField: 0
+  playerStateChangeEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
+  fallDamageEvent: {fileID: 11400000, guid: d8d3107c604f2ed46a3c3b3309325d0e, type: 2}
 --- !u!1 &7971286389970856964
 GameObject:
   m_ObjectHideFlags: 0
