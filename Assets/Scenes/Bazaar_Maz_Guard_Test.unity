@@ -2906,13 +2906,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41e92311e4d5293c0ab2e52ea5d7f394, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardKnockdown
-  ragdoll: {fileID: 1386675911}
+  ragdoll: {fileID: 0}
   agent: {fileID: 156651108}
   rootBody: {fileID: 156651109}
   pauseWhileDown:
   - {fileID: 156651105}
   - {fileID: 156651106}
-  - {fileID: 1386675914}
+  - {fileID: 0}
   - {fileID: 156651107}
   disableWhileDown:
   - {fileID: 156651110}
@@ -18826,28 +18826,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4488075134425949260, guid: 2e8485756b7d65c8bbb005660ff8682c, type: 3}
   m_PrefabInstance: {fileID: 77302364}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1386675911 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 215229525079517154, guid: bd0fe557ba96b71f98097785fd8aceed, type: 3}
-  m_PrefabInstance: {fileID: 1432118011}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa131d81c9cde2063ab10ded3b4d36a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Ragdoll
---- !u!114 &1386675914 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6586112289523500068, guid: bd0fe557ba96b71f98097785fd8aceed, type: 3}
-  m_PrefabInstance: {fileID: 1432118011}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 521a9b0c44421ee4290d15ad8015ee06, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RotateObject
 --- !u!1001 &1399269102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32437,7 +32415,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1085328667495949410, guid: 54bf9e7c5ec3fe64d9f91b2bd4efaabc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.5
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 1085328667495949410, guid: 54bf9e7c5ec3fe64d9f91b2bd4efaabc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -32465,7 +32443,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4322504422348011720, guid: 54bf9e7c5ec3fe64d9f91b2bd4efaabc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 17.47
+      value: 16.95
       objectReference: {fileID: 0}
     - target: {fileID: 4322504422348011720, guid: 54bf9e7c5ec3fe64d9f91b2bd4efaabc, type: 3}
       propertyPath: m_LocalPosition.z
