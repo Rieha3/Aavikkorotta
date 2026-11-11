@@ -1,0 +1,36 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+public class HuhStrategy : IStrategy
+{
+    private NavMeshAgent agent;
+    private Guard guard;
+    float countdown = 1f;
+
+    public HuhStrategy(NavMeshAgent agent, Guard guard)
+    {
+        this.guard = guard;
+        this.agent = agent;
+    }
+
+    public Node.Status Process()
+    {
+        agent.SetDestination(agent.transform.position);
+       
+        if(guard.PlayerDetected())
+        {
+            return Node.Status.Failure;
+        }
+        if(countdown > 0)
+        {
+            countdown -= Time.deltaTime;
+            return Node.Status.Running;
+        }
+        countdown = 1f;
+        return Node.Status.Success;
+    }
+    public GameObject GetEntity()
+    {
+        return guard.gameObject;
+    }
+}

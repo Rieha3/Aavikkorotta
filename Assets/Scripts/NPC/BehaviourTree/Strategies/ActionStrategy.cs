@@ -15,4 +15,9 @@ public class ActionStrategy : IStrategy
         doSomething();
         return Node.Status.Success;
     }
+
+    public GameObject GetEntity()
+    {
+        return null;
+    }
 }

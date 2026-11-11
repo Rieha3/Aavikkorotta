@@ -64,6 +64,14 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
         CheckControlScheme();
     }
 
+    private void OnDestroy()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+
+
     private void Update()
     {
         Vector2 look = lookInput.ReadValue<Vector2>();

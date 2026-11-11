@@ -9,22 +9,25 @@ public class ChaseStrategy : IStrategy
     private readonly NavMeshAgent agent;
     private readonly Transform moveTarget;
     private readonly float chaseSpeed;
+    private readonly float attackRange;
     Func<bool> aggro;
     // float loiterTimeAtWaypoint?
 
-    public ChaseStrategy(Transform entity, NavMeshAgent agent, Transform moveTarget, float chaseSpeed, Func<bool> aggro)
+    public ChaseStrategy(Transform entity, NavMeshAgent agent, Transform moveTarget, float chaseSpeed, Func<bool> aggro, float attackRange)
     {
         this.entity = entity;
         this.agent = agent;
         this.chaseSpeed = chaseSpeed;
         this.moveTarget = moveTarget;
         this.aggro = aggro;
+        this.attackRange = attackRange; 
     }
 
     private bool StopChase() => !aggro();
 
     public Node.Status Process()
     {
+        agent.isStopped = false;
         agent.speed = chaseSpeed;
         agent.updateRotation = false;
 
@@ -34,12 +37,15 @@ public class ChaseStrategy : IStrategy
 
         //entity.LookAt(target, Vector3.up);
 
-        //if (!agent.pathPending && agent.remainingDistance < 0.1f)
-        //{
-        //    return Node.Status.Success;
-        //}
-        if(StopChase())
+        if (!agent.pathPending && agent.remainingDistance < attackRange)
         {
+            agent.isStopped = true;
+            Debug.Log("Chase Success");
+            return Node.Status.Success;
+        }
+        if (StopChase())
+        {
+            entity.GetComponent<Guard>().ChangeAlertState(NPC_State.Calm, true);
             return Node.Status.Failure;
         }
         return Node.Status.Running;
@@ -77,5 +83,9 @@ public class ChaseStrategy : IStrategy
 
         entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, lookOnLook, Time.deltaTime * 15);
         //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
+    }
+    public GameObject GetEntity()
+    {
+        return entity.gameObject;
     }
 }

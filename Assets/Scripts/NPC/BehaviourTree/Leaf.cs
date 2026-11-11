@@ -15,9 +15,17 @@ public class Leaf : Node
 
     private Node.Status ProcessStatus()
     {
+
         if (Debugger.Instance != null && Debugger.Instance.IsDebugging)
         {
-            Debugger.Instance.SetNPCTaskText(name);
+            var objType = strategy.GetType();
+            if (objType.Name.Equals("Condition"))
+            {
+
+            }
+            else
+                Debugger.Instance.SetNPCTaskText(name, strategy.GetEntity());
+
         }
         return strategy.Process();
     }
