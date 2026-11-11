@@ -13,7 +13,7 @@ public enum RayDirection
 public class WallRun : MonoBehaviour
 {
     private CharacterController characterController;
-    private ParkourScanner scanner;
+    private ParkourScanner ParkourScanner;
     private Vector3 wallBounceVector;
 
     [SerializeField] private float wallCheckRayLength = 1f;
@@ -69,14 +69,16 @@ public class WallRun : MonoBehaviour
     }
     private void Start()
     {
-        scanner = GetComponent<ParkourScanner>();
+        ParkourScanner = GetComponent<ParkourScanner>();
         characterController = GetComponent<CharacterController>();
     }
     private void FixedUpdate()
     {
         if (playerState == EPlayerState.WallRunning)
         {
-            if (!scanner.WallRunLeftDetected && !scanner.WallRunRightDetected)
+
+
+            if (!ParkourScanner.WallRunLeftDetected && !ParkourScanner.WallRunRightDetected)
             {
                 StopWallRun();
                 return;
@@ -103,7 +105,7 @@ public class WallRun : MonoBehaviour
         //CheckWallRun(RayDirection.Right);
         //CheckWallRun(RayDirection.Left);
 
-        if (scanner.WallRunLeftDetected && playerState != EPlayerState.WallRunning || scanner.WallRunRightDetected && playerState != EPlayerState.WallRunning)
+        if (ParkourScanner.WallRunLeftDetected && playerState != EPlayerState.WallRunning || ParkourScanner.WallRunRightDetected && playerState != EPlayerState.WallRunning)
         {
             Vector3 horVelocity = new Vector3(characterController.velocity.x, 0, characterController.velocity.z);
             if (horVelocity.magnitude >= wallRunMinSpeedRequired)
@@ -113,14 +115,14 @@ public class WallRun : MonoBehaviour
         }
         else if(playerState == EPlayerState.WallRunning)
         {
-            Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightWallrunHit.normal : scanner.LeftWallrunHit.normal;
-            if (scanner.WallRunLeftDetected)
+            Vector3 wallNormal = ParkourScanner.WallRunRightDetected ? ParkourScanner.RightWallrunHit.normal : ParkourScanner.LeftWallrunHit.normal;
+            if (ParkourScanner.WallRunLeftDetected)
             {
                 wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical; // + Vector3.forward * wallRunJumpForceForward;
                 wallBounceVector += transform.forward * wallRunJumpForceForward;
 
             }
-            else if(scanner.WallRunRightDetected)
+            else if(ParkourScanner.WallRunRightDetected)
             {
                 wallBounceVector = wallNormal * wallRunJumpForceHorizontal + Vector3.up * wallRunJumpForceVertical;
                 wallBounceVector += transform.forward * wallRunJumpForceForward;
@@ -134,9 +136,9 @@ public class WallRun : MonoBehaviour
             wallBounceEvent.RaiseEvent(wallBounceVector);
             isBouncingFromWall = true;
 
-            if (scanner.WallRunLeftDetected)
+            if (ParkourScanner.WallRunLeftDetected)
                 CanWallRunLeft = false;
-            else if (scanner.WallRunRightDetected)
+            else if (ParkourScanner.WallRunRightDetected)
                 CanWallRunRight = false;
 
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
@@ -148,9 +150,9 @@ public class WallRun : MonoBehaviour
         if (!canWallRun)
             return;
 
-        if (scanner.WallRunLeftDetected && !CanWallRunLeft)
+        if (ParkourScanner.WallRunLeftDetected && !CanWallRunLeft)
             return;
-        if (scanner.WallRunRightDetected && !CanWallRunRight)
+        if (ParkourScanner.WallRunRightDetected && !CanWallRunRight)
             return;
 
         perc = 0;
@@ -158,23 +160,23 @@ public class WallRun : MonoBehaviour
         wallRunTimer = 0;
         changePlayerStateEvent.RaiseEvent(EPlayerState.WallRunning);
 
-        Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightWallrunHit.normal : scanner.LeftWallrunHit.normal;
+        Vector3 wallNormal = ParkourScanner.WallRunRightDetected ? ParkourScanner.RightWallrunHit.normal : ParkourScanner.LeftWallrunHit.normal;
         Vector3 wallForward = Vector3.Cross(wallNormal, Vector3.up);
 
         // FIX REFERENCE! DEPENDENCY INJECTION?
         PlayerLook playerLook = FindAnyObjectByType<PlayerLook>();
         if (playerLook != null)
         {
-            if(scanner.WallRunLeftDetected)
+            if(ParkourScanner.WallRunLeftDetected)
                 playerLook.SetLookDirection(wallForward);
-            else if(scanner.WallRunRightDetected)
+            else if(ParkourScanner.WallRunRightDetected)
                 playerLook.SetLookDirection(-wallForward);
         }
 
         // MAGIC NUMBERS!! -1 means left, 1 means right, 0 means reset to normal
-        if (scanner.WallRunLeftDetected)
+        if (ParkourScanner.WallRunLeftDetected)
             tiltCameraEvent.RaiseEvent(-1);
-        else if (scanner.WallRunRightDetected)
+        else if (ParkourScanner.WallRunRightDetected)
             tiltCameraEvent.RaiseEvent(1);
 
         if (wallRunComboCurrent >= wallRunComboMax)
@@ -220,14 +222,14 @@ public class WallRun : MonoBehaviour
         heightBoost = Mathf.Lerp(wallRunHeightBoostRate, -wallRunHeightDegradeRate, perc);
 
         Vector3 yMove = new Vector3(0, heightBoost, 0);
-        Vector3 wallNormal = scanner.WallRunRightDetected ? scanner.RightWallrunHit.normal : scanner.LeftWallrunHit.normal;
+        Vector3 wallNormal = ParkourScanner.WallRunRightDetected ? ParkourScanner.RightWallrunHit.normal : ParkourScanner.LeftWallrunHit.normal;
         Vector3 wallForward = Vector3.Cross(wallNormal, transform.TransformDirection(Vector3.up));
         Vector3 finalMove = wallForward * wallRunSpeed;
 
-        if(scanner.WallRunLeftDetected)
-            characterController.Move((finalMove + yMove) * Time.deltaTime);
-        else if(scanner.WallRunRightDetected)
-            characterController.Move((-finalMove + yMove) * Time.deltaTime);
+        if(ParkourScanner.WallRunLeftDetected)
+            characterController.Move((finalMove + yMove + (-transform.right * 5)) * Time.deltaTime);
+        else if(ParkourScanner.WallRunRightDetected)
+            characterController.Move((-finalMove + yMove + (transform.right * 5)) * Time.deltaTime);
 
 
     }

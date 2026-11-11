@@ -79,6 +79,10 @@ public class Health : MonoBehaviour, IDamageable
         HealthAmount -= damage;
         healthRegenTimer = 0;
 
+        if(IsPlayer && Debugger.Instance != null)
+        {
+            Debugger.Instance.UpdatePlayerHealth(HealthAmount);
+        }
         if (HealthAmount <= 0)
         {
             if(IsPlayer && playerDeath != null)
@@ -173,6 +177,7 @@ public class Health : MonoBehaviour, IDamageable
                 if (HealthAmount < HealthMax)
                 {
                     HealthAmount++;
+                    Debugger.Instance.UpdatePlayerHealth(HealthAmount);
                 }
                 healthRegenTimer = 0;
             }

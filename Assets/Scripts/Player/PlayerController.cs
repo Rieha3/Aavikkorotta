@@ -260,7 +260,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         else if(stopGravity && playerState.CurrentPlayerState == EPlayerState.Hanging)
         {
             // PELAAJA LEDGE KORJAA
-            moveDirection.y = 0;
+            //moveDirection.y = ParkourScanner.hangingHeight - characterController.height;
         }
         else if (stopGravity)
         {

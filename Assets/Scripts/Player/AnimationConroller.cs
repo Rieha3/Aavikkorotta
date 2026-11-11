@@ -276,6 +276,7 @@ public class AnimationConroller : MonoBehaviour
                 break;
             case EPlayerState.WallRunning:
                 ResetStates();
+                PlayWallrunAnimation();
                 IsWallrunning = true;
                 break;
             case EPlayerState.Sliding:
@@ -337,6 +338,17 @@ public class AnimationConroller : MonoBehaviour
         IsHanging = false;
         IsVaulting = false;
         IsWallrunning = false;
+    }
+    private void PlayWallrunAnimation()
+    {
+        if(ParkourScanner.WallRunLeftDetected)
+        {
+            animator.Play("WallRunLeft");
+        }
+        else if(ParkourScanner.WallRunRightDetected)
+        {
+            animator.Play("WallRunRight");
+        }
     }
     private void SetAnimatorSpeed(float speed)
     {

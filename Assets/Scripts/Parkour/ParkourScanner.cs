@@ -38,8 +38,8 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
     [Header("Wallrun")]
     [SerializeField] private float wallCheckRayLength = 1f;
 
-    [field: SerializeField] public bool WallRunRightDetected { get; private set; }
-    [field: SerializeField] public bool WallRunLeftDetected { get; private set; }
+    [field: SerializeField] public static bool WallRunRightDetected { get; private set; }
+    [field: SerializeField] public static bool WallRunLeftDetected { get; private set; }
 
     [SerializeField] private LayerMask wallrunMask = ~0;
 
@@ -195,13 +195,41 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
         }
         return false;
     }
+    // ORIGINAL
+    //private bool CheckWallRun(RayDirection rayDirection)
+    //{
+    //    RaycastHit hit;
+    //    if (rayDirection == RayDirection.Right)
+    //    {
+    //        Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.right + Vector3.forward) * wallCheckRayLength, UnityEngine.Color.mediumSpringGreen);
+    //        if (Physics.Raycast(waistPoint.position, waistPoint.TransformDirection(Vector3.right + Vector3.forward), out hit, wallCheckRayLength, wallrunMask))
+    //        {
+    //            WallRunRightDetected = true;
+    //            RightWallrunHit = hit;
+    //            return true;
+    //        }
+    //        return false;
+    //    }
+    //    else if (rayDirection == RayDirection.Left)
+    //    {
+    //        Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.left + Vector3.forward) * wallCheckRayLength, UnityEngine.Color.mediumSpringGreen);
+    //        if (Physics.Raycast(waistPoint.position, waistPoint.TransformDirection(Vector3.left + Vector3.forward), out hit, wallCheckRayLength, wallrunMask))
+    //        {
+    //            WallRunLeftDetected = true;
+    //            LeftWallrunHit = hit;
+    //            return true;
+    //        }
+    //        return false;
+    //    }
+    //    return false;
+    //}
     private bool CheckWallRun(RayDirection rayDirection)
     {
         RaycastHit hit;
         if (rayDirection == RayDirection.Right)
         {
-            Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.right + Vector3.forward) * wallCheckRayLength, UnityEngine.Color.mediumSpringGreen);
-            if (Physics.Raycast(waistPoint.position, waistPoint.TransformDirection(Vector3.right + Vector3.forward), out hit, wallCheckRayLength, wallrunMask))
+            Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.right + (Vector3.forward / 2)) * wallCheckRayLength, UnityEngine.Color.mediumSpringGreen);
+            if (Physics.Raycast(waistPoint.position, waistPoint.TransformDirection(Vector3.right + (Vector3.forward / 2)), out hit, wallCheckRayLength, wallrunMask))
             {
                 WallRunRightDetected = true;
                 RightWallrunHit = hit;
@@ -211,8 +239,8 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
         }
         else if (rayDirection == RayDirection.Left)
         {
-            Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.left + Vector3.forward) * wallCheckRayLength, UnityEngine.Color.mediumSpringGreen);
-            if (Physics.Raycast(waistPoint.position, waistPoint.TransformDirection(Vector3.left + Vector3.forward), out hit, wallCheckRayLength, wallrunMask))
+            Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.left + (Vector3.forward / 2)) * wallCheckRayLength, UnityEngine.Color.mediumSpringGreen);
+            if (Physics.Raycast(waistPoint.position, waistPoint.TransformDirection(Vector3.left + (Vector3.forward / 2)), out hit, wallCheckRayLength, wallrunMask))
             {
                 WallRunLeftDetected = true;
                 LeftWallrunHit = hit;
