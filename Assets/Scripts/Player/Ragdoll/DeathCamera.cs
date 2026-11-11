@@ -2,8 +2,9 @@ using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 
-// Third-person death camera: takes over Cinemachine priority when the
-// player dies, frames the ragdoll's hips, plays a short slow motion.
+// Optional third-person death camera. Listens for the player entering the Dead state,
+// takes over Cinemachine priority, frames the ragdoll's hips, plays a short slow motion.
+// Nothing else references this script; remove the DeathCam object and the game still works.
 [RequireComponent(typeof(CinemachineCamera))]
 public class DeathCamera : MonoBehaviour
 {
@@ -24,10 +25,12 @@ public class DeathCamera : MonoBehaviour
     [SerializeField] private float returnDuration = 0.5f;
 
     [Header("Listening to Events")]
-    [SerializeField] private VoidEventChannelSO playerDiedEvent;
+    [Tooltip("The channel PlayerState BROADCASTS on (its onPlayerStateChangedEvent), not the change-request channel.")]
+    [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
 
     private CinemachineCamera cam;
     private float defaultFixedDeltaTime;
+    private bool triggered;
 
     private void Awake()
     {
@@ -38,20 +41,24 @@ public class DeathCamera : MonoBehaviour
 
     private void OnEnable()
     {
-        playerDiedEvent.OnEventRaised += OnPlayerDied;
+        onPlayerStateChangedEvent.OnEventRaised += OnPlayerStateChanged;
     }
 
     private void OnDisable()
     {
-        playerDiedEvent.OnEventRaised -= OnPlayerDied;
+        onPlayerStateChangedEvent.OnEventRaised -= OnPlayerStateChanged;
         SetTimeScale(1f); // never leave the game stuck in slow-mo
     }
 
-    private void OnPlayerDied()
+    private void OnPlayerStateChanged(EPlayerState state)
     {
+        if (state != EPlayerState.Dead || triggered)
+            return;
+        triggered = true; // once per life, even if Dead gets raised again
+
         cam.Follow = playerRagdoll.Hips;
         cam.LookAt = playerRagdoll.Hips;
-        cam.PreviousStateIsValid = false;
+        cam.PreviousStateIsValid = false; // snap to the body, no flying through walls
         cam.Priority = deathPriority;
 
         StopAllCoroutines();
