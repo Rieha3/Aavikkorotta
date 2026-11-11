@@ -75,8 +75,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         currentMoveSpeed = 0;
     }
     private void OnEnable()
-    {
-        
+    {   
         onEdgeDetectedOnHangingEvent.OnEventRaised += BlockHangingMoveDirection;
         canClimbJumpEvent.OnEventRaised += SetCanJumpFromClimb;
         onWallBounceEvent.OnEventRaised += SetWallJumpBounce;
@@ -215,6 +214,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     }
     private void BlockHangingMoveDirection(float direction)
     {
+        Debug.Log("EDGE DETECT BLOCK DIR: " + direction);
         if (direction < 0)
         {
             blockMoveLeft = true;
@@ -257,6 +257,11 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             }
             jumped = false;
         }
+        else if(stopGravity && playerState.CurrentPlayerState == EPlayerState.Hanging)
+        {
+            // PELAAJA LEDGE KORJAA
+            moveDirection.y = 0;
+        }
         else if (stopGravity)
         {
             moveDirection.y = 0;
@@ -272,7 +277,6 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         {
             changePlayerStateEvent.RaiseEvent(EPlayerState.Falling);
         }
-
         characterController.Move(Tools.SmoothSlope(transform, characterController, playerState.CurrentPlayerState, walkableLayers, smoothSlopeDistance) + finalMove * Time.deltaTime);
         //SmoothSlope();
 
@@ -314,7 +318,8 @@ public class PlayerController : MonoBehaviour, IPlayerInput
 
     public IEnumerator ClimbJumpRoutine()
     {
-        
+        // TURN ROOT PLAYER OBJECT
+
         characterController.Move(wallJumpDirection.forward);
         yield return new WaitForFixedUpdate();
 

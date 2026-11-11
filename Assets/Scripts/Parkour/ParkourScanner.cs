@@ -1,8 +1,6 @@
-using System;
-using UnityEditor.ShaderGraph.Internal;
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 
 public class ParkourScanner : MonoBehaviour, IPlayerInput
@@ -65,6 +63,8 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
     private bool wallRayHit, edgeRayHit;
     private bool isHanging = false;
 
+    public static float hangingHeight = 0f;
+
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
 
@@ -102,14 +102,26 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
     private bool BlockMoveIfEdgeFound()
     {
         // REFACTOR ME!
-        if (isHanging && LedgeTransform != null)
+        if (isHanging)
         {
             Vector2 moveVector = moveInput.ReadValue<Vector2>();
-            float ledgeHeight = LedgeTransform.position.y - transform.position.y;
+            float ledgeHeight = shoulderPoint.position.y - transform.position.y;
+
+            if(LedgeTransform != null)
+            {
+                MeshRenderer renderer = LedgeTransform.GetComponent<MeshRenderer>();
+                Vector3 size = renderer.bounds.size;
+                ledgeHeight = LedgeTransform.position.y + (size.y / 2) - 0.01f;
+                hangingHeight = ledgeHeight;
+                Debug.Log("LEDGEEEEEEEE");
+            }
+
+            Vector3 horizontal = new(transform.position.x, 0, transform.position.z);
+            
             Debug.Log("MoveVector: " + moveVector + " ledgeHeight: " + ledgeHeight);
-            Vector3 rayOrigin = transform.position + (moveVector.x * transform.right * 0.5f) + new Vector3(0, ledgeHeight - 1, 0);
+            Vector3 rayOrigin = horizontal + (moveVector.x * transform.right * 0.5f) + new Vector3(0, ledgeHeight + edgeCheckRayHeightOffset, 0);
+            edgeCheckRay = new Ray(rayOrigin, transform.forward);
             // Debug Height Vector Magic Number!
-            edgeCheckRay = new Ray(rayOrigin + Vector3.up, transform.forward);
 
             if (Physics.Raycast(edgeCheckRay, out RaycastHit wall, wallRayLength, ledgeMask, QueryTriggerInteraction.Ignore))
             {
@@ -122,7 +134,7 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
             }
             else
             {
-                Debug.Log("EDGE FOUND!");
+                Debug.Log("EDGE FOUND!" + moveVector.x);
                 onEdgeDetectedOnHangingEvent.RaiseEvent(moveVector.x);
                 return true;
             }
@@ -164,7 +176,6 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
         LedgePoint = new Vector3(wall.point.x, edge.point.y, wall.point.z);
 
         LedgeTransform = wall.transform;
-
         WallNormal = normal;
 
         Debug.Log("Ledge Found");
@@ -172,7 +183,6 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
     }
     private bool ScanClimbable()
     {
-        
         if (useRaySphereForClimb && Physics.SphereCast(shoulderPoint.transform.position, climbScanRadius, playerRig.transform.forward, out RaycastHit hit, climbScanDistance, climbMask))
         {
             ClimbHit = hit;
@@ -190,7 +200,7 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
         RaycastHit hit;
         if (rayDirection == RayDirection.Right)
         {
-            Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.right + Vector3.forward) * wallCheckRayLength, Color.mediumSpringGreen);
+            Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.right + Vector3.forward) * wallCheckRayLength, UnityEngine.Color.mediumSpringGreen);
             if (Physics.Raycast(waistPoint.position, waistPoint.TransformDirection(Vector3.right + Vector3.forward), out hit, wallCheckRayLength, wallrunMask))
             {
                 WallRunRightDetected = true;
@@ -201,7 +211,7 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
         }
         else if (rayDirection == RayDirection.Left)
         {
-            Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.left + Vector3.forward) * wallCheckRayLength, Color.mediumSpringGreen);
+            Debug.DrawRay(waistPoint.position, waistPoint.TransformDirection(Vector3.left + Vector3.forward) * wallCheckRayLength, UnityEngine.Color.mediumSpringGreen);
             if (Physics.Raycast(waistPoint.position, waistPoint.TransformDirection(Vector3.left + Vector3.forward), out hit, wallCheckRayLength, wallrunMask))
             {
                 WallRunLeftDetected = true;
@@ -220,16 +230,16 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
 
     private void OnDrawGizmos()
     {
-        Gizmos.color = Color.red;
+        Gizmos.color = UnityEngine.Color.red;
         Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction * wallRayLength);
 
-        Gizmos.color = wallRayHit ? Color.green : Color.yellow;
+        Gizmos.color = wallRayHit ? UnityEngine.Color.green : UnityEngine.Color.yellow;
         Gizmos.DrawRay(wallRay.origin, wallRay.direction * wallRayLength);
 
-        Gizmos.color = edgeRayHit ? Color.green : (wallRayHit ? Color.red : Color.gray);
+        Gizmos.color = edgeRayHit ? UnityEngine.Color.green : (wallRayHit ? UnityEngine.Color.red : UnityEngine.Color.gray);
         Gizmos.DrawRay(edgeRay.origin, edgeRay.direction * edgeRayLength);
 
-        Gizmos.color = Color.red;
+        Gizmos.color = UnityEngine.Color.red;
 
         if(useRaySphereForClimb)
             Gizmos.DrawWireSphere(shoulderPoint.transform.position + playerRig.transform.forward * climbScanDistance, climbScanRadius);
@@ -240,18 +250,18 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
 
         if (LedgeDetected)
         {
-            Gizmos.color = Color.cyan;
+            Gizmos.color = UnityEngine.Color.cyan;
             Gizmos.DrawSphere(LedgePoint, 0.06f);
             Gizmos.DrawRay(LedgePoint, WallNormal * 0.4f);
         }
         if (EdgeDetected)
         {
-            Gizmos.color = Color.green;
+            Gizmos.color = UnityEngine.Color.green;
             Gizmos.DrawRay(edgeCheckRay.origin, edgeCheckRay.direction * wallRayLength);
         }
         if(ClimbableWallDetected)
         {
-            Gizmos.color = Color.green;
+            Gizmos.color = UnityEngine.Color.green;
             if(useRaySphereForClimb)
                 Gizmos.DrawWireSphere(shoulderPoint.transform.position + playerRig.transform.forward * climbScanDistance, climbScanRadius);
             else
