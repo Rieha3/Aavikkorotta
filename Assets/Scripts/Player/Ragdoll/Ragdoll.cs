@@ -91,8 +91,8 @@ public class Ragdoll : MonoBehaviour
             rb.isKinematic = !on;
             rb.interpolation = on ? RigidbodyInterpolation.Interpolate : RigidbodyInterpolation.None;
             rb.collisionDetectionMode = on
-                ? CollisionDetectionMode.ContinuousSpeculative
-                : CollisionDetectionMode.Discrete;
+                ? CollisionDetectionMode.ContinuousDynamic
+                : CollisionDetectionMode.ContinuousDynamic;
         }
 
         foreach (Collider col in boneColliders)
