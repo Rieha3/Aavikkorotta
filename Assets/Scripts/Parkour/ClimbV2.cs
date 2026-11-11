@@ -24,6 +24,7 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
     [SerializeField] private Vector3EventChannelSO lockPlayerModelRotationEvent;
     [SerializeField] private TransformEventChannelSO onClimbPointUpdatedEvent;
+    [SerializeField] private Vector3EventChannelSO onClimbPointUpdatedWallNormalEvent;
     [SerializeField] private BoolEventChannelSO CanClimbJumpEvent;
 
     [Header("Listen Events")]
@@ -104,7 +105,10 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
     {
         Debug.Log("Start Climb");
         changePlayerStateEvent.RaiseEvent(EPlayerState.Climbing);
-        onClimbPointUpdatedEvent.RaiseEvent(scanner.ClimbHit.transform);
+
+        // ORIGINAL!
+        //onClimbPointUpdatedEvent.RaiseEvent(scanner.ClimbHit.transform);
+        onClimbPointUpdatedWallNormalEvent.RaiseEvent(scanner.ClimbHit.normal);
         changePlayerSpeedEvent.RaiseEvent(0);
     }
 

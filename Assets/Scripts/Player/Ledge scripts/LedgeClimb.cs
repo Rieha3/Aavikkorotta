@@ -38,6 +38,7 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private TransformEventChannelSO onClimbPointUpdatedEvent;
+    [SerializeField] private Vector3EventChannelSO onClimbPointUpdatedWallNormalEvent;
 
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onChangePlayerStateEvent;
@@ -104,7 +105,15 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
 
         state = EPlayerState.Hanging;
         changePlayerStateEvent?.RaiseEvent(EPlayerState.Hanging);
-        onClimbPointUpdatedEvent.RaiseEvent(scanner.LedgeTransform);
+
+
+
+        // ORIGINAL!
+        //onClimbPointUpdatedEvent.RaiseEvent(scanner.LedgeTransform);
+
+        onClimbPointUpdatedWallNormalEvent.RaiseEvent(scanner.WallNormal);
+
+
     }
 
     private void UpdateHang()

@@ -162,7 +162,9 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
 
         // Grab point: horizontally at the wall face, vertically at the top edge.
         LedgePoint = new Vector3(wall.point.x, edge.point.y, wall.point.z);
+
         LedgeTransform = wall.transform;
+
         WallNormal = normal;
 
         Debug.Log("Ledge Found");

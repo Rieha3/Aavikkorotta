@@ -27944,6 +27944,7 @@ MonoBehaviour:
   lookPointForward: {fileID: 3967448828722476994}
   onLockPlayerModelRotationEvent: {fileID: 11400000, guid: 4abcb25a097738c499ea106dbfd2ff55, type: 2}
   onClimbPointUpdatedEvent: {fileID: 11400000, guid: 41ec2169d18681f418eead26ea73001f, type: 2}
+  onClimbPointUpdatedWallNormalEvent: {fileID: 11400000, guid: 7fff99ff07b8a2341a638c0a9c1d9a87, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   lerpSpeed: 5
   rotationLocked: 0
@@ -31450,6 +31451,7 @@ MonoBehaviour:
   state: 2
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   onClimbPointUpdatedEvent: {fileID: 11400000, guid: 41ec2169d18681f418eead26ea73001f, type: 2}
+  onClimbPointUpdatedWallNormalEvent: {fileID: 11400000, guid: 7fff99ff07b8a2341a638c0a9c1d9a87, type: 2}
   onChangePlayerStateEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
 --- !u!114 &4786839562083332851
 MonoBehaviour:
@@ -31597,6 +31599,7 @@ MonoBehaviour:
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   lockPlayerModelRotationEvent: {fileID: 11400000, guid: 4abcb25a097738c499ea106dbfd2ff55, type: 2}
   onClimbPointUpdatedEvent: {fileID: 11400000, guid: 41ec2169d18681f418eead26ea73001f, type: 2}
+  onClimbPointUpdatedWallNormalEvent: {fileID: 11400000, guid: 7fff99ff07b8a2341a638c0a9c1d9a87, type: 2}
   CanClimbJumpEvent: {fileID: 11400000, guid: 71aeedcdc7d6a004a8f332739e49c561, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   freeLookCameraAngleChangedEvent: {fileID: 11400000, guid: 9106d346decd4bc428506192963da9ff, type: 2}
@@ -31679,6 +31682,9 @@ MonoBehaviour:
   <HealthRegenTime>k__BackingField: 4
   <IsFallDamageEnabled>k__BackingField: 1
   <FallTimeDeathThreshold>k__BackingField: 1.4
+  <FallTimeHighDmgPercent>k__BackingField: 0
+  <FallTimeMedDmgPercent>k__BackingField: 0
+  <FallTimeLowDmgPercent>k__BackingField: 0
   <FallTimeRollReduction>k__BackingField: 0.33
   <FallTime>k__BackingField: 0
   <FallPercent>k__BackingField: 0
