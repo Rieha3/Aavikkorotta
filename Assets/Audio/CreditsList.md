@@ -1,6 +1,23 @@
 UI:
 
-ÄÄNET JOITA ON JO OLEMASSA
+ÄÄNET JOITA ON JO OLEMASSA:
+-Alkuperäinen nimi
+---
+
+\-Tekijä
+-Meidän nimi (Käyttötarkoitus)
+-Omistajaoikeudet
+-Osoite josta ääni löydetty
+-Kansio-osoite eli polku ääneen sijaintiin
+---
+
+### 
+
+### Numerot ovat vain keskustelun helpottamista varten.
+
+
+
+Nov 6, 2026· @Timo
 
 
 ---
@@ -165,26 +182,20 @@ Attribution text: No example, free to use commercial and Personal.
 Osoite: https://pixabay.com/sound-effects/film-special-effects-human-impact-on-ground-6982/
 Audio > SFX > Player > Actions
 
----
 
-### 
 
-### 10:
-
-### MARKIISI
-
-### Original name: freesound\_community-jumping-on-a-bed-80357
-
-### Maker:
-
-Our name: Markiisi (Markiisille tippuminen)
+10:
+MARKIISI
+Original name: freesound\_community-jumping-on-a-bed-80357
+Maker:deleted_user_7146007 (Freesound)
+Our name: Markiisi_short (Markiisille tippuminen)
 Attribution text: No example, free to use commercial and Personal.
----
-
 Osoite: https://pixabay.com/sound-effects/film-special-effects-jumping-on-a-bed-80357/
-(Monta ääntä, pitää sämplätä) UNEDITED KANSIOSSA <-- Poista kun editoitu
-Audio > Unedited <-- MUOKKAA KUN EDITOITU
----
+Audio > SFX > Bazaar
+ON VIELÄ UNEDITED KANSIOSSA
+(Myös markiisi_long)
+
+
 
 ### 
 
@@ -257,8 +268,9 @@ Our name: breaking\_clay (Vaasi hajoaa)
 ## Osoite: https://pixabay.com/sound-effects/search/clay%20breaking/
 
 ## Audio > SFX > Environment > Interactive
+Breaking\_clay + --D6, --C6 and --B6 in the same file
 
-### EDITOI MATALAMMAKSI ÄÄNI <-- POISTA RIVI KUN  EDITOITU <-- TEE USEAMMANLAISIA!!!
+
 
 ### 
 
@@ -298,7 +310,7 @@ Audio > SFX > Environment > Wildlife
 
 ### SIRPITYS
 
-Ei metatietoja
+### Ei metatietoja
 
 Our name: LinnunaaniTesti
 Audio > SFX > Environment > Wildlife
