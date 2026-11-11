@@ -1,0 +1,95 @@
+using System.Collections;
+using Unity.Cinemachine;
+using UnityEngine;
+
+// Third-person death camera: takes over Cinemachine priority when the
+// player dies, frames the ragdoll's hips, plays a short slow motion.
+[RequireComponent(typeof(CinemachineCamera))]
+public class DeathCamera : MonoBehaviour
+{
+    [Header("Wire in Inspector")]
+    [SerializeField] private Ragdoll playerRagdoll;
+
+    [Header("Priority")]
+    [Tooltip("While alive. Below normalCamera/rollCamera (PlayerLook uses 10 / -10).")]
+    [SerializeField] private int livePriority = -20;
+    [Tooltip("On death. Must beat 10.")]
+    [SerializeField] private int deathPriority = 20;
+
+    [Header("Slow motion")]
+    [SerializeField, Range(0.05f, 1f)] private float slowMoScale = 0.3f;
+    [Tooltip("Real-time seconds held at slow-mo before easing back.")]
+    [SerializeField] private float slowMoDuration = 1.2f;
+    [Tooltip("Real-time seconds to ease back to normal speed.")]
+    [SerializeField] private float returnDuration = 0.5f;
+
+    [Header("Listening to Events")]
+    [SerializeField] private VoidEventChannelSO playerDiedEvent;
+
+    private CinemachineCamera cam;
+    private float defaultFixedDeltaTime;
+
+    private void Awake()
+    {
+        cam = GetComponent<CinemachineCamera>();
+        defaultFixedDeltaTime = Time.fixedDeltaTime;
+        cam.Priority = livePriority;
+    }
+
+    private void OnEnable()
+    {
+        playerDiedEvent.OnEventRaised += OnPlayerDied;
+    }
+
+    private void OnDisable()
+    {
+        playerDiedEvent.OnEventRaised -= OnPlayerDied;
+        SetTimeScale(1f); // never leave the game stuck in slow-mo
+    }
+
+    private void OnPlayerDied()
+    {
+        cam.Follow = playerRagdoll.Hips;
+        cam.LookAt = playerRagdoll.Hips;
+        cam.PreviousStateIsValid = false;
+        cam.Priority = deathPriority;
+
+        StopAllCoroutines();
+        StartCoroutine(SlowMotion());
+    }
+
+    private IEnumerator SlowMotion()
+    {
+        SetTimeScale(slowMoScale);
+
+        // Realtime: WaitForSeconds would itself be slowed by timeScale.
+        float held = 0f;
+        while (held < slowMoDuration)
+        {
+            if (!PauseMenu.IsPaused)
+                held += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        float t = 0f;
+        while (t < returnDuration)
+        {
+            // Don't fight the pause menu: it owns timeScale while paused.
+            if (!PauseMenu.IsPaused)
+            {
+                t += Time.unscaledDeltaTime;
+                SetTimeScale(Mathf.Lerp(slowMoScale, 1f, t / returnDuration));
+            }
+            yield return null;
+        }
+
+        SetTimeScale(1f);
+    }
+
+    private void SetTimeScale(float scale)
+    {
+        Time.timeScale = scale;
+        // Scale the physics step with time, or the ragdoll stutters in slow-mo.
+        Time.fixedDeltaTime = defaultFixedDeltaTime * scale;
+    }
+}
