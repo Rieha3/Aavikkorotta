@@ -27,6 +27,11 @@ public class ChaseStrategy : IStrategy
 
     public Node.Status Process()
     {
+        if (!agent.isOnNavMesh)
+        {
+            return Node.Status.Failure;
+        }
+
         agent.isStopped = false;
         agent.speed = chaseSpeed;
         agent.updateRotation = false;

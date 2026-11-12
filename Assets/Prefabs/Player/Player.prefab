@@ -31322,6 +31322,9 @@ MonoBehaviour:
   currentMoveSpeed: 0
   moveDirection: {x: 0, y: 0, z: 0}
   wallBounce: {x: 0, y: 0, z: 0}
+  wallJumpForce: {x: 0, y: 0, z: 0}
+  wallJumpForceModifier: 3
+  wallJumpForceTime: 0.5
   smoothSlopeDistance: 0.35
   walkableLayers:
     serializedVersion: 2

@@ -14,6 +14,10 @@ public class GoHomeStrategy : IStrategy
 
     public Node.Status Process()
     {
+        if(!agent.isOnNavMesh)
+        {
+            return Node.Status.Failure;
+        }
         Tools.SetMoveDestination(agent, civilian.Home.transform.position);
         agent.isStopped = false;
         agent.speed = civilian.WalkSpeed;

@@ -88,8 +88,11 @@ public class Guard : NPC, IDamageable
         health = GetComponent<Health>();
         agent = GetComponent<NavMeshAgent>();
         knockdown = GetComponent<GuardKnockdown>();
-        patrolWaypoints = patrolPath.GetComponentsInChildren<Transform>().ToList();
-        patrolWaypoints.RemoveAt(0);
+        if(patrolPath != null)
+        {
+            patrolWaypoints = patrolPath.GetComponentsInChildren<Transform>().ToList();
+            patrolWaypoints.RemoveAt(0);
+        }
     }
     private void Start()
     {

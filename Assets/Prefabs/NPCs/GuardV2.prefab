@@ -49,7 +49,6 @@ GameObject:
   - component: {fileID: 2148290154084544739}
   - component: {fileID: 2582362116775352616}
   - component: {fileID: 6091574292671764049}
-  - component: {fileID: 9077502473399802281}
   - component: {fileID: 4529554917954262823}
   m_Layer: 11
   m_Name: GuardV2
@@ -221,16 +220,18 @@ MonoBehaviour:
   animator: {fileID: 9162779878778029382}
   player: {fileID: 0}
   patrolPath: {fileID: 0}
-  calmDownRadius: 5
-  suspicionDistance: 0
-  patrolSpeed: 1.5
-  chaseSpeed: 6
-  calmDownTime: 2
   isActive: 1
   playerDead: 0
+  <IsDead>k__BackingField: 0
+  <Health>k__BackingField: 3
   <AttackRange>k__BackingField: 1.5
   <AttackCooldown>k__BackingField: 0.5
+  chaseSpeed: 6
+  calmDownRadius: 5
+  calmDownTime: 2
   <InvestigateTime>k__BackingField: 1.5
+  suspicionDistance: 0
+  patrolSpeed: 1.5
   timer: 0
   playerDetected: 0
   isChasingPlayer: 0
@@ -280,29 +281,6 @@ MonoBehaviour:
   lastNoiseLocation: {x: 0, y: 0, z: 0}
   cooldownTime: 10
   <CanHearPlayer>k__BackingField: 0
---- !u!114 &9077502473399802281
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 20373792556085941}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca4bc7da37db4b34a904ca715f810ca7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  <IsPlayer>k__BackingField: 0
-  <IsDead>k__BackingField: 0
-  <HealthAmount>k__BackingField: 3
-  <HealthMax>k__BackingField: 0
-  <HealthRegenTime>k__BackingField: 0
-  <IsFallDamageEnabled>k__BackingField: 0
-  <DeathThreshold>k__BackingField: 0
-  <FallSpeed>k__BackingField: 0
-  colorLerpMaterial: {fileID: 6699446615349125189, guid: b9dad960b6affad49870d36b6c056cc8, type: 3}
-  colorLerpSpeed: 3
-  fallDamageEvent: {fileID: 11400000, guid: d8d3107c604f2ed46a3c3b3309325d0e, type: 2}
 --- !u!114 &4529554917954262823
 MonoBehaviour:
   m_ObjectHideFlags: 0

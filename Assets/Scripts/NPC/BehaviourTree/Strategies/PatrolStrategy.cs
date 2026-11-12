@@ -23,7 +23,11 @@ public class PatrolStrategy : IStrategy
 
     public Node.Status Process()
     {
-        if(patrolWaypoints.Count == 0)
+        if (!agent.isOnNavMesh)
+        {
+            return Node.Status.Failure;
+        }
+        if (patrolWaypoints.Count == 0)
         {
             return Node.Status.Failure;
         }
