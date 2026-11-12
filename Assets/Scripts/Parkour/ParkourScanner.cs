@@ -54,7 +54,7 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
     [field: SerializeField] public bool ClimbableWallDetected { get; private set; }
 
     public Transform LedgeTransform { get; private set; }   // where the hands grab: on the wall face, at edge height
-    public Vector3 LedgePoint { get; private set; }   // where the hands grab: on the wall face, at edge height
+    public static Vector3 LedgePoint { get; private set; }   // where the hands grab: on the wall face, at edge height
     public Vector3 WallNormal { get; private set; }   // horizontal, points away from the wall
 
     // Snapshot of the last scan - used only by the gizmos.
@@ -118,9 +118,8 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
             Vector3 horizontal = new(transform.position.x, 0, transform.position.z);
             
             Debug.Log("MoveVector: " + moveVector + " ledgeHeight: " + ledgeHeight);
-            Vector3 rayOrigin = horizontal + (moveVector.x * transform.right * 0.5f) + new Vector3(0, ledgeHeight + edgeCheckRayHeightOffset, 0);
+            Vector3 rayOrigin = horizontal + (moveVector.x * transform.right * 0.5f) + new Vector3(0, LedgePoint.y - 0.01f + edgeCheckRayHeightOffset, 0);
             edgeCheckRay = new Ray(rayOrigin, transform.forward);
-            // Debug Height Vector Magic Number!
 
             if (Physics.Raycast(edgeCheckRay, out RaycastHit wall, wallRayLength, ledgeMask, QueryTriggerInteraction.Ignore))
             {

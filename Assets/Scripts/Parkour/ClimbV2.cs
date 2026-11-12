@@ -87,7 +87,7 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
 
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
         Vector3 moveDir = transform.right * moveVector.x + transform.up * moveVector.y;
-        Vector3 finalMove = (moveDir * (climbSwaySpeed + minClimbSpeed)) + transform.forward * 2;
+        Vector3 finalMove = (moveDir * (climbSwaySpeed + minClimbSpeed)) + transform.forward * 2.5f;
 
         characterController.Move(finalMove * Time.deltaTime);
     }

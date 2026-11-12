@@ -175,7 +175,8 @@ public class Health : MonoBehaviour, IDamageable
                 if (HealthAmount < HealthMax)
                 {
                     HealthAmount++;
-                    Debugger.Instance.UpdatePlayerHealth(HealthAmount);
+                    if(Debugger.Instance != null)
+                        Debugger.Instance.UpdatePlayerHealth(HealthAmount);
                 }
                 healthRegenTimer = 0;
             }

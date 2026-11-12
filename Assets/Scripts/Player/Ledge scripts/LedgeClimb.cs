@@ -103,7 +103,7 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
     private void StartHang()
     {
         SetHangColliderSize();
-        Vector3 hangPos = scanner.LedgePoint + scanner.WallNormal * hangBackOffset + Vector3.down * hangDownOffset;
+        Vector3 hangPos = ParkourScanner.LedgePoint + scanner.WallNormal * hangBackOffset + Vector3.down * hangDownOffset;
         state = EPlayerState.Hanging;
         changePlayerStateEvent?.RaiseEvent(EPlayerState.Hanging);
         onClimbPointUpdatedWallNormalEvent.RaiseEvent(scanner.WallNormal);
@@ -129,7 +129,7 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
         state = EPlayerState.Vaulting;
 
         Vector3 start = transform.position;
-        Vector3 end = scanner.LedgePoint - scanner.WallNormal * climbForwardInset + Vector3.up * climbStandUp;
+        Vector3 end = ParkourScanner.LedgePoint - scanner.WallNormal * climbForwardInset + Vector3.up * climbStandUp;
 
         cc.enabled = false;
 

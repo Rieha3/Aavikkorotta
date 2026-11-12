@@ -160,7 +160,12 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         {
 
         }
-        if(playerState.CurrentPlayerState == EPlayerState.Dead)
+        if (playerState.CurrentPlayerState == EPlayerState.Ziplining)
+        {
+            moveDirection.y = 0;
+            return;
+        }
+        if (playerState.CurrentPlayerState == EPlayerState.Dead)
         {
             return;
         }
@@ -265,23 +270,23 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         }
         else if(playerState.CurrentPlayerState == EPlayerState.Hanging)
         {
-            float distance = transform.position.y - ParkourScanner.hangingHeight + hangOffset;
+            float distance = transform.position.y - ParkourScanner.LedgePoint.y + hangOffset;
 
 
-            if(Mathf.Abs(distance) < 0.02f)
+            if(Mathf.Abs(distance) < 0.025f)
             {
                 Debug.Log("HANGING SPOT STOP: " + distance);
                 hangPos.y = 0;
             }
-            else if (distance < 0.02f)
+            else if (distance < 0.025f)
             {
                 Debug.Log("HANGING SPOT UP: " + distance);
-                hangPos.y = 1;
+                hangPos.y = 1.5f;
             }
             else if(distance > 0.02f)
             {
                 Debug.Log("HANGING SPOT DOWN: " + distance);
-                hangPos.y = -1;
+                hangPos.y = -1.5f;
             }
             else
             {
