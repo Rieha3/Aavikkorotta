@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.EventSystems;
 
-public class Guard : NPC
+public class Guard : NPC, IDamageable
 {
     private BehaviourTree tree;
     private FieldOfView fov;
@@ -16,22 +16,27 @@ public class Guard : NPC
     [SerializeField] private GameObject player;
     [SerializeField] private PatrolPath patrolPath;
 
-    [SerializeField] private float calmDownRadius = 5f;
-    [SerializeField] private float suspicionDistance = 9f;
-    [SerializeField] private float patrolSpeed;
-    [SerializeField] private float chaseSpeed;
-    [SerializeField] private float calmDownTime = 5f;
+    [field: Header("General")]
     [SerializeField] private bool isActive = false;
     [SerializeField] public bool playerDead = false;
 
-    [Header("Combat")]
+    [field: Header("Combat")]
+    [field: SerializeField] public bool IsDead { get; private set; } = false;
+    [field: SerializeField] public float Health { get; private set; } = 3f;
     [field: SerializeField] public float AttackRange { get; private set; } = 1.5f;
     [field: SerializeField] public float AttackCooldown { get; private set; } = 0.5f;
+    [SerializeField] private float chaseSpeed;
+    [SerializeField] private float calmDownRadius = 5f;
+    [SerializeField] private float calmDownTime = 5f;
 
-    [Header("Suscpicion")]
+    [field: Header("Suscpicion")]
     [field: SerializeField] public float InvestigateTime { get; private set; } = 1.5f;
+    [SerializeField] private float suspicionDistance = 9f;
 
-    [Header("DEBUG")]
+    [field: Header("Calm")]
+    [SerializeField] private float patrolSpeed;
+
+    [field: Header("DEBUG")]
     [SerializeField] private float timer = 0;
     [SerializeField] private bool playerDetected = false;
     [SerializeField] private bool isChasingPlayer = false;
@@ -137,7 +142,7 @@ public class Guard : NPC
         actions.AddChild(alertSelector);
 
         Sequence deathSequence = new Sequence("Death Sequence", 150);
-        deathSequence.AddChild(new Leaf("IsDead", new Condition(health.IsGuardDead)));
+        deathSequence.AddChild(new Leaf("IsDead", new Condition(IsDowned)));
         deathSequence.AddChild(new Leaf("Ragdolling", new RagdollStrategy(this, knockdown)));
 
         actions.AddChild(deathSequence);
@@ -255,4 +260,18 @@ public class Guard : NPC
         //}
     }
 
+    public void TakeDamage(float damage)
+    {
+        Health--;
+    }
+
+    bool IsDowned()
+    {
+        return IsDead;
+    }
+
+    bool IDamageable.IsDead()
+    {
+        return IsDead;
+    }
 }

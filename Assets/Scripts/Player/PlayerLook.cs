@@ -119,7 +119,7 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
             else
                 canClimbJumpEvent.RaiseEvent(false);
 
-            Debug.Log("Freelook Angle: " + angleDifference + " angleLimit: " + yawLimit + " Rotate point: " + freeLookRotatepoint.localRotation.eulerAngles.y);
+            //Debug.Log("Freelook Angle: " + angleDifference + " angleLimit: " + yawLimit + " Rotate point: " + freeLookRotatepoint.localRotation.eulerAngles.y);
 
             //PLAYER CAN MOVING QUICKLY BREAK THE LIMITS! FIIIIIIIIIIIIIIXXXX!!!!!
 

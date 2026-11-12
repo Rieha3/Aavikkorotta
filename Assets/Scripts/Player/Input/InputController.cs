@@ -74,7 +74,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         {
             //inputs.Player.Move.Disable();
 
-            playerController.stopGravity = true;
+            //playerController.stopGravity = true;
         }
         else if (playerState == EPlayerState.Sliding)
         {

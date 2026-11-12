@@ -79,7 +79,6 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
     {
         onPlayerStateChangedEvent.OnEventRaised -= CheckEdges;
     }
-
     private void CheckEdges(EPlayerState playerState)
     {
         if (playerState == EPlayerState.Hanging)

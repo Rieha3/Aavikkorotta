@@ -27,7 +27,7 @@ public static class Tools
     }
     public static Vector3 SmoothSlope(Transform playerTransform, CharacterController cc, EPlayerState playerState, LayerMask walkLayers, float smoothingDistance)
     {
-        if (playerState != EPlayerState.Jumping && playerState != EPlayerState.Falling)
+        if (playerState != EPlayerState.Jumping && playerState != EPlayerState.Falling && playerState != EPlayerState.Hanging && playerState != EPlayerState.Climbing)
         {
             Vector3 rayDir = Vector3.zero;
             RaycastHit hit = new();
@@ -85,6 +85,13 @@ public static class Tools
         Quaternion targetRotation = Quaternion.Euler(0, lookOnLook.eulerAngles.y, 0);
 
         entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, targetRotation, Time.deltaTime * 15);
+    }
+    public static Quaternion GetLookRotation(Vector3 startPos, Vector3 targetPos)
+    {
+        Quaternion lookOnLook = Quaternion.LookRotation(targetPos - startPos, Vector3.up);
+        Quaternion targetRotation = Quaternion.Euler(0, lookOnLook.eulerAngles.y, 0);
+
+        return targetRotation;
     }
     public static float GetAnimatorStateLength(AnimatorStateInfo info)
     {

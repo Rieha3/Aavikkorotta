@@ -17,6 +17,14 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
 
     [SerializeField] private Transform playerRig;
 
+    [SerializeField] private float colliderStandCenter;
+    [SerializeField] private float colliderStandRadius;
+    [SerializeField] private float colliderStandHeight;
+
+    [SerializeField] private float colliderHangCenter;
+    [SerializeField] private float colliderHangRadius;
+    [SerializeField] private float colliderHangHeight;
+
 
     [Header("Hang")]
     [SerializeField] private float hangDownOffset = 1.6f; 
@@ -74,7 +82,6 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
             case EPlayerState.Jumping:  TryGrab(); break;
             case EPlayerState.Falling:  TryGrab(); break;
             case EPlayerState.Climbing: TryGrab(); break;
-
             case EPlayerState.Hanging: UpdateHang(); break;
             case EPlayerState.Vaulting: break;
         }
@@ -86,6 +93,7 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
         if (Time.time - releaseAt < regrabDelay) { Debug.Log("[Ledge] blocked: regrab delay", this); return; }
         if (cc.isGrounded)      return; 
         if (!scanner.LedgeDetected) return;
+        if (scanner.LedgeTransform == null) return;
         //if (requireFalling && transform.position.y >= prevY - 0.0001f)  { Debug.Log("[Ledge] blocked: not falling", this);   return; }
 
         Debug.Log("Start Hang");
@@ -94,26 +102,11 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
 
     private void StartHang()
     {
-        //if (playerController!= null) playerController.enabled = false;
-
+        SetHangColliderSize();
         Vector3 hangPos = scanner.LedgePoint + scanner.WallNormal * hangBackOffset + Vector3.down * hangDownOffset;
-        //Warp(hangPos);
-
-
-        //transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
-        //playerRig.transform.rotation = Quaternion.LookRotation(-ledgeDetector.WallNormal, Vector3.up);
-
         state = EPlayerState.Hanging;
         changePlayerStateEvent?.RaiseEvent(EPlayerState.Hanging);
-
-
-
-        // ORIGINAL!
-        //onClimbPointUpdatedEvent.RaiseEvent(scanner.LedgeTransform);
-
         onClimbPointUpdatedWallNormalEvent.RaiseEvent(scanner.WallNormal);
-
-
     }
 
     private void UpdateHang()
@@ -163,8 +156,21 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
     private void EndMove()
     {
         //if (playerController != null) playerController.enabled = true;
+        SetStandingColliderSize();
         changePlayerStateEvent?.RaiseEvent(EPlayerState.Moving);
         state = EPlayerState.Moving;
+    }
+    private void SetHangColliderSize()
+    {
+        cc.height = colliderHangHeight;
+        cc.center = new Vector3(0, colliderHangCenter, 0);
+        cc.radius = colliderHangRadius;
+    }
+    private void SetStandingColliderSize()
+    {
+        cc.height = colliderStandHeight;
+        cc.center = new Vector3(0, colliderStandCenter, 0);
+        cc.radius = colliderStandRadius;
     }
 
     private void ChangePlayerState(EPlayerState state)

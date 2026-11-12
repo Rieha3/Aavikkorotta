@@ -32,6 +32,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [SerializeField] private float groundedGravity = -2.0f;
     [SerializeField] private bool canJumpFromClimb = false;
 
+    [SerializeField] private float hangOffset = 1.8f;
 
     private bool jumped = false;
     [SerializeField] public bool stopGravity = false;
@@ -148,9 +149,9 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         {
             return;
         }
-        if (playerState.CurrentPlayerState == EPlayerState.Hanging)
+        if (playerState.CurrentPlayerState == EPlayerState.Hanging && characterController.isGrounded)
         {
-
+            changePlayerStateEvent?.RaiseEvent(EPlayerState.Idle);
         }
         if(playerState.CurrentPlayerState == EPlayerState.Falling)
         {
@@ -233,6 +234,8 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     {
         if (!characterController.enabled)
             return;
+        Vector3 hangPos = Vector3.zero;
+
         Vector3 forward = transform.TransformDirection(Vector3.forward);
         Vector3 right = transform.TransformDirection(Vector3.right);
 
@@ -257,26 +260,60 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             }
             jumped = false;
         }
-        else if(stopGravity && playerState.CurrentPlayerState == EPlayerState.Hanging)
+        else if(playerState.CurrentPlayerState == EPlayerState.Hanging)
         {
+            float distance = transform.position.y - ParkourScanner.hangingHeight + hangOffset;
+
+
+            if(Mathf.Abs(distance) < 0.02f)
+            {
+                Debug.Log("HANGING SPOT STOP: " + distance);
+                hangPos.y = 0;
+            }
+            else if (distance < 0.02f)
+            {
+                Debug.Log("HANGING SPOT UP: " + distance);
+                hangPos.y = 1;
+            }
+            else if(distance > 0.02f)
+            {
+                Debug.Log("HANGING SPOT DOWN: " + distance);
+                hangPos.y = -1;
+            }
+            else
+            {
+                hangPos.y = 0;
+                Debug.Log("HANGING SPOT STOP 2: " + distance);
+            }
+
+            moveDirection.y = 0;
+
+            //moveDirection.y = oldY + transform.position.y - ParkourScanner.hangingHeight;
+
+            //transform.position = new(transform.position.x, ParkourScanner.hangingHeight, transform.position.z);
+
             // PELAAJA LEDGE KORJAA
             //moveDirection.y = ParkourScanner.hangingHeight - characterController.height;
         }
         else if (stopGravity)
         {
             moveDirection.y = 0;
+            hangPos.y = 0;
         }
         else
         {
             moveDirection.y = oldY - currentGravity * Time.deltaTime;
+            hangPos.y = 0;
             jumped = false;
         }
-        Vector3 finalMove = moveDirection + wallBounce;
+        Vector3 finalMove = moveDirection + wallBounce + hangPos;
 
-        if (!characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Falling && playerState.CurrentPlayerState != EPlayerState.Rolling && finalMove.y < 0)
+        if (!characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Falling && playerState.CurrentPlayerState != EPlayerState.Rolling && finalMove.y < 0 && playerState.CurrentPlayerState != EPlayerState.Hanging)
         {
             changePlayerStateEvent.RaiseEvent(EPlayerState.Falling);
         }
+
+        Debug.Log("FINAL MOVE: " + finalMove);
         characterController.Move(Tools.SmoothSlope(transform, characterController, playerState.CurrentPlayerState, walkableLayers, smoothSlopeDistance) + finalMove * Time.deltaTime);
         //SmoothSlope();
 

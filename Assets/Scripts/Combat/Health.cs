@@ -62,8 +62,6 @@ public class Health : MonoBehaviour, IDamageable
         {
             return;
         }
-
-
         if(playerState == EPlayerState.Falling)
         {
             FallTime += Time.deltaTime;
