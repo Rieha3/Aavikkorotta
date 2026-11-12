@@ -141,7 +141,7 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
     private IEnumerator LockClimbRoutine()
     {
         blockClimb = true;
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.1f);
         blockClimb = false;
     }
 

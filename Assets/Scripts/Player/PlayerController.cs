@@ -39,6 +39,9 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [SerializeField] private float currentMoveSpeed = 0.0f;
     [SerializeField] private Vector3 moveDirection = Vector3.zero;
     [SerializeField] private Vector3 wallBounce = Vector3.zero;
+    [SerializeField] private Vector3 wallJumpForce = Vector3.zero;
+    [SerializeField] private float wallJumpForceModifier = 1;
+    [SerializeField] private float wallJumpForceTime = 1;
 
     [field: SerializeField] public static Vector3 FinalMove { get; set; } = Vector3.zero;
 
@@ -127,14 +130,17 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         // Slide Script will take CharacterController.Move() over for a while
         if (playerState.CurrentPlayerState == EPlayerState.WallRunning)
         {
+            moveDirection.y = 0;
             return;
         }
         if (playerState.CurrentPlayerState == EPlayerState.Climbing)
         {
+            moveDirection.y = 0;
             return;
         }
         if (playerState.CurrentPlayerState == EPlayerState.Vaulting)
         {
+            moveDirection.y = 0;
             return;
         }
         if (playerState.CurrentPlayerState == EPlayerState.Rolling)
@@ -145,12 +151,9 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         {
             return;
         }
-        if (playerState.CurrentPlayerState == EPlayerState.Kicking)
-        {
-            return;
-        }
         if (playerState.CurrentPlayerState == EPlayerState.Hanging && characterController.isGrounded)
         {
+            moveDirection.y = 0;
             changePlayerStateEvent?.RaiseEvent(EPlayerState.Idle);
         }
         if(playerState.CurrentPlayerState == EPlayerState.Falling)
@@ -306,7 +309,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             hangPos.y = 0;
             jumped = false;
         }
-        Vector3 finalMove = moveDirection + wallBounce + hangPos;
+        Vector3 finalMove = moveDirection + wallBounce + hangPos + wallJumpForce;
 
         if (!characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Falling && playerState.CurrentPlayerState != EPlayerState.Rolling && finalMove.y < 0 && playerState.CurrentPlayerState != EPlayerState.Hanging)
         {
@@ -346,9 +349,9 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         }
         else if (playerState.CurrentPlayerState == EPlayerState.Climbing && canJumpFromClimb)
         {
-            //wallJumpEvent.RaiseEvent();
+            wallJumpEvent.RaiseEvent();
+            StartCoroutine(ClimbJumpRoutine());
             jumped = true;
-            //StartCoroutine(ClimbJumpRoutine());
             changePlayerStateEvent.RaiseEvent(EPlayerState.Jumping);
         }
     }
@@ -356,9 +359,21 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     public IEnumerator ClimbJumpRoutine()
     {
         // TURN ROOT PLAYER OBJECT
+        transform.rotation = wallJumpDirection.rotation;
+        wallJumpForce = (transform.forward + transform.up * 2) * wallJumpForceModifier;
+        float timer = 0f;
+        while(timer < wallJumpForceTime)
+        {
+            if(playerState.CurrentPlayerState == EPlayerState.Moving || playerState.CurrentPlayerState == EPlayerState.Idle)
+            {
+                wallJumpForce = Vector3.zero;
+                yield break;
+            }
 
-        characterController.Move(wallJumpDirection.forward);
-        yield return new WaitForFixedUpdate();
+            timer += Time.deltaTime;
+            yield return new WaitForFixedUpdate();
+        }
+        wallJumpForce = Vector3.zero;
 
     }
 }
