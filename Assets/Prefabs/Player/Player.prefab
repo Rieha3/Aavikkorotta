@@ -31322,7 +31322,7 @@ MonoBehaviour:
   currentMoveSpeed: 0
   moveDirection: {x: 0, y: 0, z: 0}
   wallBounce: {x: 0, y: 0, z: 0}
-  smoothSlopeDistance: 0.32
+  smoothSlopeDistance: 0.35
   walkableLayers:
     serializedVersion: 2
     m_Bits: 1
@@ -31441,12 +31441,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LedgeClimb
   playerRig: {fileID: 8504983621610058541}
-  colliderStandCenter: 0
-  colliderStandRadius: 0
-  colliderStandHeight: 0
-  colliderHangCenter: 0
-  colliderHangRadius: 0
-  colliderHangHeight: 0
+  colliderStandCenter: 1
+  colliderStandRadius: 0.5
+  colliderStandHeight: 2
+  colliderHangCenter: 1
+  colliderHangRadius: 0.5
+  colliderHangHeight: 1.8
   hangDownOffset: 1.6
   hangBackOffset: 0.33
   climbUpDuration: 0.45
