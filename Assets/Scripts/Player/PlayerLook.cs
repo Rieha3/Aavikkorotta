@@ -18,8 +18,8 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
     [SerializeField] private float pitchLimit = 85.0f;
     [SerializeField] private float yawLimit = 135f;
 
+    [SerializeField] private bool canWallJump = false;
     [SerializeField] private bool lockCursor = true;
-
     [SerializeField] private bool lockCamera = false;
     [SerializeField] private bool blockLookRight = false;
     [SerializeField] private bool blockLookLeft = false;
@@ -31,11 +31,13 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
 
     private float pitch = 0.0f;
     private float yaw = 0.0f;
+
     [SerializeField] private float cameraLocalYaw = 0.0f;
     private Vector2 lookDir = Vector2.zero;
 
     [Header("Broadcasting Events")]
     [SerializeField] private FloatEventChannelSO freeLookCameraAngleChangedEvent;
+    [SerializeField] private BoolEventChannelSO canClimbJumpEvent;
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
     [SerializeField] private BoolEventChannelSO lockCameraEvent;
@@ -63,7 +65,11 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
         }
         CheckControlScheme();
     }
-
+    private void OnDestroy()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
     private void Update()
     {
         Vector2 look = lookInput.ReadValue<Vector2>();
@@ -81,7 +87,6 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
 
         if (lockCamera)
             return;
-
 
         cameraLocalYaw = transform.localRotation.eulerAngles.y;
         pitch = Mathf.Clamp(pitch - look.y, -pitchLimit, pitchLimit);
@@ -107,43 +112,27 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
         }
         if(freeLook)
         {
-            float angleDiffrence = Quaternion.Angle(transform.rotation, transform.root.rotation);
+            float angleDifference = Quaternion.Angle(transform.rotation, transform.root.rotation);
 
-            Debug.Log("Freelook Angle: " + angleDiffrence + " angleLimit: " + yawLimit + " Rotate point: " + freeLookRotatepoint.localRotation.eulerAngles.y);
+            if (angleDifference > 90)
+                canClimbJumpEvent.RaiseEvent(true);
+            else
+                canClimbJumpEvent.RaiseEvent(false);
+
+            //Debug.Log("Freelook Angle: " + angleDifference + " angleLimit: " + yawLimit + " Rotate point: " + freeLookRotatepoint.localRotation.eulerAngles.y);
 
             //PLAYER CAN MOVING QUICKLY BREAK THE LIMITS! FIIIIIIIIIIIIIIXXXX!!!!!
 
-            if(look.x < 0)
+            if (look.x < 0)
             {
-                if (angleDiffrence < yawLimit && !blockLookLeft)
-                {
-                    transform.Rotate(Vector3.up * look.x);
-                    freeLookRotatepoint.Rotate(Vector3.up * look.x);
-                }
-                else if(angleDiffrence >= yawLimit)
-                {
-                    blockLookLeft = true;
-                }
-                else
-                {
-                    blockLookLeft = false;
-                }
+                transform.Rotate(Vector3.up * look.x);
+                freeLookRotatepoint.Rotate(Vector3.up * look.x);
+  
             }
-            else if(look.x > 0)
+            else if (look.x > 0)
             {
-                if (angleDiffrence < yawLimit && !blockLookRight)
-                {
-                    transform.Rotate(Vector3.up * look.x);
-                    freeLookRotatepoint.Rotate(Vector3.up * look.x);
-                }
-                else if (angleDiffrence >= yawLimit)
-                {
-                    blockLookRight = true;
-                }
-                else
-                {
-                    blockLookRight = false;
-                }
+                transform.Rotate(Vector3.up * look.x);
+                freeLookRotatepoint.Rotate(Vector3.up * look.x);
             }
 
             freeLookCameraAngleChangedEvent.RaiseEvent(freeLookRotatepoint.rotation.eulerAngles.y);

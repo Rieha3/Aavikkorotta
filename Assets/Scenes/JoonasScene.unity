@@ -167,6 +167,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4761980522119279614, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      propertyPath: JumpForce
+      value: 11.38
+      objectReference: {fileID: 0}
     - target: {fileID: 7958544585786106383, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_Name
       value: Player
@@ -530,6 +534,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZiplineDetector
   Zipline: {fileID: 759424210}
+  ChangePlayerState: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
 --- !u!1 &759424210 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9125614111819975669, guid: 64e7d10af26889b4598403a71fba1d6d, type: 3}
@@ -702,6 +707,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3320370634372717672, guid: 64e7d10af26889b4598403a71fba1d6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.54
+      objectReference: {fileID: 0}
     - target: {fileID: 5011037258894364389, guid: 64e7d10af26889b4598403a71fba1d6d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -714,6 +723,10 @@ PrefabInstance:
       propertyPath: arrivalThreshold
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5755638066191700106, guid: 64e7d10af26889b4598403a71fba1d6d, type: 3}
+      propertyPath: ChangePlayerState
+      value: 
+      objectReference: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
     - target: {fileID: 6269385296114327093, guid: 64e7d10af26889b4598403a71fba1d6d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1372,6 +1385,10 @@ PrefabInstance:
       propertyPath: targetZip
       value: 
       objectReference: {fileID: 1112815631}
+    - target: {fileID: 5755638066191700106, guid: 64e7d10af26889b4598403a71fba1d6d, type: 3}
+      propertyPath: ChangePlayerState
+      value: 
+      objectReference: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
     - target: {fileID: 6269385296114327093, guid: 64e7d10af26889b4598403a71fba1d6d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

@@ -16,6 +16,7 @@ public enum EPlayerState
     Falling = 10,
     Kicking = 11,
     Rolling = 12,
+    Ziplining = 14,
     Dead = 13,
 
 }

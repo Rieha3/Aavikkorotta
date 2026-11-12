@@ -15,9 +15,28 @@ public class AnimationConroller : MonoBehaviour
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
     [SerializeField] private Vector3EventChannelSO playerVelocityChangedEvent;
 
+    [Header("Broadcast Events")]
+    [SerializeField] private FloatEventChannelSO setKickDurationEvent;
 
     [Header("Animator Parameters")]
 
+    [SerializeField] private bool _isDead = false;
+
+    public bool IsDead
+    {
+        get
+        {
+            return _isDead;
+        }
+        set
+        {
+            if (_isDead != value)
+            {
+                _isDead = value;
+                animator.SetBool("isDead", value);
+            }
+        }
+    }
     [SerializeField] private bool _isWallrunning = false;
     public bool IsWallrunning
     {
@@ -212,6 +231,7 @@ public class AnimationConroller : MonoBehaviour
     {
         onPlayerStateChangedEvent.OnEventRaised += ChangeAnimationState;
         changePlayerSpeedEvent.OnEventRaised += SetAnimatorSpeed;
+
         //playerVelocityChangedEvent.OnEventRaised += SetAnimatorSpeed;
     }
     private void OnDisable()
@@ -229,7 +249,6 @@ public class AnimationConroller : MonoBehaviour
     {
         moveInput = InputSystem.actions["move"];
     }
-
     private void FixedUpdate()
     {
         Vector2 moveDir = moveInput.ReadValue<Vector2>();
@@ -247,7 +266,7 @@ public class AnimationConroller : MonoBehaviour
                 break;
             case EPlayerState.Falling:
                 ResetStates();
-                IsFalling = true;
+                IsFalling = true; 
                 animator.Play("Falling");
                 break;
             case EPlayerState.Climbing:
@@ -257,6 +276,7 @@ public class AnimationConroller : MonoBehaviour
                 break;
             case EPlayerState.WallRunning:
                 ResetStates();
+                PlayWallrunAnimation();
                 IsWallrunning = true;
                 break;
             case EPlayerState.Sliding:
@@ -289,6 +309,8 @@ public class AnimationConroller : MonoBehaviour
                 ResetStates();
                 IsKicking = true;
                 animator.Play("Kicking");
+                setKickDurationEvent.RaiseEvent(animator.GetCurrentAnimatorStateInfo(0).length);
+
                 break;
             case EPlayerState.Rolling:
                 ResetStates();
@@ -316,6 +338,17 @@ public class AnimationConroller : MonoBehaviour
         IsHanging = false;
         IsVaulting = false;
         IsWallrunning = false;
+    }
+    private void PlayWallrunAnimation()
+    {
+        if(ParkourScanner.WallRunLeftDetected)
+        {
+            animator.Play("WallRunLeft");
+        }
+        else if(ParkourScanner.WallRunRightDetected)
+        {
+            animator.Play("WallRunRight");
+        }
     }
     private void SetAnimatorSpeed(float speed)
     {

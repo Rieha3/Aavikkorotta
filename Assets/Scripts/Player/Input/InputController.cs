@@ -14,6 +14,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     private ClimbV2 climbV2;
     private WallRun wallRun;
     private ParkourScanner scanner;
+    private PlayerAttack attack;
 
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
@@ -44,6 +45,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         climbV2 = GetComponent<ClimbV2>();
         wallRun = GetComponent<WallRun>();
         scanner = GetComponent<ParkourScanner>();
+        attack = GetComponent<PlayerAttack>();
 
         InjectInputDependencies();
 
@@ -57,16 +59,22 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         {
             inputs.Player.Move.Enable();
             inputs.Player.Jump.Enable();
+            inputs.Player.Kick.Enable();
 
             playerController.stopGravity = false;
             playerController.blockMoveRight = false;
             playerController.blockMoveLeft = false;
         }
-        else if (playerState == EPlayerState.Hanging)
+        else
+        {
+            inputs.Player.Kick.Disable();
+        }
+
+        if (playerState == EPlayerState.Hanging)
         {
             //inputs.Player.Move.Disable();
 
-            playerController.stopGravity = true;
+            //playerController.stopGravity = true;
         }
         else if (playerState == EPlayerState.Sliding)
         {
@@ -138,10 +146,9 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
 
     public void OnKick(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (context.performed)
         {
-            Debug.Log("Kick");
-            changePlayerStateEvent.RaiseEvent(EPlayerState.Kicking);
+            attack.OnKick();
         }
     }
 

@@ -18,6 +18,10 @@ public class ConfirmSightStrategy : IStrategy
     }
     public Node.Status Process()
     {
+        if(!agent.isOnNavMesh)
+        {
+            return Node.Status.Failure;
+        }
 
         Vector3 direction = (playerTransform.position - guard.transform.position).normalized;
         agent.SetDestination(direction + guard.transform.position);

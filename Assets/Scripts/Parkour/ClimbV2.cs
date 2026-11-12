@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder;
@@ -8,10 +10,7 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
     private CharacterController characterController;
     private ParkourScanner scanner;
     private InputAction moveInput;
-
     private EPlayerState playerState;
-
-
 
     [Header("Climb Parameters")]
     [SerializeField] private float minClimbSpeed;
@@ -25,20 +24,23 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
     [SerializeField] private Vector3EventChannelSO lockPlayerModelRotationEvent;
     [SerializeField] private TransformEventChannelSO onClimbPointUpdatedEvent;
+    [SerializeField] private Vector3EventChannelSO onClimbPointUpdatedWallNormalEvent;
     [SerializeField] private BoolEventChannelSO CanClimbJumpEvent;
-
 
     [Header("Listen Events")]
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
     [SerializeField] private FloatEventChannelSO freeLookCameraAngleChangedEvent;
+    [SerializeField] private VoidEventChannelSO wallJumpEvent;
 
     private void OnEnable()
     {
         onPlayerStateChangedEvent.OnEventRaised += OnChangePlayerState;
+        wallJumpEvent.OnEventRaised += LockClimb;
     }
     private void OnDisable()
     {
         onPlayerStateChangedEvent.OnEventRaised -= OnChangePlayerState;
+        wallJumpEvent.OnEventRaised -= LockClimb;
     }
     private void Start()
     {
@@ -54,7 +56,6 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
         cooldownTimer += Time.deltaTime;
         if (cooldownTimer < 0.7f)
         {
-            Debug.Log("CLIMB COOLDOWN");
             return;
         }
 
@@ -74,7 +75,6 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
         {
             if (scanner.ClimbableWallDetected && !blockClimb)
             {
-                Debug.Log("CLIIIIIIIIIIIMMB");
                 StartClimb();
             }
         }
@@ -87,7 +87,7 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
 
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
         Vector3 moveDir = transform.right * moveVector.x + transform.up * moveVector.y;
-        Vector3 finalMove = (moveDir * (climbSwaySpeed + minClimbSpeed)) + transform.forward * 2;
+        Vector3 finalMove = (moveDir * (climbSwaySpeed + minClimbSpeed)) + transform.forward * 2.5f;
 
         characterController.Move(finalMove * Time.deltaTime);
     }
@@ -105,7 +105,10 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
     {
         Debug.Log("Start Climb");
         changePlayerStateEvent.RaiseEvent(EPlayerState.Climbing);
-        onClimbPointUpdatedEvent.RaiseEvent(scanner.ClimbHit.transform);
+
+        // ORIGINAL!
+        //onClimbPointUpdatedEvent.RaiseEvent(scanner.ClimbHit.transform);
+        onClimbPointUpdatedWallNormalEvent.RaiseEvent(scanner.ClimbHit.normal);
         changePlayerSpeedEvent.RaiseEvent(0);
     }
 
@@ -128,6 +131,18 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
         {
             Debug.Log("Stop Climb PlayerState Change");
         }
+    }
+
+    private void LockClimb()
+    {
+        StartCoroutine(LockClimbRoutine());
+    }
+
+    private IEnumerator LockClimbRoutine()
+    {
+        blockClimb = true;
+        yield return new WaitForSeconds(0.1f);
+        blockClimb = false;
     }
 
     public void Init(InputActionMap moveInputMap)
