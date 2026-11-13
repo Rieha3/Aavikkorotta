@@ -80,8 +80,13 @@ public class VaultV2 : MonoBehaviour
 
     private void Update()
     {
+        if (StateBusy()) return;  // another parkour move owns the player
+        if (ParkourScanner.SaveVaultFound)
+        {
+            if (TryFindLanding(transform.position + Vector3.up, out Vector3 landingPos1))
+                StartCoroutine(VaultRoutine(landingPos1));
+        }
         if (state != EPlayerState.Moving) return;      // already vaulting
-        if (StateBusy()) return;                       // another parkour move owns the player
         if (Time.time - lastVaultAt < cooldown) return;
         if (!cc.isGrounded) return;                    // grounded only - LedgeClimb owns the airborne case
         if (jumpInput == null || !jumpInput.WasPressedThisFrame()) return;
@@ -135,6 +140,42 @@ public class VaultV2 : MonoBehaviour
         landingPos = top.point + Vector3.up * standUp;
         return true;
     }
+    private bool TryFindLanding(Vector3 scanPoint, out Vector3 landingPos)
+    {
+        if(sharedState != EPlayerState.Jumping)
+        {
+            landingPos = Vector3.zero;
+            return false;
+        }
+
+        landingPos = default;
+        Vector3 flatForward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+
+        // Ray 1 - low obstacle straight in front of the body (pitch-independent).
+        // MAGIC NUMBER IS THE KNEE POINT!!
+        frontRay = new Ray(transform.position + new Vector3(0, 0.4f, 0) * obstacleRayHeight, flatForward);
+        frontRayHit = Physics.Raycast(frontRay, out RaycastHit front, reach, vaultMask, QueryTriggerInteraction.Ignore);
+        Debug.Log("TRYFIND: no frontrayhit");
+        if (!frontRayHit) return false;   // nothing to vault - don't raycast down from a garbage point
+
+
+        // Ray 2 - from past the obstacle face and up a bit, look straight down for the top.
+        Vector3 downRayOrigin = front.point + flatForward * landing + Vector3.up * topRayStartHeight;
+        downRay = new Ray(downRayOrigin, Vector3.down);
+        downRayHit = Physics.Raycast(downRay, out RaycastHit top, topRayLength, vaultMask, QueryTriggerInteraction.Ignore);
+        Debug.Log("TRYFIND: nosurface");
+        if (!downRayHit) return false;    // obstacle's there but no surface found past it - don't guess
+
+
+        if (debugLogs) Debug.Log("RAY: " + top.collider.name);
+
+        if (Vector3.Dot(top.normal, Vector3.up) < minFlatness) return false;      // sloped or underside
+        Debug.Log("TRYFIND:  too tall");
+        if (top.point.y - transform.position.y > maxVaultHeight) return false;    // too tall for a vault
+
+        landingPos = top.point + Vector3.up * standUp;
+        return true;
+    }
 
     private IEnumerator VaultRoutine(Vector3 landingPos)
     {
@@ -146,7 +187,7 @@ public class VaultV2 : MonoBehaviour
         Vector3 planarVelocity = Vector3.ProjectOnPlane(cc.velocity, Vector3.up);
         float incomingSpeed = planarVelocity.magnitude;
 
-         if (playerController != null) playerController.enabled = false;   // stop it calling Move
+         //if (playerController != null) playerController.enabled = false;   // stop it calling Move
          cc.enabled = false;                                              // obstacle can't block the lerp
 
         Vector3 start = transform.position;

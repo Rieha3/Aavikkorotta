@@ -140,7 +140,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
         }
         if (playerState.CurrentPlayerState == EPlayerState.Vaulting)
         {
-            moveDirection.y = 0;
+            moveDirection.y = -5;
             return;
         }
         if (playerState.CurrentPlayerState == EPlayerState.Rolling)
