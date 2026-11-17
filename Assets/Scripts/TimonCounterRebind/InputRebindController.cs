@@ -55,15 +55,14 @@ public class InputRebindController : MonoBehaviour
         // Muut bindingit kuuluvat peliohjaimille.
         string currentBinding = action.GetBindingDisplayString(bindingIndex);
 
+        keyText.text = currentBinding;
+
         Debug.Log("Toiminto-näppäin: " + currentBinding);
 
         // Tallennetaan painikkeen alkuperäinen väri.
         originalButtonColor = rebindButton.image.color;
 
-        // Rekisteröidään Jump-toiminnolle tapahtumankäsittelijä.
-        // Tämä suoritetaan, kun Jump-toiminto aktivoituu.
-
-        // Otetaan Jump-toiminto käyttöön myös ennen
+        // Otetaan toiminto käyttöön myös ennen
         // ensimmäistä näppäimenvaihtoa.
         action.Enable();
     }
