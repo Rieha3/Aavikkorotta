@@ -34,7 +34,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
 
     [SerializeField] private float hangOffset = 1.8f;
 
-    private bool jumped = false;
+    [SerializeField] private bool jumped = false;
     [SerializeField] public bool stopGravity = false;
     [SerializeField] private float currentMoveSpeed = 0.0f;
     [SerializeField] private Vector3 moveDirection = Vector3.zero;
@@ -99,6 +99,12 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             return;
 
         playerVelocityChangeEvent.RaiseEvent(characterController.velocity);
+
+        if(jumped && playerState.CurrentPlayerState == EPlayerState.Vaulting)
+        {
+            moveDirection.y = -5f;
+            jumped = false;
+        }
 
 
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
@@ -251,7 +257,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
 
         moveDirection = (forward * moveVector.y + right * moveVector.x) * currentMoveSpeed;
 
-        if (characterController.isGrounded)
+        if (characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Vaulting)
         {
             moveDirection.y = jumped ? JumpForce : groundedGravity;
 
@@ -303,6 +309,10 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             // PELAAJA LEDGE KORJAA
             //moveDirection.y = ParkourScanner.hangingHeight - characterController.height;
         }
+        else if(playerState.CurrentPlayerState == EPlayerState.Vaulting)
+        {
+            moveDirection.y = -5;
+        }
         else if (stopGravity)
         {
             moveDirection.y = 0;
@@ -346,6 +356,9 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             return;
         if (playerState.CurrentPlayerState == EPlayerState.Hanging)
             return;
+        if (playerState.CurrentPlayerState == EPlayerState.Vaulting)
+            return;
+
 
         if (characterController.isGrounded && playerState.CurrentPlayerState != EPlayerState.Climbing)
         {
