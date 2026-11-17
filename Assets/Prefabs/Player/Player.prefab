@@ -31066,6 +31066,7 @@ GameObject:
   - component: {fileID: 3860647009975677711}
   - component: {fileID: 8610413767119953432}
   - component: {fileID: 4786839562083332851}
+  - component: {fileID: 5632491664480635593}
   - component: {fileID: 5305079275075225}
   - component: {fileID: 4249344503516416435}
   - component: {fileID: 4994480099860445018}
@@ -31552,6 +31553,23 @@ MonoBehaviour:
   standUp: 1
   cooldown: 0.1
   debugLogs: 0
+--- !u!114 &5632491664480635593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958544585786106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e2d790cd6239b14d842f8fff70bebb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Zipliner
+  ziplineSpeed: 10
+  ziplineHangOffset: -2
+  ziplineStartPosition: {x: 0, y: 0, z: 0}
+  ziplineDirection: {x: 0, y: 0, z: 0}
+  ChangePlayerState: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
 --- !u!114 &5305079275075225
 MonoBehaviour:
   m_ObjectHideFlags: 0
