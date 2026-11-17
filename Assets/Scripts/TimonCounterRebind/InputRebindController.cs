@@ -1,25 +1,36 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using static UnityEngine.InputSystem.InputActionRebindingExtensions;
+public enum ControlType
+{
+    Button,
+    Composite,
+}
 
 public class InputRebindController : MonoBehaviour
 {
+    [Header("Variables")]
+    [SerializeField] private ControlType controlType;
+    [SerializeField] private string inputString;
+    [SerializeField] private int bindingIndex = 0;
+
     [Header("Input Actions")]
     [SerializeField] private InputActionAsset inputActions;
 
     [Header("Rebinding UI")]
-    [SerializeField] private TMP_Text jumpKeyText;
+    [SerializeField] private TMP_Text keyText;
 
     [Header("Rebinding Button")]
-    [SerializeField] private Button jumpRebindButton;
+    [SerializeField] private Button rebindButton;
 
     // Painikkeen alkuperäinen väri tallennetaan,
     // jotta se voidaan palauttaa näppäimen valinnan jälkeen.
     private Color originalButtonColor;
 
     // Viittaus Jump-toimintoon, jonka näppäinsidontaa muutamme.
-    private InputAction jumpAction;
+    private InputAction action;
 
     // Tallentaa käynnissä olevan näppäimenvaihto-operaation.
     // Null tarkoittaa, ettei vaihtoa ole käynnissä.
@@ -31,31 +42,30 @@ public class InputRebindController : MonoBehaviour
     /// </summary>
     private void Start()
     {
-        jumpAction = inputActions.FindAction("Player/Jump");
+        action = inputActions.FindAction("Player/" + inputString);
 
-        if (jumpAction == null)
+        if (action == null)
         {
-            Debug.LogError("Jump-toimintoa ei löytynyt!");
+            Debug.LogError("toimintoa ei löytynyt!");
             return;
         }
 
-        Debug.Log("Jump löytyi: " + jumpAction.name);
+        Debug.Log("Toiminto löytyi: " + action.name);
         // Binding 0 on tässä testissä näppäimistön Space.
         // Muut bindingit kuuluvat peliohjaimille.
-        string currentBinding = jumpAction.GetBindingDisplayString(0);
+        string currentBinding = action.GetBindingDisplayString(bindingIndex);
 
-        Debug.Log("Jump-näppäin: " + currentBinding);
+        Debug.Log("Toiminto-näppäin: " + currentBinding);
 
         // Tallennetaan painikkeen alkuperäinen väri.
-        originalButtonColor = jumpRebindButton.image.color;
+        originalButtonColor = rebindButton.image.color;
 
         // Rekisteröidään Jump-toiminnolle tapahtumankäsittelijä.
         // Tämä suoritetaan, kun Jump-toiminto aktivoituu.
-        jumpAction.performed += OnJumpPerformed;
 
         // Otetaan Jump-toiminto käyttöön myös ennen
         // ensimmäistä näppäimenvaihtoa.
-        jumpAction.Enable();
+        action.Enable();
     }
 
     /// <summary>
@@ -67,7 +77,7 @@ public class InputRebindController : MonoBehaviour
     /// Muutos tehdään ajonaikaisena override-muutoksena.
     /// Alkuperäinen Input Actions -assetti ei muutu.
     /// </summary>
-    public void StartJumpRebinding()
+    public void StartRebinding()
     {
         // Ei käynnistetä toista vaihtoa edellisen ollessa kesken.
         if (rebindingOperation != null)
@@ -75,62 +85,71 @@ public class InputRebindController : MonoBehaviour
             return;
         }
 
-        if (jumpAction == null)
+        if (action == null)
         {
-            Debug.LogError("Jump-toimintoa ei ole alustettu!");
+            Debug.LogError("Toimintoa ei ole alustettu!");
             return;
         }
 
         // Estetään Jump-toiminnon suorittaminen
         // uuden näppäimen valinnan aikana.
-        jumpAction.Disable();
+        action.Disable();
 
-        jumpKeyText.fontSize = 36;
+        //keyText.fontSize = 36;
         // Ilmoitetaan käyttäjälle, että ohjelma odottaa
         // uuden näppäimen painamista.
-        jumpKeyText.text = "Press a key...";
+        keyText.text = "Press a key";
         // Keltainen ilmaisee, että uusi näppäin odottaa valintaa.
-        jumpRebindButton.image.color = Color.yellow;
+        rebindButton.image.color = Color.yellow;
 
         // Käynnistetään Unityn oma interaktiivinen rebinding.
-        rebindingOperation = jumpAction.PerformInteractiveRebinding(0)
-            .WithControlsHavingToMatchPath("<Keyboard>")
-            .OnComplete(operation =>
-            {
-                // Vapautetaan rebinding-operaation resurssit.
-                operation.Dispose();
-                // Merkitään operaatio päättyneeksi.
-                rebindingOperation = null;
 
-                // Otetaan Jump-toiminto takaisin käyttöön.
-                jumpAction.Enable();
-                // Päivitetään painikkeeseen uusi näppäin.
-                // Binding 0 on testissämme näppäimistön näppäin.
-                jumpKeyText.fontSize = 56;
-                jumpKeyText.text = jumpAction.GetBindingDisplayString(0);
-                // Palautetaan painikkeen alkuperäinen väri.
-                jumpRebindButton.image.color = originalButtonColor;
-
-                // Tulostetaan uusi näppäinsidonta.
-                Debug.Log(
-                    "Jump uusi näppäin: " +
-                    jumpAction.GetBindingDisplayString(0)
-                );
-            })
-            .Start();
+        if(controlType == ControlType.Composite)
+        {
+            rebindingOperation = action.PerformInteractiveRebinding()
+                .WithTargetBinding(bindingIndex)
+                .OnMatchWaitForAnother(.1f)
+                .OnComplete(operation => RebindComplete())
+                .Start();
+        }
+        else if(controlType == ControlType.Button)
+        {
+            rebindingOperation = action.PerformInteractiveRebinding(bindingIndex)
+                .WithControlsHavingToMatchPath("<Keyboard>")
+                .OnComplete(operation => RebindComplete())
+                .Start();
+        }
     }
 
-    
+    private void RebindComplete()
+    {
+        // Vapautetaan rebinding-operaation resurssit.
+        rebindingOperation.Dispose();
+        // Merkitään operaatio päättyneeksi.
+        rebindingOperation = null;
+
+        // Otetaan toiminto takaisin käyttöön.
+        action.Enable();
+        // Päivitetään painikkeeseen uusi näppäin.
+        // Binding 0 on testissämme näppäimistön näppäin.
+        //keyText.fontSize = 56;
+        keyText.text = action.GetBindingDisplayString(bindingIndex);
+        // Palautetaan painikkeen alkuperäinen väri.
+        rebindButton.image.color = originalButtonColor;
+
+        // Tulostetaan uusi näppäinsidonta.
+        Debug.Log(
+            $"Uusi {inputString} näppäin: " +
+            action.GetBindingDisplayString(bindingIndex)
+        );
+    }
+
+
 
     /// <summary>
     /// Kutsutaan, kun Jump-toiminnon näppäintä painetaan.
     /// Testaamme näin, että uusi binding ohjaa oikeaa InputActionia.
     /// </summary>
-    private void OnJumpPerformed(InputAction.CallbackContext context)
-    {
-        Debug.Log("JUMP TOIMII! Näppäin: " +
-                  jumpAction.GetBindingDisplayString(0));
-    }
 
     /// <summary>
     /// Unity kutsuu tätä, kun GameObject tuhotaan.
@@ -144,12 +163,6 @@ public class InputRebindController : MonoBehaviour
             rebindingOperation.Cancel();
             rebindingOperation.Dispose();
             rebindingOperation = null;
-        }
-
-        if (jumpAction != null)
-        {
-            jumpAction.performed -= OnJumpPerformed;
-            jumpAction.Disable();
         }
     }
 }
