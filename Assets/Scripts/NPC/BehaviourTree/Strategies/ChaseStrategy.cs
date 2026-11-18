@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UIElements;
 
 public class ChaseStrategy : IStrategy
 {
@@ -34,11 +36,13 @@ public class ChaseStrategy : IStrategy
 
         agent.isStopped = false;
         agent.speed = chaseSpeed;
-        agent.updateRotation = false;
+        agent.updateRotation = true;
 
-        LerpRotation(moveTarget);
 
         SetMoveDestination();
+
+        //Look(agent.velocity);
+
 
         //entity.LookAt(target, Vector3.up);
 
@@ -72,12 +76,13 @@ public class ChaseStrategy : IStrategy
         }
     }
 
-    private void LerpRotation(Transform targetTransform)
+    private void LerpRotation(Vector3 targetPos, float speed)
     {
-        if (targetTransform == null)
+        if (targetPos == Vector3.zero)
             return;
 
-        Vector3 lookPoint = targetTransform.position;
+        Vector3 lookPoint = targetPos;
+        //lookPoint.y = 0;
         Quaternion lookOnLook = Quaternion.LookRotation(lookPoint - entity.transform.position, Vector3.up);
         Quaternion targetRotation = Quaternion.Euler(0, lookOnLook.eulerAngles.y, 0);
 
@@ -87,9 +92,18 @@ public class ChaseStrategy : IStrategy
 
         //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
 
-        entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, targetRotation, Time.deltaTime * 15);
+        entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, targetRotation, Time.deltaTime * speed);
         //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
     }
+
+    private void Look(Vector3 targetPos)
+    {
+        Vector3 lookVector = targetPos - entity.transform.position;
+        lookVector.y = 0;
+        Quaternion lookRotation = Quaternion.LookRotation(lookVector);
+        entity.transform.rotation = lookRotation;
+    }
+
     public GameObject GetEntity()
     {
         return entity.gameObject;

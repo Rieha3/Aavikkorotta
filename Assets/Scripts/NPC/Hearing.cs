@@ -70,6 +70,10 @@ public class Hearing : MonoBehaviour
         CanHearPlayer = true;
         timer = 0;
     }
+    private void SetActive(bool active)
+    {
+
+    }
 
     private void OnDrawGizmos()
     {
