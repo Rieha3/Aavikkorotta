@@ -1,6 +1,14 @@
 using UnityEngine;
 
-public enum SurfaceKind { Stone, Sand, Wood, Water, Dirt, Grass, Gravel }
+public enum SurfaceKind
+{   Stone,
+    Sand,
+    Wood,
+    Water,
+    Dirt,
+    Grass,
+    Gravel 
+}
 
 public class FootstepSurface : MonoBehaviour
 {

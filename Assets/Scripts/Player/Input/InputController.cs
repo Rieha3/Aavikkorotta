@@ -2,11 +2,15 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Windows;
 
 [RequireComponent(typeof(PlayerInput))]
 public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
 {
-    private PlayerInput_Actions inputs;
+    [SerializeField] private InputActionAsset inputActions;
+
+    private InputActionMap playerMap;
+
     private PlayerController playerController;
     private PlayerLook playerLook;
     private Slide slide;
@@ -15,6 +19,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     private WallRun wallRun;
     private ParkourScanner scanner;
     private PlayerAttack attack;
+    private bool isDead; // set from player state, so ToggleInputs knows not to re-enable input
 
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
@@ -35,7 +40,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     }
     private void Awake()
     {
-        inputs = new PlayerInput_Actions();
+        playerMap = inputActions.FindActionMap("Player");
 
         // Can cause bad null reference errors, if can't find components
         playerController = GetComponent<PlayerController>();
@@ -49,17 +54,25 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
 
         InjectInputDependencies();
 
-        inputs.Player.Enable();
+        playerMap.Enable();
     }
 
     private void UpdateControls(EPlayerState playerState)
     {
         Debug.Log("Player Controller: playerStateChangedEvent to: " + playerState);
+        isDead = playerState == EPlayerState.Dead;
+
+        // Dead turns off the WHOLE Player map (look, crouch...). Coming back from Dead needs it all on again.
+        if (playerState != EPlayerState.Dead && !playerMap.enabled && !PauseMenu.IsPaused)
+            playerMap.Enable();
         if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
         {
-            inputs.Player.Move.Enable();
-            inputs.Player.Jump.Enable();
-            inputs.Player.Kick.Enable();
+
+            inputActions.FindActionMap("Player").Enable();
+
+            playerMap.FindAction("Move").Enable();
+            playerMap.FindAction("Jump").Enable();
+            playerMap.FindAction("Kick").Enable();
 
             playerController.stopGravity = false;
             playerController.blockMoveRight = false;
@@ -67,7 +80,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         }
         else
         {
-            inputs.Player.Kick.Disable();
+            playerMap.FindAction("Kick").Disable();
         }
 
         if (playerState == EPlayerState.Hanging)
@@ -78,22 +91,22 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         }
         else if (playerState == EPlayerState.Sliding)
         {
-            inputs.Player.Move.Disable();
-            inputs.Player.Jump.Disable();
+            playerMap.FindAction("Move").Disable();
+            playerMap.FindAction("Jump").Disable();
         }
         else if (playerState == EPlayerState.Crouching)
         {
-            inputs.Player.Move.Enable();
-            inputs.Player.Jump.Disable();
+            playerMap.FindAction("Move").Enable();
+            playerMap.FindAction("Jump").Disable();
         }
         else if (playerState == EPlayerState.Rolling)
         {
-            inputs.Player.Move.Disable();
-            inputs.Player.Jump.Disable();
+            playerMap.FindAction("Move").Disable();
+            playerMap.FindAction("Jump").Disable();
         }
         else if (playerState == EPlayerState.Dead)
         {
-            inputs.Player.Disable();
+            playerMap.Disable();
         }
     }
 
@@ -101,11 +114,11 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     {
         if (isPaused)
         {
-            inputs.Player.Disable();
+            playerMap.Disable();
         }
-        else if (!isPaused)
+        else if (!isPaused && !isDead) // unpausing while dead must not wake the ragdoll's controls
         {
-            inputs.Player.Enable();
+            playerMap.Enable();
         }
     }
     private void InjectInputDependencies()
@@ -114,7 +127,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
 
         foreach (var item in inputDependants)
         {
-            item.Init(inputs.Player);
+            item.Init(inputActions.FindActionMap("Player"));
         }
     }
 

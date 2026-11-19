@@ -7,6 +7,7 @@ using UnityEngine.ProBuilder;
 [RequireComponent(typeof(CharacterController), typeof(ParkourScanner))]
 public class ClimbV2 : MonoBehaviour, IPlayerInput
 {
+    [SerializeField] private Transform cameraTransform;
     private CharacterController characterController;
     private ParkourScanner scanner;
     private InputAction moveInput;
@@ -116,6 +117,7 @@ public class ClimbV2 : MonoBehaviour, IPlayerInput
     {
         if (playerState == EPlayerState.Climbing)
         {
+            transform.rotation = cameraTransform.rotation;
             cooldownTimer = 0;
             blockClimb = true;
             changePlayerStateEvent.RaiseEvent(EPlayerState.Falling);

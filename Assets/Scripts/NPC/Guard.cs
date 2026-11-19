@@ -10,14 +10,16 @@ public class Guard : NPC, IDamageable
     private BehaviourTree tree;
     private FieldOfView fov;
     private Hearing hearing;
-    private Health health;
     private GuardKnockdown knockdown;
+
+    [SerializeField] private Vector3 spawnPoint = Vector3.zero;
 
     [SerializeField] private GameObject player;
     [SerializeField] private PatrolPath patrolPath;
+    [SerializeField] private PatrolPath idleSpot;
 
     [field: Header("General")]
-    [SerializeField] private bool isActive = false;
+    [SerializeField] private bool isActive = true;
     [SerializeField] public bool playerDead = false;
 
     [field: Header("Combat")]
@@ -30,11 +32,19 @@ public class Guard : NPC, IDamageable
     [SerializeField] private float calmDownTime = 5f;
 
     [field: Header("Suscpicion")]
-    [field: SerializeField] public float InvestigateTime { get; private set; } = 1.5f;
-    [SerializeField] private float suspicionDistance = 9f;
+    [field: SerializeField] public float InvestigateTime { get; private set; } = 7f;
+    [field: SerializeField] public float SwitchInvestigateSpotTime { get; private set; } = 1.3f;
+    [field: SerializeField] public float SuspicionDistance { get; private set; } = 4f;
+    [field: SerializeField] public float SuspicionSpeed { get; private set; } = 4f;
 
     [field: Header("Calm")]
+
     [SerializeField] private float patrolSpeed;
+    [field: SerializeField] public float IdleTime { get; private set; } = 7f;
+
+    [Header("Broadcasting Events")]
+    [SerializeField] private GuardEventChannelSO registerGuardEvent;
+    [SerializeField] private GuardEventChannelSO unregisterGuardEvent;
 
     [field: Header("DEBUG")]
     [SerializeField] private float timer = 0;
@@ -43,7 +53,7 @@ public class Guard : NPC, IDamageable
     [SerializeField] private List<Transform> patrolWaypoints = new();
     [SerializeField] private bool hideGizmos = false;
 
-    Vector3 LastNoiseLocation()
+    public Vector3 LastNoiseLocation()
     {
         return hearing.lastNoiseLocation;
     }
@@ -81,23 +91,35 @@ public class Guard : NPC, IDamageable
     {
         return state;
     }
+    private void OnEnable()
+    {
+        registerGuardEvent.RaiseEvent(this);
+    }
+    private void OnDisable()
+    {
+        unregisterGuardEvent.RaiseEvent(this);
+        ResetGuard();
+    }
     private void Awake()
     {
         fov = GetComponent<FieldOfView>();
         hearing = GetComponent<Hearing>();
-        health = GetComponent<Health>();
         agent = GetComponent<NavMeshAgent>();
         knockdown = GetComponent<GuardKnockdown>();
+
         if(patrolPath != null)
         {
             patrolWaypoints = patrolPath.GetComponentsInChildren<Transform>().ToList();
             patrolWaypoints.RemoveAt(0);
         }
+
+        spawnPoint = transform.position;
+        //spawnPoint = new Vector3(transform.position.x, transform.position.y, transform.position.z);
     }
     private void Start()
     {
         tree = new BehaviourTree("Guard");
-
+        
         PrioritySelector actions = new PrioritySelector("Guard Logic");
 
         Selector calmSelector = new Selector("Calm Selector", 0);
@@ -120,8 +142,8 @@ public class Guard : NPC, IDamageable
         Sequence heardPlayerSeq = new("Heard Player Sequence", 0);
         heardPlayerSeq.AddChild(new Leaf("Heard Player", new Condition(CanHearPlayer)));
         heardPlayerSeq.AddChild(new Leaf("Huh?", new HuhStrategy(agent, this)));
-        heardPlayerSeq.AddChild(new Leaf("Move To Sound", new MoveToLocation(transform, agent, LastNoiseLocation, patrolSpeed, this)));
-        heardPlayerSeq.AddChild(new Leaf("Investigate", new InvestgateStrategy(this)));
+        //heardPlayerSeq.AddChild(new Leaf("Move To Sound", new MoveToLocation(transform, agent, LastNoiseLocation, patrolSpeed, this)));
+        heardPlayerSeq.AddChild(new Leaf("Investigate", new InvestgateStrategy(this, agent)));
 
         cautiousSelector.AddChild(heardPlayerSeq);
 
@@ -183,6 +205,7 @@ public class Guard : NPC, IDamageable
                     playerDetected = false;
                     isChasingPlayer = false;
                     ChangeAlertState(NPC_State.Calm, false);
+                    timer = 0;
                 }
             }
         }
@@ -207,7 +230,7 @@ public class Guard : NPC, IDamageable
             timer = 0;
             isChasingPlayer = false;
             animator.SetFloat("Speed", 0.5F);
-        }  
+        } 
     }
     public void AggroPlayer()
     {
@@ -219,13 +242,17 @@ public class Guard : NPC, IDamageable
     }
     public void ChangeAlertState(NPC_State state, bool resetTree)
     {
+        this.state = state;
         if(state == NPC_State.Alert)
         {
             playerDetected = true;
             isChasingPlayer = true;
             animator.SetFloat("Speed", 1);
         }
-        this.state = state;
+        else if( state == NPC_State.Dead)
+        {
+            IsDead = true;
+        }
 
         if(resetTree)
             tree.Reset();
@@ -266,6 +293,11 @@ public class Guard : NPC, IDamageable
     public void TakeDamage(float damage)
     {
         Health--;
+        if(Health <= 0)
+        {
+            ChangeAlertState(NPC_State.Dead, true);
+            IsDead = true;
+        }
     }
 
     bool IsDowned()
@@ -276,5 +308,18 @@ public class Guard : NPC, IDamageable
     bool IDamageable.IsDead()
     {
         return IsDead;
+    }
+
+    public void ResetGuard()
+    {
+
+        Health = 3;
+        state = NPC_State.Calm;
+        IsDead = false;
+        playerDetected = false;
+        isChasingPlayer = false;
+        isActive = true;
+        transform.position = spawnPoint;
+        tree.Reset();
     }
 }

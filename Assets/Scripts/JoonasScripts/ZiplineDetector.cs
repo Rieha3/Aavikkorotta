@@ -15,13 +15,4 @@ public class ZiplineDetector : MonoBehaviour
     {
         
     }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Zipline"))
-        {
-            Zipline.GetComponent<Zipline>().StartZipline(gameObject);
-            ChangePlayerState.RaiseEvent(EPlayerState.Ziplining);
-        }
-    }
 }
