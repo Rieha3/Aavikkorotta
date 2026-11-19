@@ -146,8 +146,8 @@ public class VaultV2 : MonoBehaviour
         Vector3 planarVelocity = Vector3.ProjectOnPlane(cc.velocity, Vector3.up);
         float incomingSpeed = planarVelocity.magnitude;
 
-        if (playerController != null) playerController.enabled = false;   // stop it calling Move
-        cc.enabled = false;                                              // obstacle can't block the lerp
+         if (playerController != null) playerController.enabled = false;   // stop it calling Move
+         cc.enabled = false;                                              // obstacle can't block the lerp
 
         Vector3 start = transform.position;
         float distance = Vector3.Distance(start, landingPos);

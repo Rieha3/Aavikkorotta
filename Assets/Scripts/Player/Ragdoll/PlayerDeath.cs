@@ -45,7 +45,7 @@ public class PlayerDeath : MonoBehaviour
     }
 #endif
 
-    private void Die()
+    public void Die()
     {
         if (IsDead)
             return;
@@ -57,10 +57,10 @@ public class PlayerDeath : MonoBehaviour
         // 2. Tell everyone via the existing state system (InputController turns input off).
         changePlayerStateEvent.RaiseEvent(EPlayerState.Dead);
 
-        // 3. Stop all gameplay scripts.
-        foreach (Behaviour b in disableOnDeath)
-            if (b != null)
-                b.enabled = false;
+        // 3.Stop all gameplay scripts.
+        //foreach (Behaviour b in disableOnDeath)
+        //    if (b != null)
+        //        b.enabled = false;
 
         // CharacterController is a Collider, not a Behaviour, so it has its own line.
         characterController.enabled = false;

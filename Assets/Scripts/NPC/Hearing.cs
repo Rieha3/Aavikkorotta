@@ -18,9 +18,6 @@ public class Hearing : MonoBehaviour
     void Start()
     {
         playerTransform = GameObject.FindAnyObjectByType<PlayerController>().transform;
-
-
-
         //StartCoroutine(Hearing_Routine());
     }
 

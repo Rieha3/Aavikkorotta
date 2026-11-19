@@ -2388,7 +2388,7 @@ Transform:
   m_GameObject: {fileID: 613649920439757779}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0.00001527369, y: 1.3754616, z: 0.39613014}
+  m_LocalPosition: {x: 0, y: 1.3754616, z: 0.39613724}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7349,7 +7349,7 @@ Transform:
   m_GameObject: {fileID: 1865025290957221697}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0.00001527369, y: 1.3754616, z: 0.39613014}
+  m_LocalPosition: {x: 0, y: 1.3754616, z: 0.39613724}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22559,6 +22559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FootstepFoot
   soundPrefix: Footstep_
   defaultSurface: 1
+  alertsGuards: 1
   groundMask:
     serializedVersion: 2
     m_Bits: 1783
@@ -23400,7 +23401,7 @@ Transform:
   m_GameObject: {fileID: 6102299788111815498}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0.00004324317, y: 1.3032227, z: 0.21815282}
+  m_LocalPosition: {x: 0, y: 1.3032036, z: 0.21815109}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25238,6 +25239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FootstepFoot
   soundPrefix: Footstep_
   defaultSurface: 1
+  alertsGuards: 1
   groundMask:
     serializedVersion: 2
     m_Bits: 1783
@@ -27910,6 +27912,7 @@ MonoBehaviour:
   gamepadSensitivity: 180
   pitchLimit: 70
   yawLimit: 145
+  canWallJump: 0
   lockCursor: 1
   lockCamera: 0
   blockLookRight: 0
@@ -27918,6 +27921,7 @@ MonoBehaviour:
   lookAtTarget: {x: 0, y: 0, z: 0, w: 0}
   cameraLocalYaw: 0
   freeLookCameraAngleChangedEvent: {fileID: 11400000, guid: 9106d346decd4bc428506192963da9ff, type: 2}
+  canClimbJumpEvent: {fileID: 11400000, guid: 71aeedcdc7d6a004a8f332739e49c561, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   lockCameraEvent: {fileID: 11400000, guid: dea6f42c7890f5f4a8094ed459dcc262, type: 2}
 --- !u!114 &8426444104715994859
@@ -27940,6 +27944,7 @@ MonoBehaviour:
   lookPointForward: {fileID: 3967448828722476994}
   onLockPlayerModelRotationEvent: {fileID: 11400000, guid: 4abcb25a097738c499ea106dbfd2ff55, type: 2}
   onClimbPointUpdatedEvent: {fileID: 11400000, guid: 41ec2169d18681f418eead26ea73001f, type: 2}
+  onClimbPointUpdatedWallNormalEvent: {fileID: 11400000, guid: 7fff99ff07b8a2341a638c0a9c1d9a87, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   lerpSpeed: 5
   rotationLocked: 0
@@ -31034,6 +31039,8 @@ GameObject:
   - component: {fileID: 4249344503516416435}
   - component: {fileID: 4994480099860445018}
   - component: {fileID: 599645897899738290}
+  - component: {fileID: 6161613875827601881}
+  - component: {fileID: 5064738594011734233}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -31111,7 +31118,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputController
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
-  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   gamePausedEvent: {fileID: 11400000, guid: daba6f8abd2665e468134b82aae7dd47, type: 2}
 --- !u!114 &871852483582006828
 MonoBehaviour:
@@ -31295,6 +31302,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90025da277f926597ad5f5641f3f0dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  rotateBodyToMoveDir: {fileID: 0}
+  wallJumpDirection: {fileID: 888014619143253185}
   startBoost: 2
   startSpeed: 2
   maxRunSpeed: 7
@@ -31308,19 +31317,23 @@ MonoBehaviour:
   currentGravity: 25
   groundedGravity: -2
   canJumpFromClimb: 0
-  rotateBodyToMoveDir: {fileID: 0}
+  hangOffset: 1.75
   stopGravity: 0
   currentMoveSpeed: 0
   moveDirection: {x: 0, y: 0, z: 0}
   wallBounce: {x: 0, y: 0, z: 0}
-  smoothSlopeDistance: 0.6
+  wallJumpForce: {x: 0, y: 0, z: 0}
+  wallJumpForceModifier: 3
+  wallJumpForceTime: 0.5
+  smoothSlopeDistance: 0.35
   walkableLayers:
     serializedVersion: 2
     m_Bits: 1
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   playerVelocityChangeEvent: {fileID: 11400000, guid: 31ce2b5608437244dbd99619f9e4dcfd, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
-  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  wallJumpEvent: {fileID: 11400000, guid: 43cc4935a16514b459de016eea8c5155, type: 2}
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   onEdgeDetectedOnHangingEvent: {fileID: 11400000, guid: e926b2cb8877fae47b7b03b1fe725108, type: 2}
   onChangePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   onWallBounceEvent: {fileID: 11400000, guid: 036e78bdf19bdd0428dee5204f1ff92b, type: 2}
@@ -31366,7 +31379,8 @@ MonoBehaviour:
   slideSpeedDegradeRate: 1.5
   forwardRollSpeed: 2.35
   maxRollTime: 1.15
-  landingRollEnabled: 1
+  landingrollFallDamageThresholdModifier: 10
+  landingRollEnabled: 0
   smoothSlopeDistance: 1
   walkableLayers:
     serializedVersion: 2
@@ -31375,6 +31389,7 @@ MonoBehaviour:
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   lockCameraEvent: {fileID: 11400000, guid: dea6f42c7890f5f4a8094ed459dcc262, type: 2}
+  fallDamageEvent: {fileID: 11400000, guid: d8d3107c604f2ed46a3c3b3309325d0e, type: 2}
   canStand: 1
   blockingLayers:
     serializedVersion: 2
@@ -31415,7 +31430,7 @@ MonoBehaviour:
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   tiltCameraEvent: {fileID: 11400000, guid: 2beac36a0b95d744fa6f35749f65b703, type: 2}
   wallBounceEvent: {fileID: 11400000, guid: 036e78bdf19bdd0428dee5204f1ff92b, type: 2}
-  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
 --- !u!114 &8610413767119953432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31429,6 +31444,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LedgeClimb
   playerRig: {fileID: 8504983621610058541}
+  colliderStandCenter: 1
+  colliderStandRadius: 0.5
+  colliderStandHeight: 2
+  colliderHangCenter: 1
+  colliderHangRadius: 0.5
+  colliderHangHeight: 1.8
   hangDownOffset: 1.6
   hangBackOffset: 0.33
   climbUpDuration: 0.45
@@ -31440,6 +31461,7 @@ MonoBehaviour:
   state: 2
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   onClimbPointUpdatedEvent: {fileID: 11400000, guid: 41ec2169d18681f418eead26ea73001f, type: 2}
+  onClimbPointUpdatedWallNormalEvent: {fileID: 11400000, guid: 7fff99ff07b8a2341a638c0a9c1d9a87, type: 2}
   onChangePlayerStateEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
 --- !u!114 &4786839562083332851
 MonoBehaviour:
@@ -31458,7 +31480,7 @@ MonoBehaviour:
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   onChangePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   obstacleRayHeight: 0.6
-  reach: 0.9
+  reach: 1.75
   landing: 0.2
   topRayStartHeight: 1.4
   topRayLength: 2
@@ -31468,8 +31490,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   minVaultDuration: 0.15
-  maxVaultDuration: 0.5
-  minExitSpeed: 3
+  maxVaultDuration: 0.3
+  minExitSpeed: 5
   easing:
     serializedVersion: 2
     m_Curve:
@@ -31495,7 +31517,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   standUp: 1
-  cooldown: 0.3
+  cooldown: 0.1
   debugLogs: 0
 --- !u!114 &5305079275075225
 MonoBehaviour:
@@ -31509,9 +31531,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c17e97004abcc6f4494bd61ddb9737e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationConroller
-  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   playerVelocityChangedEvent: {fileID: 11400000, guid: 31ce2b5608437244dbd99619f9e4dcfd, type: 2}
+  setKickDurationEvent: {fileID: 11400000, guid: c3d755a607611444b8a5288ec8896545, type: 2}
+  _isDead: 0
   _isWallrunning: 0
   _isJumping: 0
   _isClimbing: 0
@@ -31557,14 +31581,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   wallCheckRayLength: 1.95
-  <WallRunRightDetected>k__BackingField: 0
-  <WallRunLeftDetected>k__BackingField: 0
   wallrunMask:
     serializedVersion: 2
     m_Bits: 512
   <ClimbableWallDetected>k__BackingField: 0
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
-  onEdgeDetectedOnHangingEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
+  onEdgeDetectedOnHangingEvent: {fileID: 11400000, guid: e926b2cb8877fae47b7b03b1fe725108, type: 2}
 --- !u!114 &4994480099860445018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31585,9 +31607,11 @@ MonoBehaviour:
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
   lockPlayerModelRotationEvent: {fileID: 11400000, guid: 4abcb25a097738c499ea106dbfd2ff55, type: 2}
   onClimbPointUpdatedEvent: {fileID: 11400000, guid: 41ec2169d18681f418eead26ea73001f, type: 2}
+  onClimbPointUpdatedWallNormalEvent: {fileID: 11400000, guid: 7fff99ff07b8a2341a638c0a9c1d9a87, type: 2}
   CanClimbJumpEvent: {fileID: 11400000, guid: 71aeedcdc7d6a004a8f332739e49c561, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
   freeLookCameraAngleChangedEvent: {fileID: 11400000, guid: 9106d346decd4bc428506192963da9ff, type: 2}
+  wallJumpEvent: {fileID: 11400000, guid: 43cc4935a16514b459de016eea8c5155, type: 2}
 --- !u!114 &599645897899738290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31622,6 +31646,58 @@ MonoBehaviour:
   debugKillKey: 1
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   playerDiedEvent: {fileID: 11400000, guid: 8363159c66e6ccbcc8e8a3d37c171e24, type: 2}
+--- !u!114 &6161613875827601881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958544585786106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19b9d5d1000025446a2b8c996962d41b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  <KickableLayers>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 2048
+  <KickPoint>k__BackingField: {fileID: 7616615572501402296}
+  <KickRadius>k__BackingField: 1
+  <KickDistance>k__BackingField: 1.4
+  <KickDamage>k__BackingField: 1
+  state: 0
+  kickDuration: 0.5
+  changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
+  setKickDurationEvent: {fileID: 11400000, guid: c3d755a607611444b8a5288ec8896545, type: 2}
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
+--- !u!114 &5064738594011734233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958544585786106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca4bc7da37db4b34a904ca715f810ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  playerState: 0
+  <IsPlayer>k__BackingField: 1
+  <IsDead>k__BackingField: 0
+  <HealthAmount>k__BackingField: 4
+  <HealthMax>k__BackingField: 4
+  <HealthRegenTime>k__BackingField: 4
+  <IsFallDamageEnabled>k__BackingField: 1
+  <FallTimeDeathThreshold>k__BackingField: 1.4
+  <FallTimeHighDmgPercent>k__BackingField: 75
+  <FallTimeMedDmgPercent>k__BackingField: 50
+  <FallTimeLowDmgPercent>k__BackingField: 33
+  <FallTimeRollReduction>k__BackingField: 0.33
+  <FallTime>k__BackingField: 0
+  <FallPercent>k__BackingField: 0
+  playerStateChangeEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
+  fallDamageEvent: {fileID: 11400000, guid: d8d3107c604f2ed46a3c3b3309325d0e, type: 2}
 --- !u!1 &7971286389970856964
 GameObject:
   m_ObjectHideFlags: 0

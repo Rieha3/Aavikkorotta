@@ -45,6 +45,17 @@ public class AttackStrategy : IStrategy
     private void AttackPlayer()
     {
         Debug.Log("Attack Player");
+        if (player.TryGetComponent<IDamageable>(out IDamageable damageable))
+        {
+            damageable.TakeDamage(1);
+            if(damageable.IsDead())
+            {
+                guard.playerDead = true;
+                guard.ChangeAlertState(NPC_State.Calm, true);
+            }
+        }
+
+
         cooldown = guard.AttackCooldown;
     }
 

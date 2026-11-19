@@ -27,6 +27,11 @@ public class ChaseStrategy : IStrategy
 
     public Node.Status Process()
     {
+        if (!agent.isOnNavMesh)
+        {
+            return Node.Status.Failure;
+        }
+
         agent.isStopped = false;
         agent.speed = chaseSpeed;
         agent.updateRotation = false;
@@ -74,6 +79,7 @@ public class ChaseStrategy : IStrategy
 
         Vector3 lookPoint = targetTransform.position;
         Quaternion lookOnLook = Quaternion.LookRotation(lookPoint - entity.transform.position, Vector3.up);
+        Quaternion targetRotation = Quaternion.Euler(0, lookOnLook.eulerAngles.y, 0);
 
         if (entity.transform.rotation == lookOnLook)
             return;
@@ -81,7 +87,7 @@ public class ChaseStrategy : IStrategy
 
         //Quaternion lookOnLook2 = Quaternion.LookRotation(targetTransform.position - playerHeadRotationPoint.transform.position);
 
-        entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, lookOnLook, Time.deltaTime * 15);
+        entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, targetRotation, Time.deltaTime * 15);
         //playerHeadRotationPoint.transform.rotation = Quaternion.Slerp(playerHeadRotationPoint.transform.rotation, lookOnLook2, Time.deltaTime * lerpSpeed);
     }
     public GameObject GetEntity()

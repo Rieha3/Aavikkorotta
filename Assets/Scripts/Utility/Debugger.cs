@@ -14,6 +14,7 @@ public class Debugger : MonoBehaviour
     private Canvas debugCanvas;
     [SerializeField] private GameObject player_debug_panel;
     [SerializeField] private TextMeshProUGUI playerStateText;
+    [SerializeField] private TextMeshProUGUI playerHealthText;
     [SerializeField] private TextMeshProUGUI speedText;
     [SerializeField] private TextMeshProUGUI velocityXText;
     [SerializeField] private TextMeshProUGUI velocityYText;
@@ -41,8 +42,12 @@ public class Debugger : MonoBehaviour
         }
         set
         {
-            _isDebugging = value;
-            Debug.Log("DEBUG_MODE: " + IsDebugging);
+            if (_isDebugging != value)
+            {
+                _isDebugging = value;
+                debugCanvas.gameObject.SetActive(IsDebugging);
+                Debug.Log("DEBUG_MODE: " + IsDebugging);
+            }
         }
     }
 
@@ -147,6 +152,11 @@ public class Debugger : MonoBehaviour
     {
         npc_name_text.text = $"Name: {civ.GetNameString()}";
         npc_state_text.text = $"State: {civ.GetStateString()}";
+    }
+
+    public void UpdatePlayerHealth(float amount)
+    {
+        playerHealthText.text = "Health: " + amount;
     }
 
     private void UpdatePlayerStateText(EPlayerState playerState)

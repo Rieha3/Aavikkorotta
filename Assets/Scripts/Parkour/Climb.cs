@@ -30,8 +30,6 @@ public class Climb : MonoBehaviour, IPlayerInput
     [SerializeField] private bool canClimbJump = false;
     [SerializeField] float cooldownTimer = 0f;
 
-    private Lerp lerp = new();
-
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
@@ -104,14 +102,14 @@ public class Climb : MonoBehaviour, IPlayerInput
 
         if (playerState != EPlayerState.Climbing || targetClimbTransform == null || !isTransitioning)
         {
-            lerp.ResetLerp();
+            //lerp.ResetLerp();
             return;
         }
         if (directionVector != Vector3.zero)
         {
-            float speed = lerp.LerpFloatSmooth(0.5f, climbSpeed, climbLerpSpeed);
+            //float speed = lerp.LerpFloatSmooth(0.5f, climbSpeed, climbLerpSpeed);
 
-            characterController.Move(directionVector * speed * Time.deltaTime);
+            //characterController.Move(directionVector * speed * Time.deltaTime);
             directionVector = (targetClimbTransform.position - climbPointTransform.position).normalized;
             Debug.Log("Climbing to: " + targetClimbTransform.name + "Distance: " + Vector3.Distance(targetClimbTransform.position, climbPointTransform.position));
         }
@@ -130,7 +128,7 @@ public class Climb : MonoBehaviour, IPlayerInput
 
             targetClimbTransform = null;
             isTransitioning = false;
-            lerp.ResetLerp();
+            //lerp.ResetLerp();
         }
 
         if(climbDirection != Vector2.zero && !isTransitioning)

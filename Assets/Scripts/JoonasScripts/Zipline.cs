@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Zipline : MonoBehaviour
@@ -13,6 +14,8 @@ public class Zipline : MonoBehaviour
 
     private bool isZiplining = false; // bool for checking whether or not player is ziplining
     private GameObject localZip; // game object that will be created to move along a zipline with the player
+
+    [SerializeField] private PlayerStateEventChannelSO ChangePlayerState;
 
     public void Awake()
     {
@@ -54,6 +57,8 @@ public class Zipline : MonoBehaviour
     {
         if (!isZiplining) return; // if not zipping, return from the zipline method
 
+
+
         GameObject player = localZip.transform.GetChild(0).gameObject;
         player.GetComponent<PlayerController>().enabled = true; // enabling player controls again
         player.transform.parent = null;
@@ -61,6 +66,8 @@ public class Zipline : MonoBehaviour
         Destroy(localZip); // getting rid of localZip after the zipline so it doesn't remain in the scene when not needed
         localZip = null;
         isZiplining = false; // setting this to false when zipline ride ends
+
+        ChangePlayerState.RaiseEvent(EPlayerState.Falling);
         Debug.Log("Zipline end");
     }
 }

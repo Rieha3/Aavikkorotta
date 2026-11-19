@@ -5,30 +5,38 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.EventSystems;
 
-public class Guard : NPC
+public class Guard : NPC, IDamageable
 {
     private BehaviourTree tree;
     private FieldOfView fov;
     private Hearing hearing;
+    private Health health;
+    private GuardKnockdown knockdown;
 
     [SerializeField] private GameObject player;
     [SerializeField] private PatrolPath patrolPath;
 
-    [SerializeField] private float calmDownRadius = 5f;
-    [SerializeField] private float suspicionDistance = 9f;
-    [SerializeField] private float patrolSpeed;
-    [SerializeField] private float chaseSpeed;
-    [SerializeField] private float calmDownTime = 5f;
+    [field: Header("General")]
     [SerializeField] private bool isActive = false;
+    [SerializeField] public bool playerDead = false;
 
-    [Header("Combat")]
+    [field: Header("Combat")]
+    [field: SerializeField] public bool IsDead { get; private set; } = false;
+    [field: SerializeField] public float Health { get; private set; } = 3f;
     [field: SerializeField] public float AttackRange { get; private set; } = 1.5f;
     [field: SerializeField] public float AttackCooldown { get; private set; } = 0.5f;
+    [SerializeField] private float chaseSpeed;
+    [SerializeField] private float calmDownRadius = 5f;
+    [SerializeField] private float calmDownTime = 5f;
 
-    [Header("Suscpicion")]
+    [field: Header("Suscpicion")]
     [field: SerializeField] public float InvestigateTime { get; private set; } = 1.5f;
+    [SerializeField] private float suspicionDistance = 9f;
 
-    [Header("DEBUG")]
+    [field: Header("Calm")]
+    [SerializeField] private float patrolSpeed;
+
+    [field: Header("DEBUG")]
     [SerializeField] private float timer = 0;
     [SerializeField] private bool playerDetected = false;
     [SerializeField] private bool isChasingPlayer = false;
@@ -77,9 +85,14 @@ public class Guard : NPC
     {
         fov = GetComponent<FieldOfView>();
         hearing = GetComponent<Hearing>();
+        health = GetComponent<Health>();
         agent = GetComponent<NavMeshAgent>();
-        patrolWaypoints = patrolPath.GetComponentsInChildren<Transform>().ToList();
-        patrolWaypoints.RemoveAt(0);
+        knockdown = GetComponent<GuardKnockdown>();
+        if(patrolPath != null)
+        {
+            patrolWaypoints = patrolPath.GetComponentsInChildren<Transform>().ToList();
+            patrolWaypoints.RemoveAt(0);
+        }
     }
     private void Start()
     {
@@ -93,7 +106,10 @@ public class Guard : NPC
 
         actions.AddChild(calmSelector);
 
-        Selector cautiousSelector = new Selector("Cautious Selector", 50);
+        Sequence playerAliveSeq = new Sequence("Player Alive Sequence", 50);
+        playerAliveSeq.AddChild(new Leaf("IsAlive", new Condition(IsPlayerAlive)));
+
+        Selector cautiousSelector = new Selector("Cautious Selector", 0);
 
         Sequence sawPlayerSeq = new("Saw Player Sequence", 0);
         sawPlayerSeq.AddChild(new Leaf("Saw Player", new Condition(CanSeePlayer)));
@@ -109,7 +125,9 @@ public class Guard : NPC
 
         cautiousSelector.AddChild(heardPlayerSeq);
 
-        actions.AddChild(cautiousSelector);
+        playerAliveSeq.AddChild(cautiousSelector);
+
+        actions.AddChild(playerAliveSeq);
 
         Selector alertSelector = new Selector("Alert Selector", 100);
 
@@ -124,8 +142,13 @@ public class Guard : NPC
         chasePlayerSeq.AddChild(new Leaf("Chase Player", new ChaseStrategy(transform, agent, player.transform, chaseSpeed, IsAggroed, AttackRange)));
 
         alertSelector.AddChild(chasePlayerSeq);
-
         actions.AddChild(alertSelector);
+
+        Sequence deathSequence = new Sequence("Death Sequence", 150);
+        deathSequence.AddChild(new Leaf("IsDead", new Condition(IsDowned)));
+        deathSequence.AddChild(new Leaf("Ragdolling", new RagdollStrategy(this, knockdown)));
+
+        actions.AddChild(deathSequence);
 
         tree.AddChild(actions);
 
@@ -136,6 +159,13 @@ public class Guard : NPC
     {
        
         tree.Process();
+
+        //if(playerDead)
+        //{
+        //    playerDetected = false;
+        //    isChasingPlayer = false;
+        //    return;
+        //}
 
         
         if(fov.CanSeePlayer)
@@ -212,13 +242,17 @@ public class Guard : NPC
     {
         float distanceToPlayer = Vector3.Distance(player.transform.position, transform.position);
 
-        if(distanceToPlayer <= AttackRange && playerDetected)
+        if(distanceToPlayer <= AttackRange && IsAggroed())
             return true;
         return false;
     }
     public void ActivateGuard(bool status)
     {
         gameObject.SetActive(status);
+    }
+    public bool IsPlayerAlive()
+    {
+        return !playerDead;
     }
     private void OnDrawGizmos()
     {
@@ -229,4 +263,18 @@ public class Guard : NPC
         //}
     }
 
+    public void TakeDamage(float damage)
+    {
+        Health--;
+    }
+
+    bool IsDowned()
+    {
+        return IsDead;
+    }
+
+    bool IDamageable.IsDead()
+    {
+        return IsDead;
+    }
 }

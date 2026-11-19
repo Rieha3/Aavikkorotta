@@ -21,8 +21,6 @@ public class Slide : MonoBehaviour, IPlayerInput
 
     [SerializeField] private float forwardRollSpeed = 5.5f;
 
-
-
     private float currentSlideSpeed;
     private float currentSlideTime;
 
@@ -31,6 +29,8 @@ public class Slide : MonoBehaviour, IPlayerInput
     private float currentRollSpeed;
     private float currentRollTime;
 
+
+    [SerializeField] private float landingrollFallDamageThresholdModifier = 10;
     [SerializeField] private bool landingRollEnabled = false;
 
     private Vector3 moveDirection = Vector2.zero;
@@ -49,6 +49,7 @@ public class Slide : MonoBehaviour, IPlayerInput
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
     [SerializeField] private FloatEventChannelSO changePlayerSpeedEvent;
     [SerializeField] private BoolEventChannelSO lockCameraEvent;
+    [SerializeField] private BoolEventChannelSO fallDamageEvent;
 
     [SerializeField] private bool canStand = true;
     [SerializeField] private LayerMask blockingLayers;
@@ -69,14 +70,39 @@ public class Slide : MonoBehaviour, IPlayerInput
     {
         characterController = GetComponent<CharacterController>();
     }
+    private void Update()
+    {
+        if (playerState == EPlayerState.Rolling)
+        {
+            if (characterController.isGrounded)
+            {
+                //fallDamageEvent.RaiseEvent(true);
+            }
+        }
+        else if(playerState == EPlayerState.Falling)
+        {
+            if (characterController.isGrounded)
+            {
+                //fallDamageEvent.RaiseEvent(false);
+            }
+        }
+    }
     private void FixedUpdate()
     {
+        if (!characterController.enabled)
+            return;
+
         if(characterController.isGrounded && landingRollEnabled && playerState != EPlayerState.Rolling)
         {
             currentRollTime = 0;
             lockCameraEvent.RaiseEvent(true);
             SetCrouchColliderSize();
             changePlayerStateEvent.RaiseEvent(EPlayerState.Rolling);
+            fallDamageEvent.RaiseEvent(true);
+        }
+        else if(characterController.isGrounded && !landingRollEnabled && playerState == EPlayerState.Falling)
+        {
+            fallDamageEvent.RaiseEvent(false);
         }
 
         if(playerState == EPlayerState.Rolling) // Same as slide for now. Combine?? 

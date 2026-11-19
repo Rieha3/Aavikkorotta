@@ -21,6 +21,7 @@ public class RotateBodyToMoveDir : MonoBehaviour
     [Header("Listening to Events")]
     [SerializeField] private Vector3EventChannelSO onLockPlayerModelRotationEvent;
     [SerializeField] private TransformEventChannelSO onClimbPointUpdatedEvent;
+    [SerializeField] private Vector3EventChannelSO onClimbPointUpdatedWallNormalEvent;
     [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
 
 
@@ -36,18 +37,21 @@ public class RotateBodyToMoveDir : MonoBehaviour
     private Vector3 hitNormal;
 
     private IEnumerator turnRootToTarget = null;
+    private IEnumerator turnRootToTargetNormal = null;
 
 
     private void OnEnable()
     {
         onLockPlayerModelRotationEvent.OnEventRaised += LockPlayerBodyRotationToTarget;
         onClimbPointUpdatedEvent.OnEventRaised += FaceRootGameObjectToTarget;
+        onClimbPointUpdatedWallNormalEvent.OnEventRaised += FaceRootGameObjectToTarget;
         onPlayerStateChangedEvent.OnEventRaised += UpdateRotations;
     }
     private void OnDisable()
     {
         onLockPlayerModelRotationEvent.OnEventRaised -= LockPlayerBodyRotationToTarget;
         onClimbPointUpdatedEvent.OnEventRaised -= FaceRootGameObjectToTarget;
+        onClimbPointUpdatedWallNormalEvent.OnEventRaised -= FaceRootGameObjectToTarget;
         onPlayerStateChangedEvent.OnEventRaised -= UpdateRotations;
     }
 
@@ -187,6 +191,9 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //transform.root.transform.rotation = Quaternion.LookRotation(-normal, Vector3.up);
         //playerRig.transform.rotation = Quaternion.LookRotation(-normal, Vector3.up);
     }
+    
+
+
 
 
     private IEnumerator RotatePlayerModelCoRoutine(Transform targetTransform)
@@ -236,7 +243,46 @@ public class RotateBodyToMoveDir : MonoBehaviour
             yield return null;
         }
     }
+    private IEnumerator RotatePlayerModelCoRoutine(Vector3 wallNormal)
+    {
+        Quaternion targetRotation = Quaternion.identity;
 
+        //if (targetTransform.rotation.eulerAngles.y < 0)
+        //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, 180 - targetTransform.rotation.eulerAngles.y, transform.root.rotation.eulerAngles.z);
+        //else
+        //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, 180 - targetTransform.rotation.eulerAngles.y, transform.root.rotation.eulerAngles.z);
+
+        Quaternion rot = Quaternion.LookRotation(-wallNormal, Vector3.up);
+
+
+        if (playerState.CurrentPlayerState == EPlayerState.Hanging)
+        {
+            targetRotation = rot;
+        }
+        else if (playerState.CurrentPlayerState == EPlayerState.Climbing)
+        {
+            targetRotation = rot;
+        }
+        else
+        {
+            targetRotation = rot;
+        }
+
+
+        //if(targetTransform.rotation.eulerAngles.y < 0)
+        //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -targetTransform.rotation.eulerAngles.y + 180, transform.root.rotation.eulerAngles.z);
+        //else
+        //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
+
+
+        //Debug.Log("Rotate Player to: " + targetTransform.name + ". Target Y Rotation = " + targetTransform.rotation.eulerAngles.y + " Target Y LocalRotation = " + targetTransform.localRotation.eulerAngles.y);
+
+        while (transform.root.rotation != targetRotation)
+        {
+            transform.root.rotation = Quaternion.Slerp(transform.root.rotation, targetRotation, Time.deltaTime * lerpSpeed);
+            yield return null;
+        }
+    }
     private void FaceRootGameObjectToTarget(Transform targetTransform)
     {
         if(turnRootToTarget != null)
@@ -248,6 +294,19 @@ public class RotateBodyToMoveDir : MonoBehaviour
         turnRootToTarget = RotatePlayerModelCoRoutine(targetTransform);
         StartCoroutine(turnRootToTarget);
     }
+    private void FaceRootGameObjectToTarget(Vector3 wallNormal)
+    {
+        if (turnRootToTargetNormal != null)
+        {
+            StopCoroutine(turnRootToTargetNormal);
+            turnRootToTargetNormal = null;
+        }
+
+        turnRootToTargetNormal = RotatePlayerModelCoRoutine(wallNormal);
+        StartCoroutine(turnRootToTargetNormal);
+    }
+
+
 
     private void UpdateRotations(EPlayerState state)
     {
@@ -255,6 +314,11 @@ public class RotateBodyToMoveDir : MonoBehaviour
         {
             StopCoroutine(turnRootToTarget);
             turnRootToTarget = null;
+        }
+        if(turnRootToTargetNormal != null)
+        {
+            StopCoroutine(turnRootToTargetNormal);
+            turnRootToTargetNormal= null;
         }
     }
 }
