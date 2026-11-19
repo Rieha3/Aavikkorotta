@@ -50,6 +50,30 @@ public class AudioManager : MonoBehaviour
     // Music, Ambient, SFX and UI audio groups.
     public AudioMixer mainAudioMixer;
 
+    [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
+
+    private void OnEnable()
+    {
+        changePlayerStateEvent.OnEventRaised += CheckZiplineSound;
+    }
+    private void OnDisable()
+    {
+        changePlayerStateEvent.OnEventRaised -= CheckZiplineSound;
+    }
+
+    private void CheckZiplineSound(EPlayerState state)
+    {
+        if(state == EPlayerState.Ziplining)
+        {
+            Debug.Log("AUDIO MANAGER: " + "Zipline sounds playing...");
+            //Play Zipline sounds
+        }
+        else // if Zipline Sound is playing
+        {
+            Debug.Log("AUDIO MANAGER: " + "Zipline sounds stops");
+            //Stop Zipline sound if playing
+        }
+    }
 
 
     // ---------------------------------------------------------
