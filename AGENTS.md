@@ -2,13 +2,13 @@
 - Project name: Aavikkorotta
 - Unity version: Unity 6000.5.10f1
 - Active scene:
-  - Name: Inside_Castle
+  - Name: Terrain_Bazaar_Maz 1
   - Tags:
     - Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, Ledge, Zipline
   - Layers:
     - Default, TransparentFX, Ignore Raycast, Water, UI, LedgeClimb, Vault, Player, WallRun, Climbing, Guard, Civilian, Ragdoll
 - Active game object:
-  - Name: B_WallE_1
+  - Name: BevelExtrude_Flatroof
   - Tag: Untagged
   - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->

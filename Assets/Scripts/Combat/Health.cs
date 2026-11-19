@@ -152,6 +152,23 @@ public class Health : MonoBehaviour, IDamageable
     //        }
     //    }
     //}
+    // Called by PlayerDeath.Revive(). Undoes what TakeDamage did at 0 HP.
+    public void Revive()
+    {
+        HealthAmount = HealthMax;
+        IsDead = false;
+        FallTime = 0;          // stale fall time would deal fall damage on the first landing
+        healthRegenTimer = 0;
+
+        // The regen loop exits on death (yield break), so start a fresh one.
+        StopCoroutine(healthRegenRoutine);
+        healthRegenRoutine = HealthRegenRoutine();
+        StartCoroutine(healthRegenRoutine);
+
+        if (IsPlayer && Debugger.Instance != null)
+            Debugger.Instance.UpdatePlayerHealth(HealthAmount);
+    }
+
     public bool IsGuardDead()
     {
         return IsDead;
