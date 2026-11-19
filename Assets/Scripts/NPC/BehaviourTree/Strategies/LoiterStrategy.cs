@@ -9,6 +9,10 @@ public class LoiterStrategy : IStrategy
     private bool initialized = false;
     private float timer = 0;
 
+    private bool isLoitering = false;
+
+    private Animator animator;
+
     public LoiterStrategy(Civilian civilian, NavMeshAgent agent)
     {
         this.civilian = civilian;
@@ -38,6 +42,8 @@ public class LoiterStrategy : IStrategy
             if (timer < civilian.LoiterTime)
             {
                 // Idling
+                //isLoitering = true;
+                //animator.Play("Civilian_Loiter"); // Play the animation
                 timer += Time.deltaTime;
                 return Node.Status.Running;
             }

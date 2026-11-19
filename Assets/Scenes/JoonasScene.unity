@@ -171,6 +171,10 @@ PrefabInstance:
       propertyPath: JumpForce
       value: 11.38
       objectReference: {fileID: 0}
+    - target: {fileID: 5632491664480635593, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      propertyPath: ziplineSpeed
+      value: 13.05
+      objectReference: {fileID: 0}
     - target: {fileID: 7958544585786106383, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1016,6 +1020,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3680714500936573845, guid: 63c9fdf9542e6114b9534c80a7822d2b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 3680714500936573845, guid: 63c9fdf9542e6114b9534c80a7822d2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.37
+      objectReference: {fileID: 0}
+    - target: {fileID: 3680714500936573845, guid: 63c9fdf9542e6114b9534c80a7822d2b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 19.86
+      objectReference: {fileID: 0}
     - target: {fileID: 5524331503727708151, guid: 63c9fdf9542e6114b9534c80a7822d2b, type: 3}
       propertyPath: Notes
       value: "Zipline Renderer liikuttaa automaattisesti Line Rendereri\xE4 Edit
@@ -1046,15 +1062,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8628130392804802124, guid: 63c9fdf9542e6114b9534c80a7822d2b, type: 3}
       propertyPath: m_Positions.Array.data[1].x
-      value: 238.13309
+      value: 238.51756
       objectReference: {fileID: 0}
     - target: {fileID: 8628130392804802124, guid: 63c9fdf9542e6114b9534c80a7822d2b, type: 3}
       propertyPath: m_Positions.Array.data[1].y
-      value: 8.129001
+      value: 8.13327
       objectReference: {fileID: 0}
     - target: {fileID: 8628130392804802124, guid: 63c9fdf9542e6114b9534c80a7822d2b, type: 3}
       propertyPath: m_Positions.Array.data[1].z
-      value: 303.47562
+      value: 301.86658
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
