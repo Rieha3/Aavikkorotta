@@ -176,32 +176,6 @@ public class AudioManager : MonoBehaviour
     // ======== METHODS ======== //
 
     // 1 //
-    // Awake()
-    //
-    // TARKOITUS:
-    // Alustaa AudioManagerin Singleton-instanssin.
-    // Unity kutsuu metodia automaattisesti objektin alustuksen yhteydessä.
-    //
-    // TOIMINTA:
-    // - Tarkistaa, onko AudioManager.Instance jo olemassa.
-    // - Jos ei ole, asettaa tämän objektin aktiiviseksi instanssiksi.
-    // - Säilyttää objektin scenevaihtojen yli DontDestroyOnLoad-metodilla.
-    // - Rekisteröi OnSceneLoaded-metodin kuuntelemaan sceneLoaded-tapahtumaa.
-    // - Jos instanssi on jo olemassa, tuhoaa ylimääräisen AudioManagerin.
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // Instance  = Staattinen viittaus aktiiviseen AudioManageriin.
-    // gameObject = GameObject, johon tämä AudioManager-komponentti kuuluu.
-    //
-    // METODIYHTEYDET:
-    // Unity -> Awake()
-    // Awake() -> DontDestroyOnLoad(gameObject)
-    // Awake() -> SceneManager.sceneLoaded += OnSceneLoaded
-    // Awake() -> Destroy(gameObject), jos instanssi on jo olemassa.
-    //
-    // PALAUTUSARVO:
-    // void — ei palauta arvoa.
-
     private void Awake()
     {
         if (Instance == null)
@@ -221,42 +195,6 @@ public class AudioManager : MonoBehaviour
     }
     // Kutsutaan automaattisesti aina, kun uusi scene on latautunut.
     // Hoitaa scenekohtaisen musiikin ja ympäristöäänet.
-
-    // 1.1 OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    //
-    // TARKOITUS:
-    // Käsittelee uuden scenen latautumisen ja käynnistää
-    // kyseiselle scenelle määritellyn musiikin ja ympäristöäänet.
-    //
-    // TOIMINTA:
-    // - Unity kutsuu metodia SceneManager.sceneLoaded-tapahtuman kautta.
-    // - Välittää ladatun scenen nimen ApplySceneMusic-metodille.
-    // - Välittää saman scenen nimen ApplySceneAmbient-metodille.
-    // - Ei itse käynnistä tai pysäytä ääniä.
-    //
-    // PARAMETRIT:
-    // scene = Ladattu Unity Scene -olio.
-    //         Sen scene.name sisältää ladatun scenen nimen.
-    //
-    // mode = LoadSceneMode-arvo, joka kertoo lataustavan
-    //        (Single tai Additive).
-    //        Parametria ei käytetä tämän metodin sisällä.
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // scene.name = Ladatun scenen nimi, jonka perusteella
-    //              musiikki ja ambient-äänet valitaan.
-    //
-    // METODIYHTEYDET:
-    // SceneManager.sceneLoaded -> OnSceneLoaded()
-    // OnSceneLoaded() -> ApplySceneMusic(scene.name)
-    // OnSceneLoaded() -> ApplySceneAmbient(scene.name)
-    //
-    // Awake() rekisteröi tämän metodin sceneLoaded-tapahtumaan.
-    // OnDestroy() poistaa tapahtumarekisteröinnin.
-    //
-    // PALAUTUSARVO:
-    // void — ei palauta arvoa.
-
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         ApplySceneMusic(scene.name);
@@ -264,56 +202,6 @@ public class AudioManager : MonoBehaviour
     }
 
     // Etsii sceneMusic-listasta scenen nimeä vastaavan musiikin ja soittaa sen.
-    // 1.2 ApplySceneMusic(string sceneName)
-    //
-    // TARKOITUS:
-    // Valitsee ja käynnistää ladatulle scenelle määritellyn musiikin
-    // AudioManagerin sceneMusic-listan perusteella.
-    //
-    // TOIMINTA:
-    // - Tarkistaa, että sceneMusic-lista ja musicSource ovat olemassa.
-    // - Käy sceneMusic-listan SceneMusicEntry-alkiot läpi järjestyksessä.
-    // - Vertaa jokaisen alkion sceneName-arvoa parametrina saatuun nimeen.
-    // - Kun vastaava scene löytyy, kutsuu PlayMusic(entry.musicName).
-    // - Lopettaa etsinnän ensimmäiseen vastaavaan alkioon.
-    // - Jos sceneä ei löydy listasta, ei tee mitään.
-    //   Tällöin aiemmin soiva musiikki saa jatkua.
-    //
-    // PARAMETRIT:
-    // sceneName = Ladatun scenen nimi (string).
-    //             Saadaan OnSceneLoaded-metodilta scene.name-arvona.
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // sceneMusic = SceneMusicEntry[]-taulukko, jossa määritellään
-    //              scenejen ja musiikkien väliset yhteydet.
-    //
-    // musicSource = AudioSource, jonka olemassaolo tarkistetaan
-    //               ennen musiikin valitsemista.
-    //
-    // entry = Käsiteltävä SceneMusicEntry-olio.
-    //
-    // entry.sceneName = Scenen nimi, johon määritys kuuluu.
-    //
-    // entry.musicName = AudioEntry-äänen nimi, joka välitetään
-    //                   PlayMusic-metodille.
-    //
-    // METODIYHTEYDET:
-    // OnSceneLoaded(scene, mode)
-    //     -> ApplySceneMusic(scene.name)
-    //         -> PlayMusic(entry.musicName)
-    //
-    // PlayMusic() etsii varsinaisen AudioEntryn music-taulukosta
-    // ja huolehtii musiikin toistamisesta musicSource-komponentilla.
-    //
-    // HUOMIOITAVAA:
-    // - Ensimmäinen vastaava sceneMusic-alkio ratkaisee musiikkivalinnan.
-    // - Metodi ei itse pysäytä edellistä musiikkia.
-    // - PlayMusic() ei aloita samaa AudioClippiä uudelleen,
-    //   jos kyseinen äänileike on jo toistossa.
-    // - Jos sceneMusic tai musicSource on null, metodi poistuu heti.
-    //
-    // PALAUTUSARVO:
-    // void — ei palauta arvoa.
     private void ApplySceneMusic(string sceneName)
     {
         if (sceneMusic == null || musicSource == null)
@@ -331,88 +219,9 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-
-
-    // 1.3 ApplySceneAmbient(string sceneName)
-    //
     // Etsii sceneAmbient-listasta scenen nimeä vastaavat ympäristöäänet.
     // Pysäyttää ambientit, jotka eivät kuulu uuteen sceneen, ja käynnistää
     // listatut. Jo soivaa ambienttia ei käynnistetä uudelleen.
-    // TARKOITUS:
-    // Hallitsee scenekohtaisia ympäristöääniä (Ambient).
-    // Varmistaa, että ladatussa scenessä soivat ne ambient-äänet,
-    // jotka kyseiselle scenelle on määritelty sceneAmbient-listassa.
-    //
-    // TOIMINTA:
-    // - Tarkistaa, että sceneAmbient-taulukko on olemassa.
-    // - Etsii ensimmäisen SceneAmbientEntry-alkion, jonka
-    //   sceneName vastaa parametrina saatua scenen nimeä.
-    // - Lukee alkion ambientNames-taulukosta halutut ympäristöäänet.
-    // - Jos ambientNames on null, käyttää tyhjää taulukkoa.
-    // - Kopioi aktiivisten ambient-äänten nimet erilliseen listaan.
-    // - Pysäyttää StopAmbient-metodilla ne äänet, joita
-    //   uuden scenen ambientNames-taulukossa ei ole.
-    // - Käy halutut ambient-nimet läpi ja kutsuu PlayAmbient-metodia.
-    // - Ohittaa null- ja tyhjät ääninimet.
-    // - Lopettaa käsittelyn ensimmäisen vastaavan scenemäärityksen jälkeen.
-    // - Jos sceneä ei löydy, nykyiset ambient-äänet jätetään ennalleen.
-    //
-    // PARAMETRIT:
-    // sceneName = Ladatun scenen nimi (string).
-    //             Saadaan OnSceneLoaded-metodilta scene.name-arvona.
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // sceneAmbient = SceneAmbientEntry[]-taulukko, joka sisältää
-    //                scenekohtaiset ambient-määritykset.
-    //
-    // entry = Käsiteltävä SceneAmbientEntry-olio.
-    //
-    // entry.sceneName = Scenen nimi, johon määritys kuuluu.
-    //
-    // entry.ambientNames = string[]-taulukko, joka sisältää
-    //                      scenessä haluttujen ambient-äänten nimet.
-    //
-    // wanted = Haluttujen ambient-äänten nimitaulukko.
-    //          Jos entry.ambientNames on null, käytetään tyhjää taulukkoa.
-    //
-    // activeAmbientSources = Dictionary<string, AudioSource>,
-    //                        joka sisältää aktiivisten ambient-äänten
-    //                        nimet ja niille varatut AudioSourcet.
-    //
-    // playingNames = Kopio aktiivisten ambient-äänten nimistä.
-    //                Kopio tarvitaan, koska StopAmbient()
-    //                muuttaa activeAmbientSources-sanakirjaa.
-    //
-    // playingName = Yksittäisen aktiivisen ambient-äänen nimi.
-    //
-    // ambientName = Yksittäisen käynnistettävän ambient-äänen nimi.
-    //
-    // METODIYHTEYDET:
-    // OnSceneLoaded(scene, mode)
-    //     -> ApplySceneAmbient(scene.name)
-    //         -> StopAmbient(playingName)
-    //         -> PlayAmbient(ambientName)
-    //
-    // StopAmbient() pysäyttää nimetyn ympäristöäänen ja
-    // poistaa sen aktiivisten äänten sanakirjasta.
-    //
-    // PlayAmbient() etsii äänen ambient-taulukosta,
-    // varaa AudioSourcen ja käynnistää äänen tarvittaessa.
-    // Jo aktiivisena olevaa samannimistä ambient-ääntä
-    // ei käynnistetä uudelleen.
-    //
-    // HUOMIOITAVAA:
-    // - Jos scenen ambientNames on tyhjä, kaikki aktiiviset
-    //   ambient-äänet pysäytetään.
-    // - Jos sceneä ei ole sceneAmbient-listassa,
-    //   aiemmin käynnistetyt ambient-äänet saavat jatkua.
-    // - Jos samalle scenelle on useita määrityksiä,
-    //   vain ensimmäistä vastaavaa käytetään.
-    // - Metodi ei pysäytä musiikkia eikä SFX- tai UI-ääniä.
-    // - Metodi ei itse luo AudioSourceja.
-    //
-    // PALAUTUSARVO:
-    // void — ei palauta arvoa.
     private void ApplySceneAmbient(string sceneName)
     {
         if (sceneAmbient == null)
@@ -455,57 +264,9 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-
-
-    // 1.4 OnDestroy()
-    //
     // Poistetaan kuuntelija, kun AudioManager tuhoutuu.
     // Tuplakappale (joka tuhoaa itsensä Awakessa) ei ole koskaan
     // tilannut kuuntelijaa, joten se ei saa poistaa oikean managerin tilausta.
-    // TARKOITUS:
-    // Poistaa AudioManagerin rekisteröimän sceneLoaded-tapahtumakuuntelijan,
-    // kun aktiivinen AudioManager tuhoutuu.
-    //
-    // TOIMINTA:
-    // - Unity kutsuu metodia automaattisesti, kun AudioManagerin
-    //   GameObject tai komponentti tuhotaan.
-    // - Tarkistaa, onko tuhottava AudioManager aktiivinen Singleton-instanssi.
-    // - Jos Instance == this, poistaa OnSceneLoaded-metodin
-    //   SceneManager.sceneLoaded-tapahtuman kuuntelijoista.
-    // - Jos tuhottava objekti on ylimääräinen AudioManager-instanssi,
-    //   tapahtumarekisteröintiin ei kosketa.
-    //
-    // PARAMETRIT:
-    // Ei parametreja.
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // Instance = Staattinen viittaus aktiiviseen AudioManageriin.
-    //
-    // this = Viittaus siihen AudioManager-instanssiin,
-    //        jonka OnDestroy-metodia Unity parhaillaan suorittaa.
-    //
-    // METODIYHTEYDET:
-    // Unity -> OnDestroy()
-    //
-    // Awake()
-    //     -> SceneManager.sceneLoaded += OnSceneLoaded
-    //
-    // OnDestroy()
-    //     -> SceneManager.sceneLoaded -= OnSceneLoaded
-    //
-    // Awake() rekisteröi OnSceneLoaded-metodin tapahtumakuuntelijaksi.
-    // OnDestroy() poistaa saman rekisteröinnin.
-    //
-    // HUOMIOITAVAA:
-    // - Estää tuhoutuneeseen AudioManageriin jäävän tapahtumaviittauksen.
-    // - Instance == this -tarkistus suojaa varsinaisen AudioManagerin
-    //   rekisteröintiä silloin, kun ylimääräinen instanssi tuhotaan.
-    // - Metodi ei pysäytä ääniä erillisillä Stop-metodikutsuilla.
-    // - Metodi ei aseta Instance-muuttujaa null-arvoon.
-    //
-    // PALAUTUSARVO:
-    // void — ei palauta arvoa.
-
     private void OnDestroy()
     {
         if (Instance == this)
@@ -518,79 +279,7 @@ public class AudioManager : MonoBehaviour
     // INITIALIZATION
     // ---------------------------------------------------------
 
-    // 2 //   
-    // Start()
-    //
-    // TARKOITUS:
-    // Alustaa AudioManagerin SFX- ja Ambient-AudioSource-poolit.
-    // Tarkistaa samalla, että musiikin ja käyttöliittymän
-    // toistamiseen tarvittavat AudioSourcet on määritelty.
-    //
-    // TOIMINTA:
-    // - Unity kutsuu Start-metodia automaattisesti ennen
-    //   komponentin ensimmäistä Update-kierrosta.
-    // - Tarkistaa, onko musicSource määritelty.
-    // - Jos musicSource puuttuu, kirjoittaa virheen Consoleen.
-    // - Tarkistaa, onko uiSource määritelty.
-    // - Jos uiSource puuttuu, kirjoittaa virheen Consoleen.
-    // - Luo initialSfxPoolSize-määrän AudioSourceja SFX-pooliin.
-    // - Luo initialAmbientPoolSize-määrän AudioSourceja Ambient-pooliin.
-    // - Käyttää molempien poolien luomiseen CreatePooledSource-metodia.
-    //
-    // PARAMETRIT:
-    // Ei parametreja.
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // musicSource = AudioSource, jolla toistetaan musiikkia.
-    //
-    // uiSource = AudioSource, jolla toistetaan käyttöliittymän ääniä.
-    //
-    // initialSfxPoolSize = SFX-pooliin aluksi luotavien
-    //                      AudioSource-komponenttien lukumäärä.
-    //                      Oletusarvo on 12.
-    //
-    // initialAmbientPoolSize = Ambient-pooliin aluksi luotavien
-    //                          AudioSource-komponenttien lukumäärä.
-    //                          Oletusarvo on 6.
-    //
-    // sfxPool = List<AudioSource>, johon SFX-lähteet tallennetaan.
-    //
-    // ambientPool = List<AudioSource>, johon Ambient-lähteet tallennetaan.
-    //
-    // i = for-silmukan laskurimuuttuja, jota käytetään
-    //     luotavien AudioSourcejen määrän ja nimien muodostamiseen.
-    //
-    // METODIYHTEYDET:
-    // Unity -> Start()
-    //
-    // Start()
-    //     -> Debug.LogError(), jos musicSource tai uiSource puuttuu.
-    //
-    // Start()
-    //     -> CreatePooledSource(sfxPool, "SFX_Pooled_{i}")
-    //         -> Luo uuden SFX-AudioSourcen ja lisää sen sfxPool-listaan.
-    //
-    // Start()
-    //     -> CreatePooledSource(ambientPool, "Ambient_Pooled_{i}")
-    //         -> Luo uuden Ambient-AudioSourcen ja lisää sen ambientPool-listaan.
-    //
-    // Myöhemmin PlaySFXInternal(), PlaySFXAttachedInternal()
-    // ja PlayAmbient() käyttävät GetAvailableSource-metodia
-    // saadakseen käyttöönsä pooliin luodun AudioSourcen.
-    //
-    // HUOMIOITAVAA:
-    // - Start() suoritetaan normaalisti kerran komponentin elinkaaren aikana.
-    // - Puuttuvista musicSource- ja uiSource-viittauksista
-    //   ilmoitetaan, mutta alustus jatkuu silti.
-    // - Poolit sisältävät aluksi vapaita AudioSourceja.
-    // - Jos poolin kaikki lähteet ovat myöhemmin varattuja,
-    //   GetAvailableSource() voi luoda lisää lähteitä.
-    // - Start() ei käynnistä musiikkia, SFX-ääniä tai ambient-ääniä.
-    // - SceneLoaded-tapahtuman käsittely on erikseen Awake()-metodissa.
-    //
-    // PALAUTUSARVO:
-    // void — ei palauta arvoa.
-
+    // 2 //
     private void Start()
     {
         if (musicSource == null)
@@ -620,71 +309,6 @@ public class AudioManager : MonoBehaviour
     // ---------------------------------------------------------
 
     // 3 //
-    // CreatePooledSource(List<AudioSource> pool, string sourceName)
-    //
-    // TARKOITUS:
-    // Luo uuden AudioSource-komponentin sisältävän GameObjectin,
-    // lisää sen annettuun AudioSource-pooliin ja palauttaa
-    // viittauksen luotuun AudioSourceen.
-    //
-    // TOIMINTA:
-    // - Luo uuden GameObjectin parametrina saadulla nimellä.
-    // - Asettaa uuden objektin AudioManagerin lapsiobjektiksi.
-    // - Asettaa objektin paikallisen sijainnin nollaksi.
-    // - Lisää objektiin AudioSource-komponentin.
-    // - Asettaa AudioSourcen playOnAwake-arvoksi false,
-    //   jotta ääni ei käynnisty automaattisesti.
-    // - Lisää AudioSourcen parametrina saatuun pool-listaan.
-    // - Palauttaa luodun AudioSourcen kutsuvalle metodille.
-    //
-    // PARAMETRIT:
-    // pool = List<AudioSource>, johon uusi AudioSource lisätään.
-    //        Käytössä joko sfxPool tai ambientPool.
-    //
-    // sourceName = string, joka annetaan uuden GameObjectin nimeksi.
-    //              Esimerkiksi "SFX_Pooled_0" tai "Ambient_Pooled_0".
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // obj = Uusi GameObject, johon AudioSource lisätään.
-    //
-    // source = Luotu AudioSource-komponentti.
-    //
-    // transform = AudioManager-objektin Transform, jonka
-    //             lapsiobjektiksi uusi GameObject asetetaan.
-    //
-    // Vector3.zero = Paikallinen sijainti (0, 0, 0)
-    //                suhteessa AudioManageriin.
-    //
-    // METODIYHTEYDET:
-    // Start()
-    //     -> CreatePooledSource(sfxPool, sourceName)
-    //     -> CreatePooledSource(ambientPool, sourceName)
-    //
-    // GetAvailableSource()
-    //     -> CreatePooledSource(pool, sourceName)
-    //        silloin, kun poolista ei löydy vapaata AudioSourcea.
-    //
-    // CreatePooledSource()
-    //     -> new GameObject(sourceName)
-    //     -> obj.transform.SetParent(transform)
-    //     -> obj.AddComponent<AudioSource>()
-    //     -> pool.Add(source)
-    //
-    // HUOMIOITAVAA:
-    // - Metodi ei käynnistä äänen toistoa.
-    // - Metodi ei itse päätä, käytetäänkö SFX- vai Ambient-poolia.
-    //   Kutsuva metodi määrää kohdepoolin parametrilla.
-    // - Luotu AudioSource kuuluu AudioManagerin lapsiobjekteihin.
-    // - AudioSource voidaan myöhemmin siirtää haluttuun
-    //   maailmankoordinaatistossa olevaan sijaintiin.
-    // - Metodi ei tarkista, onko poolissa jo vapaita AudioSourceja.
-    //   Tämä tarkistus kuuluu GetAvailableSource-metodille.
-    // - Metodi ei määrittele AudioClipiä, äänenvoimakkuutta,
-    //   pitch-arvoa tai AudioMixerGroupia.
-    //
-    // PALAUTUSARVO:
-    // AudioSource = Viittaus juuri luotuun AudioSource-komponenttiin.
-
     private AudioSource CreatePooledSource(List<AudioSource> pool, string sourceName)
     {
         GameObject obj = new GameObject(sourceName);
@@ -703,78 +327,6 @@ public class AudioManager : MonoBehaviour
     }
 
     // 3.1 //
-    // GetAvailableSource(List<AudioSource> pool, string poolName)
-    //
-    // TARKOITUS:
-    // Etsii annetusta AudioSource-poolista vapaan äänilähteen.
-    // Jos kaikki lähteet ovat käytössä tai varattuina,
-    // luo uuden AudioSourcen ja palauttaa sen kutsujalle.
-    //
-    // TOIMINTA:
-    // - Käy parametrina saadun pool-listan läpi.
-    // - Tarkistaa jokaisesta AudioSourcesta kolme ehtoa:
-    //   1. source.isPlaying == false: ääntä ei parhaillaan toisteta.
-    //   2. Lähde ei kuulu reservedSfxSources-joukkoon.
-    //   3. Lähde ei kuulu reservedAmbientSources-joukkoon.
-    // - Palauttaa ensimmäisen AudioSourcen, joka täyttää kaikki ehdot.
-    // - Jos vapaata lähdettä ei löydy, ilmoittaa poolin täyttymisestä
-    //   Unityn Consoleen Debug.Log-metodilla.
-    // - Kutsuu CreatePooledSource-metodia uuden lähteen luomiseksi.
-    // - Palauttaa uuden AudioSourcen kutsujalle.
-    //
-    // PARAMETRIT:
-    // pool = List<AudioSource>, josta vapaata lähdettä etsitään.
-    //        Käytössä joko sfxPool tai ambientPool.
-    //
-    // poolName = string, jota käytetään Console-ilmoituksessa
-    //            ja tarvittaessa uuden GameObjectin nimessä.
-    //            Esimerkiksi "SFX" tai "Ambient".
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // source = Käsiteltävä AudioSource pool-listassa.
-    //
-    // source.isPlaying = Kertoo, toistaako AudioSource parhaillaan ääntä.
-    //
-    // reservedSfxSources = HashSet<AudioSource>, joka sisältää
-    //                      SFX-käyttöön varatut AudioSourcet.
-    //
-    // reservedAmbientSources = HashSet<AudioSource>, joka sisältää
-    //                          Ambient-käyttöön varatut AudioSourcet.
-    //
-    // pool.Count = Poolissa olevien AudioSourcejen lukumäärä.
-    //              Käytetään uuden lähteen nimen muodostamiseen.
-    //
-    // METODIYHTEYDET:
-    // PlaySFXInternal()
-    //     -> GetAvailableSource(sfxPool, "SFX")
-    //
-    // PlaySFXAttachedInternal()
-    //     -> GetAvailableSource(sfxPool, "SFX")
-    //
-    // PlayAmbient()
-    //     -> GetAvailableSource(ambientPool, "Ambient")
-    //
-    // GetAvailableSource()
-    //     -> CreatePooledSource(pool, sourceName)
-    //        jos vapaata AudioSourcea ei löydy.
-    //
-    // CreatePooledSource() lisää uuden AudioSourcen samaan
-    // pool-listaan ja palauttaa viittauksen siihen.
-    //
-    // HUOMIOITAVAA:
-    // - Pelkkä isPlaying == false ei riitä osoittamaan lähdettä vapaaksi.
-    //   Ääni voi olla varattu esimerkiksi PlayDelayed-käynnistystä varten.
-    // - Molemmat varausjoukot tarkistetaan poolin tyypistä riippumatta.
-    // - Metodi ei itse lisää palautettua lähdettä varausjoukkoon.
-    //   Varaaminen tehdään äänen käynnistävässä metodissa.
-    // - Poolin koko voi kasvaa automaattisesti tarpeen mukaan.
-    // - Metodi ei pysäytä eikä keskeytä jo soivia ääniä.
-    // - Metodi ei käynnistä äänen toistoa.
-    //
-    // PALAUTUSARVO:
-    // AudioSource = Ensimmäinen vapaa AudioSource tai
-    //               tarvittaessa juuri luotu uusi AudioSource.
-
     private AudioSource GetAvailableSource(List<AudioSource> pool, string poolName)
     {
         foreach (AudioSource source in pool)
@@ -797,90 +349,6 @@ public class AudioManager : MonoBehaviour
     // MUSIC - normaali soitto ilman fadea
     // ---------------------------------------------------------
     // 4 //
-    //  PlayMusic(string audioName)
-    //
-    // TARKOITUS:
-    // Käynnistää nimellä määritellyn musiikin AudioManagerin
-    // musicSource-komponentilla ilman fade-efektiä.
-    //
-    // TOIMINTA:
-    // - Etsii music-taulukosta audioName-parametria vastaavan AudioEntryn.
-    // - Tarkistaa, että AudioEntry löytyy ja sisältää AudioClippejä.
-    // - Valitsee satunnaisesti yhden AudioClipin entry.clips-taulukosta.
-    // - Jos täsmälleen sama AudioClip on jo toistossa,
-    //   poistuu metodista käynnistämättä musiikkia uudelleen.
-    // - Asettaa valitun AudioClipin musicSource.clip-muuttujaan.
-    // - Asettaa äänenvoimakkuuden AudioEntryn volume-arvosta.
-    // - Asettaa pitch-arvon joko kiinteästi tai satunnaisesti.
-    // - Asettaa musiikin loop-asetuksen.
-    // - Määrittää AudioMixerGroupin, jonka kautta musiikki toistetaan.
-    // - Käynnistää musiikin heti tai määritellyn viiveen jälkeen.
-    //
-    // PARAMETRIT:
-    // audioName = string, jolla haluttu AudioEntry tunnistetaan
-    //             music-taulukosta.
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // music = AudioEntry[]-taulukko, joka sisältää musiikkimääritykset.
-    //
-    // entry = FindEntry-metodin palauttama AudioEntry.
-    //
-    // entry.clips = AudioClip[]-taulukko, josta toistettava leike arvotaan.
-    //
-    // clip = Satunnaisesti valittu AudioClip.
-    //
-    // musicSource = AudioSource, jolla musiikki toistetaan.
-    //
-    // entry.volume = Musiikin AudioSource-kohtainen äänenvoimakkuus.
-    //
-    // entry.useRandomPitch = Määrittää, käytetäänkö satunnaista pitch-arvoa.
-    //
-    // entry.minPitch = Satunnaisen pitch-arvon alaraja.
-    //
-    // entry.maxPitch = Satunnaisen pitch-arvon yläraja.
-    //
-    // entry.pitch = Kiinteä pitch-arvo, jos satunnaisuutta ei käytetä.
-    //
-    // entry.loop = Määrittää, toistetaanko musiikkia jatkuvasti.
-    //
-    // entry.mixerGroup = AudioMixerGroup, johon musiikin ääni ohjataan.
-    //
-    // entry.delay = Musiikin käynnistysviive sekunteina.
-    //
-    // METODIYHTEYDET:
-    // ApplySceneMusic(sceneName)
-    //     -> PlayMusic(entry.musicName)
-    //
-    // PlayMusic(audioName)
-    //     -> FindEntry(music, audioName)
-    //     -> HasClips(entry, audioName)
-    //     -> Random.Range(0, entry.clips.Length)
-    //     -> Random.Range(entry.minPitch, entry.maxPitch)
-    //        vain jos entry.useRandomPitch == true
-    //     -> musicSource.PlayDelayed(entry.delay)
-    //        jos käynnistysviive on suurempi kuin nolla
-    //     -> musicSource.Play()
-    //        jos käynnistysviivettä ei ole.
-    //
-    // Metodia voidaan kutsua myös muista pelin skripteistä:
-    //
-    // AudioManager.Instance.PlayMusic("ArabMusic");
-    //
-    // HUOMIOITAVAA:
-    // - Metodi käyttää yhtä musicSource-komponenttia.
-    // - Uuden musiikin käynnistäminen korvaa aiemman musiikkileikkeen.
-    // - Jos sama AudioClip on jo soimassa, sitä ei käynnistetä alusta.
-    // - Jos AudioEntry sisältää useita AudioClippejä,
-    //   toistettava leike valitaan satunnaisesti jokaisella kutsulla.
-    // - Metodi ei käytä fade in- tai fade out -efektiä.
-    // - Musiikin äänenvoimakkuuteen vaikuttavat sekä
-    //   musicSource.volume että käytössä olevan AudioMixerGroupin taso.
-    // - Jos AudioEntryä tai sen AudioClippejä ei löydy,
-    //   metodi poistuu käynnistämättä musiikkia.
-    //
-    // PALAUTUSARVO:
-    // void — ei palauta arvoa.
-
     public void PlayMusic(string audioName)
     {
         AudioEntry entry = FindEntry(music, audioName);
@@ -920,58 +388,6 @@ public class AudioManager : MonoBehaviour
     // 4.1 //
     // Pysäyttää musiikin välittömästi. Palauttaa volumen täyteen
     // varmuuden vuoksi, jos musiikki oli esim. kesken fade outin.
-    //
-    // StopMusic()
-    //
-    // TARKOITUS:
-    // Pysäyttää AudioManagerin musicSource-komponentilla
-    // toistettavan musiikin välittömästi ilman fade out -efektiä.
-    //
-    // TOIMINTA:
-    // - Kutsuu musicSource.Stop()-metodia.
-    // - Pysäyttää parhaillaan soivan musiikin.
-    // - Asettaa musicSource.volume-arvoksi 1f.
-    // - Palauttaa siten AudioSourcen äänenvoimakkuuden täyteen
-    //   mahdollista myöhempää musiikin toistoa varten.
-    //
-    // PARAMETRIT:
-    // Ei parametreja.
-    //
-    // KÄYTETYT MUUTTUJAT:
-    // musicSource = AudioSource, jolla AudioManager toistaa musiikkia.
-    //
-    // musicSource.volume = AudioSourcen äänenvoimakkuus välillä 0–1.
-    //                      Metodi asettaa arvoksi 1f.
-    //
-    // METODIYHTEYDET:
-    // Muu pelin koodi
-    //     -> AudioManager.Instance.StopMusic()
-    //
-    // StopMusic()
-    //     -> musicSource.Stop()
-    //
-    // PlayMusic() ja FadeInMusicRoutine() käyttävät samaa
-    // musicSource-komponenttia musiikin toistamiseen.
-    //
-    // FadeOutMusicRoutine() pysäyttää musiikin myös,
-    // mutta tekee sen asteittaisen äänenvoimakkuuden
-    // pienentämisen jälkeen.
-    //
-    // HUOMIOITAVAA:
-    // - Musiikki pysähtyy välittömästi.
-    // - Metodi ei käytä coroutinea.
-    // - Metodi ei muuta AudioMixerin äänenvoimakkuutta.
-    // - musicSource.volume = 1f ei tarkoita, että seuraava
-    //   musiikki välttämättä soi täydellä voimakkuudella.
-    //   PlayMusic() asettaa äänenvoimakkuuden AudioEntryn mukaan.
-    // - Metodi ei keskeytä mahdollista käynnissä olevaa
-    //   FadeInMusicRoutine- tai FadeOutMusicRoutine-coroutinea.
-    //   Siksi aktiivinen fade voi edelleen muuttaa volume-arvoa.
-    // - Metodi ei vaikuta SFX-, Ambient- tai UI-ääniin.
-    //
-    // PALAUTUSARVO:
-    // void — ei palauta arvoa.
-
     public void StopMusic()
     {
         musicSource.Stop();

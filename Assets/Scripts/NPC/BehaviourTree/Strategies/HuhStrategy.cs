@@ -27,7 +27,6 @@ public class HuhStrategy : IStrategy
             return Node.Status.Running;
         }
         countdown = 1f;
-        guard.ChangeAlertState(NPC_State.Cautious, false);
         return Node.Status.Success;
     }
     public GameObject GetEntity()

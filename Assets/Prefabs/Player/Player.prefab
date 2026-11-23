@@ -2520,7 +2520,7 @@ MonoBehaviour:
     Enabled: 0
     DefaultMode: 2
   DefaultBlend:
-    Style: 2
+    Style: 0
     Time: 0.1
     CustomCurve:
       serializedVersion: 2
@@ -35473,37 +35473,6 @@ Transform:
   - {fileID: 2878882701839684878}
   m_Father: {fileID: 6572330858251239215}
   m_LocalEulerAnglesHint: {x: -79.47496, y: -90.00008, z: -89.99991}
---- !u!1 &7831997583671534871
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5808103975488361313}
-  m_Layer: 8
-  m_Name: KneePoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5808103975488361313
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7831997583671534871}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.4, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8158799929547377464}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7832811765199061213
 GameObject:
   m_ObjectHideFlags: 0
@@ -35903,7 +35872,6 @@ GameObject:
   - component: {fileID: 3860647009975677711}
   - component: {fileID: 8610413767119953432}
   - component: {fileID: 4786839562083332851}
-  - component: {fileID: 5632491664480635593}
   - component: {fileID: 5305079275075225}
   - component: {fileID: 4249344503516416435}
   - component: {fileID: 4994480099860445018}
@@ -35948,7 +35916,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Notepad
   Notes: "WalkableLayers pit\xE4\xE4 laittaa oikein, ett\xE4 pelaaja tunnistaa \"slope\":t
-    joissa pyrkii pysym\xE4\xE4n kiinni\n\nSave Vaultin j\xE4lkeen lis\xE4\xE4 gravitya!"
+    joissa pyrkii pysym\xE4\xE4n kiinni\n\nKORJAA KICK STATE"
 --- !u!143 &2326891226799331085
 CharacterController:
   m_ObjectHideFlags: 0
@@ -35986,7 +35954,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fef7b975bc8e8d47b6fb2e88e2dbb33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputController
-  inputActions: {fileID: -944628639613478452, guid: a031c8f2c1a87dc4c962ed8995e33fb2, type: 3}
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   onPlayerStateChangedEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   gamePausedEvent: {fileID: 11400000, guid: daba6f8abd2665e468134b82aae7dd47, type: 2}
@@ -36182,13 +36149,12 @@ MonoBehaviour:
   crouchSpeed: 5.5
   acceleration: 1
   deceleration: 2
-  JumpForce: 8
-  targetGravity: 20
-  currentGravity: 20
+  JumpForce: 6
+  targetGravity: 25
+  currentGravity: 25
   groundedGravity: -2
   canJumpFromClimb: 0
   hangOffset: 1.75
-  jumped: 0
   stopGravity: 0
   currentMoveSpeed: 0
   moveDirection: {x: 0, y: 0, z: 0}
@@ -36359,7 +36325,7 @@ MonoBehaviour:
   maxVaultHeight: 1.3
   vaultMask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 128
   minVaultDuration: 0.15
   maxVaultDuration: 0.3
   minExitSpeed: 5
@@ -36390,23 +36356,6 @@ MonoBehaviour:
   standUp: 1
   cooldown: 0.1
   debugLogs: 0
---- !u!114 &5632491664480635593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7958544585786106383}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e2d790cd6239b14d842f8fff70bebb5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Zipliner
-  ziplineSpeed: 10
-  ziplineHangOffset: -2
-  ziplineStartPosition: {x: 0, y: 0, z: 0}
-  ziplineDirection: {x: 0, y: 0, z: 0}
-  ChangePlayerState: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
 --- !u!114 &5305079275075225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36451,7 +36400,6 @@ MonoBehaviour:
   playerRig: {fileID: 8504983621610058541}
   shoulderPoint: {fileID: 9038355548076769634}
   waistPoint: {fileID: 7616615572501402296}
-  kneePoint: {fileID: 5808103975488361313}
   groundPoint: {fileID: 1318126520744295798}
   wallRayHeight: 1.67
   wallRayLength: 0.85
@@ -36488,7 +36436,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c1bdad406034b4419657671f0ae9a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClimbV2
-  cameraTransform: {fileID: 888014619143253185}
   minClimbSpeed: 1
   climbSpeed: 1
   pingPongSpeed: 4
@@ -41310,7 +41257,6 @@ Transform:
   m_Children:
   - {fileID: 9038355548076769634}
   - {fileID: 7616615572501402296}
-  - {fileID: 5808103975488361313}
   - {fileID: 1318126520744295798}
   m_Father: {fileID: 8504983621610058541}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

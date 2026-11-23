@@ -2,15 +2,11 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 
 [RequireComponent(typeof(PlayerInput))]
 public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
 {
-    [SerializeField] private InputActionAsset inputActions;
-
-    private InputActionMap playerMap;
-
+    private PlayerInput_Actions inputs;
     private PlayerController playerController;
     private PlayerLook playerLook;
     private Slide slide;
@@ -40,7 +36,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     }
     private void Awake()
     {
-        playerMap = inputActions.FindActionMap("Player");
+        inputs = new PlayerInput_Actions();
 
         // Can cause bad null reference errors, if can't find components
         playerController = GetComponent<PlayerController>();
@@ -54,7 +50,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
 
         InjectInputDependencies();
 
-        playerMap.Enable();
+        inputs.Player.Enable();
     }
 
     private void UpdateControls(EPlayerState playerState)
@@ -67,12 +63,9 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
             inputs.Player.Enable();
         if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
         {
-
-            inputActions.FindActionMap("Player").Enable();
-
-            playerMap.FindAction("Move").Enable();
-            playerMap.FindAction("Jump").Enable();
-            playerMap.FindAction("Kick").Enable();
+            inputs.Player.Move.Enable();
+            inputs.Player.Jump.Enable();
+            inputs.Player.Kick.Enable();
 
             playerController.stopGravity = false;
             playerController.blockMoveRight = false;
@@ -80,7 +73,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         }
         else
         {
-            playerMap.FindAction("Kick").Disable();
+            inputs.Player.Kick.Disable();
         }
 
         if (playerState == EPlayerState.Hanging)
@@ -91,22 +84,22 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         }
         else if (playerState == EPlayerState.Sliding)
         {
-            playerMap.FindAction("Move").Disable();
-            playerMap.FindAction("Jump").Disable();
+            inputs.Player.Move.Disable();
+            inputs.Player.Jump.Disable();
         }
         else if (playerState == EPlayerState.Crouching)
         {
-            playerMap.FindAction("Move").Enable();
-            playerMap.FindAction("Jump").Disable();
+            inputs.Player.Move.Enable();
+            inputs.Player.Jump.Disable();
         }
         else if (playerState == EPlayerState.Rolling)
         {
-            playerMap.FindAction("Move").Disable();
-            playerMap.FindAction("Jump").Disable();
+            inputs.Player.Move.Disable();
+            inputs.Player.Jump.Disable();
         }
         else if (playerState == EPlayerState.Dead)
         {
-            playerMap.Disable();
+            inputs.Player.Disable();
         }
     }
 
@@ -114,11 +107,11 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     {
         if (isPaused)
         {
-            playerMap.Disable();
+            inputs.Player.Disable();
         }
         else if (!isPaused && !isDead) // unpausing while dead must not wake the ragdoll's controls
         {
-            playerMap.Enable();
+            inputs.Player.Enable();
         }
     }
     private void InjectInputDependencies()
@@ -127,7 +120,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
 
         foreach (var item in inputDependants)
         {
-            item.Init(inputActions.FindActionMap("Player"));
+            item.Init(inputs.Player);
         }
     }
 

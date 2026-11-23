@@ -86,22 +86,12 @@ public static class Tools
 
         entity.transform.rotation = Quaternion.Slerp(entity.transform.rotation, targetRotation, Time.deltaTime * 15);
     }
-
     public static Quaternion GetLookRotation(Vector3 startPos, Vector3 targetPos)
     {
         Quaternion lookOnLook = Quaternion.LookRotation(targetPos - startPos, Vector3.up);
         Quaternion targetRotation = Quaternion.Euler(0, lookOnLook.eulerAngles.y, 0);
 
         return targetRotation;
-    }
-
-    public static Vector3 GetRandomPointInCircle(Vector3 pos, float radius)
-    {
-        Vector2 startPoint = new(pos.x, pos.z);
-        Vector2 rnd = startPoint + UnityEngine.Random.insideUnitCircle * radius;
-        Vector3 rnd3D = new(rnd.x, pos.y, rnd.y);
-
-        return rnd3D;
     }
     public static float GetAnimatorStateLength(AnimatorStateInfo info)
     {

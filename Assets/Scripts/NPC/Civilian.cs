@@ -75,12 +75,6 @@ public class Civilian : MonoBehaviour
 
 
 
-    [field: Header("----- Boadcasting Events -----------------------------------------")]
-    [SerializeField] private CivilianEventChannelSO registerCivilianEvent;
-    [SerializeField] private CivilianEventChannelSO unregisterCivilianEvent;
-
-
-
     [field: Header("----- DEBUG ------------------------------------------------------")]
     [SerializeField] private bool reset = false;
 
@@ -93,11 +87,10 @@ public class Civilian : MonoBehaviour
 
     private void OnEnable()
     {
-        registerCivilianEvent.RaiseEvent(this);
+        
     }
     private void OnDisable()
     {
-        unregisterCivilianEvent.RaiseEvent(this);
         ResetAll();
     }
 
@@ -247,7 +240,7 @@ public class Civilian : MonoBehaviour
         }
     }
 
-    public void ResetAll()
+    private void ResetAll()
     {
         tree.Reset();
         IsInMeetCoolDown = false;

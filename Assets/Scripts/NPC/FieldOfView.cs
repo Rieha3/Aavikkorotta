@@ -19,14 +19,10 @@ public class FieldOfView : MonoBehaviour
     [field: SerializeField] public bool CanSeePlayer { get; private set; } = false;
 
 
-    private void OnEnable()
-    {
-        StartCoroutine(FOV_Routine());
-    }
-
     void Start()
     {
         playerTransform = GameObject.FindAnyObjectByType<PlayerController>().transform;
+        StartCoroutine(FOV_Routine());
     }
 
     private IEnumerator FOV_Routine()

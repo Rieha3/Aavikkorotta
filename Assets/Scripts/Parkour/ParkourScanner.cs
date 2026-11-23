@@ -11,7 +11,6 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
     [SerializeField] private Transform playerRig;
     [SerializeField] private Transform shoulderPoint;
     [SerializeField] private Transform waistPoint;
-    [SerializeField] private Transform kneePoint;
     [SerializeField] private Transform groundPoint;
 
     [Header("Ray 1 - wall in front")]
@@ -53,7 +52,6 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
     public bool LedgeDetected { get; private set; }
     public bool EdgeDetected { get; private set; }
     [field: SerializeField] public bool ClimbableWallDetected { get; private set; }
-    [field: SerializeField] public static bool SaveVaultFound { get; private set; }
 
     public Transform LedgeTransform { get; private set; }   // where the hands grab: on the wall face, at edge height
     public static Vector3 LedgePoint { get; private set; }   // where the hands grab: on the wall face, at edge height
@@ -91,7 +89,6 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
     private void FixedUpdate()
     {
         ClimbableWallDetected = ScanClimbable();
-        SaveVaultFound = SaveVaultPossible();
         LedgeDetected = ScanLedge();
         EdgeDetected = BlockMoveIfEdgeFound();
 
@@ -99,16 +96,6 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
         // Ultimately check only when jumping
         WallRunLeftDetected = CheckWallRun(RayDirection.Left);
         WallRunRightDetected = CheckWallRun(RayDirection.Right);
-    }
-
-    private bool SaveVaultPossible()
-    {
-        if (Physics.Raycast(kneePoint.transform.position, transform.forward, out RaycastHit hit2, climbScanDistance, ledgeMask))
-        {
-            return true;
-        }
-
-        return false;
     }
 
     private bool BlockMoveIfEdgeFound()
@@ -125,6 +112,7 @@ public class ParkourScanner : MonoBehaviour, IPlayerInput
                 Vector3 size = renderer.bounds.size;
                 ledgeHeight = LedgeTransform.position.y + (size.y / 2) - 0.01f;
                 hangingHeight = ledgeHeight;
+                Debug.Log("LEDGEEEEEEEE");
             }
 
             Vector3 horizontal = new(transform.position.x, 0, transform.position.z);
