@@ -7,7 +7,10 @@ public class MoveToArea : IStrategy
     private Civilian civilian;
     private NavMeshAgent agent;
     private VendingSpot vending = null;
+    private Animator animator;
     private bool isTurning = false;
+    private bool isWalking = true;
+    private bool isLoitering = false;
 
 
     private float failSafeTime = 45f;
@@ -17,6 +20,7 @@ public class MoveToArea : IStrategy
     {
         this.civilian = civilian;
         this.agent = agent;
+        animator.Play("Civilian_Walk");
     }
 
     public Node.Status Process()

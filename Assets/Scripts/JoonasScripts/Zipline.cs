@@ -15,7 +15,7 @@ public class Zipline : MonoBehaviour
     }
     public float GetStartHeight()
     {
-        Vector3 desiredPos = Vector3.Lerp(startTransform.position, targetTransform.position, 0);
+        Vector3 desiredPos = startTransform.position;
         float height = desiredPos.y;
         return height;
     }

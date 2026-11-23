@@ -130,12 +130,12 @@ public class Civilian : MonoBehaviour
 
         Sequence loiterSeq = new("Loiter Sequence", 0);
         loiterSeq.AddChild(new Leaf("Find Loiter Spot", new FindLoiterArea(this)));
-        loiterSeq.AddChild(new Leaf("Loiter", new LoiterStrategy(this, agent)));
+        loiterSeq.AddChild(new Leaf("Loiter", new LoiterStrategy(this, agent))); // idle
 
         Sequence homeSeq = new("Home Sequence", 0);
         homeSeq.AddChild(new Leaf("Has Home", new Condition(HasHome)));
-        homeSeq.AddChild(new Leaf("Go Home", new GoHomeStrategy(this, agent)));
-        homeSeq.AddChild(new Leaf("Hang At Home", new HangAtHomeStrategy(this, agent)));
+        homeSeq.AddChild(new Leaf("Go Home", new GoHomeStrategy(this, agent))); // add walk animation
+        homeSeq.AddChild(new Leaf("Hang At Home", new HangAtHomeStrategy(this, agent))); // have idle animation play here
 
         wanderSelector.AddChild(greetSeq);
         wanderSelector.AddChild(loiterSeq);
@@ -153,13 +153,13 @@ public class Civilian : MonoBehaviour
         customerSeq.AddChild(new Leaf("IsCustomer", new Condition(IsCustomer)));
         customerSeq.AddChild(new Leaf("IsNotInCooldown", new Condition(IsNotInCooldown)));
         customerSeq.AddChild(new Leaf("Find Vending Spot", new FindVendorArea(this)));
-        customerSeq.AddChild(new Leaf("Go To Vending Spot", new MoveToArea(this, agent)));
+        customerSeq.AddChild(new Leaf("Go To Vending Spot", new MoveToArea(this, agent))); // add walk animation
         customerSeq.AddChild(new Leaf("Interact With Vendor", new CustomerStrategy(this)));
         commercySelector.AddChild(customerSeq);
 
         Sequence vendorSeq = new("Vendor Sequence", 0);
         vendorSeq.AddChild(new Leaf("IsVendor", new Condition(IsVendor)));
-        vendorSeq.AddChild(new Leaf("Go To Vending Spot", new MoveToArea(this, agent)));
+        vendorSeq.AddChild(new Leaf("Go To Vending Spot", new MoveToArea(this, agent))); // add walk animation
         vendorSeq.AddChild(new Leaf("Wait For Customers", new WaitStrategy(this, CurrentVendingSpot)));
         vendorSeq.AddChild(new Leaf("Interact With Customer", new VendorStrategy(this)));
         commercySelector.AddChild(vendorSeq);

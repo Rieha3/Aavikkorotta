@@ -16,6 +16,7 @@ public class Guard : NPC, IDamageable
 
     [SerializeField] private GameObject player;
     [SerializeField] private PatrolPath patrolPath;
+    [SerializeField] private PatrolPath idleSpot;
 
     [field: Header("General")]
     [SerializeField] private bool isActive = true;
@@ -37,6 +38,7 @@ public class Guard : NPC, IDamageable
     [field: SerializeField] public float SuspicionSpeed { get; private set; } = 4f;
 
     [field: Header("Calm")]
+
     [SerializeField] private float patrolSpeed;
     [field: SerializeField] public float IdleTime { get; private set; } = 7f;
 

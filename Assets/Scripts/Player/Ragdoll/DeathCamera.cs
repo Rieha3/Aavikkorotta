@@ -52,7 +52,20 @@ public class DeathCamera : MonoBehaviour
 
     private void OnPlayerStateChanged(EPlayerState state)
     {
-        if (state != EPlayerState.Dead || triggered)
+        // Leaving Dead (respawn): give the camera back and reset for the next death.
+        if (state != EPlayerState.Dead)
+        {
+            if (triggered)
+            {
+                triggered = false;
+                StopAllCoroutines();
+                SetTimeScale(1f);
+                cam.Priority = livePriority;
+            }
+            return;
+        }
+
+        if (triggered)
             return;
         triggered = true; // once per life, even if Dead gets raised again
 
