@@ -8,7 +8,7 @@
   - Layers:
     - Default, TransparentFX, Ignore Raycast, Water, UI, LedgeClimb, Vault, Player, WallRun, Climbing, Guard, Civilian, Ragdoll
 - Active game object:
-  - Name: BevelExtrude_Flatroof
+  - Name: Volumetric Smoke
   - Tag: Untagged
   - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
