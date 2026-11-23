@@ -9,6 +9,12 @@ The scene is **not** reloaded, so guards and the world keep their state.
 | 1 | Revive + respawn at one fixed spawn point | ✅ done, tested |
 | 2 | Checkpoints move the spawn point | ✅ done, tested |
 | 3 | Fade to black around the respawn | ⏳ code is in this doc ([Step 3 code](#step-3-code)) — **not in the project yet** |
+| 4 | KillZone: trigger volume that kills the player (fall off map, pits, water) | ⏳ code is in this doc ([Step 4](#step-4--killzone)) — **not in the project yet** |
+| 5 | Death screen: "You died" + Continue button respawns (replaces the timer) | ⏳ code is in this doc ([Step 5](#step-5--death-screen)) — **not in the project yet** |
+
+| 6 | Guards calm down when the player dies (any cause) and reset to their start on respawn | ⏳ code is in this doc ([Step 6](#step-6--guards-reset-on-respawn)) — **not in the project yet** |
+
+Steps 4, 5 and 6 don't need Step 3. Do them in any order; with Step 3 in, Continue fades as well.
 
 ---
 
@@ -78,6 +84,9 @@ The **last one you walked through**. Not the nearest, never one you haven't reac
 | `Ragdoll/DeathCamera.cs` | Resets itself when the state leaves Dead, so the death cam plays again on the next death. |
 | `Input/InputController.cs` | Re-enables the whole Player input map when leaving Dead. Also: unpausing while dead no longer turns input back on (`isDead` flag). |
 | `../UI/ScreenFade.cs` | **Step 3, code in this doc, not in the project yet.** Fades a fullscreen black image in/out. |
+| `Ragdoll/KillZone.cs` | **Step 4, code in this doc, not in the project yet.** Trigger that kills the player through Health. |
+| `../UI/DeathScreen.cs` | **Step 5, code in this doc, not in the project yet.** "YOU DIED" panel + Continue button → `PlayerRespawn.RespawnNow()`. |
+| `../../NPC/Guard.cs` | **Step 6, changes in this doc, not in the project yet.** Listens to the player state: Dead → calm, ignore the player; respawn → back to start position, normal again. |
 
 ---
 
@@ -273,6 +282,395 @@ after `Revive()`.
 
 ---
 
+## Step 4 — KillZone
+
+A trigger box. When the Player walks or falls into it, the player dies through **Health**, the
+same path as lethal fall damage. Using Health instead of calling `PlayerDeath.Die()` directly
+keeps `Health.IsDead` in sync, so regen stops and `Revive()` resets it properly. Only the
+`Player` tag counts: ragdoll bones are Untagged, so the body landing in the zone after death
+does nothing, and guards are never killed (stagger-only rule).
+
+### New file `Assets/Scripts/Player/Ragdoll/KillZone.cs`
+
+```csharp
+using UnityEngine;
+
+// Trigger volume that kills the player on entry (bottom of the map, pits, deep water...).
+// Needs a Collider with "Is Trigger" on, on the same GameObject.
+[RequireComponent(typeof(Collider))]
+public class KillZone : MonoBehaviour
+{
+    private void OnTriggerEnter(Collider other)
+    {
+        // Only the Player root (CharacterController) has the Player tag. Ragdoll bones and guards don't.
+        if (!other.CompareTag("Player"))
+            return;
+
+        // Kill through Health so Health.IsDead and regen stay correct. HealthMax is always enough.
+        Health health = other.GetComponentInChildren<Health>();
+        if (health != null)
+        {
+            if (!health.IsDead)
+                health.TakeDamage(health.HealthMax);
+            return;
+        }
+
+        // No Health on the player: die directly.
+        PlayerDeath playerDeath = other.GetComponentInChildren<PlayerDeath>();
+        if (playerDeath != null)
+            playerDeath.Die();
+    }
+
+    // Scene view helper: see-through red box where the kill zone is.
+    private void OnDrawGizmos()
+    {
+        BoxCollider box = GetComponent<BoxCollider>();
+        if (box == null)
+            return;
+        Gizmos.color = new Color(1f, 0f, 0f, 0.25f);
+        Gizmos.matrix = transform.localToWorldMatrix;
+        Gizmos.DrawCube(box.center, box.size);
+    }
+}
+```
+
+### Wiring
+1. Empty GameObject `KillZone_Bottom` → Add Component → **Box Collider**, tick **Is Trigger**.
+2. Add Component → **KillZone**. It has no fields.
+3. Size it:
+   - **Under the whole map** (falling through the terrain or off the edge): position about 20 m
+     below the lowest ground, Box Collider size 1100 × 10 × 1100 for the 1 km terrain.
+   - **Pits / water:** a box filling the pit, top surface a bit below where the player can still stand.
+4. Duplicate for more zones. No event assets needed.
+
+> Make sure no kill zone overlaps a **SpawnPoint** or checkpoint **Spawn**. You would respawn
+> straight into it and die again.
+
+---
+
+## Step 5 — Death screen
+
+When the player dies: the death cam plays, then a panel shows **YOU DIED** and a **Continue**
+button. Clicking Continue respawns at the last checkpoint. The respawn timer is turned off
+(new tick box), so nothing happens until Continue is pressed.
+
+How it fits in:
+```
+state = Dead  →  DeathScreen waits Show Delay (real time, paused = frozen)
+              →  panel on, cursor free, Continue selected (gamepad A works)
+Continue      →  DeathScreen hides panel, locks cursor
+              →  PlayerRespawn.RespawnNow()  →  same respawn as the timer used (with fade if Step 3 is in)
+state = Idle  →  DeathScreen makes sure the panel is off
+```
+
+### Changes to `Assets/Scripts/Player/Ragdoll/PlayerRespawn.cs`
+
+1. Add this field under `respawnDelay` in the `[Header("Timing")]` block:
+
+```csharp
+    [Tooltip("On: no timer. The DeathScreen's Continue button respawns the player.")]
+    [SerializeField] private bool waitForContinue = false;
+```
+
+2. In `OnPlayerStateChanged`, add `|| waitForContinue` to the early return:
+
+```csharp
+        if (state != EPlayerState.Dead || respawnRoutine != null || waitForContinue)
+            return;
+        respawnRoutine = StartCoroutine(RespawnAfterDelay(respawnDelay));
+```
+
+3. Give `RespawnAfterDelay` a `delay` parameter and use it in place of `respawnDelay` inside it:
+   - Step 2 version: `private IEnumerator RespawnAfterDelay(float delay)` and `while (waited < delay)`
+   - Step 3 version: `private IEnumerator RespawnAfterDelay(float delay)` and `yield return WaitRealtime(delay);`
+
+4. Add this public method (the Continue button calls it through DeathScreen):
+
+```csharp
+    // Respawn right now, skipping the delay. Used by the DeathScreen's Continue button.
+    public void RespawnNow()
+    {
+        if (!playerDeath.IsDead || respawnRoutine != null)
+            return;
+        respawnRoutine = StartCoroutine(RespawnAfterDelay(0f));
+    }
+```
+
+The timer and the button now run the same coroutine. The button just waits 0 s, so the fade
+from Step 3 works for both without duplicated code.
+
+### New file `Assets/Scripts/UI/DeathScreen.cs` (create the `UI` folder if it doesn't exist)
+
+```csharp
+using System.Collections;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+// "YOU DIED" panel. Shows after the death cam, Continue respawns the player.
+// Lives on the DeathCanvas (always active); only the panel child is turned on and off.
+public class DeathScreen : MonoBehaviour
+{
+    [Header("Wire in Inspector")]
+    [Tooltip("The panel child (text + button). Starts hidden.")]
+    [SerializeField] private GameObject deathPanel;
+    [Tooltip("Selected when the panel opens, so gamepad/keyboard can press it.")]
+    [SerializeField] private GameObject continueButton;
+    [SerializeField] private PlayerRespawn playerRespawn;
+
+    [Header("Timing")]
+    [Tooltip("Real-time seconds from death to the panel showing. Death cam slow-mo is ~1.7 s.")]
+    [SerializeField] private float showDelay = 2f;
+
+    [Header("Listening to Events")]
+    [Tooltip("OnPlayerStateChanged, the same asset PlayerRespawn uses.")]
+    [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+
+    private Coroutine showRoutine;
+
+    private void Awake()
+    {
+        deathPanel.SetActive(false);
+    }
+
+    private void OnEnable()
+    {
+        onPlayerStateChangedEvent.OnEventRaised += OnPlayerStateChanged;
+    }
+
+    private void OnDisable()
+    {
+        onPlayerStateChangedEvent.OnEventRaised -= OnPlayerStateChanged;
+    }
+
+    private void OnPlayerStateChanged(EPlayerState state)
+    {
+        if (state == EPlayerState.Dead)
+        {
+            if (showRoutine == null && !deathPanel.activeSelf)
+                showRoutine = StartCoroutine(ShowAfterDelay());
+        }
+        else if (state == EPlayerState.Idle)
+        {
+            // Revived (by Continue or anything else): make sure the panel is gone.
+            Hide();
+        }
+    }
+
+    private IEnumerator ShowAfterDelay()
+    {
+        // Real time so the death slow-mo doesn't stretch it, frozen while paused.
+        float waited = 0f;
+        while (waited < showDelay)
+        {
+            if (!PauseMenu.IsPaused)
+                waited += Time.unscaledDeltaTime;
+            yield return null;
+        }
+        showRoutine = null;
+
+        deathPanel.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(continueButton);
+        }
+    }
+
+    // Hook this to the Continue button's OnClick().
+    public void OnContinuePressed()
+    {
+        Hide();
+        playerRespawn.RespawnNow();
+    }
+
+    private void Hide()
+    {
+        if (showRoutine != null)
+        {
+            StopCoroutine(showRoutine);
+            showRoutine = null;
+        }
+        if (!deathPanel.activeSelf)
+            return;
+
+        deathPanel.SetActive(false);
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
+    }
+}
+```
+
+### Wiring
+
+Hierarchy:
+```
+DeathCanvas            ← Canvas + Canvas Scaler + Graphic Raycaster + DeathScreen
+   └ DeathPanel        ← Image (dark, see-through), starts INACTIVE
+       ├ DiedText      ← TextMeshPro "YOU DIED"
+       └ ContinueButton← Button - TextMeshPro, text "Continue"
+```
+
+1. Hierarchy → right-click → UI → **Canvas**, rename `DeathCanvas`.
+   - Render Mode **Screen Space – Overlay**, **Sort Order 50**: above the HUD, **below** the
+     pause menu and FadeCanvas (100).
+   - Canvas Scaler: **Scale With Screen Size**, 1920 × 1080.
+   - **Keep** the Graphic Raycaster, otherwise the button can't be clicked.
+   - The scene needs an **EventSystem**. The pause menu probably made one already; if there
+     isn't one, UI → Event System.
+2. Right-click `DeathCanvas` → UI → **Image**, rename `DeathPanel`.
+   - Stretch/stretch anchor (Alt+click bottom-right preset), Left/Top/Right/Bottom 0.
+   - Color black, alpha about 150.
+3. Right-click `DeathPanel` → UI → **Text - TextMeshPro**, rename `DiedText`.
+   - Text `YOU DIED`, font size about 96, centered, color dark red or sand, Pos Y about 100.
+   - (Import the TMP Essentials if Unity asks.)
+4. Right-click `DeathPanel` → UI → **Button - TextMeshPro**, rename `ContinueButton`.
+   - Size 300 × 70, Pos Y about −80, child text `Continue`.
+5. `DeathCanvas` → Add Component → **DeathScreen**:
+
+   | Field | Drag in |
+   |---|---|
+   | Death Panel | `DeathPanel` |
+   | Continue Button | `ContinueButton` |
+   | Player Respawn | the `PlayerRespawn` object |
+   | Show Delay | 2 |
+   | On Player State Changed Event | `OnPlayerStateChanged.asset` — **not** `ChangePlayerState` |
+
+6. `ContinueButton` → Button → **On Click ()** → **+** → drag `DeathCanvas` into the slot →
+   function **DeathScreen → OnContinuePressed**.
+7. **PlayerRespawn → Wait For Continue** → ✅ tick.
+8. Untick `DeathPanel` (inactive) so it's hidden in the Scene view too. DeathScreen also hides
+   it on Awake, so it's fine if you forget.
+
+---
+
+## Step 6 — Guards reset on respawn
+
+**Problem before this step:**
+- Guards only noticed the player died if *their own* hit killed them (`AttackStrategy` sets
+  `guard.playerDead = true`). Fall damage, KillZone and the K key → guards kept chasing the body.
+- `playerDead` was never set back to `false`. A guard that killed you had its
+  "Player Alive Sequence" (seeing/hearing/investigating) switched off forever after respawn.
+- Guards stayed wherever they were when you died.
+
+**After this step**, every guard listens to `OnPlayerStateChanged`, like DeathCamera and PlayerRespawn do:
+```
+state = Dead            →  every guard: playerDead = true, forget detection, Calm (patrol)
+                           Update ignores the player while dead, so they don't re-aggro on the body
+first state after Dead  →  (= respawned) playerDead = false, warp back to start position/rotation,
+                           Calm, behaviour tree reset → they patrol like at level start
+```
+Guards that are knocked down (`GuardKnockdown.IsDown`) when you respawn are **not** moved, because
+warping a ragdoll breaks it. They still get their flags cleared and get up where they are.
+
+### Changes to `Assets/Scripts/NPC/Guard.cs`
+
+1. New fields, under the `[field: Header("Calm")]` block:
+
+```csharp
+    [Header("Player Respawn Reset")]
+    [Tooltip("OnPlayerStateChanged. Empty = this guard never reacts to player death/respawn.")]
+    [SerializeField] private PlayerStateEventChannelSO onPlayerStateChangedEvent;
+    [Tooltip("On: teleports back to where it stood at level start when the player respawns.")]
+    [SerializeField] private bool returnToStartOnRespawn = true;
+
+    private Vector3 startPosition;
+    private Quaternion startRotation;
+    private bool waitingForRespawn;
+```
+
+2. At the **end** of `Awake()`, remember where the guard started:
+
+```csharp
+        startPosition = transform.position;
+        startRotation = transform.rotation;
+```
+
+3. New methods, put them right after `Awake()`:
+
+```csharp
+    private void OnEnable()
+    {
+        if (onPlayerStateChangedEvent != null)
+            onPlayerStateChangedEvent.OnEventRaised += OnPlayerStateChanged;
+    }
+
+    private void OnDisable()
+    {
+        if (onPlayerStateChangedEvent != null)
+            onPlayerStateChangedEvent.OnEventRaised -= OnPlayerStateChanged;
+    }
+
+    // Named playerState, not state: NPC already has a field called state (the guard's own alert state).
+    private void OnPlayerStateChanged(EPlayerState playerState)
+    {
+        if (playerState == EPlayerState.Dead)
+        {
+            // Player died (any cause): stop chasing, go back to patrolling.
+            playerDead = true;
+            waitingForRespawn = true;
+            ForgetPlayer();
+        }
+        else if (waitingForRespawn)
+        {
+            // First state after Dead = the player was revived.
+            waitingForRespawn = false;
+            ResetForRespawn();
+        }
+    }
+
+    private void ResetForRespawn()
+    {
+        playerDead = false;
+        ForgetPlayer();
+
+        // Don't warp a knocked-down guard, its ragdoll bones would be left behind.
+        if (returnToStartOnRespawn && (knockdown == null || !knockdown.IsDown))
+        {
+            agent.Warp(startPosition);     // NavMeshAgent move; setting transform.position fights the agent
+            transform.rotation = startRotation;
+            agent.ResetPath();
+        }
+    }
+
+    private void ForgetPlayer()
+    {
+        playerDetected = false;
+        isChasingPlayer = false;
+        timer = 0;
+        ChangeAlertState(NPC_State.Calm, true); // true = reset the behaviour tree, drop the current chase/attack
+    }
+```
+
+4. In `Update()`, **uncomment** the block that's already there (right after `tree.Process();`):
+
+```csharp
+        if(playerDead)
+        {
+            playerDetected = false;
+            isChasingPlayer = false;
+            return;
+        }
+```
+
+Without this, a calm guard that *sees* the body sets `playerDetected` again and chases/attacks
+the ragdoll. The tree still runs above it (patrol works); only the detection logic below is skipped.
+
+### Wiring
+1. Open the **Guard prefab** (`Assets/Prefabs/NPCs/Guard.prefab`).
+2. Guard component → **On Player State Changed Event** → `OnPlayerStateChanged.asset`
+   (**not** `ChangePlayerState`). Doing it on the prefab sets it for every guard.
+3. **Return To Start On Respawn** stays ticked. Untick it on a guard that should stay where it is.
+4. If a guard in a scene shows the field **bold** (scene override) and empty, right-click the
+   field → Revert, or drag the asset in there too.
+
+---
+
 ## Testing
 
 **Step 1**
@@ -297,6 +695,32 @@ after `Revive()`.
    camera sliding back, then fades in at the spawn point.
 10. Pause during the fade → fade freezes, unpause → continues. Screen must never stay black.
 
+**Step 4**
+
+11. Walk or fall into a KillZone → ragdoll + death cam, exactly like a lethal fall. Health shows
+    0 / IsDead in the Inspector, and full again after respawn.
+12. Respawn and walk around → you don't die again on the spot, the body falling into the zone
+    after death doesn't trigger anything.
+
+**Step 5**
+
+13. Press K → death cam, then after ~2 s the panel with YOU DIED + Continue, mouse cursor visible.
+    Nothing respawns on its own.
+14. Click Continue → panel gone, respawn at the last checkpoint, mouse locked again, look and move work.
+15. Die again → the panel shows again (it must work every time, not just the first).
+16. Gamepad: when the panel opens, Continue is highlighted; A presses it.
+17. Pause (Esc) while the panel is up → pause menu on top; resume → panel still there, cursor still free.
+
+**Step 6** (in `Bazaar_Maz_Guard_Test`)
+
+18. Get a guard chasing you, press **K** → the guard stops chasing and goes back to patrolling,
+    doesn't walk to or hit the body.
+19. Respawn → guard is back at its start position, Calm, patrols. Guard's **Player Dead** (Inspector,
+    while playing) is off.
+20. Let a guard **kill** you → respawn → that guard can still see/hear you and react (that was the old bug).
+21. Same with a KillZone or fall death while chased.
+22. Kick a guard down, die while it's on the ground, respawn → it gets up where it is, no errors.
+
 ---
 
 ## Troubleshooting
@@ -315,6 +739,17 @@ To see *what* touches a checkpoint, temporarily add this as the first line of `C
 **PlayerRespawn has no Checkpoint Reached Event field / can't find Checkpoint in Add Component** —
 Unity hasn't compiled the new code. Ctrl+R in Unity, and fix any red error in the Console
 (any compile error anywhere blocks all new code).
+
+**KillZone does nothing** — the Box Collider needs **Is Trigger** on, and the zone must be on a
+layer that collides with the Player's layer (Physics → Layer Collision Matrix). Use the same
+debug line as for Checkpoint (above) in `KillZone.OnTriggerEnter`.
+
+**Continue button can't be clicked** — DeathCanvas is missing its Graphic Raycaster, there's no
+EventSystem in the scene, or another canvas with Raycast Target images (e.g. the FadeCanvas
+Black image) sits on top. FadeCanvas's Black must have Raycast Target off.
+
+**Death panel never shows** — DeathScreen's event slot has `ChangePlayerState` instead of
+`OnPlayerStateChanged`, or `DeathCanvas` itself is inactive (only `DeathPanel` should be).
 
 **Mouse rotates DeathCam/DEBUG/other objects too** — Player is nested under another object. Move it to the top level.
 
