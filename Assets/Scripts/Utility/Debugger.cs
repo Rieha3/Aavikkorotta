@@ -5,11 +5,14 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
 public class Debugger : MonoBehaviour
 {
     public static Debugger Instance { get; private set; }
+
+    private GameObject player;
 
     private Canvas debugCanvas;
     [SerializeField] private GameObject player_debug_panel;
@@ -24,15 +27,16 @@ public class Debugger : MonoBehaviour
 
     [Header("NPC Debug")]
     [SerializeField] private GameObject npc_debug_panel;
+    [SerializeField] private GameObject alarm_panel;
     [SerializeField] private TextMeshProUGUI npc_name_text;
     [SerializeField] private TextMeshProUGUI npc_task_text;
     [SerializeField] private TextMeshProUGUI npc_state_text;
+    [SerializeField] private TextMeshProUGUI alarm_state_text;
 
     [SerializeField] private bool _isDebugging = false;
 
-
-    private BaseEventData selectedNpc_eventData = null;
     public Guard SelectedGuard { get; private set; } = null;
+    public Civilian SelectedCivilian { get; private set; } = null;
 
     public bool IsDebugging
     {
@@ -108,35 +112,110 @@ public class Debugger : MonoBehaviour
         {
             debugCanvas.gameObject.SetActive(false);
         }
+
+        player = GameObject.FindAnyObjectByType<PlayerController>().gameObject;
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
-        if (Keyboard.current.uKey.wasPressedThisFrame)
+        if (Keyboard.current.numpad0Key.wasPressedThisFrame)
         {
             IsDebugging = !IsDebugging;
+            if (SelectedGuard != null)
+            {
+                SelectedGuard.GetComponent<SelectedIndicator>().indicator.SetActive(false);
+                SelectedGuard = null;
+            }
+            if (SelectedCivilian != null)
+            {
+                SelectedCivilian.GetComponent<SelectedIndicator>().indicator.SetActive(false);
+                SelectedCivilian = null;
+            }
+            npc_debug_panel.SetActive(false);
         }
 
         if (!IsDebugging)
             return;
-
-        if (Selection.activeGameObject == null)
+        if (player == null)
             return;
+        if (NPCManager.Instance == null)
+        {
+            alarm_panel.gameObject.SetActive(false);
+            return;
+        }
 
-        if(Selection.activeGameObject.TryGetComponent<Guard>(out Guard guard))
+        alarm_state_text.text = Enum.GetName(typeof(NPC_State), NPCManager.Instance.GetAlarmStatus());
+
+        if(Keyboard.current.numpad2Key.wasPressedThisFrame)
         {
-            UpdateNPC_Debug(guard);
+            if (SelectedGuard != null)
+            {
+                SelectedGuard.GetComponent<SelectedIndicator>().indicator.SetActive(false);
+                SelectedGuard = null;
+            }
+            if (SelectedCivilian != null)
+            {
+                SelectedCivilian.GetComponent<SelectedIndicator>().indicator.SetActive(false);
+                SelectedCivilian = null;
+            }
+            npc_debug_panel.SetActive(false);
+        }
+
+        if (Keyboard.current.numpad8Key.wasPressedThisFrame && NPCManager.Instance.TryFindClosestCivilian(player.transform.position, out Civilian civ))
+        {
+            if (SelectedGuard != null)
+            {
+                SelectedGuard.GetComponent<SelectedIndicator>().indicator.SetActive(false);
+                SelectedGuard = null;
+            }
+            if(SelectedCivilian != null)
+            {
+                SelectedCivilian.GetComponent<SelectedIndicator>().indicator.SetActive(false);
+                SelectedCivilian = null;
+            }
+
+            SelectedCivilian = civ;
+            SelectedCivilian.GetComponent<SelectedIndicator>().indicator.SetActive(true);
             npc_debug_panel.SetActive(true);
         }
-        else if (Selection.activeGameObject.TryGetComponent<Civilian>(out Civilian civ))
+
+        if (Keyboard.current.numpad5Key.wasPressedThisFrame && NPCManager.Instance.TryFindClosestGuard(player.transform.position, out Guard guard))
         {
-            UpdateNPC_Debug(civ);
+            if (SelectedGuard != null)
+            {
+                SelectedGuard.GetComponent<SelectedIndicator>().indicator.SetActive(false);
+                SelectedGuard = null;
+            }
+            if (SelectedCivilian != null)
+            {
+                SelectedCivilian.GetComponent<SelectedIndicator>().indicator.SetActive(false);
+                SelectedCivilian = null;
+            }
+
+            SelectedGuard = guard;
+            SelectedGuard.GetComponent<SelectedIndicator>().indicator.SetActive(true);
             npc_debug_panel.SetActive(true);
         }
-        else
+
+        if(SelectedGuard != null)
+        {
+            UpdateNPC_Debug(SelectedGuard);
+        }
+        else if(SelectedCivilian != null)
+        {
+            UpdateNPC_Debug(SelectedCivilian);
+        }
+        else if(SelectedGuard == null && SelectedCivilian == null)
         {
             npc_debug_panel.SetActive(false);
         }
+    }
+
+    private void FixedUpdate()
+    {
+        if (!IsDebugging)
+            return;
+
         if(animator != null)
         {
             float speed = animator.GetFloat("Speed");
@@ -168,7 +247,6 @@ public class Debugger : MonoBehaviour
     }
     private void UpdateVelocityText(Vector3 velocity)
     {
-
         Vector3 horVelocity = new Vector3(velocity.x, 0, velocity.z);
 
         speedText.text     = "Speed: "      + Math.Round(velocity.magnitude, 2);
@@ -181,14 +259,15 @@ public class Debugger : MonoBehaviour
     {
         if (entity == null)
             return;
-        if (Selection.activeGameObject == null)
+        if (NPCManager.Instance == null)
             return;
-        //if (!Selection.activeGameObject.TryGetComponent<Civilian>(out Civilian civ) || !Selection.activeGameObject.TryGetComponent<Guard>(out Guard guard))
-        //    return;
 
-        if(Selection.activeGameObject.name == entity.name)
+        if(SelectedGuard != null && SelectedGuard.gameObject.name == entity.name)
         {
-            Debug.Log("NPC TASK: " + task);
+            npc_task_text.text = $"Task: {task}";
+        }
+        else if(SelectedCivilian != null && SelectedCivilian.gameObject.name == entity.name)
+        {
             npc_task_text.text = $"Task: {task}";
         }
     }

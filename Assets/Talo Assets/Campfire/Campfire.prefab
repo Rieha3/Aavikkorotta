@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8725132222378365929}
   - component: {fileID: 1831240959406178991}
   - component: {fileID: 1541056276219778522}
+  - component: {fileID: 6121028129645003593}
   m_Layer: 0
   m_Name: Campfire
   m_TagString: Untagged
@@ -92,6 +93,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6121028129645003593
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4520846197631154305}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4493585093827132993, guid: 087e4dc4167a6390aa780c2f5af785da, type: 3}
 --- !u!1 &7329206179757128787
 GameObject:
   m_ObjectHideFlags: 0
