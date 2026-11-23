@@ -4,11 +4,11 @@
 - Active scene:
   - Name: Terrain_Bazaar_Maz 1
   - Tags:
-    - Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, Ledge, Zipline
+    - Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, Ledge, Zipline, ZiplineStart, ZiplineEnd
   - Layers:
     - Default, TransparentFX, Ignore Raycast, Water, UI, LedgeClimb, Vault, Player, WallRun, Climbing, Guard, Civilian, Ragdoll
 - Active game object:
-  - Name: BevelExtrude_Flatroof
-  - Tag: Untagged
-  - Layer: Default
+  - Name: Player
+  - Tag: Player
+  - Layer: Player
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->

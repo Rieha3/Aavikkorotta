@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 6168574939328016807}
   - component: {fileID: 1073765009805568208}
   - component: {fileID: 5859868909606806781}
-  m_Layer: 9
-  m_Name: Plane (3)
+  m_Layer: 10
+  m_Name: climb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1159,7 +1159,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 21
+  m_VersionIndex: 141
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -1285,7 +1285,7 @@ GameObject:
   - component: {fileID: 4656450836853593083}
   - component: {fileID: 7924790848741200380}
   m_Layer: 9
-  m_Name: Plane
+  m_Name: wallRun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2429,7 +2429,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 21
+  m_VersionIndex: 141
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -2555,7 +2555,7 @@ GameObject:
   - component: {fileID: 3312062182445774466}
   - component: {fileID: 5058046864607968005}
   m_Layer: 9
-  m_Name: Plane (2)
+  m_Name: wallRun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3699,7 +3699,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 21
+  m_VersionIndex: 141
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -3822,7 +3822,7 @@ GameObject:
   - component: {fileID: 877422460025215846}
   - component: {fileID: 5746304159825835093}
   - component: {fileID: 4793344455012428351}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: talo 5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3848,6 +3848,7 @@ Transform:
   - {fileID: 8609504338912909130}
   - {fileID: 8515902984780237922}
   - {fileID: 5163096059211662216}
+  - {fileID: 4146991088495140862}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -89.98, y: 0, z: 0}
 --- !u!33 &877422460025215846
@@ -3883,7 +3884,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: 134a65cdf0f6e9bceaf71b2e0b7df52a, type: 3}
+  - {fileID: 2100000, guid: c9de3935bea8a294d9b59ee92fb15f9b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3944,7 +3945,7 @@ GameObject:
   - component: {fileID: 3829492173739984463}
   - component: {fileID: 8354681636512011302}
   m_Layer: 9
-  m_Name: Plane (4)
+  m_Name: wallRun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5088,7 +5089,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 21
+  m_VersionIndex: 141
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -5214,7 +5215,7 @@ GameObject:
   - component: {fileID: 3913065793786451357}
   - component: {fileID: 2039276368683042473}
   m_Layer: 9
-  m_Name: Plane (1)
+  m_Name: WallRun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6358,7 +6359,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 21
+  m_VersionIndex: 141
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -6484,7 +6485,7 @@ GameObject:
   - component: {fileID: 8762568008421269350}
   - component: {fileID: 2790540938056186596}
   m_Layer: 9
-  m_Name: Plane (5)
+  m_Name: WallRun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7628,7 +7629,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 21
+  m_VersionIndex: 141
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -7739,3 +7740,65 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!1001 &8103875490703514718
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 9121415840109828186}
+    m_Modifications:
+    - target: {fileID: 4805478320037058842, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_Name
+      value: Hi_Class_Door_LODS
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0034027041
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.019390564
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.12000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.49726117
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.49726117
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.502724
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.502724
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+--- !u!4 &4146991088495140862 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5331045618885723040, guid: 27cf0d19a2ae2ce4f9dc2fdc47b20d4b, type: 3}
+  m_PrefabInstance: {fileID: 8103875490703514718}
+  m_PrefabAsset: {fileID: 0}
