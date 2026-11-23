@@ -1440086,6 +1440086,75 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &2067740035
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2067740036}
+  - component: {fileID: 2067740038}
+  - component: {fileID: 2067740037}
+  m_Layer: 0
+  m_Name: 'to the inside castle '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2067740036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067740035}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 584.1, y: 28.12, z: 462.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2067740037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067740035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9777ba504e7c5c363a0621b17b8f7e39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
+  sceneName: Inside_Castle
+  fadeGroup: {fileID: 0}
+  fadeTime: 1
+--- !u!65 &2067740038
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067740035}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10.3897705, y: 8.095903, z: 13.469238}
+  m_Center: {x: 4.6948853, y: 3.5479517, z: -6.234619}
 --- !u!43 &2069150274
 Mesh:
   m_ObjectHideFlags: 0
@@ -1451112,15 +1451181,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 863787516081121808, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 582.58
+      value: 593.7
       objectReference: {fileID: 0}
     - target: {fileID: 863787516081121808, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 12.26
+      value: 29.96
       objectReference: {fileID: 0}
     - target: {fileID: 863787516081121808, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 698.17
+      value: 406.7
       objectReference: {fileID: 0}
     - target: {fileID: 863787516081121808, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1451160,7 +1451229,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4761980522119279614, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: maxRunSpeed
-      value: 25
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4837469597482076874, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1451241,3 +1451310,4 @@ SceneRoots:
   - {fileID: 1395786424}
   - {fileID: 1662008913}
   - {fileID: 1604207327}
+  - {fileID: 2067740036}
