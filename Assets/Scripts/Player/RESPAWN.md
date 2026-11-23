@@ -12,7 +12,7 @@ The scene is **not** reloaded, so guards and the world keep their state.
 | 4 | KillZone: trigger volume that kills the player (fall off map, pits, water) | ⏳ code is in this doc ([Step 4](#step-4--killzone)) — **not in the project yet** |
 | 5 | Death screen: "You died" + Continue button respawns (replaces the timer) | ⏳ code is in this doc ([Step 5](#step-5--death-screen)) — **not in the project yet** |
 
-| 6 | Guards calm down when the player dies (any cause) and reset to their start on respawn | ⏳ code is in this doc ([Step 6](#step-6--guards-reset-on-respawn)) — **not in the project yet** |
+| 6 | Guards calm down when the player dies (any cause) and reset to their start on respawn | ⏸️ **on hold — do NOT type the Step 6 code below.** dev (NPCManager + Guard.ResetGuard) is now merged; Step 6 gets rewritten on top of it |
 
 Steps 4, 5 and 6 don't need Step 3. Do them in any order; with Step 3 in, Continue fades as well.
 
