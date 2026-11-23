@@ -24176,6 +24176,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1146644931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &616925216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 616925217}
+  m_Layer: 8
+  m_Name: KneePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &616925217
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616925216}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 947057161}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &622504419
 GameObject:
   m_ObjectHideFlags: 0
@@ -44857,6 +44888,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!4 &947057161 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8158799929547377464, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+  m_PrefabInstance: {fileID: 8381610392564767093}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &954304237 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 258208373349885123, guid: f00d958f3cb92bc0d86009277788541d, type: 3}
@@ -97698,6 +97734,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7272148747718364569, guid: 2729fa2868a9d284293a5faa398b6725, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7272148747718364569, guid: 2729fa2868a9d284293a5faa398b6725, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7272148747718364569, guid: 2729fa2868a9d284293a5faa398b6725, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7272148747718364569, guid: 2729fa2868a9d284293a5faa398b6725, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8282308625874988093, guid: 2729fa2868a9d284293a5faa398b6725, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -127595,10 +127647,20 @@ PrefabInstance:
       propertyPath: m_ExcludeLayers.m_Bits
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2598819295463665974, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      propertyPath: Notes
+      value: "WalkableLayers pit\xE4\xE4 laittaa oikein, ett\xE4 pelaaja tunnistaa
+        \"slope\":t joissa pyrkii pysym\xE4\xE4n kiinni\n\nSave Vaultin j\xE4lkeen
+        lis\xE4\xE4 gravitya!"
+      objectReference: {fileID: 0}
     - target: {fileID: 2752038497290071523, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: DefaultBlend.Style
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4249344503516416435, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      propertyPath: kneePoint
+      value: 
+      objectReference: {fileID: 616925217}
     - target: {fileID: 4761980522119279614, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: JumpForce
       value: 8
@@ -127615,6 +127677,10 @@ PrefabInstance:
       propertyPath: currentGravity
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 4786839562083332851, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      propertyPath: vaultMask.m_Bits
+      value: 192
+      objectReference: {fileID: 0}
     - target: {fileID: 7592606781059886211, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: landingRollEnabled
       value: 0
@@ -127629,7 +127695,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8158799929547377464, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 616925217}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
 --- !u!114 &8381610392564767094 stripped

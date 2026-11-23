@@ -23,6 +23,10 @@ public class PatrolStrategy : IStrategy
 
     public Node.Status Process()
     {
+        if(patrolWaypoints.Count == 0)
+        {
+            return Node.Status.Failure;
+        }
         if (!agent.isOnNavMesh)
         {
             return Node.Status.Failure;
@@ -31,6 +35,8 @@ public class PatrolStrategy : IStrategy
         {
             return Node.Status.Failure;
         }
+
+
 
         if (currentWaypointIndex == patrolWaypoints.Count)
             return Node.Status.Success;
