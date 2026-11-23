@@ -7332,6 +7332,7 @@ GameObject:
   - component: {fileID: 4837469597482076874}
   - component: {fileID: 2263068120159488316}
   - component: {fileID: 6794218470186915114}
+  - component: {fileID: 8262821481122429138}
   - component: {fileID: 6239490791970716630}
   m_Layer: 8
   m_Name: CinemachineCamera
@@ -7417,6 +7418,23 @@ MonoBehaviour:
     RotationDamping: {x: 0, y: 0, z: 0}
     QuaternionDamping: 1
   FollowOffset: {x: 0, y: 0.12, z: 0.15}
+--- !u!114 &8262821481122429138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865025290957221697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 449ef5ebbe24720439ec31d15f7b6f3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineVolumeSettings
+  Weight: 1
+  FocusTracking: 0
+  FocusTarget: {fileID: 0}
+  FocusOffset: 0
+  Profile: {fileID: 11400000, guid: ab09877e2e707104187f6f83e2f62510, type: 2}
 --- !u!114 &6239490791970716630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36251,7 +36269,7 @@ MonoBehaviour:
   forwardRollSpeed: 2.35
   maxRollTime: 1.15
   landingrollFallDamageThresholdModifier: 10
-  landingRollEnabled: 1
+  landingRollEnabled: 0
   smoothSlopeDistance: 1
   walkableLayers:
     serializedVersion: 2
@@ -36573,12 +36591,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca4bc7da37db4b34a904ca715f810ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+  volumeSettings: {fileID: 8262821481122429138}
   playerState: 0
   <IsPlayer>k__BackingField: 1
   <IsDead>k__BackingField: 0
-  <HealthAmount>k__BackingField: 4
-  <HealthMax>k__BackingField: 4
-  <HealthRegenTime>k__BackingField: 4
+  <HealthAmount>k__BackingField: 100
+  <HealthMax>k__BackingField: 100
+  <HealthRegenTime>k__BackingField: 0.1
   <IsFallDamageEnabled>k__BackingField: 1
   <FallTimeDeathThreshold>k__BackingField: 1.4
   <FallTimeHighDmgPercent>k__BackingField: 75
