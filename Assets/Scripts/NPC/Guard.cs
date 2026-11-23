@@ -16,7 +16,7 @@ public class Guard : NPC, IDamageable
 
     [SerializeField] private GameObject player;
     [SerializeField] private PatrolPath patrolPath;
-    [SerializeField] private PatrolPath idleSpot;
+    [SerializeField] private Transform idleSpot;
 
     [field: Header("General")]
     [SerializeField] private bool isActive = true;
@@ -312,12 +312,15 @@ public class Guard : NPC, IDamageable
 
     public void ResetGuard()
     {
-
         Health = 3;
-        state = NPC_State.Calm;
+
+        fov.ResetFOV();
+        hearing.ResetHearing();
+
         IsDead = false;
         playerDetected = false;
         isChasingPlayer = false;
+        state = NPC_State.Calm;
         isActive = true;
         transform.position = spawnPoint;
         tree.Reset();

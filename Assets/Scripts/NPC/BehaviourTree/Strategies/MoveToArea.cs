@@ -20,7 +20,7 @@ public class MoveToArea : IStrategy
     {
         this.civilian = civilian;
         this.agent = agent;
-        animator.Play("Civilian_Walk");
+        //animator.Play("Civilian_Walk");
     }
 
     public Node.Status Process()
