@@ -13,6 +13,8 @@ public class PlayerRespawn : MonoBehaviour
     [Header("Timing")]
     [Tooltip("Real-time seconds from death to respawn. DeathCamera slow-mo takes ~1.7 s, so keep this above that.")]
     [SerializeField] private float respawnDelay = 3f;
+    [Tooltip("On: no timer. The DeathScreen's Continue button respawns the player.")]
+    [SerializeField] private bool waitForContinue = false;
 
     [Header("Listening to Events")]
     [Tooltip("The channel PlayerState BROADCASTS on (onPlayerStateChangedEvent), same one DeathCamera uses.")]
@@ -45,20 +47,26 @@ public class PlayerRespawn : MonoBehaviour
 
     private void OnPlayerStateChanged(EPlayerState state)
     {
-        if (state != EPlayerState.Dead || respawnRoutine != null)
+        if (state != EPlayerState.Dead || respawnRoutine != null || waitForContinue)
             return;
-        respawnRoutine = StartCoroutine(RespawnAfterDelay());
+        respawnRoutine = StartCoroutine(RespawnAfterDelay(respawnDelay));
+    }
+    public void RespawnNow()
+    {
+        if (!playerDeath.IsDead || respawnRoutine != null)
+            return;
+        respawnRoutine = StartCoroutine(RespawnAfterDelay(0f));
     }
 
-    private IEnumerator RespawnAfterDelay()
+    private IEnumerator RespawnAfterDelay(float delay)
     {
         // Real time (slow-mo must not stretch the wait), but frozen while paused.
         float waited = 0f;
-        while (waited < respawnDelay)
+        while (waited < delay)
         {
             if (!PauseMenu.IsPaused)
                 waited += Time.unscaledDeltaTime;
-            yield return null;
+            yield return null; // Wait for the next frame in real time
         }
 
         respawnRoutine = null;
