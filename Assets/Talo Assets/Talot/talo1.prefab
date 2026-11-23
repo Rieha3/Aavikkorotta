@@ -1282,6 +1282,7 @@ GameObject:
   - component: {fileID: 1901067053694035493}
   - component: {fileID: 5526234355313975119}
   - component: {fileID: 3440893318664186364}
+  - component: {fileID: 7948302431384694126}
   m_Layer: 6
   m_Name: talo1
   m_TagString: Untagged
@@ -1387,6 +1388,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5495902117074765545, guid: 134a65cdf0f6e9bceaf71b2e0b7df52a, type: 3}
+--- !u!114 &7948302431384694126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5664429019637395504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2670a2561847fc947a613c3fa74c77c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  kind: 0
+  customName: 
 --- !u!1 &5821488765140352444
 GameObject:
   m_ObjectHideFlags: 0
