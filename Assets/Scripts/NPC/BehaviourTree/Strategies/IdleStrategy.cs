@@ -39,6 +39,21 @@ public class IdleStrategy : IStrategy
             }
             agent.isStopped = true;
         }
+        else if(entity.TryGetComponent<Guard>(out Guard guard))
+        {
+            timer += Time.deltaTime;
+            if(timer > guard.IdleTime)
+            {
+                timer = 0;
+                return Node.Status.Success;
+            }
+
+            if(guard.GetState() != NPC_State.Calm)
+            {
+                timer = 0;
+                return Node.Status.Success;
+            }
+        }
         return Node.Status.Running;
     }
     public GameObject GetEntity()
