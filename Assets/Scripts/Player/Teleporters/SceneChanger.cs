@@ -9,6 +9,10 @@ public class SceneChanger : MonoBehaviour
     [Header("Scene")]
     [Tooltip("Exact scene name, e.g. Inside_Castle. Must be in File → Build Profiles → Scene List.")]
     [SerializeField] private string sceneName;
+    [Tooltip("Label of the SceneArrival point in the NEXT scene, e.g. CastleTop. Empty = the scene's normal start.")]
+    [SerializeField] private string arrivalId;
+
+
 
     [Header("Fade (optional)")]
     [Tooltip("CanvasGroup on a full-screen black Image, alpha 0. Empty = load instantly without a fade.")]
@@ -64,6 +68,7 @@ public class SceneChanger : MonoBehaviour
             fadeGroup.alpha = 1f;
         }
 
+        SceneTravel.ArrivalId = arrivalId;
         SceneManager.LoadScene(sceneName);
     }
 
