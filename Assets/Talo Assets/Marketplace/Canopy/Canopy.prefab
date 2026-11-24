@@ -49,15 +49,15 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.45914108
+  - screenRelativeHeight: 0.23979269
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 4522073077053383984}
-  - screenRelativeHeight: 0.3
+  - screenRelativeHeight: 0.045489132
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 717010898254391047}
-  - screenRelativeHeight: 0.1
+  - screenRelativeHeight: 0.0131512685
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 2724911848341802809}
@@ -75,6 +75,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canopy_LOD2
       objectReference: {fileID: 0}
+    - target: {fileID: 3705858272476948869, guid: 4992cae255cdd03fab150b677fb60413, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bb3ec2ce069e51548bb12e4c07412fc0, type: 2}
+    - target: {fileID: 3705858272476948869, guid: 4992cae255cdd03fab150b677fb60413, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6fa6947380e1d7b409ea619c8a10a221, type: 2}
     - target: {fileID: 8389554577689867077, guid: 4992cae255cdd03fab150b677fb60413, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.00894
@@ -138,6 +146,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4275665026515608672}
     m_Modifications:
+    - target: {fileID: 4124249250144057449, guid: 85546e4e366a33ebf9a8e83434d86769, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6fa6947380e1d7b409ea619c8a10a221, type: 2}
+    - target: {fileID: 4124249250144057449, guid: 85546e4e366a33ebf9a8e83434d86769, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bb3ec2ce069e51548bb12e4c07412fc0, type: 2}
     - target: {fileID: 5400667133886143908, guid: 85546e4e366a33ebf9a8e83434d86769, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.00894
@@ -207,7 +223,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6273295051365814263, guid: 391c4605f70e738499f87fa06ff55ce9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6273295051365814263, guid: 391c4605f70e738499f87fa06ff55ce9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -215,7 +231,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6273295051365814263, guid: 391c4605f70e738499f87fa06ff55ce9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -1.19
       objectReference: {fileID: 0}
     - target: {fileID: 6273295051365814263, guid: 391c4605f70e738499f87fa06ff55ce9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -249,6 +265,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canopy_LOD0
       objectReference: {fileID: 0}
+    - target: {fileID: 7595267332677298697, guid: 391c4605f70e738499f87fa06ff55ce9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6fa6947380e1d7b409ea619c8a10a221, type: 2}
+    - target: {fileID: 7595267332677298697, guid: 391c4605f70e738499f87fa06ff55ce9, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bb3ec2ce069e51548bb12e4c07412fc0, type: 2}
     m_RemovedComponents:
     - {fileID: 3253444359003578680, guid: 391c4605f70e738499f87fa06ff55ce9, type: 3}
     m_RemovedGameObjects: []

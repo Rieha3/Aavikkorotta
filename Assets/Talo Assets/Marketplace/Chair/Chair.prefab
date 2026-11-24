@@ -48,11 +48,11 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.6
+  - screenRelativeHeight: 0.23979269
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 1912119308226535222}
-  - screenRelativeHeight: 0.3
+  - screenRelativeHeight: 0.055605076
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 269409383255692967}
@@ -70,6 +70,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chair_LOD1
       objectReference: {fileID: 0}
+    - target: {fileID: 1856815662612447607, guid: f951ba3db7030c3438e4f8850158d571, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 81aa0ef7818ddea44a16b9f467fbc0ca, type: 2}
     - target: {fileID: 4648922891388973447, guid: f951ba3db7030c3438e4f8850158d571, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -137,6 +141,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chair_LOD0
       objectReference: {fileID: 0}
+    - target: {fileID: 7223222616910008524, guid: 244d8d2789017a640844733f2073a019, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 81aa0ef7818ddea44a16b9f467fbc0ca, type: 2}
     - target: {fileID: 8106170897758318575, guid: 244d8d2789017a640844733f2073a019, type: 3}
       propertyPath: m_LocalScale.x
       value: 27.27477

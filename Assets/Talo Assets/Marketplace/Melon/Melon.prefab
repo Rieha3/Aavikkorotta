@@ -48,11 +48,11 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.6
+  - screenRelativeHeight: 0.67396307
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 2081778668667149104}
-  - screenRelativeHeight: 0.3
+  - screenRelativeHeight: 0.009074488
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 2698112818259425276}
@@ -118,6 +118,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Melon_LOD0
       objectReference: {fileID: 0}
+    - target: {fileID: 5910038971620335899, guid: e43e03663a095277abea9677b08d4115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 61dc9ad8ce925dd469868d52eaeaee43, type: 2}
     m_RemovedComponents:
     - {fileID: 1546167297186064956, guid: e43e03663a095277abea9677b08d4115, type: 3}
     m_RemovedGameObjects: []
@@ -194,6 +198,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6397614552214424147, guid: 34a62f8f0c5f9b7f892d31b2d26ca35b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 61dc9ad8ce925dd469868d52eaeaee43, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
