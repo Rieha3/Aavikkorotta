@@ -140,7 +140,7 @@ public class Civilian : MonoBehaviour
         wanderSelector.AddChild(greetSeq);
         wanderSelector.AddChild(loiterSeq);
         wanderSelector.AddChild(homeSeq);
-        wanderSelector.AddChild(new Leaf("Idle", new IdleStrategy(transform, agent)));
+        wanderSelector.AddChild(new Leaf("Idle", new IdleStrategy(transform, null, agent)));
 
         actions.AddChild(wanderSelector);
 

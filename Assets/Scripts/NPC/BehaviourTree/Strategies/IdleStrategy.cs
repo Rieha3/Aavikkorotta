@@ -5,13 +5,15 @@ using UnityEngine.AI;
 public class IdleStrategy : IStrategy
 {
     private Transform entity;
+    private Transform idleSpot;
     private NavMeshAgent agent;
     private float chanceToEndIdle = 66f;
     private float stopIdleTime = 2f;
     private float timer = 0;
-    public IdleStrategy(Transform entity, NavMeshAgent agent)
+    public IdleStrategy(Transform entity, Transform idleSpot, NavMeshAgent agent)
     {
         this.entity = entity;
+        this.idleSpot = idleSpot;
         this.agent = agent;
     }
     public Node.Status Process()
@@ -42,16 +44,33 @@ public class IdleStrategy : IStrategy
         else if(entity.TryGetComponent<Guard>(out Guard guard))
         {
             timer += Time.deltaTime;
-            if(timer > guard.IdleTime)
-            {
-                timer = 0;
-                return Node.Status.Success;
-            }
-
             if(guard.GetState() != NPC_State.Calm)
             {
                 timer = 0;
+                guard.Animations.SetLoiter(false);
                 return Node.Status.Success;
+            }
+
+            if(idleSpot != null)
+            {
+                Tools.SetMoveDestination(agent, idleSpot.position);
+                agent.isStopped = false;
+                agent.speed = guard.PatrolSpeed;
+            }
+            if(agent.remainingDistance > 0.1f)
+            {
+                guard.Animations.SetLoiter(false);
+                agent.updateRotation = true;
+                Debug.Log("WTF 1");
+                return Node.Status.Running;
+            }
+            else if(idleSpot != null && agent.remainingDistance < 0.1f)
+            {
+                agent.updateRotation = false;
+                entity.transform.rotation = idleSpot.rotation;
+                guard.Animations.SetLoiter(true);
+                Debug.Log("WTF 2");
+                return Node.Status.Running;
             }
         }
         return Node.Status.Running;

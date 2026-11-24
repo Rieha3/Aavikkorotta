@@ -22,6 +22,9 @@ public class InvestgateStrategy : IStrategy
     public Node.Status Process()
     {
         agent.speed = guard.SuspicionSpeed;
+        agent.updateRotation = true;
+
+        guard.Animations.SetLoiter(false);
         if (guard.PlayerDetected())
         {
             investigateTimer = 0;

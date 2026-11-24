@@ -37,6 +37,7 @@ public class ChaseStrategy : IStrategy
         agent.isStopped = false;
         agent.speed = chaseSpeed;
         agent.updateRotation = true;
+        
 
 
         SetMoveDestination();

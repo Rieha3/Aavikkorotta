@@ -96,6 +96,9 @@ public class Health : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
+        if (IsDead)
+            return;
+
         HealthAmount -= damage;
         healthRegenTimer = 0;
 
