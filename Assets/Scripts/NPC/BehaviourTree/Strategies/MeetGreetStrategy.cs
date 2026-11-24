@@ -33,10 +33,14 @@ public class MeetGreetStrategy : IStrategy
                 if (timer < meetTime)
                 {
                     timer += Time.deltaTime;
+
+                    // Set bool true
                     return Node.Status.Running;
                 }
                 civilian.SetMeetCooldown();
                 timer = 0;
+
+                // Set bool false
                 return Node.Status.Success;
             }
             return Node.Status.Running;

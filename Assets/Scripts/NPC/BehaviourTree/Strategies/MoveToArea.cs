@@ -7,10 +7,7 @@ public class MoveToArea : IStrategy
     private Civilian civilian;
     private NavMeshAgent agent;
     private VendingSpot vending = null;
-    private Animator animator;
     private bool isTurning = false;
-    private bool isWalking = true;
-    private bool isLoitering = false;
 
 
     private float failSafeTime = 45f;
@@ -20,7 +17,6 @@ public class MoveToArea : IStrategy
     {
         this.civilian = civilian;
         this.agent = agent;
-        animator.Play("Civilian_Walk");
     }
 
     public Node.Status Process()
@@ -64,6 +60,7 @@ public class MoveToArea : IStrategy
                 vending = vendingSpot;
                 if(civilian.CivilianType == ECivilianType.Civilian)
                 {
+                    civilian.RandomizeSocialInteraction();
                     civilian.transform.rotation = Quaternion.LookRotation(vending.CustomerSpot.transform.forward, Vector3.up);
                     vending.hasCustomer = true;
                 }
@@ -73,7 +70,8 @@ public class MoveToArea : IStrategy
                     vending.hasVendor = true;
                 }
             }
-
+            civilian.animator.SetBool("isWalking", false);
+            civilian.animator.SetBool("isLoitering", true);
             isTurning = false;
             failSafeTimer = 0;
             return Node.Status.Success;

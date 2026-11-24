@@ -24,7 +24,7 @@ public class Civilian : MonoBehaviour
     [field: SerializeField] public Transform Player { get; private set; }
     private NavMeshAgent agent;
     private Hearing hearing;
-    private Animator animator;
+    public Animator animator;
     private BehaviourTree tree;
     private Vector3 startPosition = Vector3.zero;
 
@@ -111,6 +111,7 @@ public class Civilian : MonoBehaviour
 
     private void Start()
     {
+
         startPosition = new Vector3(transform.position.x, transform.position.y, transform.position.z);
 
         if (agent == null)
@@ -234,7 +235,7 @@ public class Civilian : MonoBehaviour
         else if (hearing.CanHearPlayer && state != NPC_State.Alert)
         {
             SetRandomReactionTime();
-            //SetAlarmState(NPC_State.Alert);
+            SetAlarmState(NPC_State.Alert);
         }
         else if(!hearing.CanHearPlayer && state == NPC_State.Alert)
         {
@@ -267,6 +268,10 @@ public class Civilian : MonoBehaviour
     public void SetAlarmState(NPC_State state)
     {
         this.state = state;
+        if (state == NPC_State.Alert)
+        {
+            animator.ResetControllerState(true);
+        }
     }
 
     public void SetCurrentArea(Transform area)
@@ -383,5 +388,22 @@ public class Civilian : MonoBehaviour
     public string GetStateString()
     {
         return Enum.GetName(typeof(NPC_State), state);
+    }
+
+    public void RandomizeSocialInteraction()
+    {
+        int rnd = Random.Range(0, 2);
+        if (rnd == 0)
+        {
+            animator.SetBool("isChatting", true);
+            animator.SetBool("isPointing", false);
+            animator.Play("Civilian_Chat");
+        }
+        if (rnd == 1)
+        {
+            animator.SetBool("isChatting", false);
+            animator.SetBool("isPointing", true);
+            animator.Play("Civilian_Point");
+        }
     }
 }

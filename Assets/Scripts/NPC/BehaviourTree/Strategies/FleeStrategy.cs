@@ -24,6 +24,7 @@ public class FleeStrategy : IStrategy
             agent.speed = civilian.RunSpeed;
             agent.isStopped = false;
             Tools.SetMoveDestination(agent, fleeDestination);
+            civilian.animator.SetBool("isWalking", true);
 
             if(civilian.CivilianType == ECivilianType.Civilian && civilian.CurrentVendingSpot != null)
             {
