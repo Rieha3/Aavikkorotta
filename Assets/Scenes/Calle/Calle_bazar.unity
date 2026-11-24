@@ -17,7 +17,7 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 0.2735849, g: 0.12259701, b: 0.19054155, a: 1}
   m_FogMode: 2
-  m_FogDensity: 0.004
+  m_FogDensity: 0.015
   m_LinearFogStart: 14.96
   m_LinearFogEnd: 269.3
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -1269130,7 +1269130,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1069693182
 Transform:
   m_ObjectHideFlags: 0
@@ -1451002,6 +1451002,10 @@ PrefabInstance:
     - target: {fileID: 2326891226799331085, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2974508567866029829, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      propertyPath: isGamepad
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2974508567866029829, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: lockCursor
