@@ -165,7 +165,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: 4ca6f955461a0954a9bcafe1ea1767be, type: 3}
-    volume: 1
+    volume: 0.731
     pitch: 1
     useRandomPitch: 1
     minPitch: 0.9
@@ -275,6 +275,20 @@ MonoBehaviour:
     loop: 0
     spatialBlend: 1
     minDistance: 2
+    maxDistance: 15
+  - audioName: Footstep_Fabric
+    mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 3edb58d9c2eb5e349b228e8afd4272fb, type: 3}
+    volume: 0.778
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 1
     maxDistance: 15
   initialSfxPoolSize: 24
   ambient:
