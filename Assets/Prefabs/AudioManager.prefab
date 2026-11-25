@@ -165,7 +165,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: 4ca6f955461a0954a9bcafe1ea1767be, type: 3}
-    volume: 1
+    volume: 0.608
     pitch: 1
     useRandomPitch: 1
     minPitch: 0.9
@@ -179,7 +179,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: f23f38c2c09ff0040b7159d74cb67041, type: 3}
-    volume: 1
+    volume: 0.579
     pitch: 1
     useRandomPitch: 1
     minPitch: 0.9
@@ -193,7 +193,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: e1422737f0fc5c048b2ebbfec12b08b7, type: 3}
-    volume: 1
+    volume: 0.649
     pitch: 0.88
     useRandomPitch: 1
     minPitch: 0.67
@@ -247,6 +247,76 @@ MonoBehaviour:
     loop: 0
     spatialBlend: 1
     minDistance: 2
+    maxDistance: 15
+  - audioName: landing
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 3162c69b45bd5414f819b4a37572b423, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: cat_meow
+    mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 615d4438899821e498d24d131e7c08a8, type: 3}
+    volume: 0.778
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 15
+  - audioName: Footstep_Fabric
+    mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 3edb58d9c2eb5e349b228e8afd4272fb, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: climb1
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: c42ccbdf92092ac4bb5387d19baa87b7, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: vault
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: e9d759a74be06c84783011ccf0db10a0, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
     maxDistance: 15
   initialSfxPoolSize: 24
   ambient:
