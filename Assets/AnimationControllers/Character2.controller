@@ -1296,8 +1296,7 @@ AnimatorState:
   m_Transitions:
   - {fileID: -3969240659368325448}
   - {fileID: -8926075636855514538}
-  m_StateMachineBehaviours:
-  - {fileID: 8544667556933326396}
+  m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -1473,56 +1472,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!114 &8544667556933326396
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 690401236e45b44469c0c314e28f4c15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StateSound
-  mode: 0
-  audioName: 
-  stopOnStateExit: 0
-  stopFadeTime: 0.1
-  loopClips: []
-  loopMixerGroup: {fileID: 0}
-  loopVolume: 1
-  loopPitch: 1
-  loopSpatialBlend: 1
-  loopMinDistance: 1
-  loopMaxDistance: 50
-  rolloffMode: 0
-  dopplerLevel: 1
-  spread: 0
-  customRolloffCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: -1
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: -1
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1102 &8971437110932200085
 AnimatorState:
   serializedVersion: 6
