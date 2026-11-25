@@ -319,6 +319,8 @@ public class Guard : NPC, IDamageable
         if(Health <= 0)
         {
             ChangeAlertState(NPC_State.Dead, true);
+            agent.enabled = false;
+            knockdown.DebugKnockdown(); 
             IsDead = true;
         }
     }
