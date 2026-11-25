@@ -80,9 +80,12 @@ MonoBehaviour:
   sceneMusic:
   - sceneName: MainMenuScene
     musicName: MainMenuTheme
-  - sceneName: Bazaar_Maz
+  - sceneName: Terrain_Bazaar_Maz 1
     musicName: ArabMusic
-  sceneAmbient: []
+  sceneAmbient:
+  - sceneName: Terrain_Bazaar_Maz 1
+    ambientNames:
+    - soft_wind
   defaultMusicFadeDuration: 4
   uiSource: {fileID: 315630092427241081}
   uiSoundEffects:
@@ -150,13 +153,13 @@ MonoBehaviour:
     volume: 1
     pitch: 1
     useRandomPitch: 0
-    minPitch: 2
-    maxPitch: 2
+    minPitch: 0.93
+    maxPitch: 1.05
     delay: 0
     loop: 0
     spatialBlend: 1
     minDistance: 1
-    maxDistance: 35
+    maxDistance: 25
   - audioName: Footstep_Stone
     mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
@@ -199,7 +202,52 @@ MonoBehaviour:
     spatialBlend: 1
     minDistance: 1
     maxDistance: 15
-  initialSfxPoolSize: 12
+  - audioName: pot_break_small
+    mixerGroup: {fileID: -6518326257376896696, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: ec9531f85463f8549b866901ae8e4c57, type: 3}
+    - {fileID: 8300000, guid: 7fe046b81f994a949b3699d2c9a63931, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 12
+  - audioName: pot_break_large
+    mixerGroup: {fileID: -6518326257376896696, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: e487c37a61b51d244a7aa71cb085209f, type: 3}
+    - {fileID: 8300000, guid: d6c9eeeb68d514f48822fa6880d81f45, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.85
+    maxPitch: 1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 20
+  - audioName: horse_neigh
+    mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 2d67b63654984744d858b74380b90fe6, type: 3}
+    - {fileID: 8300000, guid: b8f69e8f722f6e441b50cc67f93dc48c, type: 3}
+    volume: 0.789
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 15
+  initialSfxPoolSize: 24
   ambient:
   - audioName: Camel
     mixerGroup: {fileID: 2726171930987107192, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
@@ -212,6 +260,20 @@ MonoBehaviour:
     maxPitch: 1.45
     delay: 0
     loop: 0
+    spatialBlend: 0
+    minDistance: 0
+    maxDistance: 0
+  - audioName: soft_wind
+    mixerGroup: {fileID: 2726171930987107192, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: f6f1625d9daa1584ea55d8a43a9516ba, type: 3}
+    volume: 0.701
+    pitch: 1.01
+    useRandomPitch: 0
+    minPitch: 0.96
+    maxPitch: 1.45
+    delay: 0
+    loop: 1
     spatialBlend: 0
     minDistance: 0
     maxDistance: 0
