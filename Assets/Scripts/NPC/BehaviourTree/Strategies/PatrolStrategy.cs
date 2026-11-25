@@ -5,25 +5,21 @@ using UnityEngine.AI;
 
 public class PatrolStrategy : IStrategy
 {
-    private readonly Transform entity;
+    private readonly Guard guard;
     private readonly NavMeshAgent agent;
-    private readonly List<Transform> patrolWaypoints;
-    private readonly float patrolSpeed;
     private int currentWaypointIndex;
 
     // float loiterTimeAtWaypoint?
 
-    public PatrolStrategy(Transform entity, NavMeshAgent agent, List<Transform> waypoints, float patrolSpeed)
+    public PatrolStrategy(Guard guard, NavMeshAgent agent)
     {
-        this.entity = entity;
+        this.guard = guard;
         this.agent = agent;
-        this.patrolWaypoints = waypoints;
-        this.patrolSpeed = patrolSpeed;
     }
 
     public Node.Status Process()
     {
-        if(patrolWaypoints.Count == 0)
+        if(guard.PatrolWaypoints.Count == 0)
         {
             return Node.Status.Failure;
         }
@@ -31,20 +27,20 @@ public class PatrolStrategy : IStrategy
         {
             return Node.Status.Failure;
         }
-        if (patrolWaypoints.Count == 0)
+        if (guard.PatrolWaypoints.Count == 0)
         {
             return Node.Status.Failure;
         }
 
 
 
-        if (currentWaypointIndex == patrolWaypoints.Count)
+        if (currentWaypointIndex == guard.PatrolWaypoints.Count)
             return Node.Status.Success;
 
         //Debug.Log("Patrolling: Current waypoint: " + patrolWaypoints[currentWaypointIndex].name);
-        Transform target = patrolWaypoints[currentWaypointIndex];
+        Transform target = guard.PatrolWaypoints[currentWaypointIndex];
         agent.isStopped = false;
-        agent.speed = patrolSpeed;
+        agent.speed = guard.PatrolSpeed;
         agent.updateRotation = true;
         agent.SetDestination(target.position);
         //entity.LookAt(target, Vector3.up);
@@ -66,7 +62,7 @@ public class PatrolStrategy : IStrategy
 
     public GameObject GetEntity()
     {
-        return entity.gameObject;
+        return guard.gameObject;
     }
     public void Reset() => currentWaypointIndex = 0;
 }

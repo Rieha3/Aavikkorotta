@@ -45,6 +45,11 @@ public class AttackStrategy : IStrategy
     private void AttackPlayer()
     {
         Debug.Log("Attack Player");
+
+        agent.updateRotation = false;
+        guard.transform.rotation = Tools.GetLookRotation(guard.transform.position, player.transform.position);
+        guard.Animations.AttackAnimation(Random.Range(1, 3));
+
         if (player.TryGetComponent<IDamageable>(out IDamageable damageable))
         {
             damageable.TakeDamage(1);
@@ -54,10 +59,6 @@ public class AttackStrategy : IStrategy
                 guard.ChangeAlertState(NPC_State.Calm, true);
             }
         }
-
-
         cooldown = guard.AttackCooldown;
     }
-
-
 }

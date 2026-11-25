@@ -124,6 +124,7 @@ GameObject:
   - component: {fileID: 5568678347130922304}
   - component: {fileID: 1416223047627998454}
   - component: {fileID: 5690575636616515358}
+  - component: {fileID: 5556656677809642910}
   m_Layer: 0
   m_Name: Stairs_low
   m_TagString: Untagged
@@ -204,3 +205,17 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5556656677809642910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8081653880211048366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2670a2561847fc947a613c3fa74c77c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  kind: 0
+  customName: 

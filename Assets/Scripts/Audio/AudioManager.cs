@@ -49,7 +49,19 @@ public class AudioManager : MonoBehaviour
     // Main AudioMixer used to control the volume of
     // Music, Ambient, SFX and UI audio groups.
     public AudioMixer mainAudioMixer;
-
+    private void CheckZiplineSound(EPlayerState state)
+    {
+        if(state == EPlayerState.Ziplining)
+        {
+            Debug.Log("AUDIO MANAGER: " + "Zipline sounds playing...");
+            //Play Zipline sounds
+        }
+        else // if Zipline Sound is playing
+        {
+            Debug.Log("AUDIO MANAGER: " + "Zipline sounds stops");
+            //Stop Zipline sound if playing
+        }
+    }
 
 
     // ---------------------------------------------------------

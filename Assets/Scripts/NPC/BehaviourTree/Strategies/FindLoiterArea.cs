@@ -20,7 +20,8 @@ public class FindLoiterArea : IStrategy
         if(civilian.AvailableLoiterAreas.Count != 0)
         {
             civilian.AvailableLoiterAreas.Shuffle();
-            civilian.SetCurrentArea(civilian.AvailableLoiterAreas[0]);
+            if (civilian.AvailableLoiterAreas[0] != null)
+                civilian.SetCurrentArea(civilian.AvailableLoiterAreas[0]);
             return Node.Status.Success;
         }
 

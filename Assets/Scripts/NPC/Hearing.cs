@@ -18,7 +18,6 @@ public class Hearing : MonoBehaviour
     void Start()
     {
         playerTransform = GameObject.FindAnyObjectByType<PlayerController>().transform;
-        //StartCoroutine(Hearing_Routine());
     }
 
     private void Update()
@@ -29,30 +28,6 @@ public class Hearing : MonoBehaviour
             return;
         }
         timer += Time.deltaTime;
-    }
-
-    private IEnumerator Hearing_Routine()
-    {
-        WaitForSeconds wait = new(0.2f);
-
-        while (true)
-        {
-            yield return wait;
-            HearPlayerCheck();
-        }
-    }
-    private void HearPlayerCheck()
-    {
-
-        //Collider[] rangeChecks = Physics.OverlapSphere(hearPointTransform.position, hearingRadius, playerMask);
-
-
-        //if (rangeChecks.Length != 0)
-        //{
-        //    CanHearPlayer = true;
-        //}
-        //else
-        //    CanHearPlayer = false;
     }
 
     public void PlayerHeard(AudioSource src)
@@ -70,23 +45,10 @@ public class Hearing : MonoBehaviour
         CanHearPlayer = true;
         timer = 0;
     }
-    private void SetActive(bool active)
+
+    public void ResetHearing()
     {
-
-    }
-
-    private void OnDrawGizmos()
-    {
-
-        //if (CanHearPlayer)
-        //{
-        //    Gizmos.color = Color.green;
-        //    Gizmos.DrawWireSphere(hearPointTransform.position, hearingRadius);
-        //}
-        //else
-        //{
-        //    Gizmos.color = Color.red;
-        //    Gizmos.DrawWireSphere(hearPointTransform.position, hearingRadius);
-        //}
+        CanHearPlayer = false;
+        timer = 0;
     }
 }

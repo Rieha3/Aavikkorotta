@@ -1,0 +1,203 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2756898733812738938
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3091965428013620568}
+  - component: {fileID: 8627746710289917533}
+  m_Layer: 0
+  m_Name: Foodstall
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3091965428013620568
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2756898733812738938}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2266612331294151365}
+  - {fileID: 6244308322480442224}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &8627746710289917533
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2756898733812738938}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.101209745
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5624148610778778372}
+  - screenRelativeHeight: 0.03494478
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8098927141685069892}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
+--- !u!1001 &2757504885282411997
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3091965428013620568}
+    m_Modifications:
+    - target: {fileID: 620063548012926933, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_Name
+      value: Foodstall_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6206394894731255193, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bb3ec2ce069e51548bb12e4c07412fc0, type: 2}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+--- !u!4 &6244308322480442224 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+  m_PrefabInstance: {fileID: 2757504885282411997}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8098927141685069892 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6206394894731255193, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+  m_PrefabInstance: {fileID: 2757504885282411997}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4119217587390367931
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3091965428013620568}
+    m_Modifications:
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463972280687778875, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: m_Name
+      value: Foodstall_LOD0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8585721053887071167, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bb3ec2ce069e51548bb12e4c07412fc0, type: 2}
+    m_RemovedComponents:
+    - {fileID: 2385483655980488218, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+--- !u!4 &2266612331294151365 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2764921524618992254, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+  m_PrefabInstance: {fileID: 4119217587390367931}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5624148610778778372 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8585721053887071167, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+  m_PrefabInstance: {fileID: 4119217587390367931}
+  m_PrefabAsset: {fileID: 0}

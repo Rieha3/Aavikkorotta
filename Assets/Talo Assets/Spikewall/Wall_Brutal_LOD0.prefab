@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5734666683534583511}
   - component: {fileID: 4992418169161776077}
   - component: {fileID: 6190030287198293429}
+  - component: {fileID: 1778576571775748018}
   m_Layer: 0
   m_Name: Wall_Brutal_LOD0
   m_TagString: Untagged
@@ -26,13 +27,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 741917336190308308}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.70709, y: 0.004870521, z: -0.00487052, w: 0.70709}
+  m_LocalRotation: {x: -0.70709, y: 0.0048685977, z: -0.0048685977, w: 0.70709}
   m_LocalPosition: {x: 1.7100002, y: 0, z: 0}
-  m_LocalScale: {x: 0.1886282, y: 0.1886195, z: 0.22995904}
+  m_LocalScale: {x: 0.99983376, y: 1, z: 1.0001363}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -89.211, y: 90, z: -90}
 --- !u!33 &4992418169161776077
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -91,3 +92,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &1778576571775748018
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 741917336190308308}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -900162167748478066, guid: f320599db7333a54e87237febfe7c227, type: 3}

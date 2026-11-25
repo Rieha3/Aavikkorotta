@@ -24,7 +24,7 @@ public class Civilian : MonoBehaviour
     [field: SerializeField] public Transform Player { get; private set; }
     private NavMeshAgent agent;
     private Hearing hearing;
-    private Animator animator;
+    public Animator animator;
     private BehaviourTree tree;
     private Vector3 startPosition = Vector3.zero;
 
@@ -66,6 +66,7 @@ public class Civilian : MonoBehaviour
 
     [field: Header("----- Available Areas ---------------------------------------------")]
     [field: SerializeField] public Transform Home { get; private set; }
+    [field: SerializeField] public Transform IdleSpot { get; private set; }
 
     [field: SerializeField] public LoiterArea CurrentLoiterArea { get; private set; }
     [field: SerializeField] public List<Transform> AvailableLoiterAreas { get; private set; } = new List<Transform>();
@@ -129,23 +130,25 @@ public class Civilian : MonoBehaviour
         greetSeq.AddChild(new Leaf("Meet & Greet", new MeetGreetStrategy(this, agent)));
 
         Sequence loiterSeq = new("Loiter Sequence", 0);
+        loiterSeq.AddChild(new Leaf("Has Area?", new Condition(HasLoiterAreas)));
         loiterSeq.AddChild(new Leaf("Find Loiter Spot", new FindLoiterArea(this)));
-        loiterSeq.AddChild(new Leaf("Loiter", new LoiterStrategy(this, agent)));
+        loiterSeq.AddChild(new Leaf("Loiter", new LoiterStrategy(this, agent))); // idle
 
         Sequence homeSeq = new("Home Sequence", 0);
         homeSeq.AddChild(new Leaf("Has Home", new Condition(HasHome)));
-        homeSeq.AddChild(new Leaf("Go Home", new GoHomeStrategy(this, agent)));
-        homeSeq.AddChild(new Leaf("Hang At Home", new HangAtHomeStrategy(this, agent)));
+        homeSeq.AddChild(new Leaf("Go Home", new GoHomeStrategy(this, agent))); // add walk animation
+        homeSeq.AddChild(new Leaf("Hang At Home", new HangAtHomeStrategy(this, agent))); // have idle animation play here
 
         wanderSelector.AddChild(greetSeq);
         wanderSelector.AddChild(loiterSeq);
         wanderSelector.AddChild(homeSeq);
-        wanderSelector.AddChild(new Leaf("Idle", new IdleStrategy(transform, agent)));
+        wanderSelector.AddChild(new Leaf("Idle", new IdleStrategy(transform, IdleSpot, agent)));
 
         actions.AddChild(wanderSelector);
 
         Sequence shopSequence = new Sequence("Shopping Sequence", 50);
         shopSequence.AddChild(new Leaf("IsInShopMode", new Condition(IsInShopMode)));
+        //shopSequence.AddChild(new Leaf("Has Area?", new Condition(HasVendingArea)));
 
         Selector commercySelector = new Selector("Commercy Selector", 50);
 
@@ -153,13 +156,13 @@ public class Civilian : MonoBehaviour
         customerSeq.AddChild(new Leaf("IsCustomer", new Condition(IsCustomer)));
         customerSeq.AddChild(new Leaf("IsNotInCooldown", new Condition(IsNotInCooldown)));
         customerSeq.AddChild(new Leaf("Find Vending Spot", new FindVendorArea(this)));
-        customerSeq.AddChild(new Leaf("Go To Vending Spot", new MoveToArea(this, agent)));
+        customerSeq.AddChild(new Leaf("Go To Vending Spot", new MoveToArea(this, agent))); // add walk animation
         customerSeq.AddChild(new Leaf("Interact With Vendor", new CustomerStrategy(this)));
         commercySelector.AddChild(customerSeq);
 
         Sequence vendorSeq = new("Vendor Sequence", 0);
         vendorSeq.AddChild(new Leaf("IsVendor", new Condition(IsVendor)));
-        vendorSeq.AddChild(new Leaf("Go To Vending Spot", new MoveToArea(this, agent)));
+        vendorSeq.AddChild(new Leaf("Go To Vending Spot", new MoveToArea(this, agent))); // add walk animation
         vendorSeq.AddChild(new Leaf("Wait For Customers", new WaitStrategy(this, CurrentVendingSpot)));
         vendorSeq.AddChild(new Leaf("Interact With Customer", new VendorStrategy(this)));
         commercySelector.AddChild(vendorSeq);
@@ -234,7 +237,7 @@ public class Civilian : MonoBehaviour
         else if (hearing.CanHearPlayer && state != NPC_State.Alert)
         {
             SetRandomReactionTime();
-            //SetAlarmState(NPC_State.Alert);
+            SetAlarmState(NPC_State.Alert);
         }
         else if(!hearing.CanHearPlayer && state == NPC_State.Alert)
         {
@@ -267,6 +270,10 @@ public class Civilian : MonoBehaviour
     public void SetAlarmState(NPC_State state)
     {
         this.state = state;
+        if (state == NPC_State.Alert)
+        {
+            animator.ResetControllerState(true);
+        }
     }
 
     public void SetCurrentArea(Transform area)
@@ -362,6 +369,21 @@ public class Civilian : MonoBehaviour
     {
         return IsLookingForFriends;
     }
+    private bool HasLoiterAreas()
+    {
+        for (int i = 0; i < AvailableLoiterAreas.Count; i++)
+        {
+            if (AvailableLoiterAreas[i] == null)
+                return false;
+        }
+        return true;
+    }
+    private bool HasVendingArea()
+    {
+        if (CurrentVendingSpot == null)
+            return false;
+        return true;
+    }
     public NPC_State GetState()
     {
         return state;
@@ -383,5 +405,22 @@ public class Civilian : MonoBehaviour
     public string GetStateString()
     {
         return Enum.GetName(typeof(NPC_State), state);
+    }
+
+    public void RandomizeSocialInteraction()
+    {
+        int rnd = Random.Range(0, 2);
+        if (rnd == 0)
+        {
+            animator.SetBool("isChatting", true);
+            animator.SetBool("isPointing", false);
+            animator.Play("Civilian_Chat");
+        }
+        if (rnd == 1)
+        {
+            animator.SetBool("isChatting", false);
+            animator.SetBool("isPointing", true);
+            animator.Play("Civilian_Point");
+        }
     }
 }

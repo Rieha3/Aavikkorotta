@@ -60,6 +60,7 @@ public class MoveToArea : IStrategy
                 vending = vendingSpot;
                 if(civilian.CivilianType == ECivilianType.Civilian)
                 {
+                    civilian.RandomizeSocialInteraction();
                     civilian.transform.rotation = Quaternion.LookRotation(vending.CustomerSpot.transform.forward, Vector3.up);
                     vending.hasCustomer = true;
                 }
@@ -69,7 +70,8 @@ public class MoveToArea : IStrategy
                     vending.hasVendor = true;
                 }
             }
-
+            civilian.animator.SetBool("isWalking", false);
+            civilian.animator.SetBool("isLoitering", true);
             isTurning = false;
             failSafeTimer = 0;
             return Node.Status.Success;

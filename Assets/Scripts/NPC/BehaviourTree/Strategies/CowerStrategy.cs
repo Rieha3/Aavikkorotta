@@ -13,13 +13,22 @@ public class CowerStrategy : IStrategy
 
     public Node.Status Process()
     {
-        if(civilian.GetState() == NPC_State.Alert)
+        if (civilian.GetState() == NPC_State.Alert)
         {
             agent.isStopped = true;
+            if (!civilian.animator.GetBool("isCowering"))
+            {
+                civilian.animator.SetBool("isCowering", true);
+                civilian.animator.Play("Civilian_Cower");
+            }
             return Node.Status.Running;
         }
         else
+        {
+            civilian.animator.SetBool("isCowering", false);
+            civilian.animator.SetBool("isLoitering", true);
             return Node.Status.Success;
+        }
     }
     public GameObject GetEntity()
     {

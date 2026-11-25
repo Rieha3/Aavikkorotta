@@ -1,11 +1,15 @@
 using System;
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class Health : MonoBehaviour, IDamageable
 {
+    [SerializeField] private CinemachineVolumeSettings volumeSettings;
     private PlayerDeath playerDeath;
     public EPlayerState playerState;
+    private Vignette vignette;
 
     [field: SerializeField] public bool IsPlayer { get; private set; }
     [field: SerializeField] public bool IsDead { get; private set; }
@@ -48,11 +52,25 @@ public class Health : MonoBehaviour, IDamageable
         fallDamageEvent.OnEventRaised -= CheckFallDamage;
     }
 
+    private void OnDestroy()
+    {
+        vignette.intensity.value = 0;
+    }
+
     private void Start()
     {
         playerDeath = GetComponent<PlayerDeath>();
+
+        if (volumeSettings.Profile.TryGet(out Vignette vignette))
+        {
+            this.vignette = vignette;
+            this.vignette.intensity.overrideState = true;
+        }
+
         healthRegenRoutine = HealthRegenRoutine();
         StartCoroutine(healthRegenRoutine);
+
+        Debugger.Instance.UpdatePlayerHealth(HealthAmount);
 
     }
 
@@ -70,10 +88,24 @@ public class Health : MonoBehaviour, IDamageable
         {
             FallTime = 0;
         }
+
+        UpdateDamageEffect();
+    }
+
+    private void UpdateDamageEffect()
+    {
+        if(vignette != null)
+        {
+            float vignetteAmount = (1f - Mathf.InverseLerp(0, HealthMax, HealthAmount));
+            vignette.intensity.value = vignetteAmount;
+        }
     }
 
     public void TakeDamage(float damage)
     {
+        if (IsDead)
+            return;
+
         HealthAmount -= damage;
         healthRegenTimer = 0;
 
@@ -83,6 +115,7 @@ public class Health : MonoBehaviour, IDamageable
         }
         if (HealthAmount <= 0)
         {
+            HealthAmount = 0;
             if(IsPlayer && playerDeath != null)
             {
                 playerDeath.Die();
@@ -152,6 +185,25 @@ public class Health : MonoBehaviour, IDamageable
     //        }
     //    }
     //}
+    // Called by PlayerDeath.Revive(). Undoes what TakeDamage did at 0 HP.
+    public void Revive()
+    {
+        Debug.Log("REVIVIVIVI");
+
+        HealthAmount = HealthMax;
+        IsDead = false;
+        FallTime = 0;          // stale fall time would deal fall damage on the first landing
+        healthRegenTimer = 0;
+
+        // The regen loop exits on death (yield break), so start a fresh one.
+        StopCoroutine(healthRegenRoutine);
+        healthRegenRoutine = HealthRegenRoutine();
+        StartCoroutine(healthRegenRoutine);
+
+        if (IsPlayer && Debugger.Instance != null)
+            Debugger.Instance.UpdatePlayerHealth(HealthAmount);
+    }
+
     public bool IsGuardDead()
     {
         return IsDead;

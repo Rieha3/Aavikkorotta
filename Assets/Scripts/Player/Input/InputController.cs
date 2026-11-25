@@ -19,6 +19,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     private WallRun wallRun;
     private ParkourScanner scanner;
     private PlayerAttack attack;
+    private bool isDead; // set from player state, so ToggleInputs knows not to re-enable input
 
     [Header("Broadcast Events")]
     [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
@@ -59,6 +60,11 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     private void UpdateControls(EPlayerState playerState)
     {
         Debug.Log("Player Controller: playerStateChangedEvent to: " + playerState);
+        isDead = playerState == EPlayerState.Dead;
+
+        // Dead turns off the WHOLE Player map (look, crouch...). Coming back from Dead needs it all on again.
+        if (playerState != EPlayerState.Dead && !playerMap.enabled && !PauseMenu.IsPaused)
+            playerMap.Enable();
         if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
         {
 
@@ -110,7 +116,7 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
         {
             playerMap.Disable();
         }
-        else if (!isPaused)
+        else if (!isPaused && !isDead) // unpausing while dead must not wake the ragdoll's controls
         {
             playerMap.Enable();
         }
@@ -203,5 +209,17 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     public void OnSprint(InputAction.CallbackContext context)
     {
         throw new System.NotImplementedException();
+    }
+
+    public void OnWalk(InputAction.CallbackContext context)
+    {
+        if(context.started)
+        {
+            playerController.isWalking = true;
+        }
+        else if(context.canceled)
+        {
+            playerController.isWalking = false;
+        }
     }
 }
