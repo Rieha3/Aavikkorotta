@@ -261,6 +261,20 @@ MonoBehaviour:
     spatialBlend: 1
     minDistance: 5
     maxDistance: 15
+  - audioName: cat_meow
+    mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 615d4438899821e498d24d131e7c08a8, type: 3}
+    volume: 0.778
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 15
   initialSfxPoolSize: 24
   ambient:
   - audioName: Camel
