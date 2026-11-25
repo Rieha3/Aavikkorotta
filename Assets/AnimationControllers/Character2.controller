@@ -12,17 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 690401236e45b44469c0c314e28f4c15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StateSound
-  mode: 0
+  mode: 1
   audioName: 
-  stopOnStateExit: 0
+  stopOnStateExit: 1
   stopFadeTime: 0.1
-  loopClips: []
-  loopMixerGroup: {fileID: 0}
+  loopClips:
+  - {fileID: 8300000, guid: c42ccbdf92092ac4bb5387d19baa87b7, type: 3}
+  loopMixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
   loopVolume: 1
   loopPitch: 1
   loopSpatialBlend: 1
-  loopMinDistance: 1
-  loopMaxDistance: 50
+  loopMinDistance: 5
+  loopMaxDistance: 15
   rolloffMode: 0
   dopplerLevel: 1
   spread: 0

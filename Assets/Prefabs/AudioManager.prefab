@@ -193,7 +193,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: e1422737f0fc5c048b2ebbfec12b08b7, type: 3}
-    volume: 1
+    volume: 0.649
     pitch: 0.88
     useRandomPitch: 1
     minPitch: 0.67
@@ -280,6 +280,20 @@ MonoBehaviour:
     mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: 3edb58d9c2eb5e349b228e8afd4272fb, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: climb1
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: c42ccbdf92092ac4bb5387d19baa87b7, type: 3}
     volume: 1
     pitch: 1
     useRandomPitch: 1
