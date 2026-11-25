@@ -77,7 +77,7 @@ public class MoveToArea : IStrategy
             return Node.Status.Success;
         }
 
-        if (!agent.pathPending && agent.remainingDistance < 0.1f && !isTurning)
+        if (!agent.pathPending && agent.remainingDistance < 0.3f && !isTurning)
         {
             isTurning = true;
             return Node.Status.Running;

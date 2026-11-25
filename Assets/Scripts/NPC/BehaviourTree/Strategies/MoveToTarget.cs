@@ -27,7 +27,7 @@ public class MoveToTarget : IStrategy
         agent.SetDestination(moveTarget.position);
         //entity.LookAt(target, Vector3.up);
 
-        if (!agent.pathPending && agent.remainingDistance < 0.1f)
+        if (!agent.pathPending && agent.remainingDistance < 0.3f)
         {
             return Node.Status.Success;
 
