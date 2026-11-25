@@ -18,6 +18,7 @@ public class WaitStrategy : IStrategy
 
         if(vendingSpot.ReadyForTransaction())
         {
+            civilian.RandomizeSocialInteraction();
             vendingSpot.StartTransaction();
             return Node.Status.Success;
         }
