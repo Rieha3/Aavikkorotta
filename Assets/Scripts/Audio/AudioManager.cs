@@ -49,18 +49,6 @@ public class AudioManager : MonoBehaviour
     // Main AudioMixer used to control the volume of
     // Music, Ambient, SFX and UI audio groups.
     public AudioMixer mainAudioMixer;
-
-    [SerializeField] private PlayerStateEventChannelSO changePlayerStateEvent;
-
-    private void OnEnable()
-    {
-        changePlayerStateEvent.OnEventRaised += CheckZiplineSound;
-    }
-    private void OnDisable()
-    {
-        changePlayerStateEvent.OnEventRaised -= CheckZiplineSound;
-    }
-
     private void CheckZiplineSound(EPlayerState state)
     {
         if(state == EPlayerState.Ziplining)

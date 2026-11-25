@@ -144,7 +144,7 @@ public class Debugger : MonoBehaviour
             return;
         }
 
-        alarm_state_text.text = Enum.GetName(typeof(NPC_State), NPCManager.Instance.GetAlarmStatus());
+        alarm_state_text.text = Enum.GetName(typeof(NPC_State), NPCManager.Instance.globalAlarmState);
 
         if(Keyboard.current.numpad2Key.wasPressedThisFrame)
         {

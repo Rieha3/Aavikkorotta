@@ -9,6 +9,7 @@ public class PlayerDeath : MonoBehaviour
     [Header("Wire in Inspector")]
     [SerializeField] private Ragdoll ragdoll;
     [SerializeField] private CharacterController characterController;
+    [SerializeField] private SkinnedMeshRenderer headRenderer;
     [Tooltip("Player's Health. Revive() refills it. Can be empty if you only die with the K key.")]
     [SerializeField] private Health health;
 
@@ -56,6 +57,8 @@ public class PlayerDeath : MonoBehaviour
             return;
         IsDead = true;
 
+        headRenderer.shadowCastingMode = ShadowCastingMode.On;
+
         // 1. Read velocity BEFORE disabling the controller. A disabled CC reports zero.
         Vector3 deathVelocity = characterController.velocity;
 
@@ -89,6 +92,8 @@ public class PlayerDeath : MonoBehaviour
     {
         if (!IsDead)
             return;
+
+        headRenderer.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
 
         // 1. Stop the ragdoll. Disable() re-parents the stuck bones and turns the Animator back on.
         ragdoll.Disable();
