@@ -44,6 +44,7 @@ public class Guard : NPC, IDamageable
 
     [field: SerializeField] public float PatrolSpeed { get; private set; } = 4f;
     [field: SerializeField] public float IdleTime { get; private set; } = 7f;
+    [field: SerializeField] public bool IsSleeping { get; private set; } = false;
 
     [Header("Broadcasting Events")]
     [SerializeField] private GuardEventChannelSO registerGuardEvent;
@@ -185,6 +186,10 @@ public class Guard : NPC, IDamageable
     {
        
         tree.Process();
+
+        if (IsSleeping)
+            return;
+
         Animations.UpdateSpeed(agent.desiredVelocity.magnitude);
 
         //if(playerDead)

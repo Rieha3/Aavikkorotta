@@ -51,7 +51,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 20373792556085941}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: b455d17f57a76554693fbc389a34ed64, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -150,6 +150,7 @@ MonoBehaviour:
   <SuspicionSpeed>k__BackingField: 3
   <PatrolSpeed>k__BackingField: 4
   <IdleTime>k__BackingField: 7
+  <IsSleeping>k__BackingField: 0
   registerGuardEvent: {fileID: 11400000, guid: 8c7ecbb22edb138478228ee42192cd76, type: 2}
   unregisterGuardEvent: {fileID: 11400000, guid: d9d59d49213f3b040a443cab561d5527, type: 2}
   timer: 0
