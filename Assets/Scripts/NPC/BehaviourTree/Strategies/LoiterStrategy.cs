@@ -18,6 +18,9 @@ public class LoiterStrategy : IStrategy
 
     public Node.Status Process()
     {
+        if(civilian.CurrentLoiterArea == null)
+            return Node.Status.Failure;
+
         if(!initialized)
         {
             target = civilian.CurrentLoiterArea.GetRandomPoint();

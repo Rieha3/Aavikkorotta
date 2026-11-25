@@ -66,6 +66,7 @@ public class Civilian : MonoBehaviour
 
     [field: Header("----- Available Areas ---------------------------------------------")]
     [field: SerializeField] public Transform Home { get; private set; }
+    [field: SerializeField] public Transform IdleSpot { get; private set; }
 
     [field: SerializeField] public LoiterArea CurrentLoiterArea { get; private set; }
     [field: SerializeField] public List<Transform> AvailableLoiterAreas { get; private set; } = new List<Transform>();
@@ -111,7 +112,6 @@ public class Civilian : MonoBehaviour
 
     private void Start()
     {
-
         startPosition = new Vector3(transform.position.x, transform.position.y, transform.position.z);
 
         if (agent == null)
@@ -130,6 +130,7 @@ public class Civilian : MonoBehaviour
         greetSeq.AddChild(new Leaf("Meet & Greet", new MeetGreetStrategy(this, agent)));
 
         Sequence loiterSeq = new("Loiter Sequence", 0);
+        loiterSeq.AddChild(new Leaf("Has Area?", new Condition(HasVendingArea)));
         loiterSeq.AddChild(new Leaf("Find Loiter Spot", new FindLoiterArea(this)));
         loiterSeq.AddChild(new Leaf("Loiter", new LoiterStrategy(this, agent))); // idle
 
@@ -141,12 +142,13 @@ public class Civilian : MonoBehaviour
         wanderSelector.AddChild(greetSeq);
         wanderSelector.AddChild(loiterSeq);
         wanderSelector.AddChild(homeSeq);
-        wanderSelector.AddChild(new Leaf("Idle", new IdleStrategy(transform, null, agent)));
+        wanderSelector.AddChild(new Leaf("Idle", new IdleStrategy(transform, IdleSpot, agent)));
 
         actions.AddChild(wanderSelector);
 
         Sequence shopSequence = new Sequence("Shopping Sequence", 50);
         shopSequence.AddChild(new Leaf("IsInShopMode", new Condition(IsInShopMode)));
+        shopSequence.AddChild(new Leaf("Has Area?", new Condition(HasVendingArea)));
 
         Selector commercySelector = new Selector("Commercy Selector", 50);
 
@@ -366,6 +368,21 @@ public class Civilian : MonoBehaviour
     private bool LookingForFriends()
     {
         return IsLookingForFriends;
+    }
+    private bool HasLoiterAreas()
+    {
+        for (int i = 0; i < AvailableLoiterAreas.Count; i++)
+        {
+            if (AvailableLoiterAreas[i] == null)
+                return false;
+        }
+        return true;
+    }
+    private bool HasVendingArea()
+    {
+        if (CurrentVendingSpot == null)
+            return false;
+        return true;
     }
     public NPC_State GetState()
     {

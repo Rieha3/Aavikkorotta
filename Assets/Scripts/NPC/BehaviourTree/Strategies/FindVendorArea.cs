@@ -16,6 +16,9 @@ public class FindVendorArea : IStrategy
 
             for (int i = 0; i < civilian.AvailableVendorAreas.Count; i++)
             {
+                if (civilian.AvailableVendorAreas[i] == null)
+                    continue;
+
                 if (civilian.AvailableVendorAreas[i].TryGetComponent<VendingSpot>(out VendingSpot spot))
                 {
                     if (!spot.hasVendor)
