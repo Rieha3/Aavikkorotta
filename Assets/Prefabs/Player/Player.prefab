@@ -35928,6 +35928,7 @@ GameObject:
   - component: {fileID: 599645897899738290}
   - component: {fileID: 6161613875827601881}
   - component: {fileID: 5064738594011734233}
+  - component: {fileID: 4228126164414106454}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -36207,7 +36208,7 @@ MonoBehaviour:
   startBoost: 2
   startSpeed: 2
   walkSpeed: 4.5
-  maxRunSpeed: 8
+  maxRunSpeed: 50
   maxBackwardSpeed: 4
   hangMoveSpeed: 1
   crouchSpeed: 5.5
@@ -36624,6 +36625,21 @@ MonoBehaviour:
   <FallPercent>k__BackingField: 0
   playerStateChangeEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   fallDamageEvent: {fileID: 11400000, guid: d8d3107c604f2ed46a3c3b3309325d0e, type: 2}
+--- !u!114 &4228126164414106454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958544585786106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15eca3d0a27bd674d9de71b023b17377, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_AreaCloser
+  nPC_Areas: []
+  closeDistance: 350
+  showRadius: 1
 --- !u!1 &7971286389970856964
 GameObject:
   m_ObjectHideFlags: 0

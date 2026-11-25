@@ -32,7 +32,7 @@ public class LoiterStrategy : IStrategy
         agent.speed = civilian.WalkSpeed;
         agent.isStopped = false;
 
-        if (!agent.pathPending && agent.remainingDistance < 0.1f)
+        if (!agent.pathPending && agent.remainingDistance < 0.2f)
         {
             if (civilian.HasGreetTarget)
             {

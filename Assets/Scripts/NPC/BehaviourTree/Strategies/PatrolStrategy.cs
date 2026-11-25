@@ -42,10 +42,11 @@ public class PatrolStrategy : IStrategy
         agent.isStopped = false;
         agent.speed = guard.PatrolSpeed;
         agent.updateRotation = true;
-        agent.SetDestination(target.position);
+
+        Tools.SetMoveDestination(agent, target.position);
         //entity.LookAt(target, Vector3.up);
 
-        if(!agent.pathPending && agent.remainingDistance < 0.1f)
+        if(!agent.pathPending && agent.remainingDistance < 0.3f)
         {
             currentWaypointIndex++;
 
