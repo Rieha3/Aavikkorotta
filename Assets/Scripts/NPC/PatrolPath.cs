@@ -8,7 +8,7 @@ public class PatrolPath : MonoBehaviour
         for (int i = 0; i < transform.childCount; i++)
         {
             int j = GetNextIndex(i);
-            Gizmos.DrawSphere(GetWaypoint(i), 0.3f);
+            Gizmos.DrawSphere(GetWaypoint(i), 0.4f);
             Gizmos.DrawLine(GetWaypoint(i), GetWaypoint(j));
         }
     }
