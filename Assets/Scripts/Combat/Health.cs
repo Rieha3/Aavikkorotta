@@ -1,11 +1,15 @@
 using System;
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class Health : MonoBehaviour, IDamageable
 {
+    [SerializeField] private CinemachineVolumeSettings volumeSettings;
     private PlayerDeath playerDeath;
     public EPlayerState playerState;
+    private Vignette vignette;
 
     [field: SerializeField] public bool IsPlayer { get; private set; }
     [field: SerializeField] public bool IsDead { get; private set; }
@@ -51,6 +55,13 @@ public class Health : MonoBehaviour, IDamageable
     private void Start()
     {
         playerDeath = GetComponent<PlayerDeath>();
+
+        if (volumeSettings.Profile.TryGet(out Vignette vignette))
+        {
+            this.vignette = vignette;
+            this.vignette.intensity.overrideState = true;
+        }
+
         healthRegenRoutine = HealthRegenRoutine();
         StartCoroutine(healthRegenRoutine);
 
@@ -70,10 +81,24 @@ public class Health : MonoBehaviour, IDamageable
         {
             FallTime = 0;
         }
+
+        UpdateDamageEffect();
+    }
+
+    private void UpdateDamageEffect()
+    {
+        if(vignette != null)
+        {
+            float vignetteAmount = (1f - Mathf.InverseLerp(0, HealthMax, HealthAmount));
+            vignette.intensity.value = vignetteAmount;
+        }
     }
 
     public void TakeDamage(float damage)
     {
+        if (IsDead)
+            return;
+
         HealthAmount -= damage;
         healthRegenTimer = 0;
 

@@ -76,8 +76,10 @@ public class FieldOfView : MonoBehaviour
         angleInDegrees += eulerY;
 
         return new Vector3(Mathf.Sin(angleInDegrees * Mathf.Deg2Rad), 0, Mathf.Cos(angleInDegrees * Mathf.Deg2Rad));
-
-
+    }
+    public void ResetFOV()
+    {
+        CanSeePlayer = false;
     }
 
     private void OnDrawGizmos()
@@ -92,8 +94,6 @@ public class FieldOfView : MonoBehaviour
 
             Gizmos.color = Color.green;
             Gizmos.DrawWireSphere(viewPointTransform.position, viewRadius);
-
-
         }
         else
         {
@@ -107,7 +107,6 @@ public class FieldOfView : MonoBehaviour
         Gizmos.color = Color.yellow;
         Gizmos.DrawLine(viewPointTransform.position, viewPointTransform.position + viewAngle01 * viewRadius);
         Gizmos.DrawLine(viewPointTransform.position, viewPointTransform.position + viewAngle02 * viewRadius);
-
 
 
     }

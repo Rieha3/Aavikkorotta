@@ -2035,13 +2035,13 @@ MonoBehaviour:
   endFadeColor: {r: 0, g: 0, b: 0, a: 1}
   endFadeOverlapsVideo: 0
   musicFade: 2
-  sceneAsset: {fileID: 102900000, guid: c848d6f8092b58647b91a4ead6ea9b0a, type: 3}
-  sceneToLoad: Bazaar_Maz
+  sceneAsset: {fileID: 102900000, guid: 2441da5bced6a43549bc203792603b3e, type: 3}
+  sceneToLoad: Terrain_Bazaar_Maz 1
   onFinished:
     m_PersistentCalls:
       m_Calls: []
   restoreAfterFinish: 0
-  debugLog: 0
+  debugLog: 1
 --- !u!1001 &876862900
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2090,6 +2090,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
+      propertyPath: changePlayerStateEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
     - target: {fileID: 7612694587070895003, guid: 7d9ca288df1f75549894b84bbc2a92c6, type: 3}
       propertyPath: music.Array.data[0].maxPitch
       value: 0.1

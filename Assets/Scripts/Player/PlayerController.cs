@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     [Header("Variables")]
     [SerializeField] private float startBoost = 1f;
     [SerializeField] private float startSpeed = 0.2f;
+    [SerializeField] private float walkSpeed = 4.5f;
     [SerializeField] private float maxRunSpeed = 9.0f;
     [SerializeField] private float maxBackwardSpeed = 4.0f;
     [SerializeField] private float hangMoveSpeed = 2.0f;
@@ -34,6 +35,7 @@ public class PlayerController : MonoBehaviour, IPlayerInput
 
     [SerializeField] private float hangOffset = 1.8f;
 
+    public bool isWalking = false;
     [SerializeField] private bool jumped = false;
     [SerializeField] public bool stopGravity = false;
     [SerializeField] private float currentMoveSpeed = 0.0f;
@@ -109,7 +111,9 @@ public class PlayerController : MonoBehaviour, IPlayerInput
 
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
 
-        if (playerState.CurrentPlayerState == EPlayerState.Crouching)
+        if(playerState.CurrentPlayerState == EPlayerState.Moving && isWalking)
+            SetMoveSpeed(walkSpeed, false);
+        else if (playerState.CurrentPlayerState == EPlayerState.Crouching)
             SetMoveSpeed(crouchSpeed, false);
         else if(playerState.CurrentPlayerState == EPlayerState.Hanging)
             SetMoveSpeed(hangMoveSpeed, false);
