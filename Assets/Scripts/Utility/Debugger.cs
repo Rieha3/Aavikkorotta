@@ -144,7 +144,7 @@ public class Debugger : MonoBehaviour
             return;
         }
 
-        alarm_state_text.text = Enum.GetName(typeof(NPC_State), NPCManager.Instance.GetAlarmStatus());
+        alarm_state_text.text = Enum.GetName(typeof(NPC_State), NPCManager.Instance.globalAlarmState);
 
         if(Keyboard.current.numpad2Key.wasPressedThisFrame)
         {
@@ -210,7 +210,6 @@ public class Debugger : MonoBehaviour
             npc_debug_panel.SetActive(false);
         }
     }
-
     private void FixedUpdate()
     {
         if (!IsDebugging)
@@ -221,7 +220,6 @@ public class Debugger : MonoBehaviour
             float speed = animator.GetFloat("Speed");
         }
     }
-
     public void UpdateNPC_Debug(Guard guard)
     {
         npc_name_text.text = $"Name: {guard.GetNameString()}";

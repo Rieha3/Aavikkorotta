@@ -25,7 +25,28 @@ public class IdleStrategy : IStrategy
             if(civilian.GetState() == NPC_State.Alert)
                 return Node.Status.Failure;
 
-            if(timer < stopIdleTime)
+            if (idleSpot != null)
+            {
+                Tools.SetMoveDestination(agent, idleSpot.position);
+                agent.isStopped = false;
+                agent.speed = civilian.WalkSpeed;
+                if (agent.remainingDistance > 0.1f)
+                {
+                    civilian.animator.SetBool("isLoitering", false);
+                    civilian.animator.SetBool("isWalking", true);
+                    agent.updateRotation = true;
+                    return Node.Status.Running;
+                }
+                else if (idleSpot != null && agent.remainingDistance < 0.1f)
+                {
+                    agent.updateRotation = false;
+                    entity.transform.rotation = idleSpot.rotation;
+                    civilian.animator.SetBool("isLoitering", true);
+                    civilian.animator.SetBool("isWalking", false);
+                    return Node.Status.Running;
+                }
+            }
+            if (timer < stopIdleTime)
             {
                 timer += Time.deltaTime;
                 return Node.Status.Running;

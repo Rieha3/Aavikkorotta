@@ -35,6 +35,7 @@ public class FindFriendStrategy : IStrategy
                 }
             }
         }
+        civilian.SetMeetCooldown();
         civilian.ResetFriend();
         return Node.Status.Failure;
     }

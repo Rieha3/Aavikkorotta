@@ -30,6 +30,7 @@ public class Guard : NPC, IDamageable
     [field: SerializeField] public float AttackRange { get; private set; } = 1.5f;
     [field: SerializeField] public float AttackCooldown { get; private set; } = 0.5f;
     [SerializeField] private float chaseSpeed;
+    [SerializeField] private float alertRadius = 15f;
     [SerializeField] private float calmDownRadius = 5f;
     [SerializeField] private float calmDownTime = 5f;
 
@@ -265,7 +266,17 @@ public class Guard : NPC, IDamageable
         if(resetTree)
             tree.Reset();
     }
-
+    public void AlertNearbyGuards()
+    {
+        Collider[] nearbyGuards = Physics.OverlapSphere(transform.position, alertRadius);
+        foreach (var item in nearbyGuards)
+        {
+            if(item.TryGetComponent<Guard>(out Guard guard))
+            {
+                guard.AlertNearbyGuards();
+            }
+        }
+    }
     private List<Transform> SetPatrolRoute()
     {
         List<Transform> path = patrolPath.GetComponentsInChildren<Transform>().ToList();
@@ -291,11 +302,12 @@ public class Guard : NPC, IDamageable
     }
     private void OnDrawGizmos()
     {
-        //if(!hideGizmos)
-        //{
-        //    Gizmos.color = Color.yellow;
-        //    Gizmos.DrawWireSphere(transform.position, suspicionDistance);
-        //}
+        if (!hideGizmos)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, alertRadius);
+        }
+
     }
 
     public void TakeDamage(float damage)

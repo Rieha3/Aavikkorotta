@@ -52,7 +52,7 @@ LODGroup:
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 64889090543651332}
-  - screenRelativeHeight: 0.3
+  - screenRelativeHeight: 0.08307844
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 224253541609212120}
@@ -114,6 +114,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4003958544575405780, guid: 12246fc1d8987b6adad8288de28d02e5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5f67d01c4a46ae24c89d5dacadf81664, type: 2}
+    - target: {fileID: 4003958544575405780, guid: 12246fc1d8987b6adad8288de28d02e5, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cae911edc0af24c4f975839e4b3c90f7, type: 2}
+    - target: {fileID: 4003958544575405780, guid: 12246fc1d8987b6adad8288de28d02e5, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: caee7fce803bda94f86f95e74cad6484, type: 2}
     - target: {fileID: 6931242276218917991, guid: 12246fc1d8987b6adad8288de28d02e5, type: 3}
       propertyPath: m_Name
       value: Knife_LOD1
@@ -189,6 +201,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4719109993771140269, guid: 211d35561ab2a36cfa60efa9d7c100b7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5f67d01c4a46ae24c89d5dacadf81664, type: 2}
+    - target: {fileID: 4719109993771140269, guid: 211d35561ab2a36cfa60efa9d7c100b7, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cae911edc0af24c4f975839e4b3c90f7, type: 2}
+    - target: {fileID: 4719109993771140269, guid: 211d35561ab2a36cfa60efa9d7c100b7, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: caee7fce803bda94f86f95e74cad6484, type: 2}
     - target: {fileID: 8718410524871096195, guid: 211d35561ab2a36cfa60efa9d7c100b7, type: 3}
       propertyPath: m_Name
       value: Knife_LOD0
