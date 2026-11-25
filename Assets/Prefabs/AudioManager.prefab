@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6902111314849452117}
   - component: {fileID: 7612694587070895003}
+  - component: {fileID: 6668487057367594309}
   - component: {fileID: 3743646682731755521}
   - component: {fileID: 315630092427241081}
   m_Layer: 0
@@ -306,6 +307,19 @@ MonoBehaviour:
     minDistance: 0
     maxDistance: 0
   initialAmbientPoolSize: 6
+--- !u!114 &6668487057367594309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7732815122578432051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f61955d9ea934314d98022a3c8470e50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainSound
+  mTerrainData: {fileID: 15600000, guid: a5a09c2ea72a2a3c7a517daf1f152617, type: 2}
 --- !u!82 &3743646682731755521
 AudioSource:
   m_ObjectHideFlags: 0

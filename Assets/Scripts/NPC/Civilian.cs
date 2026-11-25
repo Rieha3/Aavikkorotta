@@ -130,7 +130,7 @@ public class Civilian : MonoBehaviour
         greetSeq.AddChild(new Leaf("Meet & Greet", new MeetGreetStrategy(this, agent)));
 
         Sequence loiterSeq = new("Loiter Sequence", 0);
-        loiterSeq.AddChild(new Leaf("Has Area?", new Condition(HasVendingArea)));
+        loiterSeq.AddChild(new Leaf("Has Area?", new Condition(HasLoiterAreas)));
         loiterSeq.AddChild(new Leaf("Find Loiter Spot", new FindLoiterArea(this)));
         loiterSeq.AddChild(new Leaf("Loiter", new LoiterStrategy(this, agent))); // idle
 
@@ -148,7 +148,7 @@ public class Civilian : MonoBehaviour
 
         Sequence shopSequence = new Sequence("Shopping Sequence", 50);
         shopSequence.AddChild(new Leaf("IsInShopMode", new Condition(IsInShopMode)));
-        shopSequence.AddChild(new Leaf("Has Area?", new Condition(HasVendingArea)));
+        //shopSequence.AddChild(new Leaf("Has Area?", new Condition(HasVendingArea)));
 
         Selector commercySelector = new Selector("Commercy Selector", 50);
 
