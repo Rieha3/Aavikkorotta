@@ -20,7 +20,7 @@ public class NPC : MonoBehaviour
 {
     protected NavMeshAgent agent;
     [SerializeField] protected NPC_State state = NPC_State.Calm;
-    [SerializeField] protected Animator animator;
+    [SerializeField] public Animator animator;
 
     private void Awake()
     {
