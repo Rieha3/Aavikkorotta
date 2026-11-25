@@ -52,7 +52,7 @@ LODGroup:
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 4401515295450702868}
-  - screenRelativeHeight: 0.3
+  - screenRelativeHeight: 0.033549003
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 369209316199962222}
@@ -66,6 +66,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4279809624478539677}
     m_Modifications:
+    - target: {fileID: 4420733996755625785, guid: d0b5146103290c1f3a0e1ac5b94a7175, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4ea3d7cbf4711f947b95d7c2dac958e0, type: 2}
+    - target: {fileID: 4420733996755625785, guid: d0b5146103290c1f3a0e1ac5b94a7175, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 81aa0ef7818ddea44a16b9f467fbc0ca, type: 2}
     - target: {fileID: 4896183314637663174, guid: d0b5146103290c1f3a0e1ac5b94a7175, type: 3}
       propertyPath: m_Name
       value: Counter_LOD0
@@ -193,6 +201,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Counter_LOD1
       objectReference: {fileID: 0}
+    - target: {fileID: 8989877019962956410, guid: 35e6b1bcf18f1ae8993065efde195951, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 81aa0ef7818ddea44a16b9f467fbc0ca, type: 2}
+    - target: {fileID: 8989877019962956410, guid: 35e6b1bcf18f1ae8993065efde195951, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4ea3d7cbf4711f947b95d7c2dac958e0, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
