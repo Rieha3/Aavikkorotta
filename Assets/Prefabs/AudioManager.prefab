@@ -201,7 +201,7 @@ MonoBehaviour:
     loop: 0
     spatialBlend: 1
     minDistance: 1
-    maxDistance: 3
+    maxDistance: 15
   - audioName: pot_break_small
     mixerGroup: {fileID: -6518326257376896696, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
@@ -259,8 +259,8 @@ MonoBehaviour:
     delay: 0
     loop: 0
     spatialBlend: 1
-    minDistance: 1
-    maxDistance: 3
+    minDistance: 5
+    maxDistance: 15
   initialSfxPoolSize: 24
   ambient:
   - audioName: Camel
