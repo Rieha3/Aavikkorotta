@@ -28,13 +28,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4055255001510345987}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1712344, y: -0.14515416, z: 0.025498053, w: 0.97414523}
+  m_LocalRotation: {x: 0.17123571, y: -0.14515801, z: 0.025499158, w: 0.9741444}
   m_LocalPosition: {x: -50.319275, y: 2.9283857, z: 25.783262}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 19.939, y: -16.951, z: -0.002}
 --- !u!114 &586467942710949662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144,4 +144,4 @@ MonoBehaviour:
   slowMoScale: 0.3
   slowMoDuration: 1.2
   returnDuration: 0.5
-  playerDiedEvent: {fileID: 11400000, guid: 8363159c66e6ccbcc8e8a3d37c171e24, type: 2}
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f410a1c794ef18448ae20e075e1f5d8b, type: 2}
