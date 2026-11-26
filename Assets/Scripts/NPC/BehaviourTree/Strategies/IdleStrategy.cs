@@ -33,6 +33,7 @@ public class IdleStrategyCivilian : IStrategy
                 civilian.animator.SetBool("isLoitering", false);
                 civilian.animator.SetBool("isWalking", true);
                 agent.updateRotation = true;
+                agent.isStopped = false;
                 return Node.Status.Running;
             }
             else if (idleSpot != null && agent.remainingDistance < 0.25f)
@@ -41,6 +42,7 @@ public class IdleStrategyCivilian : IStrategy
                 civilian.transform.rotation = idleSpot.rotation;
                 civilian.animator.SetBool("isLoitering", true);
                 civilian.animator.SetBool("isWalking", false);
+                agent.isStopped = true;
                 return Node.Status.Running;
             }
         }

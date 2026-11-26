@@ -34,6 +34,7 @@ public class MoveToLocation : IStrategy
 
         if (!agent.pathPending && agent.remainingDistance < 0.3f)
         {
+            agent.isStopped = true;
             return Node.Status.Success;
         }
         agent.isStopped = false;
