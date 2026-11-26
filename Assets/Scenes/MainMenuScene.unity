@@ -359,13 +359,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 455841995}
+  text: {fileID: 310497564}
   preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
   resetMaterialEffects: 1
-  customMaterial: {fileID: 2100000, guid: e28711cf96d887d47a519c8bcde678ef, type: 2}
-  followMenuLight: 1
+  customMaterial: {fileID: 0}
+  followMenuLight: 0
   lightAngleOffset: 95
   lightSwingAmount: 0
   lightSwingSpeed: 2
@@ -373,17 +373,17 @@ MonoBehaviour:
   lightSideColor: {r: 1, g: 1, b: 1, a: 1}
   shadowSideColor: {r: 0.5, g: 0.45, b: 0.35, a: 1}
   lightGradientContrast: 1.5
-  useShine: 1
+  useShine: 0
   shineDuration: 3.55
   shineRepeatInterval: 0.33
   shineReverse: 0
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  normalColor: {r: 0.4339623, g: 0.43191528, b: 0.43191528, a: 1}
   hoverColor: {r: 1, g: 1, b: 1, a: 1}
   useScaleChange: 1
   normalScale: 1
-  hoverScale: 1.1
+  hoverScale: 1.15
   useOutline: 0
   normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
   hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -401,7 +401,7 @@ MonoBehaviour:
   shimmerSpeed: 3
   shimmerColorMix: 0.5
   shimmerIntensity: 0.35
-  usePulse: 1
+  usePulse: 0
   pulseAmount: 0.03
   pulseSpeed: 4
   useSpacing: 1
@@ -414,7 +414,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 143366326}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
   m_Name: 
@@ -832,8 +832,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Start Game
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1a0bd3143c706424daddca77efd372ea, type: 2}
+  m_sharedMaterial: {fileID: -4257633475286180798, guid: 1a0bd3143c706424daddca77efd372ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1070,13 +1070,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 1640445246}
+  text: {fileID: 310497564}
   preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
   resetMaterialEffects: 1
-  customMaterial: {fileID: 2100000, guid: e28711cf96d887d47a519c8bcde678ef, type: 2}
-  followMenuLight: 1
+  customMaterial: {fileID: 0}
+  followMenuLight: 0
   lightAngleOffset: 95
   lightSwingAmount: 0
   lightSwingSpeed: 2
@@ -1084,17 +1084,17 @@ MonoBehaviour:
   lightSideColor: {r: 1, g: 1, b: 1, a: 1}
   shadowSideColor: {r: 0.5, g: 0.45, b: 0.35, a: 1}
   lightGradientContrast: 1.5
-  useShine: 1
+  useShine: 0
   shineDuration: 3.55
   shineRepeatInterval: 0.33
   shineReverse: 0
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  normalColor: {r: 0.4339623, g: 0.43191528, b: 0.43191528, a: 1}
   hoverColor: {r: 1, g: 1, b: 1, a: 1}
   useScaleChange: 1
   normalScale: 1
-  hoverScale: 1.1
+  hoverScale: 1.15
   useOutline: 0
   normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
   hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -1112,7 +1112,7 @@ MonoBehaviour:
   shimmerSpeed: 3
   shimmerColorMix: 0.5
   shimmerIntensity: 0.35
-  usePulse: 1
+  usePulse: 0
   pulseAmount: 0.03
   pulseSpeed: 4
   useSpacing: 1
@@ -1125,7 +1125,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 334758488}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
   m_Name: 
@@ -1210,8 +1210,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Credits
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1a0bd3143c706424daddca77efd372ea, type: 2}
+  m_sharedMaterial: {fileID: -4257633475286180798, guid: 1a0bd3143c706424daddca77efd372ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1879,13 +1879,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3173718f15bc24e44bc3da57687df4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPMenuHoverEffect
-  text: {fileID: 1636202710}
+  text: {fileID: 310497564}
   preset: 0
   highlightOnPointerHover: 0
   overrideMaterialFaceColor: 1
   resetMaterialEffects: 1
-  customMaterial: {fileID: 2100000, guid: e28711cf96d887d47a519c8bcde678ef, type: 2}
-  followMenuLight: 1
+  customMaterial: {fileID: 0}
+  followMenuLight: 0
   lightAngleOffset: 95
   lightSwingAmount: 0
   lightSwingSpeed: 2
@@ -1893,17 +1893,17 @@ MonoBehaviour:
   lightSideColor: {r: 1, g: 1, b: 1, a: 1}
   shadowSideColor: {r: 0.5, g: 0.45, b: 0.35, a: 1}
   lightGradientContrast: 1.5
-  useShine: 1
+  useShine: 0
   shineDuration: 3.55
   shineRepeatInterval: 0.33
   shineReverse: 0
   transitionSpeed: 10
   useColorChange: 1
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  normalColor: {r: 0.4339623, g: 0.43191528, b: 0.43191528, a: 1}
   hoverColor: {r: 1, g: 1, b: 1, a: 1}
   useScaleChange: 1
   normalScale: 1
-  hoverScale: 1.1
+  hoverScale: 1.15
   useOutline: 0
   normalOutlineColor: {r: 0.44313726, g: 0.42352942, b: 0.42352942, a: 1}
   hoverOutlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -1921,7 +1921,7 @@ MonoBehaviour:
   shimmerSpeed: 3
   shimmerColorMix: 0.5
   shimmerIntensity: 0.35
-  usePulse: 1
+  usePulse: 0
   pulseAmount: 0.03
   pulseSpeed: 4
   useSpacing: 1
@@ -1946,7 +1946,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 764452291}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 664284e343aa634428a8d096d0e9978f, type: 3}
   m_Name: 
@@ -2900,8 +2900,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Exit Game
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1a0bd3143c706424daddca77efd372ea, type: 2}
+  m_sharedMaterial: {fileID: -4257633475286180798, guid: 1a0bd3143c706424daddca77efd372ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3037,8 +3037,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Settings
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1a0bd3143c706424daddca77efd372ea, type: 2}
+  m_sharedMaterial: {fileID: -4257633475286180798, guid: 1a0bd3143c706424daddca77efd372ea, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
