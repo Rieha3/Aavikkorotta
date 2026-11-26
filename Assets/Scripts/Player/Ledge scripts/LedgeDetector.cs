@@ -1,7 +1,5 @@
-using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Playables;
 
 public class LedgeDetector : MonoBehaviour
 {
@@ -77,7 +75,7 @@ public class LedgeDetector : MonoBehaviour
 
             if (Physics.Raycast(edgeCheckRay, out RaycastHit wall, wallRayLength, climbableMask, QueryTriggerInteraction.Ignore))
             {
-                Debug.Log("EDGE NOT FOUND YET");
+                //Debug.Log("EDGE NOT FOUND YET");
                 if (moveVector != Vector2.zero)
                 {
                     onEdgeDetectedOnHangingEvent.RaiseEvent(0);
@@ -86,7 +84,7 @@ public class LedgeDetector : MonoBehaviour
             }
             else
             {
-                Debug.Log("EDGE FOUND!");
+                //Debug.Log("EDGE FOUND!");
                 onEdgeDetectedOnHangingEvent.RaiseEvent(moveVector.x);
                 return true;
             }
@@ -97,7 +95,7 @@ public class LedgeDetector : MonoBehaviour
     // Runs the two rays. Fills LedgePoint / WallNormal and returns true only if both hit.
     private bool Scan()
     {
-        Debug.Log("Ledge Finding...");
+        //Debug.Log("Ledge Finding...");
 
         wallRayHit = edgeRayHit = false;
 
@@ -129,7 +127,7 @@ public class LedgeDetector : MonoBehaviour
         LedgeTransform = wall.transform;
         WallNormal = normal;
 
-        Debug.Log("Ledge Found");
+        //Debug.Log("Ledge Found");
         return true;
     }
 

@@ -72,7 +72,6 @@ public class LoiterStrategy : IStrategy
         }
         else if (agent.path.status == NavMeshPathStatus.PathInvalid)
         {
-            Debug.Log("MOVE TO AREA: Invalid Path!");
             initialized = false;
             return Node.Status.Failure;
         }

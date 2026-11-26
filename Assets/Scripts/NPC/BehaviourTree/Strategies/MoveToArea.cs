@@ -1,4 +1,3 @@
-using System.IO;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -84,7 +83,6 @@ public class MoveToArea : IStrategy
         }
         else if(agent.path.status == NavMeshPathStatus.PathInvalid)
         {
-            Debug.Log("MOVE TO AREA: Invalid Path!");
             failSafeTimer = 0;
             isTurning = false;
             return Node.Status.Failure;

@@ -1,8 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.UIElements;
-using static UnityEditorInternal.ReorderableList;
 
 public class MoveToLocation : IStrategy
 {
@@ -46,14 +44,12 @@ public class MoveToLocation : IStrategy
     {
         NavMeshPath path = new NavMeshPath();
 
-        Debug.Log("Move To Location: " + GetLocation());
 
         if (agent.CalculatePath(GetLocation(), path))
         {
             if (path.status == NavMeshPathStatus.PathPartial)
             {
                 agent.SetDestination(path.corners[path.corners.Length - 1]);
-                Debug.Log("Move To Location: " + path.corners[path.corners.Length - 1]);
             }
             else
             {

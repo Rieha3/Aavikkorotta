@@ -44,8 +44,6 @@ public class AttackStrategy : IStrategy
 
     private void AttackPlayer()
     {
-        Debug.Log("Attack Player");
-
         agent.updateRotation = false;
         guard.transform.rotation = Tools.GetLookRotation(guard.transform.position, player.transform.position);
         guard.Animations.AttackAnimation(Random.Range(1, 3));

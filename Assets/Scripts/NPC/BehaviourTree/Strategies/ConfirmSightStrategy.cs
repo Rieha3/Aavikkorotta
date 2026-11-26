@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.UIElements;
 
 public class ConfirmSightStrategy : IStrategy
 {
@@ -26,7 +25,6 @@ public class ConfirmSightStrategy : IStrategy
         Vector3 direction = (playerTransform.position - guard.transform.position).normalized;
         agent.SetDestination(direction + guard.transform.position);
 
-        Debug.Log("Countdown: " + countdown);
         if (countdown > 0)
         {
             countdown -= Time.deltaTime;

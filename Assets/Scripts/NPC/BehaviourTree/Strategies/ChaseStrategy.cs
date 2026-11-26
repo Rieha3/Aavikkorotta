@@ -1,9 +1,6 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.UIElements;
 
 public class ChaseStrategy : IStrategy
 {
@@ -50,7 +47,6 @@ public class ChaseStrategy : IStrategy
         if (!agent.pathPending && agent.remainingDistance < attackRange)
         {
             agent.isStopped = true;
-            Debug.Log("Chase Success");
             return Node.Status.Success;
         }
         if (StopChase())

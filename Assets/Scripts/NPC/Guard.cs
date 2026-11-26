@@ -1,9 +1,7 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.EventSystems;
 
 public class Guard : NPC, IDamageable
 {
@@ -324,6 +322,8 @@ public class Guard : NPC, IDamageable
         if(Health <= 0)
         {
             ChangeAlertState(NPC_State.Dead, true);
+            agent.enabled = false;
+            knockdown.DebugKnockdown(); 
             IsDead = true;
         }
     }

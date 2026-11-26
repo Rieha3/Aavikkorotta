@@ -167,7 +167,7 @@ public class BirdFleeNatural : MonoBehaviour
 
         if (showDebugLogs)
         {
-            Debug.Log($"[{gameObject.name}] Fleeing in direction {direction}");
+            //Debug.Log($"[{gameObject.name}] Fleeing in direction {direction}");
         }
 
         yield return StartCoroutine(

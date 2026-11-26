@@ -1,5 +1,3 @@
-using TreeEditor;
-using Unity.Cinemachine;
 using UnityEngine;
 
 public class BreakableObjects : MonoBehaviour
