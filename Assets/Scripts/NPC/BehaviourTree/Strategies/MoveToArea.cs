@@ -49,7 +49,6 @@ public class MoveToArea : IStrategy
                 return Node.Status.Failure;
             }
         }
-
         // WTF FIX MULTI CROSS REFERENCES
         if (isTurning)
         {

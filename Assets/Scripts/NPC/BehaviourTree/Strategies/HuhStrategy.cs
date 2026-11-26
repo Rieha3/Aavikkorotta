@@ -21,11 +21,13 @@ public class HuhStrategy : IStrategy
        
         if(guard.PlayerDetected())
         {
+            agent.isStopped = false;
             return Node.Status.Failure;
         }
         if(countdown > 0)
         {
             countdown -= Time.deltaTime;
+            agent.isStopped = true;
             return Node.Status.Running;
         }
         countdown = 1f;
