@@ -374,6 +374,20 @@ MonoBehaviour:
     spatialBlend: 1
     minDistance: 5
     maxDistance: 15
+  - audioName: Footstep_Wood
+    mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 6af08256230c09d4db9df2c0fb40f0f2, type: 3}
+    volume: 0.579
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
   initialSfxPoolSize: 24
   ambient:
   - audioName: Camel
