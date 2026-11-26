@@ -17,7 +17,6 @@ public class CustomerStrategy : IStrategy
         if (civilian.CurrentVendingSpot.TransactionInProgress())
             return Node.Status.Running;
 
-        Debug.Log("CUSTOMER: bouhgt an item");
         civilian.animator.SetBool("isChatting", false);
         civilian.animator.SetBool("isPointing", false);
         civilian.CurrentVendingSpot.hasCustomer = false;

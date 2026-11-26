@@ -15,7 +15,6 @@ public class BehaviourTree : Node
             if (status != Status.Success)
                 return status;
 
-            Debug.Log("Tree Status: " + children[currentChildIndex].name);
             currentChildIndex++;
         }
         Reset();

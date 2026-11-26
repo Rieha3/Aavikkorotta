@@ -1,8 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
 using System;
-
-
 public static class ListExtensions
 {
     static Random rnd;

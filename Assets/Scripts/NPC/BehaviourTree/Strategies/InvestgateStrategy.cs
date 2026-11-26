@@ -1,4 +1,3 @@
-using System.IO;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,11 +7,8 @@ public class InvestgateStrategy : IStrategy
     private NavMeshAgent agent;
     Vector3 susPos = Vector3.zero;
 
-
     private float investigateTimer = 0;
     private float switchSpotTimer = 999999999;
-
-
 
     public InvestgateStrategy(Guard guard, NavMeshAgent agent)
     {

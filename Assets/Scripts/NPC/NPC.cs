@@ -1,10 +1,6 @@
 using System;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.EventSystems;
-
 
 public enum NPC_State
 {
@@ -25,7 +21,6 @@ public class NPC : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-        Debug.Log("NAVMESHAGENT: " + agent);
     }
 
     public void EnableAnimator(bool state)
