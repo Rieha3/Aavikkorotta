@@ -58643,6 +58643,14 @@ PrefabInstance:
       propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 256761641517176451, guid: d76f3e6628c49587ebe726b7ed2d9d3f, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 256761641517176451, guid: d76f3e6628c49587ebe726b7ed2d9d3f, type: 3}
+      propertyPath: m_BlocksRaycasts
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 434949334541557551, guid: d76f3e6628c49587ebe726b7ed2d9d3f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -58752,8 +58760,12 @@ PrefabInstance:
       value: FadeCanvas
       objectReference: {fileID: 0}
     - target: {fileID: 9215192378285885230, guid: d76f3e6628c49587ebe726b7ed2d9d3f, type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9215192378285885230, guid: d76f3e6628c49587ebe726b7ed2d9d3f, type: 3}
       propertyPath: m_RaycastTarget
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -291844,6 +291844,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: --------Linna---------
       objectReference: {fileID: 0}
+    - target: {fileID: 2929748385507159411, guid: 2381c71adafc42d4b9955c4d3df0d1d0, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 8381610392564767094}
     - target: {fileID: 3213766010783302277, guid: 2381c71adafc42d4b9955c4d3df0d1d0, type: 3}
       propertyPath: m_LocalScale.x
       value: 3.5203938
@@ -320892,7 +320896,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4228126164414106454, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: closeDistance
-      value: 784.5
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 4761980522119279614, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: maxRunSpeed
@@ -320915,6 +320919,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+--- !u!143 &8381610392564767094 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 2326891226799331085, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+  m_PrefabInstance: {fileID: 8381610392564767093}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8588603897373291399
 PrefabInstance:
   m_ObjectHideFlags: 0
