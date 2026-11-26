@@ -350,7 +350,8 @@ public class Guard : NPC, IDamageable
         if (!isActive)
             return;
 
-        Health = 3;
+        if(!IsSleeping)
+            Health = 3;
 
         fov.ResetFOV();
         hearing.ResetHearing();
