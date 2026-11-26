@@ -290,9 +290,106 @@ Our name: clip\_camel
 
 Audio > SFX > Environment > Wildlife
 
+16:
+HORSE SNORT
+Original name: Horse Snort
+Maker: DRAGON-STUDIO
+Our name: horse_snort (hevosen ääni)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/nature-horse-snort-364469/
+Audio > SFX > Environment > Wildlife
+
+17:
+HORSE NEIGH
+Original name: Horse Neigh
+Maker: DRAGON-STUDIO
+Our name: horse_neigh (hevosen hirnahdus)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/nature-horse-neigh-515279/
+Audio > SFX > Environment > Wildlife
+
+18:
+CAT MEOW
+Original name: Cat Meow Sound
+Maker: Virtual_Vibes
+Our name: cat_meow (kissan maukuminen)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/nature-cat-meow-sound-383823/
+Audio > SFX > Environment > Wildlife
+
+19:
+CAT PURRING
+Original name: Purring Cat
+Maker: DRAGON-STUDIO
+Our name: cat_purring (kissan kehräys)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/nature-purring-cat-401727/
+Audio > SFX > Environment > Wildlife
+
+20:
+LAKE WAVES
+Original name: Lake Lapping at the Bank
+Maker: DRAGON-STUDIO
+Our name: lake_waves (järven aaltoja)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/nature-lake-lapping-at-the-bank-331501/
+Audio > SFX > Environment > Wildlife
+
+21:
+CLIMBING
+Original name: Moving fabric
+Maker: David_Jacob (Freesound)
+Our name: climb1 (kiipeily, otettu vain lyhyt clippi statea varten)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/film-special-effects-moving-fabric-69424/
+Audio > SFX > Player > Actions
+
+22:
+VAULT
+Original name: clothes drop 2
+Maker: ZoviPoland (Freesound)
+Our name: vault_new (Vault)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/household-clothes-drop-2-40202/
+Audio > SFX > Player > Actions
+
+23:
+LANDING AND ROLL
+Original name: Cloth
+Maker: mouse85224 (Freesound)
+Our name: landing (laskeutuminen ja ns ukemi, otettu vain lyhyt clippi statea varten)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/film-special-effects-cloth-100503/
+Audio > SFX > Player > Actions
+
+24:
+FABRIC WALK
+Original name: Fabric being shaken
+Maker: Hashdemboii (Freesound)
+Our name: Fabric_walk2 (markiisien päällä kävely, otettu vain lyhyt clippi statea varten)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/household-fabric-being-shaken-42651/
+Audio > SFX > Player > Movement -> Footstep -> Fabric
+
+25:
+FIREPLACE
+Original name: Fire Sound
+Maker: SoundReality
+Our name: fireplace (Nuotio, otettu vain lyhyt clippi statea varten)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/film-special-effects-fire-sound-334130/
+Audio > SFX > Environment > Wildlife
+
+26:
+BAZAAR
+4 clips from Sonniss
+Our name: bazaar_mix2 (Bazaarin äänet, 4 eri klippiä laitettu yhteen)
+Attribution text: No example, free to use commercial and Personal.
+Audio > SFX > BAZAAR
+
 ---
 
-16:
+27:
 BIRDWINGS
 Ei metatietoja
 Our name:clip\_BirdFlock
@@ -306,7 +403,7 @@ Audio > SFX > Environment > Wildlife
 
 ### 
 
-### 17:
+### 28:
 
 ### SIRPITYS
 
