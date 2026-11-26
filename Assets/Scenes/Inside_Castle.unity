@@ -81880,76 +81880,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 863787516081121808, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
   m_PrefabInstance: {fileID: 8381610392564767093}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1404192565
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1404192566}
-  - component: {fileID: 1404192568}
-  - component: {fileID: 1404192567}
-  m_Layer: 0
-  m_Name: CastleTop_Teleporter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1404192566
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1404192565}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -87.107, y: 22.13, z: 14.932}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1404192567
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1404192565}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9777ba504e7c5c363a0621b17b8f7e39, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
-  sceneName: Terrain_Bazaar_Maz 1
-  arrivalId: CastleTop
-  fadeGroup: {fileID: 0}
-  fadeTime: 1
---- !u!65 &1404192568
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1404192565}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.032898, y: 1.4137249, z: 1.6150913}
-  m_Center: {x: 0.2800827, y: 0.5865278, z: 0.30754566}
 --- !u!1 &1405665750
 GameObject:
   m_ObjectHideFlags: 0
@@ -127624,6 +127554,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5588580233862608725, guid: bd0fe557ba96b71f98097785fd8aceed, type: 3}
   m_PrefabInstance: {fileID: 920528673242833107}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5100751459581675347
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -87.107
+      objectReference: {fileID: 0}
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 22.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 14.932
+      objectReference: {fileID: 0}
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522469522301297063, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579947213873225334, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
+      propertyPath: m_Name
+      value: CastleTop_Teleporter
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 87427b6fd6bb69af2ac3a8cc3cdd64ac, type: 3}
 --- !u!1001 &6393272004658218762
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127819,4 +127806,4 @@ SceneRoots:
   - {fileID: 6393272004658218762}
   - {fileID: 297082692}
   - {fileID: 673153843}
-  - {fileID: 1404192566}
+  - {fileID: 5100751459581675347}
