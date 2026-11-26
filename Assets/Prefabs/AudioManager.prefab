@@ -78,11 +78,27 @@ MonoBehaviour:
     spatialBlend: 0
     minDistance: 0
     maxDistance: 0
+  - audioName: DesertRat_OST
+    mixerGroup: {fileID: -6534711492072576860, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 6a4904d557c6b954d820148ba294fd60, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 0
+    minPitch: 0
+    maxPitch: 0
+    delay: 0
+    loop: 1
+    spatialBlend: 0
+    minDistance: 0
+    maxDistance: 0
   sceneMusic:
   - sceneName: MainMenuScene
     musicName: MainMenuTheme
   - sceneName: Terrain_Bazaar_Maz 1
     musicName: ArabMusic
+  - sceneName: Calle_bazar
+    musicName: DesertRat_OST
   sceneAmbient:
   - sceneName: Terrain_Bazaar_Maz 1
     ambientNames:
