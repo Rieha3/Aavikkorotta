@@ -119,6 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17dd186850ee9884bb99447ec672115b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hearing
+  disabled: 0
   playerTransform: {fileID: 0}
   hearPointTransform: {fileID: 5628561028925758368}
   hearingRadius: 7
@@ -337,6 +338,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: NPC_Adult_2_Chat0-95_Cover97-127_Loiter128-478-Point179-622_Walk624-676Full
       objectReference: {fileID: 0}
+    - target: {fileID: 8142307233292172870, guid: d75a74f9ad08f624688a3282e99d9eb8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 72d4eb1e9a21a0c4c82644a0534c455a, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

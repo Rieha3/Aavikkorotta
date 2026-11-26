@@ -34,14 +34,16 @@ public class TerrainSound : MonoBehaviour
         else
         {
             player = FindAnyObjectByType<PlayerController>().gameObject;
-            mTerrainData = Terrain.activeTerrain.terrainData;
-            init = true;
+            if(Terrain.activeTerrain != null)
+            {
+                mTerrainData = Terrain.activeTerrain.terrainData;
+                init = true;
+            }
         }
     }
 
     void Start()
     {
-
         alphamapWidth = mTerrainData.alphamapWidth;
         alphamapHeight = mTerrainData.alphamapHeight;
 
