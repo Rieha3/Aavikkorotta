@@ -8,7 +8,7 @@
   - Layers:
     - Default, TransparentFX, Ignore Raycast, Water, UI, LedgeClimb, Vault, Player, WallRun, Climbing, Guard, Civilian, Ragdoll, Terrain
 - Active game object:
-  - Name: TESETESTETSETSET
+  - Name: DEF-spine.006
   - Tag: Untagged
   - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
