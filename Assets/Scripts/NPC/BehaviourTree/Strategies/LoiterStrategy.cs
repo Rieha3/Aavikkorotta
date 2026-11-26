@@ -8,10 +8,7 @@ public class LoiterStrategy : IStrategy
     private Vector3 target = Vector3.zero;
     private bool initialized = false;
     private float timer = 0;
-
-    private bool isLoitering = false;
-
-    private Animator animator;
+   
 
     public LoiterStrategy(Civilian civilian, NavMeshAgent agent)
     {
@@ -21,16 +18,21 @@ public class LoiterStrategy : IStrategy
 
     public Node.Status Process()
     {
+        if(civilian.CurrentLoiterArea == null)
+            return Node.Status.Failure;
+
         if(!initialized)
         {
             target = civilian.CurrentLoiterArea.GetRandomPoint();
             initialized = true;
         }
+        civilian.animator.SetBool("isWalking", true);
+        civilian.animator.SetBool("isLoitering", false);
         Tools.SetMoveDestination(agent, target);
         agent.speed = civilian.WalkSpeed;
         agent.isStopped = false;
 
-        if (!agent.pathPending && agent.remainingDistance < 0.1f)
+        if (!agent.pathPending && agent.remainingDistance < 0.2f)
         {
             if (civilian.HasGreetTarget)
             {
@@ -41,9 +43,8 @@ public class LoiterStrategy : IStrategy
 
             if (timer < civilian.LoiterTime)
             {
-                // Idling
-                //isLoitering = true;
-                //animator.Play("Civilian_Loiter"); // Play the animation
+                civilian.animator.SetBool("isWalking", false);
+                civilian.animator.SetBool("isLoitering", true);
                 timer += Time.deltaTime;
                 return Node.Status.Running;
             }

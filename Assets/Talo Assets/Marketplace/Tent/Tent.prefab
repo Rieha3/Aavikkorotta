@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2226902919008608329}
   - component: {fileID: 7153969119819572255}
+  - component: {fileID: -5438232943047607487}
   m_Layer: 0
   m_Name: Tent
   m_TagString: Untagged
@@ -49,20 +50,34 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.6
+  - screenRelativeHeight: 0.1601918
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 2365436509033727213}
-  - screenRelativeHeight: 0.3
+  - screenRelativeHeight: 0.050422728
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 2462496291938180659}
-  - screenRelativeHeight: 0.1
+  - screenRelativeHeight: 0.013663696
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 6606549623281779147}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!114 &-5438232943047607487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7250637287165818843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2670a2561847fc947a613c3fa74c77c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  kind: 0
+  customName: Fabric
 --- !u!1001 &3083302748987760687
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71,6 +86,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2226902919008608329}
     m_Modifications:
+    - target: {fileID: 641372444276801052, guid: f7c87d326794b57b1990c669b57f74e1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e7570ca871335694daa84660cb74e121, type: 2}
+    - target: {fileID: 641372444276801052, guid: f7c87d326794b57b1990c669b57f74e1, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 81aa0ef7818ddea44a16b9f467fbc0ca, type: 2}
     - target: {fileID: 4362418901607665496, guid: f7c87d326794b57b1990c669b57f74e1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -142,6 +165,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tent_LOD0
       objectReference: {fileID: 0}
+    - target: {fileID: 2241125461908575054, guid: d38353b123d99e3ef9b8584b036bcb52, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e7570ca871335694daa84660cb74e121, type: 2}
+    - target: {fileID: 2241125461908575054, guid: d38353b123d99e3ef9b8584b036bcb52, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: caee7fce803bda94f86f95e74cad6484, type: 2}
+    - target: {fileID: 2241125461908575054, guid: d38353b123d99e3ef9b8584b036bcb52, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3280d97266dd9f54c81658b25bbed894, type: 2}
     - target: {fileID: 8673210365838552234, guid: d38353b123d99e3ef9b8584b036bcb52, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -210,6 +245,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tent_LOD2
       objectReference: {fileID: 0}
+    - target: {fileID: 707291906634452020, guid: 4fcb5d113b7fc8c488c13582e4db761f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 81aa0ef7818ddea44a16b9f467fbc0ca, type: 2}
+    - target: {fileID: 707291906634452020, guid: 4fcb5d113b7fc8c488c13582e4db761f, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e7570ca871335694daa84660cb74e121, type: 2}
     - target: {fileID: 4419645311740162450, guid: 4fcb5d113b7fc8c488c13582e4db761f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

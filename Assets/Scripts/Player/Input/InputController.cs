@@ -210,4 +210,16 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
     {
         throw new System.NotImplementedException();
     }
+
+    public void OnWalk(InputAction.CallbackContext context)
+    {
+        if(context.started)
+        {
+            playerController.isWalking = true;
+        }
+        else if(context.canceled)
+        {
+            playerController.isWalking = false;
+        }
+    }
 }

@@ -59,7 +59,8 @@ public static class Tools
             }
             else
             {
-                agent.SetDestination(pos);
+                agent.SetPath(path);
+                //agent.SetDestination(pos);
             }
         }
     }

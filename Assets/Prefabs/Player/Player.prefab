@@ -2388,7 +2388,7 @@ Transform:
   m_GameObject: {fileID: 613649920439757779}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0.00001527369, y: 1.3754616, z: 0.39613014}
+  m_LocalPosition: {x: 0.00002682209, y: 1.3754616, z: 0.3961159}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7350,7 +7350,7 @@ Transform:
   m_GameObject: {fileID: 1865025290957221697}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1440451, y: -4.8132347e-15, z: 2.0746646e-13, w: 0.98957115}
-  m_LocalPosition: {x: 0.00001527369, y: 1.3754616, z: 0.39613014}
+  m_LocalPosition: {x: 0.00002682209, y: 1.3754616, z: 0.3961159}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7398,7 +7398,7 @@ MonoBehaviour:
       Curvature: {x: 2, y: 11}
       BarrelClipping: 0.25
       Anamorphism: 0
-  BlendHint: 0
+  BlendHint: 16
 --- !u!114 &6794218470186915114
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28303,7 +28303,7 @@ MonoBehaviour:
       Curvature: {x: 2, y: 11}
       BarrelClipping: 0.25
       Anamorphism: 0
-  BlendHint: 0
+  BlendHint: 16
 --- !u!114 &7004929193238834488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35928,6 +35928,7 @@ GameObject:
   - component: {fileID: 599645897899738290}
   - component: {fileID: 6161613875827601881}
   - component: {fileID: 5064738594011734233}
+  - component: {fileID: 4228126164414106454}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -36130,7 +36131,19 @@ MonoBehaviour:
     m_ActionId: b7230bb6-fc9b-4f52-8b25-f5e19cb2c2ba
     m_ActionName: 'Player/Next[/Keyboard/2]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1992333743625466530}
+        m_TargetAssemblyTypeName: InputController, Assembly-CSharp
+        m_MethodName: OnWalk
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 641cd816-40e6-41b4-8c3d-04687c349290
     m_ActionName: 'Player/Sprint[/Keyboard/leftShift]'
   - m_PersistentCalls:
@@ -36194,7 +36207,8 @@ MonoBehaviour:
   wallJumpDirection: {fileID: 888014619143253185}
   startBoost: 2
   startSpeed: 2
-  maxRunSpeed: 8
+  walkSpeed: 4.5
+  maxRunSpeed: 50
   maxBackwardSpeed: 4
   hangMoveSpeed: 1
   crouchSpeed: 5.5
@@ -36206,6 +36220,7 @@ MonoBehaviour:
   groundedGravity: -2
   canJumpFromClimb: 0
   hangOffset: 1.75
+  isWalking: 0
   jumped: 0
   stopGravity: 0
   currentMoveSpeed: 0
@@ -36266,6 +36281,7 @@ MonoBehaviour:
   minSpeedForSlide: 4
   maxSlideTime: 0.66
   slideSpeedDegradeRate: 1.5
+  minForwardInputForSlide: 0.71
   forwardRollSpeed: 2.35
   maxRollTime: 1.15
   landingrollFallDamageThresholdModifier: 10
@@ -36299,7 +36315,7 @@ MonoBehaviour:
   wallCheckRayLength: 1.8
   wallRunLayerMask:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 1536
   wallRunSpeed: 8
   wallRunMinSpeedRequired: 5
   wallRunJumpForceHorizontal: 3
@@ -36420,7 +36436,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e2d790cd6239b14d842f8fff70bebb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zipliner
-  ziplineSpeed: 10
+  ziplineSpeed: 15
   ziplineHangOffset: -2
   ziplineStartPosition: {x: 0, y: 0, z: 0}
   ziplineDirection: {x: 0, y: 0, z: 0}
@@ -36486,7 +36502,7 @@ MonoBehaviour:
   useRaySphereForClimb: 1
   climbMask:
     serializedVersion: 2
-    m_Bits: 1024
+    m_Bits: 1536
   wallCheckRayLength: 1.95
   wallrunMask:
     serializedVersion: 2
@@ -36534,7 +36550,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
   ragdoll: {fileID: 6406005586427194526}
   characterController: {fileID: 2326891226799331085}
-  health: {fileID: 0}
+  headRenderer: {fileID: 4561871186916347796}
+  health: {fileID: 5064738594011734233}
   disableOnDeath:
   - {fileID: 4249344503516416435}
   - {fileID: 5305079275075225}
@@ -36608,6 +36625,21 @@ MonoBehaviour:
   <FallPercent>k__BackingField: 0
   playerStateChangeEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   fallDamageEvent: {fileID: 11400000, guid: d8d3107c604f2ed46a3c3b3309325d0e, type: 2}
+--- !u!114 &4228126164414106454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958544585786106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15eca3d0a27bd674d9de71b023b17377, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_AreaCloser
+  nPC_Areas: []
+  closeDistance: 350
+  showRadius: 1
 --- !u!1 &7971286389970856964
 GameObject:
   m_ObjectHideFlags: 0
@@ -38652,12 +38684,12 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2813467912831258332, guid: 78e35692fcf0aee40a8aa9c1d36d7b68, type: 3}
-  - {fileID: -6629797300637803691, guid: 78e35692fcf0aee40a8aa9c1d36d7b68, type: 3}
-  - {fileID: -3522955778539423533, guid: 78e35692fcf0aee40a8aa9c1d36d7b68, type: 3}
-  - {fileID: -876546973899608171, guid: 78e35692fcf0aee40a8aa9c1d36d7b68, type: 3}
-  - {fileID: -6922793697723135513, guid: 78e35692fcf0aee40a8aa9c1d36d7b68, type: 3}
-  - {fileID: -8274133419916619345, guid: 78e35692fcf0aee40a8aa9c1d36d7b68, type: 3}
+  - {fileID: 2100000, guid: b10918ee7ff365e40a8aa2dca9b73159, type: 2}
+  - {fileID: 2100000, guid: b768e48c9eaebe04cbac93f474e6e764, type: 2}
+  - {fileID: 2100000, guid: a6ac9a6fc6176544faee14ea1d431d6a, type: 2}
+  - {fileID: 2100000, guid: 2a0bc64b53d95f74093913565296d14a, type: 2}
+  - {fileID: 2100000, guid: 5fe2469991d02a14290ce8f5410a3edd, type: 2}
+  - {fileID: 2100000, guid: 708d8cf23dda4c340808275bf8a3714c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

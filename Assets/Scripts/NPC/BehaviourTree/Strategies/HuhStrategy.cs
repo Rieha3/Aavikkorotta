@@ -16,6 +16,8 @@ public class HuhStrategy : IStrategy
     public Node.Status Process()
     {
         agent.SetDestination(agent.transform.position);
+
+        guard.Animations.SetLoiter(false);
        
         if(guard.PlayerDetected())
         {

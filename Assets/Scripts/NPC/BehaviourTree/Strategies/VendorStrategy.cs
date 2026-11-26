@@ -17,8 +17,13 @@ public class VendorStrategy : IStrategy
             return Node.Status.Failure;
 
         if (civilian.CurrentVendingSpot.TransactionInProgress())
+        {
             return Node.Status.Running;
+        }
 
+        civilian.animator.SetBool("isChatting", false);
+        civilian.animator.SetBool("isPointing", false);
+        civilian.animator.SetBool("isLoitering", true);
         Debug.Log("VENDOR: sold an item");
         return Node.Status.Success;
     }

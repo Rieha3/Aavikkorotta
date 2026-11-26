@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -17,6 +18,8 @@ public class NPCManager : MonoBehaviour
 
     [SerializeField] private CivilianEventChannelSO registerCivilianEvent;
     [SerializeField] private CivilianEventChannelSO unregisterCivilianEvent;
+
+    public NPC_State globalAlarmState = NPC_State.Calm;
 
 
     private void OnEnable()
@@ -64,6 +67,8 @@ public class NPCManager : MonoBehaviour
                 civilianList.Add(civs[i]);
             }
         }
+
+        StartCoroutine(GlobalAlarmStateRoutine());
     }
 
     private void Update()
@@ -80,6 +85,15 @@ public class NPCManager : MonoBehaviour
         }
     }
 
+    IEnumerator GlobalAlarmStateRoutine()
+    {
+        while(true)
+        {
+            SetGlobalAlarmState();
+            yield return new WaitForSeconds(0.2f);
+        }
+
+    }
 
     private void RegisterGuard(Guard guard)
     {
@@ -102,19 +116,27 @@ public class NPCManager : MonoBehaviour
             civilianList.Remove(civ);
     }
 
-    public NPC_State GetAlarmStatus()
+    public void SetGlobalAlarmState()
     {
+        List<NPC_State> stateList = new List<NPC_State>();
+
         for (int i = 0; i < guardList.Count; i++)
         {
-            NPC_State state = guardList[i].GetState();
-
-            if (state == NPC_State.Calm || state == NPC_State.Dead)
-                continue;
-
-            return state;
-
+            stateList.Add(guardList[i].GetState());
         }
-        return NPC_State.Calm;
+
+        if(stateList.Contains(NPC_State.Alert))
+        {
+            globalAlarmState = NPC_State.Alert;
+        }
+        else if (stateList.Contains(NPC_State.Cautious))
+        {
+            globalAlarmState = NPC_State.Cautious;
+        }
+        else
+        {
+            globalAlarmState = NPC_State.Calm;
+        }
     }
 
     public void ResetAllGuards()

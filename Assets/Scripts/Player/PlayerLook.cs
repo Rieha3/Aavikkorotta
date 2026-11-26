@@ -210,7 +210,9 @@ public class PlayerLook : MonoBehaviour, IPlayerInput
             activeCamera = rollCamera;
             normalCamera.Priority = -10;
             rollCamera.Priority = 10;
-            ResetCameraRotation();
+            normalCamera.transform.rotation = Quaternion.identity;
+            pitch = 0;
+            //ResetCameraRotation();
 
         }
         else

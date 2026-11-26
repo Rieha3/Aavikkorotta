@@ -18,6 +18,7 @@ public class Slide : MonoBehaviour, IPlayerInput
     [SerializeField] private float minSpeedForSlide = 4f;
     [SerializeField] private float maxSlideTime = 1.5f;
     [SerializeField] private float slideSpeedDegradeRate = 1.5f;
+    [SerializeField, Range(0f, 1f)] private float minForwardInputForSlide = 0.71f;
 
     [SerializeField] private float forwardRollSpeed = 5.5f;
 
@@ -208,7 +209,9 @@ public class Slide : MonoBehaviour, IPlayerInput
     }
     private void StartSlide()
     {
-        if (moveInput.ReadValue<Vector2>() != Vector2.up)
+        // Stick is never exactly (0,1), so accept "mostly forward".
+        // 0.75 keeps keyboard diagonals (W+A = 0.707) out, like before.
+        if (moveInput.ReadValue<Vector2>().y < minForwardInputForSlide)
             return;
 
         currentSlideTime = 0;

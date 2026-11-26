@@ -52,6 +52,11 @@ public class Health : MonoBehaviour, IDamageable
         fallDamageEvent.OnEventRaised -= CheckFallDamage;
     }
 
+    private void OnDestroy()
+    {
+        vignette.intensity.value = 0;
+    }
+
     private void Start()
     {
         playerDeath = GetComponent<PlayerDeath>();
@@ -64,6 +69,8 @@ public class Health : MonoBehaviour, IDamageable
 
         healthRegenRoutine = HealthRegenRoutine();
         StartCoroutine(healthRegenRoutine);
+
+        Debugger.Instance.UpdatePlayerHealth(HealthAmount);
 
     }
 
@@ -96,6 +103,9 @@ public class Health : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
+        if (IsDead)
+            return;
+
         HealthAmount -= damage;
         healthRegenTimer = 0;
 
@@ -105,6 +115,7 @@ public class Health : MonoBehaviour, IDamageable
         }
         if (HealthAmount <= 0)
         {
+            HealthAmount = 0;
             if(IsPlayer && playerDeath != null)
             {
                 playerDeath.Die();
@@ -177,6 +188,8 @@ public class Health : MonoBehaviour, IDamageable
     // Called by PlayerDeath.Revive(). Undoes what TakeDamage did at 0 HP.
     public void Revive()
     {
+        Debug.Log("REVIVIVIVI");
+
         HealthAmount = HealthMax;
         IsDead = false;
         FallTime = 0;          // stale fall time would deal fall damage on the first landing

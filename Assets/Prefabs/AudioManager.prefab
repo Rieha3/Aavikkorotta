@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6902111314849452117}
   - component: {fileID: 7612694587070895003}
+  - component: {fileID: 6668487057367594309}
   - component: {fileID: 3743646682731755521}
   - component: {fileID: 315630092427241081}
   m_Layer: 0
@@ -80,9 +81,12 @@ MonoBehaviour:
   sceneMusic:
   - sceneName: MainMenuScene
     musicName: MainMenuTheme
-  - sceneName: Bazaar_Maz
+  - sceneName: Terrain_Bazaar_Maz 1
     musicName: ArabMusic
-  sceneAmbient: []
+  sceneAmbient:
+  - sceneName: Terrain_Bazaar_Maz 1
+    ambientNames:
+    - soft_wind
   defaultMusicFadeDuration: 4
   uiSource: {fileID: 315630092427241081}
   uiSoundEffects:
@@ -150,18 +154,18 @@ MonoBehaviour:
     volume: 1
     pitch: 1
     useRandomPitch: 0
-    minPitch: 2
-    maxPitch: 2
+    minPitch: 0.93
+    maxPitch: 1.05
     delay: 0
     loop: 0
     spatialBlend: 1
     minDistance: 1
-    maxDistance: 35
+    maxDistance: 25
   - audioName: Footstep_Stone
     mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: 4ca6f955461a0954a9bcafe1ea1767be, type: 3}
-    volume: 1
+    volume: 0.608
     pitch: 1
     useRandomPitch: 1
     minPitch: 0.9
@@ -175,7 +179,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: f23f38c2c09ff0040b7159d74cb67041, type: 3}
-    volume: 1
+    volume: 0.579
     pitch: 1
     useRandomPitch: 1
     minPitch: 0.9
@@ -189,7 +193,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: e1422737f0fc5c048b2ebbfec12b08b7, type: 3}
-    volume: 1
+    volume: 0.649
     pitch: 0.88
     useRandomPitch: 1
     minPitch: 0.67
@@ -199,7 +203,122 @@ MonoBehaviour:
     spatialBlend: 1
     minDistance: 1
     maxDistance: 15
-  initialSfxPoolSize: 12
+  - audioName: pot_break_small
+    mixerGroup: {fileID: -6518326257376896696, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: ec9531f85463f8549b866901ae8e4c57, type: 3}
+    - {fileID: 8300000, guid: 7fe046b81f994a949b3699d2c9a63931, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 12
+  - audioName: pot_break_large
+    mixerGroup: {fileID: -6518326257376896696, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: e487c37a61b51d244a7aa71cb085209f, type: 3}
+    - {fileID: 8300000, guid: d6c9eeeb68d514f48822fa6880d81f45, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.85
+    maxPitch: 1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 20
+  - audioName: horse_neigh
+    mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 2d67b63654984744d858b74380b90fe6, type: 3}
+    - {fileID: 8300000, guid: b8f69e8f722f6e441b50cc67f93dc48c, type: 3}
+    volume: 0.789
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 15
+  - audioName: landing
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 3162c69b45bd5414f819b4a37572b423, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: cat_meow
+    mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 615d4438899821e498d24d131e7c08a8, type: 3}
+    volume: 0.778
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 15
+  - audioName: Footstep_Fabric
+    mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 3edb58d9c2eb5e349b228e8afd4272fb, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: climb1
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: c42ccbdf92092ac4bb5387d19baa87b7, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: vault
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: e9d759a74be06c84783011ccf0db10a0, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  initialSfxPoolSize: 24
   ambient:
   - audioName: Camel
     mixerGroup: {fileID: 2726171930987107192, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
@@ -215,7 +334,34 @@ MonoBehaviour:
     spatialBlend: 0
     minDistance: 0
     maxDistance: 0
+  - audioName: soft_wind
+    mixerGroup: {fileID: 2726171930987107192, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: f6f1625d9daa1584ea55d8a43a9516ba, type: 3}
+    volume: 0.701
+    pitch: 1.01
+    useRandomPitch: 0
+    minPitch: 0.96
+    maxPitch: 1.45
+    delay: 0
+    loop: 1
+    spatialBlend: 0
+    minDistance: 0
+    maxDistance: 0
   initialAmbientPoolSize: 6
+--- !u!114 &6668487057367594309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7732815122578432051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f61955d9ea934314d98022a3c8470e50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainSound
+  mTerrainData: {fileID: 15600000, guid: a5a09c2ea72a2a3c7a517daf1f152617, type: 2}
 --- !u!82 &3743646682731755521
 AudioSource:
   m_ObjectHideFlags: 0

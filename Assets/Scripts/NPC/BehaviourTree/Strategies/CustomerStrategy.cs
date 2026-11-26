@@ -18,6 +18,8 @@ public class CustomerStrategy : IStrategy
             return Node.Status.Running;
 
         Debug.Log("CUSTOMER: bouhgt an item");
+        civilian.animator.SetBool("isChatting", false);
+        civilian.animator.SetBool("isPointing", false);
         civilian.CurrentVendingSpot.hasCustomer = false;
         civilian.CurrentVendingSpot.hasReservation = false;
         civilian.SetVendingCooldown();

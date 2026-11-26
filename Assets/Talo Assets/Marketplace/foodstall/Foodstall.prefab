@@ -48,11 +48,11 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.6
+  - screenRelativeHeight: 0.101209745
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 5624148610778778372}
-  - screenRelativeHeight: 0.3
+  - screenRelativeHeight: 0.03494478
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 8098927141685069892}
@@ -70,6 +70,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Foodstall_LOD1
       objectReference: {fileID: 0}
+    - target: {fileID: 6206394894731255193, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bb3ec2ce069e51548bb12e4c07412fc0, type: 2}
     - target: {fileID: 8137051527989681837, guid: 8902719c2f42b4cc58bc256129f5abe2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -177,6 +181,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Foodstall_LOD0
       objectReference: {fileID: 0}
+    - target: {fileID: 8585721053887071167, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bb3ec2ce069e51548bb12e4c07412fc0, type: 2}
     m_RemovedComponents:
     - {fileID: 2385483655980488218, guid: 3f699628a3b78422787f52262a7d9936, type: 3}
     m_RemovedGameObjects: []
