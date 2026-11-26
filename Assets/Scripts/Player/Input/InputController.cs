@@ -58,11 +58,16 @@ public class InputController : MonoBehaviour, PlayerInput_Actions.IPlayerActions
 
     private void UpdateControls(EPlayerState playerState)
     {
-        isDead = playerState == EPlayerState.Dead;
-
-        // Dead turns off the WHOLE Player map (look, crouch...). Coming back from Dead needs it all on again.
-        if (playerState != EPlayerState.Dead && !playerMap.enabled && !PauseMenu.IsPaused)
+        if(playerState == EPlayerState.Dead)
+        {
+            playerMap.Disable();
+            return;
+        }
+        else
+        {
             playerMap.Enable();
+        }
+
         if (playerState == EPlayerState.Moving || playerState == EPlayerState.Idle)
         {
 

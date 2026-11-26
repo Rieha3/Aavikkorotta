@@ -109,7 +109,8 @@ public class Health : MonoBehaviour, IDamageable
         HealthAmount -= damage;
         healthRegenTimer = 0;
 
-        AudioManager.Instance.PlaySFXAtPosition("hurt", transform.position, true);
+        if(AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFXAtPosition("hurt", transform.position, true);
 
         //AudioManager.Instance.PlaySFXAtPosition("", transform.position);
 
@@ -122,8 +123,8 @@ public class Health : MonoBehaviour, IDamageable
             HealthAmount = 0;
             if(IsPlayer && playerDeath != null)
             {
-                playerDeath.Die();
                 StopCoroutine(healthRegenRoutine);
+                playerDeath.Die();
             }
             IsDead = true;
         }

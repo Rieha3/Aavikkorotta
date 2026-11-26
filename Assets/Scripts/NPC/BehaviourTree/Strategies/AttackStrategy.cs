@@ -50,12 +50,13 @@ public class AttackStrategy : IStrategy
 
         if (player.TryGetComponent<IDamageable>(out IDamageable damageable))
         {
-            damageable.TakeDamage(guard.AttackDamage);
             if(damageable.IsDead())
             {
                 guard.playerDead = true;
                 guard.ChangeAlertState(NPC_State.Calm, true);
             }
+            else
+                damageable.TakeDamage(guard.AttackDamage);
         }
         cooldown = guard.AttackCooldown;
     }
