@@ -5,7 +5,7 @@ public class HuhStrategy : IStrategy
 {
     private NavMeshAgent agent;
     private Guard guard;
-    float countdown = 1f;
+    float countdown = 0.4f;
 
     public HuhStrategy(NavMeshAgent agent, Guard guard)
     {

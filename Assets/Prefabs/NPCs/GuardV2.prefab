@@ -138,18 +138,19 @@ MonoBehaviour:
   playerDead: 0
   <IsDead>k__BackingField: 0
   <Health>k__BackingField: 4
+  <AttackDamage>k__BackingField: 33
   <AttackRange>k__BackingField: 3.3
-  <AttackCooldown>k__BackingField: 1
-  chaseSpeed: 6
+  <AttackCooldown>k__BackingField: 0.5
+  chaseSpeed: 8.5
   alertRadius: 15
-  calmDownRadius: 5
-  calmDownTime: 7
+  calmDownRadius: 13
+  calmDownTime: 10
   <InvestigateTime>k__BackingField: 6
   <SwitchInvestigateSpotTime>k__BackingField: 0.5
   <SuspicionDistance>k__BackingField: 9
-  <SuspicionSpeed>k__BackingField: 3
-  <PatrolSpeed>k__BackingField: 4
-  <PatrolWaypointLoiterTime>k__BackingField: 0.8
+  <SuspicionSpeed>k__BackingField: 5.5
+  <PatrolSpeed>k__BackingField: 4.3
+  <PatrolWaypointLoiterTime>k__BackingField: 0.3
   <IdleTime>k__BackingField: 7
   <IsSleeping>k__BackingField: 0
   registerGuardEvent: {fileID: 11400000, guid: 8c7ecbb22edb138478228ee42192cd76, type: 2}
