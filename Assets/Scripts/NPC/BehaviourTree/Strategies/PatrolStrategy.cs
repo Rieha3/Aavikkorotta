@@ -35,15 +35,11 @@ public class PatrolStrategy : IStrategy
 
         //Debug.Log("Patrolling: Current waypoint: " + patrolWaypoints[currentWaypointIndex].name);
         Transform target = guard.PatrolWaypoints[currentWaypointIndex];
-        agent.isStopped = false;
         agent.speed = guard.PatrolSpeed;
         agent.updateRotation = true;
 
         Tools.SetMoveDestination(agent, target.position);
-
-        //entity.LookAt(target, Vector3.up);
-
-        if(!agent.pathPending && agent.remainingDistance < 0.3f)
+        if(!agent.pathPending && agent.remainingDistance < 1.5f)
         {
             if(timer < guard.PatrolWaypointLoiterTime)
             {
@@ -51,7 +47,7 @@ public class PatrolStrategy : IStrategy
                 agent.isStopped = true;
                 return Node.Status.Running;
             }
-            else if(timer >=  guard.PatrolWaypointLoiterTime)
+            else if(timer >= guard.PatrolWaypointLoiterTime)
             {
                 timer = 0;
                 currentWaypointIndex++;
