@@ -387,9 +387,19 @@ Our name: bazaar_mix2 (Bazaarin äänet, 4 eri klippiä laitettu yhteen)
 Attribution text: No example, free to use commercial and Personal.
 Audio > SFX > BAZAAR
 
+27:
+FOOTSTEP WOOD:
+Original name: Footsteps on Wood
+Maker: DRAGON-STUDIO
+Our name: footstep_wood, 1, 2 (Askel puu alustalla, otettu 3lyhyttä clippiä statea varten)
+Attribution text: No example, free to use commercial and Personal.
+Osoite: https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/
+Audio > SFX > Player > Movement -> Footstep -> Wood
+
+
 ---
 
-27:
+28:
 BIRDWINGS
 Ei metatietoja
 Our name:clip\_BirdFlock
@@ -403,7 +413,7 @@ Audio > SFX > Environment > Wildlife
 
 ### 
 
-### 28:
+### 29:
 
 ### SIRPITYS
 
