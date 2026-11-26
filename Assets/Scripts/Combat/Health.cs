@@ -109,6 +109,8 @@ public class Health : MonoBehaviour, IDamageable
         HealthAmount -= damage;
         healthRegenTimer = 0;
 
+        AudioManager.Instance.PlaySFXAtPosition("hurt", transform.position, true);
+
         //AudioManager.Instance.PlaySFXAtPosition("", transform.position);
 
         if(IsPlayer && Debugger.Instance != null)
