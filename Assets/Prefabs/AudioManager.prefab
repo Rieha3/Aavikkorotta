@@ -335,6 +335,20 @@ MonoBehaviour:
     spatialBlend: 1
     minDistance: 5
     maxDistance: 15
+  - audioName: cat_purring
+    mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: e0ba9053b53edd44a894d8646f1af9d9, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 15
   initialSfxPoolSize: 24
   ambient:
   - audioName: Camel
