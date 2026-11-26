@@ -234,8 +234,11 @@ public class Civilian : MonoBehaviour
         }
         else if (hearing.CanHearPlayer && state != NPC_State.Alert)
         {
-            SetRandomReactionTime();
-            SetAlarmState(NPC_State.Alert);
+            if(NPCManager.Instance.globalAlarmState == NPC_State.Alert)
+            {
+                SetRandomReactionTime();
+                SetAlarmState(NPC_State.Alert);
+            }
         }
         else if(!hearing.CanHearPlayer && state == NPC_State.Alert)
         {
