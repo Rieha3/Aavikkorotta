@@ -25,8 +25,11 @@ public class Guard : NPC, IDamageable
     [field: Header("Combat")]
     [field: SerializeField] public bool IsDead { get; private set; } = false;
     [field: SerializeField] public float Health { get; private set; } = 3f;
+    [field: SerializeField] public float AttackDamage { get; private set; } = 33f;
     [field: SerializeField] public float AttackRange { get; private set; } = 1.5f;
     [field: SerializeField] public float AttackCooldown { get; private set; } = 0.5f;
+
+
     [SerializeField] private float chaseSpeed;
     [SerializeField] private float alertRadius = 15f;
     [SerializeField] private float calmDownRadius = 5f;
@@ -319,7 +322,10 @@ public class Guard : NPC, IDamageable
         if(state != NPC_State.Dead)
             Animations.DamageAnimation();
 
-        if(Health <= 0)
+        if(state != NPC_State.Alert)
+            ChangeAlertState(NPC_State.Alert, true);
+
+        if (Health <= 0)
         {
             ChangeAlertState(NPC_State.Dead, true);
             agent.enabled = false;

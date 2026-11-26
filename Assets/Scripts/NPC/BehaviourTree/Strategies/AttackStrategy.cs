@@ -50,7 +50,7 @@ public class AttackStrategy : IStrategy
 
         if (player.TryGetComponent<IDamageable>(out IDamageable damageable))
         {
-            damageable.TakeDamage(1);
+            damageable.TakeDamage(guard.AttackDamage);
             if(damageable.IsDead())
             {
                 guard.playerDead = true;

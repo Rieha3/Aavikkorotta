@@ -55,6 +55,11 @@ public class PlayerAttack : MonoBehaviour, IPlayerInput
                 if(hit.transform.TryGetComponent<IDamageable>(out IDamageable damageable))
                 {
                     damageable.TakeDamage(KickDamage);
+                    damageable.BreakSomething(transform.position);
+                }
+                else if(hit.transform.TryGetComponent<BreakableObjects>(out BreakableObjects breakable))
+                {
+                    breakable.BreakTheObject(transform.position);
                 }
             }
             StartCoroutine(ResetKickState());
