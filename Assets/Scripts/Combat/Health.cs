@@ -235,4 +235,9 @@ public class Health : MonoBehaviour, IDamageable
             yield return new WaitForFixedUpdate();
         }
     }
+
+    public void BreakSomething(Vector3 playerPos)
+    {
+        
+    }
 }

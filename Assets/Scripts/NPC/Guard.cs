@@ -353,4 +353,9 @@ public class Guard : NPC, IDamageable
         transform.position = spawnPoint;
         tree.Reset();
     }
+
+    public void BreakSomething(Vector3 playerPos)
+    {
+       
+    }
 }

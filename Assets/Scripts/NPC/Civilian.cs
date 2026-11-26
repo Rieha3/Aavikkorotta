@@ -182,7 +182,7 @@ public class Civilian : MonoBehaviour
 
         tree.AddChild(actions);
 
-        animator.SetFloat("Speed", 0.5F);
+        //animator.SetFloat("Speed", 0.5F);
     }
     private void Update()
     {
