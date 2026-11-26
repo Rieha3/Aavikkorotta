@@ -3,6 +3,9 @@ using UnityEngine;
 public class TerrainSound : MonoBehaviour
 {
     [SerializeField] private TerrainData mTerrainData;
+
+    public static int terrainSoundIndex = 0;
+
     private GameObject player;
     private int alphamapWidth = 0;
     private int alphamapHeight = 0;
@@ -33,8 +36,8 @@ public class TerrainSound : MonoBehaviour
 
     void Update()
     {
-        int terrainIdx = GetActiveTerrainTextureIdx();
-        Debug.Log("TERRAIN SOUND INDEX: " + terrainIdx);
+        terrainSoundIndex = GetActiveTerrainTextureIdx();
+        Debug.Log("TERRAIN SOUND INDEX: " + terrainSoundIndex);
     }
 
     int GetActiveTerrainTextureIdx()
