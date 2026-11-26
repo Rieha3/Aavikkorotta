@@ -30,7 +30,9 @@ public class LoiterStrategy : IStrategy
         civilian.animator.SetBool("isLoitering", false);
         Tools.SetMoveDestination(agent, target);
         agent.speed = civilian.WalkSpeed;
-        agent.isStopped = false;
+
+        if(agent.remainingDistance > 0.2f)
+            agent.isStopped = false;
 
         if (!agent.pathPending && agent.remainingDistance < 0.2f)
         {
@@ -38,6 +40,7 @@ public class LoiterStrategy : IStrategy
             {
                 timer = 0;
                 initialized = false;
+                agent.isStopped = true;
                 return Node.Status.Success;
             }
 

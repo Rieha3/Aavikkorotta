@@ -140,7 +140,7 @@ public class Civilian : MonoBehaviour
         wanderSelector.AddChild(greetSeq);
         wanderSelector.AddChild(loiterSeq);
         wanderSelector.AddChild(homeSeq);
-        wanderSelector.AddChild(new Leaf("Idle", new IdleStrategy(transform, IdleSpot, agent)));
+        wanderSelector.AddChild(new Leaf("Idle", new IdleStrategyCivilian(this, IdleSpot, agent)));
 
         actions.AddChild(wanderSelector);
 
@@ -182,7 +182,7 @@ public class Civilian : MonoBehaviour
 
         tree.AddChild(actions);
 
-        animator.SetFloat("Speed", 0.5F);
+        //animator.SetFloat("Speed", 0.5F);
     }
     private void Update()
     {
@@ -234,8 +234,11 @@ public class Civilian : MonoBehaviour
         }
         else if (hearing.CanHearPlayer && state != NPC_State.Alert)
         {
-            SetRandomReactionTime();
-            SetAlarmState(NPC_State.Alert);
+            if(NPCManager.Instance.globalAlarmState == NPC_State.Alert)
+            {
+                SetRandomReactionTime();
+                SetAlarmState(NPC_State.Alert);
+            }
         }
         else if(!hearing.CanHearPlayer && state == NPC_State.Alert)
         {
