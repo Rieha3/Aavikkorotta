@@ -3,6 +3,8 @@ using UnityEngine;
 public class Hearing : MonoBehaviour
 {
 
+    [SerializeField] private bool disabled = false;
+
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Transform hearPointTransform;
     [SerializeField] private float hearingRadius;
@@ -21,7 +23,10 @@ public class Hearing : MonoBehaviour
 
     private void Update()
     {
-        if(timer >= cooldownTime)
+        if (disabled)
+            return;
+
+        if (timer >= cooldownTime)
         {
             CanHearPlayer = false;
             return;
@@ -31,6 +36,10 @@ public class Hearing : MonoBehaviour
 
     public void PlayerHeard(AudioSource src)
     {
+
+        if (disabled)
+            return;
+
         float distance = Vector3.Distance(src.transform.position, transform.position);
         Vector3 direction = (src.transform.position - transform.position).normalized;
 

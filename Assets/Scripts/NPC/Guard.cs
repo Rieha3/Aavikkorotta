@@ -346,6 +346,10 @@ public class Guard : NPC, IDamageable
 
     public void ResetGuard()
     {
+
+        if (!isActive)
+            return;
+
         Health = 3;
 
         fov.ResetFOV();
