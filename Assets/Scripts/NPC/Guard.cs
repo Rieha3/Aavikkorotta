@@ -39,8 +39,8 @@ public class Guard : NPC, IDamageable
     [field: SerializeField] public float SuspicionSpeed { get; private set; } = 4f;
 
     [field: Header("Calm")]
-
     [field: SerializeField] public float PatrolSpeed { get; private set; } = 4f;
+    [field: SerializeField] public float PatrolWaypointLoiterTime { get; private set; } = 1.5f;
     [field: SerializeField] public float IdleTime { get; private set; } = 7f;
     [field: SerializeField] public bool IsSleeping { get; private set; } = false;
 
@@ -129,7 +129,7 @@ public class Guard : NPC, IDamageable
 
         Selector calmSelector = new Selector("Calm Selector", 0);
         calmSelector.AddChild(new Leaf("Patrol", new PatrolStrategy(this, agent)));
-        calmSelector.AddChild(new Leaf("Idle", new IdleStrategy(transform, idleSpot, agent)));
+        calmSelector.AddChild(new Leaf("Idle", new IdleStrategyGuard(this, idleSpot, agent)));
 
         actions.AddChild(calmSelector);
 
