@@ -69,7 +69,8 @@ public class Health : MonoBehaviour, IDamageable
         healthRegenRoutine = HealthRegenRoutine();
         StartCoroutine(healthRegenRoutine);
 
-        Debugger.Instance.UpdatePlayerHealth(HealthAmount);
+        if(Debugger.Instance != null)
+            Debugger.Instance.UpdatePlayerHealth(HealthAmount);
 
     }
 
@@ -107,6 +108,8 @@ public class Health : MonoBehaviour, IDamageable
 
         HealthAmount -= damage;
         healthRegenTimer = 0;
+
+        //AudioManager.Instance.PlaySFXAtPosition("", transform.position);
 
         if(IsPlayer && Debugger.Instance != null)
         {
