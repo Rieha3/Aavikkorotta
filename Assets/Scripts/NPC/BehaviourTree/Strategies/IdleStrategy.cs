@@ -1,4 +1,3 @@
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -82,7 +81,6 @@ public class IdleStrategy : IStrategy
             {
                 guard.Animations.SetLoiter(false);
                 agent.updateRotation = true;
-                Debug.Log("WTF 1");
                 return Node.Status.Running;
             }
             else if(idleSpot != null && agent.remainingDistance < 0.1f)
@@ -90,7 +88,6 @@ public class IdleStrategy : IStrategy
                 agent.updateRotation = false;
                 entity.transform.rotation = idleSpot.rotation;
                 guard.Animations.SetLoiter(true);
-                Debug.Log("WTF 2");
                 return Node.Status.Running;
             }
         }

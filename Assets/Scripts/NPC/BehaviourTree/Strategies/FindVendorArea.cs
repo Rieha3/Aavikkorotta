@@ -16,7 +16,6 @@ public class FindVendorArea : IStrategy
 
             for (int i = 0; i < civilian.AvailableVendorAreas.Count; i++)
             {
-                Debug.Log("CIVIFFGF 1");
                 if (civilian.AvailableVendorAreas[i].TryGetComponent<VendingSpot>(out VendingSpot spot))
                 {
                     if (!spot.hasVendor)
@@ -24,8 +23,6 @@ public class FindVendorArea : IStrategy
 
                     if (spot.hasReservation)
                         continue;
-
-                    Debug.Log("CIVIFFGF 2");
 
                     civilian.SetCurrentArea(civilian.AvailableVendorAreas[i]);
                     spot.hasReservation = true;

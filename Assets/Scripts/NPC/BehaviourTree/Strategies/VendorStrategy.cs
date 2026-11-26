@@ -1,6 +1,4 @@
 using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
-
 public class VendorStrategy : IStrategy
 {
     private Civilian civilian;
@@ -24,7 +22,6 @@ public class VendorStrategy : IStrategy
         civilian.animator.SetBool("isChatting", false);
         civilian.animator.SetBool("isPointing", false);
         civilian.animator.SetBool("isLoitering", true);
-        Debug.Log("VENDOR: sold an item");
         return Node.Status.Success;
     }
     public GameObject GetEntity()

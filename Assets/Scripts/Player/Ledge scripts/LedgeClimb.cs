@@ -96,7 +96,7 @@ public class LedgeClimb : MonoBehaviour, IPlayerInput
         if (scanner.LedgeTransform == null) return;
         //if (requireFalling && transform.position.y >= prevY - 0.0001f)  { Debug.Log("[Ledge] blocked: not falling", this);   return; }
 
-        Debug.Log("Start Hang");
+        //Debug.Log("Start Hang");
         StartHang();
     }
 

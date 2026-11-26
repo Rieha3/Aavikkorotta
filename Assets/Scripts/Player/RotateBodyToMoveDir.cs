@@ -1,9 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.ProBuilder;
 
 public class RotateBodyToMoveDir : MonoBehaviour
 {
@@ -103,14 +100,12 @@ public class RotateBodyToMoveDir : MonoBehaviour
         if (playerState.CurrentPlayerState == EPlayerState.Hanging)
         {
             LerpRotation(lookPointForward);
-            Debug.Log("Rotate body to wall");
             return;
         }
 
         if (playerState.CurrentPlayerState == EPlayerState.Climbing)
         {
             LerpRotation(lookPointForward);
-            Debug.Log("Rotate body to wall");
             return;
         }
 
@@ -235,7 +230,7 @@ public class RotateBodyToMoveDir : MonoBehaviour
         //    targetRotation = Quaternion.Euler(transform.root.rotation.eulerAngles.x, -targetTransform.rotation.eulerAngles.y - 180, transform.root.rotation.eulerAngles.z);
 
 
-        Debug.Log("Rotate Player to: " + targetTransform.name + ". Target Y Rotation = " + targetTransform.rotation.eulerAngles.y + " Target Y LocalRotation = " + targetTransform.localRotation.eulerAngles.y);
+        //Debug.Log("Rotate Player to: " + targetTransform.name + ". Target Y Rotation = " + targetTransform.rotation.eulerAngles.y + " Target Y LocalRotation = " + targetTransform.localRotation.eulerAngles.y);
 
         while (transform.root.rotation != targetRotation)
         {
