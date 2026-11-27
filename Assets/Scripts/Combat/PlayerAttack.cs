@@ -68,6 +68,7 @@ public class PlayerAttack : MonoBehaviour, IPlayerInput
     public IEnumerator ResetKickState()
     {
         yield return new WaitForSeconds(kickDuration);
-        changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
+        if(state != EPlayerState.Dead)
+            changePlayerStateEvent.RaiseEvent(EPlayerState.Idle);
     }
 }

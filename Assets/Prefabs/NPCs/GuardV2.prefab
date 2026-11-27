@@ -137,11 +137,12 @@ MonoBehaviour:
   isActive: 1
   playerDead: 0
   <IsDead>k__BackingField: 0
+  <MaxHealth>k__BackingField: 3
   <Health>k__BackingField: 4
   <AttackDamage>k__BackingField: 33
   <AttackRange>k__BackingField: 3.3
   <AttackCooldown>k__BackingField: 0.5
-  chaseSpeed: 8.5
+  chaseSpeed: 8.75
   alertRadius: 15
   calmDownRadius: 13
   calmDownTime: 10
@@ -195,6 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17dd186850ee9884bb99447ec672115b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hearing
+  disabled: 0
   playerTransform: {fileID: 0}
   hearPointTransform: {fileID: 5442853185356812430}
   hearingRadius: 7.23
@@ -219,11 +221,7 @@ MonoBehaviour:
   ragdoll: {fileID: 3856649095705895505}
   agent: {fileID: 1359165756176590190}
   rootBody: {fileID: 4368149096265694495}
-  pauseWhileDown:
-  - {fileID: 6091574292671764049}
-  - {fileID: 2582362116775352616}
-  - {fileID: 0}
-  - {fileID: 2148290154084544739}
+  pauseWhileDown: []
   disableWhileDown:
   - {fileID: 5133998715707018027}
   debugForce: 300

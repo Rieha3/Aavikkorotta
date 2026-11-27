@@ -9,6 +9,7 @@ public class Guard : NPC, IDamageable
     private FieldOfView fov;
     private Hearing hearing;
     private GuardKnockdown knockdown;
+    private Ragdoll ragdoll;
     private Rigidbody rb;
     [HideInInspector] public GuardAnimations Animations { get; private set; }
 
@@ -24,6 +25,8 @@ public class Guard : NPC, IDamageable
 
     [field: Header("Combat")]
     [field: SerializeField] public bool IsDead { get; private set; } = false;
+
+    [field: SerializeField] public float MaxHealth { get; private set; } = 3f;
     [field: SerializeField] public float Health { get; private set; } = 3f;
     [field: SerializeField] public float AttackDamage { get; private set; } = 33f;
     [field: SerializeField] public float AttackRange { get; private set; } = 1.5f;
@@ -113,6 +116,7 @@ public class Guard : NPC, IDamageable
         knockdown = GetComponent<GuardKnockdown>();
         Animations = GetComponent<GuardAnimations>();
         rb = GetComponent<Rigidbody>();
+        ragdoll = GetComponentInChildren<Ragdoll>();
 
         if (patrolPath != null)
         {
@@ -124,6 +128,8 @@ public class Guard : NPC, IDamageable
     }
     private void Start()
     {
+        MaxHealth = Health;
+
         player = FindAnyObjectByType<PlayerController>().gameObject;
 
         tree = new BehaviourTree("Guard");
@@ -328,7 +334,7 @@ public class Guard : NPC, IDamageable
         if (Health <= 0)
         {
             ChangeAlertState(NPC_State.Dead, true);
-            agent.enabled = false;
+            //agent.enabled = false;
             knockdown.DebugKnockdown(); 
             IsDead = true;
         }
@@ -351,12 +357,21 @@ public class Guard : NPC, IDamageable
             return;
 
         if(!IsSleeping)
-            Health = 3;
+            Health = MaxHealth;
+
+        if(!agent.enabled)
+            agent.enabled = true;
+
+        if (!GetComponent<CapsuleCollider>().enabled)
+            GetComponent<CapsuleCollider>().enabled = true;
+
+        //ragdoll.Disable();
 
         fov.ResetFOV();
         hearing.ResetHearing();
 
         IsDead = false;
+        playerDead = false;
         playerDetected = false;
         isChasingPlayer = false;
         state = NPC_State.Calm;

@@ -26441,6 +26441,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -272521341212865630, guid: e575d66997587dc48a2ed57fa656bb87, type: 3}
+--- !u!114 &313643906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 313643903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2670a2561847fc947a613c3fa74c77c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  kind: 2
+  customName: 
 --- !u!43 &313984306
 Mesh:
   m_ObjectHideFlags: 0
@@ -144640,6 +144654,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6734173403936646659, guid: e575d66997587dc48a2ed57fa656bb87, type: 3}
       insertIndex: -1
       addedObject: {fileID: 313643905}
+    - targetCorrespondingSourceObject: {fileID: 6734173403936646659, guid: e575d66997587dc48a2ed57fa656bb87, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 313643906}
   m_SourcePrefab: {fileID: 100100000, guid: e575d66997587dc48a2ed57fa656bb87, type: 3}
 --- !u!43 &1678078427
 Mesh:
@@ -200418,9 +200435,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3860647009975677711, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      propertyPath: wallRunLayerMask.m_Bits
+      value: 512
+      objectReference: {fileID: 0}
     - target: {fileID: 4228126164414106454, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: closeDistance
       value: 190
+      objectReference: {fileID: 0}
+    - target: {fileID: 4249344503516416435, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      propertyPath: climbMask.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
+    - target: {fileID: 4761980522119279614, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
+      propertyPath: maxRunSpeed
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 7958544585786106383, guid: 40e35615998566544b83fd9e05ea7d41, type: 3}
       propertyPath: m_Name
@@ -200624,6 +200653,10 @@ PrefabInstance:
       propertyPath: playerDeath
       value: 
       objectReference: {fileID: 1118381940}
+    - target: {fileID: 5419229410192409180, guid: 7b3cef3d9252fca489b0b78c0f31e075, type: 3}
+      propertyPath: onPlayerStateChangedEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
     - target: {fileID: 7108774448146750754, guid: 7b3cef3d9252fca489b0b78c0f31e075, type: 3}
       propertyPath: m_LocalPosition.x
       value: 677.6252
