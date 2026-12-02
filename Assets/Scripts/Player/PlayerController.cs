@@ -1,11 +1,6 @@
 using System.Collections;
-using Unity.GraphToolkit.Editor;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.LowLevel;
-using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController), typeof(PlayerState))]
 public class PlayerController : MonoBehaviour, IPlayerInput
@@ -233,7 +228,6 @@ public class PlayerController : MonoBehaviour, IPlayerInput
     }
     private void BlockHangingMoveDirection(float direction)
     {
-        Debug.Log("EDGE DETECT BLOCK DIR: " + direction);
         if (direction < 0)
         {
             blockMoveLeft = true;
@@ -285,23 +279,19 @@ public class PlayerController : MonoBehaviour, IPlayerInput
 
             if(Mathf.Abs(distance) < 0.025f)
             {
-                Debug.Log("HANGING SPOT STOP: " + distance);
                 hangPos.y = 0;
             }
             else if (distance < 0.025f)
             {
-                Debug.Log("HANGING SPOT UP: " + distance);
                 hangPos.y = 1.5f;
             }
             else if(distance > 0.02f)
             {
-                Debug.Log("HANGING SPOT DOWN: " + distance);
                 hangPos.y = -1.5f;
             }
             else
             {
                 hangPos.y = 0;
-                Debug.Log("HANGING SPOT STOP 2: " + distance);
             }
 
             moveDirection.y = 0;
@@ -335,7 +325,6 @@ public class PlayerController : MonoBehaviour, IPlayerInput
             changePlayerStateEvent.RaiseEvent(EPlayerState.Falling);
         }
 
-        Debug.Log("FINAL MOVE: " + finalMove);
         characterController.Move(Tools.SmoothSlope(transform, characterController, playerState.CurrentPlayerState, walkableLayers, smoothSlopeDistance) + finalMove * Time.deltaTime);
         //SmoothSlope();
 

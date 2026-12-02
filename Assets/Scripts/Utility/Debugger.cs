@@ -1,12 +1,8 @@
 using System;
-using System.Collections.Generic;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.Playables;
-using UnityEngine.SceneManagement;
+
 
 public class Debugger : MonoBehaviour
 {
@@ -50,7 +46,7 @@ public class Debugger : MonoBehaviour
             {
                 _isDebugging = value;
                 debugCanvas.gameObject.SetActive(IsDebugging);
-                Debug.Log("DEBUG_MODE: " + IsDebugging);
+                //Debug.Log("DEBUG_MODE: " + IsDebugging);
             }
         }
     }

@@ -219,7 +219,7 @@ public class PauseMenu : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("PauseMenu: Game Paused Event puuttuu Inspectorista. Muut järjestelmät eivät saa tietoa pausesta.", this);
+            //Debug.LogWarning("PauseMenu: Game Paused Event puuttuu Inspectorista. Muut järjestelmät eivät saa tietoa pausesta.", this);
         }
     }
 
@@ -228,7 +228,7 @@ public class PauseMenu : MonoBehaviour
     // Liitä Save game -napin OnClick()-tapahtumaan
     public void SaveGame()
     {
-        Debug.Log("Save game: tallennusjärjestelmää ei ole vielä kytketty.");
+        //Debug.Log("Save game: tallennusjärjestelmää ei ole vielä kytketty.");
         onSaveGame?.Invoke();
     }
 

@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class Leaf : Node
 {
     readonly IStrategy strategy;

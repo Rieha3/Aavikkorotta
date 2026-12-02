@@ -50,8 +50,8 @@ public class GuardKnockdown : MonoBehaviour
         // 3. Freeze the root's own Rigidbody, or it falls through the floor without its capsule.
         if (rootBody != null)
         {
-            rootWasKinematic = rootBody.isKinematic;
             rootBody.linearVelocity = Vector3.zero;
+            rootWasKinematic = rootBody.isKinematic;
             rootBody.isKinematic = true;
         }
 

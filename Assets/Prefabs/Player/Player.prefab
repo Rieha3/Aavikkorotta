@@ -27416,7 +27416,7 @@ MonoBehaviour:
   alertsGuards: 1
   groundMask:
     serializedVersion: 2
-    m_Bits: 1783
+    m_Bits: 18167
   touchDistance: 0.3
   releaseDistance: 0.4
   minTimeBetweenSteps: 0.15
@@ -30096,7 +30096,7 @@ MonoBehaviour:
   alertsGuards: 1
   groundMask:
     serializedVersion: 2
-    m_Bits: 1783
+    m_Bits: 18167
   touchDistance: 0.3
   releaseDistance: 0.4
   minTimeBetweenSteps: 0.15
@@ -35928,6 +35928,8 @@ GameObject:
   - component: {fileID: 599645897899738290}
   - component: {fileID: 6161613875827601881}
   - component: {fileID: 5064738594011734233}
+  - component: {fileID: 4228126164414106454}
+  - component: {fileID: 8620643566002176342}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -36228,10 +36230,10 @@ MonoBehaviour:
   wallJumpForce: {x: 0, y: 0, z: 0}
   wallJumpForceModifier: 3
   wallJumpForceTime: 0.5
-  smoothSlopeDistance: 0.35
+  smoothSlopeDistance: 0.5
   walkableLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 16449
   changePlayerStateEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   playerVelocityChangeEvent: {fileID: 11400000, guid: 31ce2b5608437244dbd99619f9e4dcfd, type: 2}
   changePlayerSpeedEvent: {fileID: 11400000, guid: 9220e8daf1b8b4f488deb2bc299bb5c7, type: 2}
@@ -36585,9 +36587,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   <KickableLayers>k__BackingField:
     serializedVersion: 2
-    m_Bits: 2048
+    m_Bits: 34816
   <KickPoint>k__BackingField: {fileID: 7616615572501402296}
-  <KickRadius>k__BackingField: 1
+  <KickRadius>k__BackingField: 1.81
   <KickDistance>k__BackingField: 1.4
   <KickDamage>k__BackingField: 1
   state: 0
@@ -36624,6 +36626,35 @@ MonoBehaviour:
   <FallPercent>k__BackingField: 0
   playerStateChangeEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}
   fallDamageEvent: {fileID: 11400000, guid: d8d3107c604f2ed46a3c3b3309325d0e, type: 2}
+--- !u!114 &4228126164414106454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958544585786106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15eca3d0a27bd674d9de71b023b17377, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_AreaCloser
+  nPC_Areas: []
+  closeDistance: 250
+  showRadius: 1
+--- !u!114 &8620643566002176342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7958544585786106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35e3fa924f0630846bd4d888cb46cda0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectCulling
+  distance: 200
+  showRadius: 1
 --- !u!1 &7971286389970856964
 GameObject:
   m_ObjectHideFlags: 0

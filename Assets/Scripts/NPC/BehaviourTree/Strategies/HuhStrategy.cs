@@ -5,7 +5,7 @@ public class HuhStrategy : IStrategy
 {
     private NavMeshAgent agent;
     private Guard guard;
-    float countdown = 1f;
+    float countdown = 0.4f;
 
     public HuhStrategy(NavMeshAgent agent, Guard guard)
     {
@@ -21,11 +21,13 @@ public class HuhStrategy : IStrategy
        
         if(guard.PlayerDetected())
         {
+            agent.isStopped = false;
             return Node.Status.Failure;
         }
         if(countdown > 0)
         {
             countdown -= Time.deltaTime;
+            agent.isStopped = true;
             return Node.Status.Running;
         }
         countdown = 1f;

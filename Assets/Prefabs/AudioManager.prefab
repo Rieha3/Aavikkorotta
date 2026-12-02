@@ -78,11 +78,29 @@ MonoBehaviour:
     spatialBlend: 0
     minDistance: 0
     maxDistance: 0
+  - audioName: DesertRat_OST
+    mixerGroup: {fileID: -6534711492072576860, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 6a4904d557c6b954d820148ba294fd60, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 0
+    minPitch: 0
+    maxPitch: 0
+    delay: 0
+    loop: 1
+    spatialBlend: 0
+    minDistance: 0
+    maxDistance: 0
   sceneMusic:
   - sceneName: MainMenuScene
     musicName: MainMenuTheme
   - sceneName: Terrain_Bazaar_Maz 1
-    musicName: ArabMusic
+    musicName: DesertRat_OST
+  - sceneName: Calle_bazar
+    musicName: DesertRat_OST
+  - sceneName: Calle_castl
+    musicName: DesertRat_OST
   sceneAmbient:
   - sceneName: Terrain_Bazaar_Maz 1
     ambientNames:
@@ -165,7 +183,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: 4ca6f955461a0954a9bcafe1ea1767be, type: 3}
-    volume: 1
+    volume: 0.608
     pitch: 1
     useRandomPitch: 1
     minPitch: 0.9
@@ -179,7 +197,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: f23f38c2c09ff0040b7159d74cb67041, type: 3}
-    volume: 1
+    volume: 0.579
     pitch: 1
     useRandomPitch: 1
     minPitch: 0.9
@@ -193,7 +211,7 @@ MonoBehaviour:
     mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
     clips:
     - {fileID: 8300000, guid: e1422737f0fc5c048b2ebbfec12b08b7, type: 3}
-    volume: 1
+    volume: 0.649
     pitch: 0.88
     useRandomPitch: 1
     minPitch: 0.67
@@ -248,7 +266,147 @@ MonoBehaviour:
     spatialBlend: 1
     minDistance: 2
     maxDistance: 15
-  initialSfxPoolSize: 24
+  - audioName: landing
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 3162c69b45bd5414f819b4a37572b423, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: cat_meow
+    mixerGroup: {fileID: -429502468815060330, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 615d4438899821e498d24d131e7c08a8, type: 3}
+    volume: 0.778
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.05
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 15
+  - audioName: Footstep_Fabric
+    mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 3edb58d9c2eb5e349b228e8afd4272fb, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: climb1
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: c42ccbdf92092ac4bb5387d19baa87b7, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: vault
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: e9d759a74be06c84783011ccf0db10a0, type: 3}
+    volume: 1
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: Footstep_Gravel
+    mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 559d324624f26c544a58d130d7e9d04a, type: 3}
+    volume: 0.579
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: hurt
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: b713fb6d0163dec4881ad7aeee44079d, type: 3}
+    volume: 0.86
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: kick
+    mixerGroup: {fileID: 6322184602134021162, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 25b04a302760fa44cb8fe42f81c9467c, type: 3}
+    volume: 0.86
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: sword
+    mixerGroup: {fileID: -2688512135474137088, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: d1572413694d42747a166f9b6f39d0f9, type: 3}
+    volume: 0.86
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  - audioName: Footstep_Wood
+    mixerGroup: {fileID: 4109074575498089487, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}
+    clips:
+    - {fileID: 8300000, guid: 6af08256230c09d4db9df2c0fb40f0f2, type: 3}
+    volume: 0.579
+    pitch: 1
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    delay: 0
+    loop: 0
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 15
+  initialSfxPoolSize: 42
   ambient:
   - audioName: Camel
     mixerGroup: {fileID: 2726171930987107192, guid: 473fdd2847b89f7498d5208cbf61f83f, type: 2}

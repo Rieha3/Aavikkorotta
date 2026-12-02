@@ -16,6 +16,6 @@ public class AudioDistanceDebug : MonoBehaviour
         if (bird == null) { Debug.Log("Bird-kenttä tyhjä!"); return; }
 
         float dist = Vector3.Distance(listener.transform.position, bird.position);
-        Debug.Log($"Etäisyys lintuun: {dist:F1}");
+        //Debug.Log($"Etäisyys lintuun: {dist:F1}");
     }
 }

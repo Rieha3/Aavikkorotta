@@ -1,9 +1,7 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.EventSystems;
 
 public class Guard : NPC, IDamageable
 {
@@ -11,6 +9,7 @@ public class Guard : NPC, IDamageable
     private FieldOfView fov;
     private Hearing hearing;
     private GuardKnockdown knockdown;
+    private Ragdoll ragdoll;
     private Rigidbody rb;
     [HideInInspector] public GuardAnimations Animations { get; private set; }
 
@@ -26,9 +25,14 @@ public class Guard : NPC, IDamageable
 
     [field: Header("Combat")]
     [field: SerializeField] public bool IsDead { get; private set; } = false;
+
+    [field: SerializeField] public float MaxHealth { get; private set; } = 3f;
     [field: SerializeField] public float Health { get; private set; } = 3f;
+    [field: SerializeField] public float AttackDamage { get; private set; } = 33f;
     [field: SerializeField] public float AttackRange { get; private set; } = 1.5f;
     [field: SerializeField] public float AttackCooldown { get; private set; } = 0.5f;
+
+
     [SerializeField] private float chaseSpeed;
     [SerializeField] private float alertRadius = 15f;
     [SerializeField] private float calmDownRadius = 5f;
@@ -41,9 +45,10 @@ public class Guard : NPC, IDamageable
     [field: SerializeField] public float SuspicionSpeed { get; private set; } = 4f;
 
     [field: Header("Calm")]
-
     [field: SerializeField] public float PatrolSpeed { get; private set; } = 4f;
+    [field: SerializeField] public float PatrolWaypointLoiterTime { get; private set; } = 1.5f;
     [field: SerializeField] public float IdleTime { get; private set; } = 7f;
+    [field: SerializeField] public bool IsSleeping { get; private set; } = false;
 
     [Header("Broadcasting Events")]
     [SerializeField] private GuardEventChannelSO registerGuardEvent;
@@ -111,6 +116,7 @@ public class Guard : NPC, IDamageable
         knockdown = GetComponent<GuardKnockdown>();
         Animations = GetComponent<GuardAnimations>();
         rb = GetComponent<Rigidbody>();
+        ragdoll = GetComponentInChildren<Ragdoll>();
 
         if (patrolPath != null)
         {
@@ -122,6 +128,8 @@ public class Guard : NPC, IDamageable
     }
     private void Start()
     {
+        MaxHealth = Health;
+
         player = FindAnyObjectByType<PlayerController>().gameObject;
 
         tree = new BehaviourTree("Guard");
@@ -130,7 +138,7 @@ public class Guard : NPC, IDamageable
 
         Selector calmSelector = new Selector("Calm Selector", 0);
         calmSelector.AddChild(new Leaf("Patrol", new PatrolStrategy(this, agent)));
-        calmSelector.AddChild(new Leaf("Idle", new IdleStrategy(transform, idleSpot, agent)));
+        calmSelector.AddChild(new Leaf("Idle", new IdleStrategyGuard(this, idleSpot, agent)));
 
         actions.AddChild(calmSelector);
 
@@ -185,6 +193,10 @@ public class Guard : NPC, IDamageable
     {
        
         tree.Process();
+
+        if (IsSleeping)
+            return;
+
         Animations.UpdateSpeed(agent.desiredVelocity.magnitude);
 
         //if(playerDead)
@@ -316,9 +328,14 @@ public class Guard : NPC, IDamageable
         if(state != NPC_State.Dead)
             Animations.DamageAnimation();
 
-        if(Health <= 0)
+        if(state != NPC_State.Alert)
+            ChangeAlertState(NPC_State.Alert, true);
+
+        if (Health <= 0)
         {
             ChangeAlertState(NPC_State.Dead, true);
+            //agent.enabled = false;
+            knockdown.DebugKnockdown(); 
             IsDead = true;
         }
     }
@@ -335,17 +352,36 @@ public class Guard : NPC, IDamageable
 
     public void ResetGuard()
     {
-        Health = 3;
+
+        if (!isActive)
+            return;
+
+        if(!IsSleeping)
+            Health = MaxHealth;
+
+        if(!agent.enabled)
+            agent.enabled = true;
+
+        if (!GetComponent<CapsuleCollider>().enabled)
+            GetComponent<CapsuleCollider>().enabled = true;
+
+        //ragdoll.Disable();
 
         fov.ResetFOV();
         hearing.ResetHearing();
 
         IsDead = false;
+        playerDead = false;
         playerDetected = false;
         isChasingPlayer = false;
         state = NPC_State.Calm;
         isActive = true;
         transform.position = spawnPoint;
         tree.Reset();
+    }
+
+    public void BreakSomething(Vector3 playerPos)
+    {
+       
     }
 }

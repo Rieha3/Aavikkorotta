@@ -1,6 +1,4 @@
-
 using System;
-using UnityEngine;
 using UnityEngine.Events;
 [Serializable]
 public abstract class GenericEventChannelSO<T> : DescriptionSO
@@ -13,6 +11,6 @@ public abstract class GenericEventChannelSO<T> : DescriptionSO
             return;
 
         OnEventRaised.Invoke(parameter);
-        Debug.Log($"{name} Raised");
+        //Debug.Log($"{name} Raised");
     }
 }

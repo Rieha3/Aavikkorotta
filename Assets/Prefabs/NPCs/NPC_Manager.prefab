@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8083951976027334209}
   - component: {fileID: 3838745031385062195}
+  - component: {fileID: 1101988088229958006}
   m_Layer: 0
   m_Name: NPC_Manager
   m_TagString: Untagged
@@ -52,3 +53,21 @@ MonoBehaviour:
   unregisterGuardEvent: {fileID: 11400000, guid: d9d59d49213f3b040a443cab561d5527, type: 2}
   registerCivilianEvent: {fileID: 11400000, guid: 166d0c3580c546d4c960edd67f800ffa, type: 2}
   unregisterCivilianEvent: {fileID: 11400000, guid: 7de51067b8fcdff40abb6f638df1f90d, type: 2}
+  globalAlarmState: 0
+--- !u!114 &1101988088229958006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6967559583850727471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0929ad0f1a27c2b6b80e6694deaa360a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCRespawnReset
+  findGuardsAutomatically: 1
+  guards: []
+  useNPCManagerReset: 1
+  hideDelay: 2
+  onPlayerStateChangedEvent: {fileID: 11400000, guid: f045e6a2c66eebe458c18fde435295e7, type: 2}

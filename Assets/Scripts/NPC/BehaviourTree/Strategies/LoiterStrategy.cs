@@ -30,14 +30,17 @@ public class LoiterStrategy : IStrategy
         civilian.animator.SetBool("isLoitering", false);
         Tools.SetMoveDestination(agent, target);
         agent.speed = civilian.WalkSpeed;
-        agent.isStopped = false;
 
-        if (!agent.pathPending && agent.remainingDistance < 0.1f)
+        if(agent.remainingDistance > 0.2f)
+            agent.isStopped = false;
+
+        if (!agent.pathPending && agent.remainingDistance < 0.2f)
         {
             if (civilian.HasGreetTarget)
             {
                 timer = 0;
                 initialized = false;
+                agent.isStopped = true;
                 return Node.Status.Success;
             }
 
@@ -72,7 +75,6 @@ public class LoiterStrategy : IStrategy
         }
         else if (agent.path.status == NavMeshPathStatus.PathInvalid)
         {
-            Debug.Log("MOVE TO AREA: Invalid Path!");
             initialized = false;
             return Node.Status.Failure;
         }

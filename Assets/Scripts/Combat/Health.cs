@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -70,7 +69,8 @@ public class Health : MonoBehaviour, IDamageable
         healthRegenRoutine = HealthRegenRoutine();
         StartCoroutine(healthRegenRoutine);
 
-        Debugger.Instance.UpdatePlayerHealth(HealthAmount);
+        if(Debugger.Instance != null)
+            Debugger.Instance.UpdatePlayerHealth(HealthAmount);
 
     }
 
@@ -109,6 +109,11 @@ public class Health : MonoBehaviour, IDamageable
         HealthAmount -= damage;
         healthRegenTimer = 0;
 
+        if(AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFXAtPosition("hurt", transform.position, true);
+
+        //AudioManager.Instance.PlaySFXAtPosition("", transform.position);
+
         if(IsPlayer && Debugger.Instance != null)
         {
             Debugger.Instance.UpdatePlayerHealth(HealthAmount);
@@ -118,8 +123,8 @@ public class Health : MonoBehaviour, IDamageable
             HealthAmount = 0;
             if(IsPlayer && playerDeath != null)
             {
-                playerDeath.Die();
                 StopCoroutine(healthRegenRoutine);
+                playerDeath.Die();
             }
             IsDead = true;
         }
@@ -159,7 +164,7 @@ public class Health : MonoBehaviour, IDamageable
         if (damageAmount > 0)
         {
             TakeDamage(damageAmount);
-            Debug.Log("Fall Damage Taken: " + damageAmount);
+            //Debug.Log("Fall Damage Taken: " + damageAmount);
         }
     }
     //private void ColorLerp(Color targetColor, Color fromColor)
@@ -188,8 +193,6 @@ public class Health : MonoBehaviour, IDamageable
     // Called by PlayerDeath.Revive(). Undoes what TakeDamage did at 0 HP.
     public void Revive()
     {
-        Debug.Log("REVIVIVIVI");
-
         HealthAmount = HealthMax;
         IsDead = false;
         FallTime = 0;          // stale fall time would deal fall damage on the first landing
@@ -234,5 +237,10 @@ public class Health : MonoBehaviour, IDamageable
             }
             yield return new WaitForFixedUpdate();
         }
+    }
+
+    public void BreakSomething(Vector3 playerPos)
+    {
+        
     }
 }

@@ -1,4 +1,3 @@
-using System.IO;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -50,7 +49,6 @@ public class MoveToArea : IStrategy
                 return Node.Status.Failure;
             }
         }
-
         // WTF FIX MULTI CROSS REFERENCES
         if (isTurning)
         {
@@ -77,14 +75,13 @@ public class MoveToArea : IStrategy
             return Node.Status.Success;
         }
 
-        if (!agent.pathPending && agent.remainingDistance < 0.1f && !isTurning)
+        if (!agent.pathPending && agent.remainingDistance < 0.3f && !isTurning)
         {
             isTurning = true;
             return Node.Status.Running;
         }
         else if(agent.path.status == NavMeshPathStatus.PathInvalid)
         {
-            Debug.Log("MOVE TO AREA: Invalid Path!");
             failSafeTimer = 0;
             isTurning = false;
             return Node.Status.Failure;

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // =====================================================================
@@ -103,6 +104,7 @@ public class FootstepFoot : MonoBehaviour
 
             if (recentlyMoving && Time.time - lastStepTime > minTimeBetweenSteps)
             {
+                Debug.Log("SURFACE LATE OSU");
                 lastStepTime = Time.time;
                 PlayStep();
             }
@@ -112,6 +114,11 @@ public class FootstepFoot : MonoBehaviour
         {
             footDown = false;
         }
+    }
+
+    private void FixedUpdate()
+    {
+        Debug.Log("SURFACE UPDATE");
     }
 
     // Mittaa jalan etäisyyden maahan säteellä alaspäin.
@@ -134,6 +141,8 @@ public class FootstepFoot : MonoBehaviour
     // 3. Default Surface
     private string GetSurfaceName()
     {
+
+        Debug.Log("SURFACE 0");
         Collider[] zones = Physics.OverlapSphere(
             transform.position, 0.1f, ~0, QueryTriggerInteraction.Collide);
 
@@ -143,8 +152,9 @@ public class FootstepFoot : MonoBehaviour
             FootstepSurface s = zone.GetComponentInParent<FootstepSurface>();
             if (s != null) return s.SurfaceName;
         }
-
+        Debug.Log("SURFACE 1");
         Vector3 origin = transform.position + Vector3.up * 0.1f;
+
         if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 1f,
             groundMask, QueryTriggerInteraction.Ignore))
         {
@@ -152,11 +162,19 @@ public class FootstepFoot : MonoBehaviour
             if (s != null) return s.SurfaceName;
         }
 
+        SurfaceKind surface = (SurfaceKind)TerrainSound.terrainSoundIndex;
+
+
+        Debug.Log("SURFACE LOPPU: " + surface + TerrainSound.terrainSoundIndex);
+
+        defaultSurface = (SurfaceKind)TerrainSound.terrainSoundIndex;
+
         return defaultSurface.ToString();
     }
 
     private void PlayStep()
     {
+        Debug.Log("SURFACE STEP");
         string surface = GetSurfaceName();
 
         if (showDebug)
